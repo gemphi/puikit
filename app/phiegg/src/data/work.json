@@ -218,6 +218,8 @@
     "tick": "square",
     "ticked": "check-circle",
     "invite": "plus",
-    "connect": "share-2"
+    "connect": "share-2",
+    "denied": "shield",
+    "empty": "monitor"
   }
 }
