@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Stack, Text, Title } from '@pui/components';
-import * as Lucide from 'lucide-react';
 import work from '../../data/work.json';
 import { askPeek, fileUrl, peekUrl, pick, say, size, type Machine, type PlaceFile } from '../../lib/work';
 import { Icon } from './WorkSide';
@@ -55,11 +54,11 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
         {src ? <Shown f={f} src={src} poster={poster} /> : poster ? <img className={styles.shown} src={poster} alt={f.name} /> : <Icon name={(work.icon as Record<string, string>)[f.kind] ?? work.icon.other} size={56} />}
       </Box>
       {state && <Text size="sm" intent="muted" role="status">{state}</Text>}
-      {shows && !src && live && f.file === '' && <Stack direction="row"><Button variant="glass" size="sm" iconLeft={Lucide.Play} onClick={ask}>{f.size > work.bound.showBytes ? say(work.action.bring, { size: size(f.size) }) : work.action.show}</Button></Stack>}
+      {shows && !src && live && f.file === '' && <Stack direction="row"><Button variant="glass" size="sm" icon={<Icon name={work.ui.show} />} onClick={ask}>{f.size > work.bound.showBytes ? say(work.action.bring, { size: size(f.size) }) : work.action.show}</Button></Stack>}
       <Title level={3} size="md" className={styles.name}>{f.name}</Title>
       <Stack direction="row" gap={1} wrap>
-        {!f.big && <Button variant="glass" size="sm" iconLeft={ticked ? Lucide.SquareCheck : Lucide.Square} onClick={tick}>{ticked ? work.action.untick : work.action.tick}</Button>}
-        {f.synced && <Button variant="glass" size="sm" iconLeft={Lucide.Download} href={fileUrl(machine.id, f.path, false)}>{work.action.download}</Button>}
+        {!f.big && <Button variant="glass" size="sm" icon={<Icon name={ticked ? work.ui.ticked : work.ui.tick} />} onClick={tick}>{ticked ? work.action.untick : work.action.tick}</Button>}
+        {f.synced && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} href={fileUrl(machine.id, f.path, false)}>{work.action.download}</Button>}
       </Stack>
       <Box surface="region" className={styles.group}>
         <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>

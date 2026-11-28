@@ -1,16 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { Avatar, Box, Button, Input, Pressable, Stack, Switch, Tag, Text, Title, Tree, type TreeNode } from '@pui/components';
-import * as Lucide from 'lucide-react';
+import { Drawing } from '@phi-kit/drawing';
 import work from '../../data/work.json';
 import { choose, invite, isOnline, say, type Machine, type TreeFolder } from '../../lib/work';
 import type { Where } from './WorkPage';
 import styles from './WorkPage.module.scss';
 
-/** An icon of the page by the name its data gives it. */
-export const Icon: React.FC<{ name: string; size?: number }> = ({ name, size = 16 }) => {
-  const I = (Lucide as unknown as Record<string, Lucide.LucideIcon>)[name] ?? Lucide.File;
-  return <I size={size} aria-hidden />;
-};
+/** An icon of the house's own, drawn on the font (the media store's icon/), by the name the page's data gives it: never
+ *  a borrowed set. Its lines take the ink of what holds it. */
+export const Icon: React.FC<{ name: string; size?: number }> = ({ name, size = 16 }) => (
+  <Drawing src={work.iconAt.replace('{name}', name)} width={size / 16 + 'rem'} />
+);
 
 /** The flat list of folders as a tree, the way to the open one unfolded. */
 const nest = (folders: TreeFolder[], at: string): TreeNode[] => {
@@ -55,7 +55,7 @@ export const WorkSide: React.FC<{ list: Machine[]; machine?: Machine; tree: Tree
         })}
         <Stack direction="row" gap={1} align="center">
           <Input value={name} placeholder={work.enroll.placeholder} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && add()} />
-          <Button variant="glass" size="sm" iconLeft={Lucide.Plus} onClick={add}>{work.enroll.button}</Button>
+          <Button variant="glass" size="sm" icon={<Icon name={work.ui.invite} />} onClick={add}>{work.enroll.button}</Button>
         </Stack>
         {made && <Text size="xs" intent="muted">{say(work.enroll.code, { name: made })}. {work.enroll.hint}</Text>}
       </Box>

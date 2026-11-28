@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Input, Stack, Text } from '@pui/components';
-import * as Lucide from 'lucide-react';
 import work from '../../data/work.json';
 import { pick, say, size, sync, type Machine, type Place } from '../../lib/work';
 import type { Where } from './WorkPage';
 import { FileTile, FolderTile } from './WorkTile';
+import { Icon } from './WorkSide';
 import styles from './WorkPage.module.scss';
 
 /**
@@ -34,24 +34,24 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
     <Stack direction="column" gap={3} className={styles.place}>
       <Box surface="region" className={styles.bar}>
         <Stack direction="row" gap={1} align="center" wrap>
-          <Button variant="glass" size="sm" iconLeft={Lucide.ChevronLeft} aria-label={work.go.back} onClick={() => history.back()} />
-          <Button variant="glass" size="sm" iconLeft={Lucide.ChevronRight} aria-label={work.go.forward} onClick={() => history.forward()} />
-          <Button variant="glass" size="sm" iconLeft={Lucide.ArrowUp} aria-label={work.go.up} disabled={!parts.length} onClick={() => go({ at: parts.slice(0, -1).join('/'), f: '' })} />
+          <Button variant="glass" size="sm" icon={<Icon name={work.ui.back} />} aria-label={work.go.back} onClick={() => history.back()} />
+          <Button variant="glass" size="sm" icon={<Icon name={work.ui.forward} />} aria-label={work.go.forward} onClick={() => history.forward()} />
+          <Button variant="glass" size="sm" icon={<Icon name={work.ui.up} />} aria-label={work.go.up} disabled={!parts.length} onClick={() => go({ at: parts.slice(0, -1).join('/'), f: '' })} />
           <Button variant="glass" size="sm" onClick={() => go({ at: '', f: '', q: '' })}>{machine.host || machine.name}</Button>
-          {parts.map((p, i) => <React.Fragment key={i}><Lucide.ChevronRight size={14} aria-hidden /><Button variant="glass" size="sm" onClick={() => go({ at: parts.slice(0, i + 1).join('/'), f: '', q: '' })}>{p}</Button></React.Fragment>)}
+          {parts.map((p, i) => <React.Fragment key={i}><Icon name={work.ui.along} size={14} /><Button variant="glass" size="sm" onClick={() => go({ at: parts.slice(0, i + 1).join('/'), f: '', q: '' })}>{p}</Button></React.Fragment>)}
           <Box flex="1" />
-          <Input icon={<Lucide.Search size={14} />} value={find} placeholder={work.find} aria-label={work.find} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFind(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && go({ q: find.trim(), f: '' })} />
+          <Input icon={<Icon name={work.ui.find} size={14} />} value={find} placeholder={work.find} aria-label={work.find} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFind(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && go({ q: find.trim(), f: '' })} />
         </Stack>
         <Stack direction="row" gap={1} align="center" wrap>
           {['all', ...kinds.map(([k]) => k)].map((k) => <Button key={k} variant={kind === k ? 'primary' : 'glass'} size="sm" onClick={() => go({ k: k === 'all' ? '' : k }, false)}>{(work.kind as Record<string, string>)[k] ?? k}</Button>)}
           <Box flex="1" />
           {Object.entries(work.sort).map(([k, label]) => <Button key={k} variant={(where.s || 'new') === k ? 'primary' : 'glass'} size="sm" onClick={() => go({ s: k === 'new' ? '' : k }, false)}>{label}</Button>)}
-          <Button variant="glass" size="sm" iconLeft={list ? Lucide.LayoutGrid : Lucide.List} aria-label={list ? work.view.grid : work.view.list} onClick={() => setList(!list)} />
+          <Button variant="glass" size="sm" icon={<Icon name={list ? work.ui.grid : work.ui.list} />} aria-label={list ? work.view.grid : work.view.list} onClick={() => setList(!list)} />
         </Stack>
         <Stack direction="row" gap={1} align="center" wrap>
           <Button variant="glass" size="sm" onClick={() => all(true)}>{work.action.all}</Button>
           <Button variant="glass" size="sm" onClick={() => all(false)}>{work.action.none}</Button>
-          {machine.recording && <Button variant="glass" size="sm" iconLeft={Lucide.RefreshCw} onClick={() => void sync(machine.id).then(reload)}>{work.action.sync}</Button>}
+          {machine.recording && <Button variant="glass" size="sm" icon={<Icon name={work.ui.sync} />} onClick={() => void sync(machine.id).then(reload)}>{work.action.sync}</Button>}
         </Stack>
       </Box>
       {!place ? null : place.folders.length + files.length === 0

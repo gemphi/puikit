@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, EmptyState, Panes } from '@pui/components';
 import { useMe } from '@phi-kit/auth';
-import * as Lucide from 'lucide-react';
 import work from '../../data/work.json';
 import { askPeek, browse, isOnline, listMachines, readMachine, readTree, type Machine, type Place, type TreeFolder } from '../../lib/work';
 import { WorkSide } from './WorkSide';
@@ -67,12 +66,12 @@ export const WorkPage: React.FC = () => {
   // Read the place again at once: what was asked shows as on its way, and the page reads often until it has come.
   useEffect(() => { if (live && thumbed.length) void askPeek(id, thumbed, 'thumb').then(() => loadPlace()); }, [live, id, thumbed.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!admin) return <EmptyState icon={Lucide.ShieldAlert} title={work.denied.title} description={work.denied.body} />;
+  if (!admin) return <EmptyState title={work.denied.title} description={work.denied.body} />;
   const reload = () => { setHurry(Date.now()); void loadOne(); void loadPlace(); void listMachines().then((l) => l && setList(l)); };
   const file = place?.files.find((f) => f.path === where.f);
   const panes = [
     { id: 'side', weight: 1, node: <WorkSide list={list} machine={machine} tree={tree} where={where} go={go} reload={reload} /> },
-    { id: 'place', title: work.pane.place, weight: 2.6, node: machine ? <WorkPlace machine={machine} place={place} where={where} go={go} reload={reload} /> : <EmptyState icon={Lucide.Monitor} title={work.empty.title} description={work.empty.body} /> },
+    { id: 'place', title: work.pane.place, weight: 2.6, node: machine ? <WorkPlace machine={machine} place={place} where={where} go={go} reload={reload} /> : <EmptyState title={work.empty.title} description={work.empty.body} /> },
     { id: 'inspect', title: work.pane.inspect, weight: 1.3, node: machine ? <WorkInspect machine={machine} file={file} live={live} reload={reload} /> : null },
   ];
   return <Box className={styles.page}><Panes panes={panes} reorderable={false} minPaneWidth={240} /></Box>;

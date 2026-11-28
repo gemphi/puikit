@@ -1,5 +1,5 @@
 {
-  "_": "The work machines page (/work): the team's machines as one library, laid as Phiogy's library is: the people and their machines on the left (who is online), the machine's own folders and its folder tree; the place open in the middle, as pictures; and on the right whatever was pressed, shown and played before it is synced. An administrator ticks what syncs. Every word, icon name and bound on it is here.",
+  "_": "The work machines page (/work): the team's machines as one library, laid as Phiogy's library is: the people and their machines on the left (who is online), the machine's own folders and its folder tree; the place open in the middle, as pictures; and on the right whatever was pressed, shown and played before it is synced. An administrator ticks what syncs. Every word, icon name and bound on it is here. Its icons are the house's own, drawn on the font (phikit appkit asset/icon, kept in the media store at icon/): never a borrowed set.",
   "title": "Work",
   "sub": "The team's machines, as a library. Press a person to open their machine, a folder to go in, a file to see it on the right. Tick what is to be synced to this server.",
   "denied": {
@@ -43,27 +43,27 @@
     "folders": [
       {
         "path": "Desktop",
-        "icon": "Monitor"
+        "icon": "monitor"
       },
       {
         "path": "Documents",
-        "icon": "FileText"
+        "icon": "book"
       },
       {
         "path": "Downloads",
-        "icon": "Download"
+        "icon": "download"
       },
       {
         "path": "Pictures",
-        "icon": "Image"
+        "icon": "image"
       },
       {
         "path": "Videos",
-        "icon": "Film"
+        "icon": "video"
       },
       {
         "path": "Music",
-        "icon": "Music"
+        "icon": "music"
       }
     ],
     "sync": "Sync {name}",
@@ -114,16 +114,16 @@
     "other": "File"
   },
   "icon": {
-    "folder": "Folder",
-    "picture": "Image",
-    "video": "Film",
-    "sound": "Music",
-    "model": "Box",
-    "document": "FileText",
-    "code": "FileCode",
-    "archive": "Archive",
-    "other": "File",
-    "machine": "Monitor"
+    "folder": "folder",
+    "picture": "image",
+    "video": "video",
+    "sound": "music",
+    "model": "box",
+    "document": "file",
+    "code": "type",
+    "archive": "package",
+    "other": "file",
+    "machine": "monitor"
   },
   "sort": {
     "new": "Newest",
@@ -202,5 +202,22 @@
     "picture",
     "video",
     "sound"
-  ]
+  ],
+  "iconAt": "cdn:icon/{name}.svg",
+  "ui": {
+    "back": "chevron-left",
+    "forward": "chevron-right",
+    "up": "arrow-up",
+    "along": "chevron-right",
+    "find": "search",
+    "grid": "layout-grid",
+    "list": "list",
+    "sync": "rotate",
+    "show": "play",
+    "download": "download",
+    "tick": "square",
+    "ticked": "check-circle",
+    "invite": "plus",
+    "connect": "share-2"
+  }
 }
