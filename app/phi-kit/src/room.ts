@@ -7,7 +7,7 @@
  * writes, so an app still runs on its own.
  */
 import React from 'react';
-import { apiGet, apiSend, hasApi, persisted, type ApiResult } from './api';
+import { apiGet, apiSend, hasApi, persisted, served, type ApiResult } from './api';
 import { useMe } from './auth';
 import type { Poll } from './poll';
 import type { Member, People, Presence } from './people';
@@ -66,6 +66,8 @@ export const useRoom = (app: string, room: string) => {
     ask.current = async () => {
       const got = await apiGet<Live | { same: true; stamp: string }>(path + (stamp.current ? '?seen=' + encodeURIComponent(stamp.current) : ''));
       if (!on || !got || 'same' in got) return;
+      // A room read is read: what the menu and the inbox count of it changes with it.
+      if (!stamp.current) void NEWS(app).refresh();
       stamp.current = got.stamp; setLive(got);
     };
     void ask.current();
@@ -96,6 +98,17 @@ export const useRoom = (app: string, room: string) => {
   };
 };
 export type RoomLive = ReturnType<typeof useRoom>;
+/** What is new for the viewer across an app's rooms (`app/phiora-server/src/news.mjs`): how many messages came in
+ *  each room since they last read it, and those that name them or answer them. */
+export type Fresh = { room: string; id: string; by: string; name: string; at: number; text?: string; why: 'mention' | 'reply'; all?: boolean };
+export type News = { room: Record<string, number>; item: Fresh[] };
+const NEWS = (app: string) => served<News>('/news/' + encodeURIComponent(app), { room: {}, item: [] });
+/** What is new across an app's rooms, read again every half minute (`limit.json` `room.list`) and when a room is read. */
+export const useNews = (app: string): News => {
+  React.useEffect(() => { const t = setInterval(() => { if (!document.hidden) void NEWS(app).refresh(); }, limit.room.list * 1000); return () => clearInterval(t); }, [app]);
+  return NEWS(app).use();
+};
+
 /** What people did to a message, as the room has it (nothing yet, for one nobody touched). */
 export const markedOf = (live: Live | null, id: string): Marked => live?.mark[id] ?? NONE;
 

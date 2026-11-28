@@ -115,6 +115,14 @@ try {
   step('and Ana stands in Ben\'s direct list', listed);
   await ben.shot('direct-ben');
 
+  // A mention reaches the one it names wherever they are: Ben's inbox lists it, and the room counts it as new for him.
+  const ping = 'Ping @ben.check ' + Date.now();
+  await ana.go(ROOM); await ana.write(ping);
+  await ben.go('_inbox');
+  step('Ben\'s inbox lists Ana\'s mention of him', (await ben.sees(ping, 10)) !== null);
+  await ben.shot('inbox-ben');
+  step('and the room counts it as new for him', ((await ben.api('GET', '/news/' + APP)).body?.room?.[ROOM] ?? 0) >= 1);
+
   // A host Ana makes, and her invite, which works for Ben.
   const group = { id: 'mcheck', label: 'Check Club', icon: 'users', items: [{ id: 'mcheck-h0', label: 'Text', head: true, items: [{ id: 'mcheck-0', label: 'general', icon: 'hash' }] }] };
   await ana.api('POST', '/host/' + APP, { group, room: { 'mcheck-0': { label: 'general' } } });

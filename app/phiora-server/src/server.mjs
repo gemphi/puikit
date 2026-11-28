@@ -24,6 +24,7 @@ import { callRoute, createCalls } from './call.mjs';
 import { PRIVATE, RoomError, createRooms, roomRoute } from './room.mjs';
 import { createHosts, hostRoute } from './host.mjs';
 import { createBonds, bondRoute } from './bond.mjs';
+import { createNews, newsRoute } from './news.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APPS = resolve(here, '..', '..');                       // puikit/app
@@ -155,6 +156,7 @@ export function createPhiora({
   const rooms = createRooms({ store, appsDir, editors });
   const hosts = createHosts(rooms, store);
   const bonds = createBonds(rooms, store);
+  const news = createNews(rooms, store);
   const open = (kind) => !PRIVATE.has(kind);
 
   const server = createServer(async (req, res) => {
@@ -246,6 +248,8 @@ export function createPhiora({
       await hostRoute(route, { hosts, pathname, readBody, req, res, send, u });
       if (res.writableEnded) return;
       await bondRoute(route, { bonds, pathname, readBody, req, res, searchParams, send, u });
+      if (res.writableEnded) return;
+      await newsRoute(route, { news, pathname, req, res, send, u });
       if (res.writableEnded) return;
       // A room's call (call.mjs); one it took has answered, or is held open as the room's line.
       await callRoute(route, { calls, fail, pathname, readBody, req, res, searchParams, send, u });

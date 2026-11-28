@@ -14,6 +14,8 @@
 //   POST /room/<app>/<room>/pin           { message, on } → { mark }         (pin)
 //   POST /room/<app>/<room>/vote          { message, pick: [i] } → { mark }  (see)
 //   GET  /direct/<app>                    { direct: [{ room, with, at }] } the direct rooms the viewer is in
+// A message keeps whom it names (`to`, by their `@handle`; `all` for `@everyone` and `@here`) and whose message it
+// answers (`re`), and a room read by someone is marked read for them up to its latest message (news.mjs).
 //   POST /direct/<app>                    { with: <account id> } → { room, with } the room the two share
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -35,6 +37,8 @@ export const no = (status, code) => { throw new RoomError(status, code); };
 export const idOf = (kind, s) => createHash('md5').update(kind + ':' + s).digest('hex');
 export const APP = /^[\w-]{1,64}$/;
 const ROOM = /^[\w.-]{1,64}$/, REF = /^[\w.-]{1,64}$/, ICON = /^[a-z][\w-]{0,31}$/;
+/** A name in a message (`@handle`, `@everyone`). */
+const MENTION = new RegExp(ROOM_DATA.mention.token, 'g');
 
 /** The direct room two accounts share: both ids in order, so either names it alike. */
 export const directRoom = (a, b) => ROOM_DATA.direct.prefix + [a, b].sort().join(ROOM_DATA.direct.join);
@@ -71,6 +75,8 @@ export function createRooms({ store, appsDir, editors }) {
   const places = createPlaces(appsDir);
   const lock = serial();
   const boot = Date.now(); const stamps = new Map(); const seen = new Map(); const hits = new Map(); let rules = 0;
+  /** Who hears that a room was read (news.mjs marks it read). */
+  const readers = [];
   const bump = (key) => stamps.set(key, (stamps.get(key) ?? boot) + 1);
   /** A room's stamp: what was said and done in it, what any host's rule became (what one may do changes with it),
    *  and the minute, so people's status and presence are answered afresh at least that often. */
@@ -154,6 +160,7 @@ export function createRooms({ store, appsDir, editors }) {
     const stamp = stampOf(r.key); if (last && last === stamp) return { same: true, stamp };
     const may = verbsOf(u, r); const shown = may.includes('see'); const alone = r.kind === 'own';
     const message = (shown ? await store.itemsWhere('message', 'room', r.key) : []).filter((x) => !alone || x.ownerId === u.id).sort((a, b) => a.at - b.at).slice(-MOST.message);
+    if (shown && message.length) readers.forEach((f) => void f(u, r, message[message.length - 1].at));
     const marks = shown ? await store.itemsWhere('mark', 'room', r.key) : [];
     return { key: r.key, kind: r.kind, can: may, stamp,
       ...(r.kind === 'host' ? { host: hostCard(u, r.host, r.room) } : {}), ...(r.kind === 'direct' ? { member: r.member } : {}),
@@ -176,12 +183,22 @@ export function createRooms({ store, appsDir, editors }) {
     return lock(id, async () => {
       const had = await store.getItem('message', id);
       if (had) return had.doc.ownerId === u.id ? said(had.doc) : no(409, 'bad_ref');
+      const to = await addressed(u, r, text, reply);
       const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, byName: u.name ?? '', byHandle: u.handle ?? null, at: Date.now(),
-        ...(text ? { text } : {}), ...(image.length ? { image } : {}), ...(reply ? { reply } : {}), ...(poll ? { poll } : {}) };
+        ...(text ? { text } : {}), ...(image.length ? { image } : {}), ...(reply ? { reply } : {}), ...(poll ? { poll } : {}), ...to };
       await save('message', doc, u, 'create', Object.keys(doc));
       if (r.kind === 'direct') await meet(r, u, doc.at);
       bump(r.key); return said(doc);
     });
+  }
+  /** Whom a message is to: the accounts its `@handle`s name, the whole room for `@everyone` or `@here`, and the
+   *  writer of the message it answers; never the one who wrote it. */
+  async function addressed(u, r, text, reply) {
+    const named = [...new Set([...text.matchAll(MENTION)].map((m) => m[1].toLowerCase().replace(/\.+$/, '')))];
+    const all = named.some((w) => ROOM_DATA.mention.all.includes(w));
+    const to = (await Promise.all(named.filter((w) => !ROOM_DATA.mention.all.includes(w)).map((w) => store.handleOwner(w)))).filter((id) => id && id !== u.id);
+    const re = reply ? (await store.getItem('message', idOf('message', r.key + ':' + reply)))?.doc?.ownerId : null;
+    return { ...(to.length ? { to: [...new Set(to)] } : {}), ...(all ? { all: true } : {}), ...(re && re !== u.id ? { re } : {}) };
   }
   /** A direct room is kept once something is said in it, so each of the two finds it among their direct rooms. */
   const meet = (r, u, at) => lock(idOf('direct', r.key), async () => {
@@ -224,7 +241,9 @@ export function createRooms({ store, appsDir, editors }) {
     return { room: directRoom(u.id, other), with: them };
   }
 
-  return { places, lock, save, guard, rate, editor, hostOf, inHost, whoIn, ruleFor, verbsIn, roomOf, read, write, mark, directs, direct, personOf, peopleOf, bump, idOf };
+  return { places, lock, save, guard, rate, editor, hostOf, inHost, whoIn, ruleFor, verbsIn, verbsOf, roomOf, read, write, mark, directs, direct, personOf, peopleOf, bump, idOf,
+    /** Be told each time someone reads a room, and up to when. */
+    onRead: (f) => readers.push(f) };
 }
 
 /** Answer `route` when it is a room's; otherwise leave the response open for the next routes. */

@@ -9,6 +9,7 @@ import { Bag } from './bag';
 import { FindPeople, directWith, useDirect } from './direct';
 import { Friends, useFriendEntry } from './friends';
 import { Inbox, inboxOf, unreadOf, useNotice } from './notice';
+import { useNews } from './room';
 import { Saved } from './keep';
 import { InvitePage } from './invite';
 import { useRoles } from './role';
@@ -58,8 +59,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const friends = useFriendEntry(appKey, people);
   // The inbox (mentions and replies, counting the unread) and saved messages follow friends, in an app with rooms.
   const notice = useNotice(); const roles = useRoles(appKey, people);
-  const rooms = people as Parameters<typeof inboxOf>[1] | null;
-  const inbox = rooms?.room ? [{ id: '_inbox', label: talk.notice.inbox, icon: 'bell', count: unreadOf(inboxOf(appKey, rooms, notice), notice) || undefined }, { id: '_saved', label: talk.keep.list, icon: 'bookmark' }] : [];
+  const rooms = people as Parameters<typeof inboxOf>[1] | null; const news = useNews(appKey);
+  const inbox = rooms?.room ? [{ id: '_inbox', label: talk.notice.inbox, icon: 'bell', count: unreadOf(inboxOf(appKey, rooms, notice, news), notice) || undefined }, { id: '_saved', label: talk.keep.list, icon: 'bookmark' }] : [];
   const direct = useDirect(appKey, people, data?.nav.find((n) => n.id === data.direct)?.items ?? []);
   const own = (data?.nav ?? []).map((n) => (data?.direct && n.id === data.direct ? { ...n, items: [friends, ...inbox, ...(n.items ?? []), ...direct] } : n));
   const nav = data ? [...(data.start ? own : [WELCOME, ...own]), ...hosts.nav, ...(hosts.on ? [{ id: '_hosts', label: words.host.add, icon: 'plus' }] : []), ...shops.nav, ...(shops.on ? [{ id: '_shops', label: words.shop.add, icon: 'compass' }] : [])] : [];

@@ -2,7 +2,8 @@
  * What the viewer is told of, kept like every user document: a room or a whole host muted for a while or until
  * unmuted (`limit.json` `mute`); for each host, whether every message, only mentions or nothing is counted, and
  * whether `@everyone` and `@here` reach them; and the inbox, every mention of the viewer and every answer to what they
- * wrote, read or not. A muted room counts nothing on the menu but a mention of the viewer.
+ * wrote, read or not: in the app's own messages, and in what the rooms' people wrote (`room.ts` `useNews`). A muted
+ * room counts nothing on the menu but a mention of the viewer.
  */
 import React from 'react';
 import { Button, Popover, Pressable, Select, Stack, Switch, TabList, Text, Title } from '@pui/components';
@@ -10,7 +11,9 @@ import { Bell, BellOff } from 'lucide-react';
 import { persisted } from './api';
 import { mentions } from './mention';
 import { Face, type People } from './people';
-import { clock, span } from './time';
+import { madeRoom } from './hosts';
+import { useNews, type News } from './room';
+import { clock, dayOf, hourOf, span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
 
@@ -76,12 +79,21 @@ export const NoticeTab: React.FC<{ app: string; space: string }> = ({ app, space
 };
 
 type Room = { label: string; space?: string; message: { id: string; by: string; day?: string; at: string; text?: string; reply?: string }[] };
-type Item = { key: string; room: string; label: string; by: string; day?: string; at: string; text?: string; why: 'mention' | 'reply' };
+type Item = { key: string; room: string; label: string; by: string; name?: string; day?: string; at: string; text?: string; why: 'mention' | 'reply' };
 
 /** Every mention of the viewer and answer to them in an app's rooms, newest first; `@everyone` only where it reaches them. */
-export const inboxOf = (app: string, file: People & { room: Record<string, Room> }, k: Kept): Item[] => Object.entries(file.room).flatMap(([id, r]) => {
-  const key = r.space ? hostKey(app, r.space) : '';
-  const all = (k.everyone[key] ?? true) && k.level[key] !== 'nothing';
+export const inboxOf = (app: string, file: People & { room: Record<string, Room> }, k: Kept, news?: News): Item[] => {
+  const reaches = (space?: string) => { const key = space ? hostKey(app, space) : ''; return (k.everyone[key] ?? true) && k.level[key] !== 'nothing'; };
+  // What the rooms' people wrote to the viewer: a mention of everyone only where it reaches them.
+  const fresh = (news?.item ?? []).flatMap((x): Item[] => {
+    const r = file.room[x.room] ?? madeRoom(app, x.room);
+    return x.all && !reaches(r?.space) ? [] : [{ key: app + '/' + x.room + '/' + x.id, room: x.room, label: r?.label ?? x.name, by: x.by, name: x.name, day: dayOf(x.at), at: hourOf(x.at), text: x.text, why: x.why }];
+  });
+  return [...fresh, ...ownOf(app, file, reaches)];
+};
+/** Every mention of the viewer and answer to them in the app's own messages, newest first. */
+const ownOf = (app: string, file: People & { room: Record<string, Room> }, reaches: (space?: string) => boolean): Item[] => Object.entries(file.room).flatMap(([id, r]) => {
+  const all = reaches(r.space);
   return r.message.flatMap((x): Item[] => {
     if (x.by === file.me) return [];
     const m = mentions(x.text, file);
@@ -94,9 +106,9 @@ export const unreadOf = (items: Item[], k: Kept) => items.filter((x) => !k.read[
 
 /** The inbox: mentions and replies, a press going to the room; read once opened, or all at once. */
 export const Inbox: React.FC<{ app: string; file: (People & { room: Record<string, Room> }) | null; go: (room: string) => void }> = ({ app, file, go }) => {
-  const k = KEPT.use(); const [tab, setTab] = React.useState<'mention' | 'reply'>('mention');
+  const k = KEPT.use(); const [tab, setTab] = React.useState<'mention' | 'reply'>('mention'); const news = useNews(app);
   if (!file) return null;
-  const items = inboxOf(app, file, k);
+  const items = inboxOf(app, file, k, news);
   const shown = items.filter((x) => x.why === tab);
   const read = (keys: string[]) => KEPT.set({ ...KEPT.get(), read: { ...KEPT.get().read, ...Object.fromEntries(keys.map((x) => [x, true])) } });
   const name = (id: string) => file.member.find((m) => m.id === id)?.name ?? '';
@@ -110,9 +122,9 @@ export const Inbox: React.FC<{ app: string; file: (People & { room: Record<strin
         items={[{ id: 'mention', label: W.mentions }, { id: 'reply', label: W.replies }]} />
       {shown.length ? shown.map((x) => (
         <Pressable key={x.key} row gap={2} fill hover pad="sm" onClick={() => { read([x.key]); go(x.room); }}>
-          <Face file={file} m={file.member.find((m) => m.id === x.by)} size="sm" />
+          <Face file={file} m={file.member.find((m) => m.id === x.by) ?? (x.name ? { id: x.by, name: x.name } : undefined)} size="sm" />
           <Stack direction="column" gap={0} flex="1" minWidth="0">
-            <Text as="span" size="sm" weight={k.read[x.key] ? 'normal' : 'semibold'} truncate>{name(x.by)} · {say(W.in, { room: x.label })}</Text>
+            <Text as="span" size="sm" weight={k.read[x.key] ? 'normal' : 'semibold'} truncate>{x.name ?? name(x.by)} · {say(W.in, { room: x.label })}</Text>
             <Text as="span" size="xs" intent="muted" truncate>{x.text}</Text>
           </Stack>
           <Text as="span" size="xs" intent="muted">{[x.day, x.at].filter(Boolean).join(' ')}</Text>

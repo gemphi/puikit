@@ -355,13 +355,13 @@
        "head": "Good to know",
        "list": [
         "A handle that matches nobody in the room stays plain words.",
-        "On the web, the messages you write are not shown to others, so a person you mention does not get it in their Inbox."
+        "A person with an account whom you mention gets it in their Inbox, wherever they are in Phiogy, within half a minute. Phiogy's own people have no account, so a mention of one of them reaches nobody."
        ]
       },
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "Phiogy for Windows does not offer names after @ and does not light mentions: an @handle there is plain words."
+        "Phiogy for Windows does not offer names after @ and does not light mentions, but an @handle you write there still reaches that person's Inbox on the web."
        ]
       }
      ],
@@ -1731,7 +1731,8 @@
         "Turning off Let @everyone and @here through, or setting Tell me of to Nothing, keeps whole-room mentions out. Mentions by name stay.",
         "What you have read is kept with your account, so it stays read on every browser you sign in on.",
         "Nothing for you here yet means nobody has mentioned or answered you.",
-        "Saved messages, just under Inbox, holds the messages you saved and their reminders."
+        "Saved messages, just under Inbox, holds the messages you saved and their reminders.",
+        "In a room you share with people who have accounts, what they write to you reaches your Inbox within half a minute, and the room counts their new messages on the menu until you open it."
        ]
       },
       {

@@ -85,7 +85,7 @@ test('marks, pins and votes are shared; rights hold on the server', async () => 
 test('no unsigned read serves a message: /tree, its rows, a record, the change log', async () => {
   const anyone = client();
   const tree = (await anyone.get('/tree')).body;
-  assert.ok(!tree.sources.some((s) => ['message', 'mark', 'direct', 'hostState', 'invite', 'bond', 'follow'].includes(s.kind)));
+  assert.ok(!tree.sources.some((s) => ['message', 'mark', 'direct', 'hostState', 'invite', 'bond', 'follow', 'seen'].includes(s.kind)));
   assert.deepEqual((await anyone.get('/tree?kind=message')).body.sources, []);
   assert.equal((await anyone.get('/tree/rows?kind=message')).status, 404);
   assert.equal((await anyone.get('/tree/item/message/whatever')).status, 404);
@@ -196,6 +196,30 @@ test('a status shows to others; unseen shows as off', async () => {
   assert.equal(p.presence, 'busy'); assert.equal(p.state, 'At the bench');
   await ana.put('/state/me-status', { shown: 'unseen' });
   assert.equal((await ben.get('/people/club?id=' + ana.id)).body.person[0].presence, 'off');
+});
+
+test('what is new reaches each person: unread counts, their mentions and the answers to them, nobody else\'s', async () => {
+  const dan = await account('dan'); const eve = await account('eve');
+  await dan.get('/room/club/lobby'); await eve.get('/room/club/lobby');
+  assert.deepEqual((await eve.get('/news/club')).body, { room: {}, item: [] });
+  const n0 = (await dan.post('/room/club/lobby', { ref: 'n1', text: 'Who is coming, @eve?' })).body.message;
+  await dan.post('/room/club/lobby', { ref: 'n2', text: 'Tea at four, @everyone.' });
+  await eve.post('/room/club/lobby', { ref: 'n3', text: 'Me!', reply: n0.id });
+  await dan.post('/room/club/lobby', { ref: 'n4', text: 'Good.', reply: 'n3' });
+  const forEve = (await eve.get('/news/club')).body;
+  assert.equal(forEve.room.lobby, 3, 'what Dan wrote since Eve last read the lobby');
+  assert.deepEqual(forEve.item.map((x) => [x.id, x.why, x.name]), [['n4', 'reply', 'Dan'], ['n2', 'mention', 'Dan'], ['n1', 'mention', 'Dan']]);
+  assert.equal(forEve.item.find((x) => x.id === 'n2').all, true);
+  // Reading the room reads it: nothing new is counted there after.
+  await eve.get('/room/club/lobby');
+  assert.equal((await eve.get('/news/club')).body.room.lobby, undefined);
+  // A direct room's messages are news to its two people only.
+  const dm = (await dan.post('/direct/club', { with: eve.id })).body.room;
+  await dan.post('/room/club/' + dm, { ref: 'd9', text: 'Psst @eve' });
+  assert.equal((await eve.get('/news/club')).body.room[dm], 1);
+  assert.equal((await ana.get('/news/club')).body.room[dm], undefined);
+  assert.ok(!(await ana.get('/news/club')).body.item.some((x) => x.room === dm));
+  assert.equal((await client().get('/news/club')).status, 401);
 });
 
 test('the signed-in browsers list names Phiogy for Windows', async () => {

@@ -33,8 +33,9 @@ export const JOINED = persisted<Record<string, boolean>>('room-in', {});
 export const QUIET = persisted<Record<string, boolean>>('room-quiet', {});
 /** The rooms the viewer has opened, by `<app>/<room>`: what waited in them waits no more. */
 export const READ = persisted<Record<string, boolean>>('room-read', {});
-/** How many messages wait in a room: what its data says, until the viewer opens it. */
-export const waitingIn = (file: People, app: string, room: string, read: Record<string, boolean>): number => (read[app + '/' + room] ? 0 : file.room?.[room]?.unread ?? 0);
+/** How many messages wait in a room: what its data says, until the viewer opens it, and what its people wrote since
+ *  the viewer last read it (`fresh`, `room.ts` `useNews`). */
+export const waitingIn = (file: People, app: string, room: string, read: Record<string, boolean>, fresh = 0): number => (read[app + '/' + room] ? 0 : file.room?.[room]?.unread ?? 0) + fresh;
 /** Who is in a room now: the people its data names, and the viewer once they have joined. */
 export const crowdOf = (file: People, room: string, joined: boolean): Member[] =>
   [...(file.room?.[room]?.member ?? []).filter((id) => id !== file.me), ...(joined ? [file.me] : [])].map((id) => file.member.find((m) => m.id === id)).filter(Boolean) as Member[];

@@ -1,5 +1,5 @@
 {
-  "_": "Rooms shared by their people (src/room.mjs, host.mjs, bond.mjs): the kinds Phiora keeps for them (named apart from the public kinds the data files seed, such as host and room), which no /tree read ever serves; how a direct room between two accounts is named; how much a room answers with; the bounds of what is written; and every word said when something is refused. Read once at start.",
+  "_": "Rooms shared by their people (src/room.mjs, host.mjs, bond.mjs): the kinds Phiora keeps for them (named apart from the public kinds the data files seed, such as host and room), which no /tree read ever serves; how a direct room between two accounts is named; how a message names someone (`mention`, the kit's words.mention say the same words); how far back what is new is looked for (`news`); how much a room answers with; the bounds of what is written; and every word said when something is refused. Read once at start.",
   "private": [
     "message",
     "mark",
@@ -7,7 +7,8 @@
     "hostState",
     "invite",
     "bond",
-    "follow"
+    "follow",
+    "seen"
   ],
   "direct": {
     "prefix": "dm-",
@@ -84,5 +85,16 @@
     "bad_bond": "A friend is someone with an account.",
     "bad_step": "That is not a step from where you stand."
   },
-  "bytes": 262144
+  "bytes": 262144,
+  "mention": {
+    "token": "@([\\w.-]+)",
+    "all": [
+      "everyone",
+      "here"
+    ]
+  },
+  "news": {
+    "days": 14,
+    "most": 100
+  }
 }
