@@ -107,7 +107,7 @@
      "title": "Download and open it",
      "lead": "Download one zip, unpack it and open phiogy.exe. Windows warns you the first time, because the program is not signed yet.",
      "step": [
-      "On phiogy.com, press Download for Windows. It saves phiogy-windows.zip to your Downloads folder.",
+      "Phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder.",
       "Right-click the zip, choose Extract All, and pick where the Phiogy folder should live, for example Documents.",
       "Open the Phiogy folder and double-click phiogy.exe.",
       "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway.",

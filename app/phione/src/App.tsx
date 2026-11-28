@@ -7,6 +7,7 @@ import { Block } from '@phi-kit/blocks';
 import { Head, ItemPanel, YouView } from '@phi-kit/views';
 import { SettingsView } from '@phi-kit/settings';
 import { ontologyStore } from './state/ontologyStore';
+import { useAccessView } from './view/access';
 import { useAgentView } from './view/agent';
 import { useDocView } from './view/doc';
 import { PLAYBOOK_VIEW, SPATIAL_VIEW } from './view/fixed';
@@ -22,6 +23,7 @@ import type { ConsoleView } from './view/part';
 const NAV = [
   { id: 'who', label: 'Identity', icon: 'user', items: [
     { id: 'identity', label: 'Identity', icon: 'user' },
+    { id: 'access', label: 'Access', icon: 'check' },
     { id: 'agents', label: 'Agents', icon: 'users' },
   ] },
   { id: 'data', label: 'Data', icon: 'db', items: [
@@ -43,6 +45,7 @@ const NAV = [
 /** Every page of the console, as data: a view id to its head and blocks, built from the stores. No page components. */
 const VIEW: Record<string, () => ConsoleView> = {
   identity: useIdentityView,
+  access: useAccessView,
   agents: useAgentView,
   ontology: useOntologyView,
   streams: useStreamView,
