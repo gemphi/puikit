@@ -9,8 +9,9 @@ import { Text } from '../../primitives/Text';
 import { Pressable } from '../../primitives/Pressable';
 import styles from './styles.module.scss';
 
-/** One pane: an id (so its width and position travel with it), an optional title, header actions, and its content. */
-export type Pane = { id: string; title?: React.ReactNode; actions?: React.ReactNode; node: React.ReactNode };
+/** One pane: an id (so its width and position travel with it), an optional title, header actions, its content, and
+ *  the share of the row it starts with (`weight`, 1 when not given: a library's grid starts wider than its sides). */
+export type Pane = { id: string; title?: React.ReactNode; actions?: React.ReactNode; node: React.ReactNode; weight?: number };
 
 export type PanesProps = {
   panes: Pane[];
@@ -35,7 +36,7 @@ export const Panes: React.FC<PanesProps> = ({ panes, resizable = true, reorderab
   const ids = panes.map((p) => p.id).join('|');
   // Order and per-pane width weight are keyed by id, so both follow a pane when it moves.
   const [order, setOrder] = React.useState<string[]>(() => panes.map((p) => p.id));
-  const [weights, setWeights] = React.useState<Record<string, number>>(() => Object.fromEntries(panes.map((p) => [p.id, 1])));
+  const [weights, setWeights] = React.useState<Record<string, number>>(() => Object.fromEntries(panes.map((p) => [p.id, p.weight ?? 1])));
   const [stacked, setStacked] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{ left: string; right: string; x: number; wl: number; wr: number; px: number } | null>(null);
@@ -44,7 +45,7 @@ export const Panes: React.FC<PanesProps> = ({ panes, resizable = true, reorderab
   React.useEffect(() => {
     const want = panes.map((p) => p.id);
     setOrder((prev) => { const kept = prev.filter((id) => want.includes(id)); const added = want.filter((id) => !kept.includes(id)); return [...kept, ...added]; });
-    setWeights((prev) => { const next: Record<string, number> = {}; for (const id of want) next[id] = prev[id] ?? 1; return next; });
+    setWeights((prev) => { const next: Record<string, number> = {}; for (const p of panes) next[p.id] = prev[p.id] ?? p.weight ?? 1; return next; });
   }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Stack into one column when each pane would fall below minPaneWidth.

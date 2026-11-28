@@ -1,0 +1,72 @@
+import React, { useEffect, useState } from 'react';
+import { Box, Button, Input, Stack, Text } from '@pui/components';
+import * as Lucide from 'lucide-react';
+import work from '../../data/work.json';
+import { pick, say, size, sync, type Machine, type Place } from '../../lib/work';
+import type { Where } from './WorkPage';
+import { FileTile, FolderTile } from './WorkTile';
+import styles from './WorkPage.module.scss';
+
+/**
+ * The middle of the page: where you are on the machine (back, forward, up, and each folder of the way), a search of
+ * the whole machine, the kinds to show, how to sort and lay them; the place's folders and files as pictures, each
+ * ticked to sync or not; and the place's counts, as Phiogy's library gives them.
+ */
+export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where; go: (w: Partial<Where>, step?: boolean) => void; reload: () => void }> = ({ machine, place, where, go, reload }) => {
+  const [find, setFind] = useState(where.q);
+  const [list, setList] = useState(false);
+  const [ticked, setTicked] = useState<Set<string>>(new Set(machine.pick ?? []));
+  useEffect(() => setTicked(new Set(machine.pick ?? [])), [machine.id, (machine.pick ?? []).length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setFind(where.q), [where.q]);
+  const parts = where.at ? where.at.split('/') : [];
+  const kind = where.k || 'all';
+  const files = (place?.files ?? []).filter((f) => kind === 'all' || f.kind === kind);
+  const keep = (next: Set<string>) => { setTicked(next); void pick(machine.id, [...next]).then(reload); };
+  const tick = (path: string) => { const next = new Set(ticked); if (next.has(path)) next.delete(path); else next.add(path); keep(next); };
+  const all = (on: boolean) => { const next = new Set(ticked); for (const f of files) if (!f.big) { if (on) next.add(f.path); else next.delete(f.path); } keep(next); };
+  const kinds = Object.entries(place?.place.kinds ?? {}).sort((a, b) => b[1] - a[1]);
+  const facts: [string, string][] = place ? [
+    [work.place.items, String(place.place.items)], [work.place.folders, String(place.place.folders)],
+    ...kinds.map(([k, n]): [string, string] => [(work.kind as Record<string, string>)[k] ?? k, String(n)]),
+    [work.place.size, size(place.place.bytes)], [work.place.synced, String(place.place.synced)], [work.place.picked, String(place.place.picked)],
+  ] : [];
+  return (
+    <Stack direction="column" gap={3} className={styles.place}>
+      <Box surface="region" className={styles.bar}>
+        <Stack direction="row" gap={1} align="center" wrap>
+          <Button variant="glass" size="sm" iconLeft={Lucide.ChevronLeft} aria-label={work.go.back} onClick={() => history.back()} />
+          <Button variant="glass" size="sm" iconLeft={Lucide.ChevronRight} aria-label={work.go.forward} onClick={() => history.forward()} />
+          <Button variant="glass" size="sm" iconLeft={Lucide.ArrowUp} aria-label={work.go.up} disabled={!parts.length} onClick={() => go({ at: parts.slice(0, -1).join('/'), f: '' })} />
+          <Button variant="glass" size="sm" onClick={() => go({ at: '', f: '', q: '' })}>{machine.host || machine.name}</Button>
+          {parts.map((p, i) => <React.Fragment key={i}><Lucide.ChevronRight size={14} aria-hidden /><Button variant="glass" size="sm" onClick={() => go({ at: parts.slice(0, i + 1).join('/'), f: '', q: '' })}>{p}</Button></React.Fragment>)}
+          <Box flex="1" />
+          <Input icon={<Lucide.Search size={14} />} value={find} placeholder={work.find} aria-label={work.find} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFind(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && go({ q: find.trim(), f: '' })} />
+        </Stack>
+        <Stack direction="row" gap={1} align="center" wrap>
+          {['all', ...kinds.map(([k]) => k)].map((k) => <Button key={k} variant={kind === k ? 'primary' : 'glass'} size="sm" onClick={() => go({ k: k === 'all' ? '' : k }, false)}>{(work.kind as Record<string, string>)[k] ?? k}</Button>)}
+          <Box flex="1" />
+          {Object.entries(work.sort).map(([k, label]) => <Button key={k} variant={(where.s || 'new') === k ? 'primary' : 'glass'} size="sm" onClick={() => go({ s: k === 'new' ? '' : k }, false)}>{label}</Button>)}
+          <Button variant="glass" size="sm" iconLeft={list ? Lucide.LayoutGrid : Lucide.List} aria-label={list ? work.view.grid : work.view.list} onClick={() => setList(!list)} />
+        </Stack>
+        <Stack direction="row" gap={1} align="center" wrap>
+          <Button variant="glass" size="sm" onClick={() => all(true)}>{work.action.all}</Button>
+          <Button variant="glass" size="sm" onClick={() => all(false)}>{work.action.none}</Button>
+          {machine.recording && <Button variant="glass" size="sm" iconLeft={Lucide.RefreshCw} onClick={() => void sync(machine.id).then(reload)}>{work.action.sync}</Button>}
+        </Stack>
+      </Box>
+      {!place ? null : place.folders.length + files.length === 0
+        ? <Text size="sm" intent="muted">{place.place.items ? work.place.empty : work.place.listing}</Text>
+        : (
+          <Box className={list ? styles.list : styles.grid}>
+            {!where.q && place.folders.map((f) => <FolderTile key={f.path} f={f} list={list} open={() => go({ at: f.path, f: '' })} />)}
+            {files.map((f) => <FileTile key={f.path} id={machine.id} f={f} list={list} chosen={f.path === where.f} ticked={ticked.has(f.path)} tick={() => tick(f.path)} open={() => go({ f: f.path })} />)}
+          </Box>)}
+      {!!place?.more && <Text size="sm" intent="muted">{say(work.place.more, { n: place.more })}</Text>}
+      {place && (
+        <Box surface="region" className={styles.group}>
+          <Text as="span" size="sm" weight="semibold">{work.place.title}</Text>
+          <Box className={styles.facts}>{facts.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm">{v}</Text></React.Fragment>)}</Box>
+        </Box>)}
+    </Stack>
+  );
+};

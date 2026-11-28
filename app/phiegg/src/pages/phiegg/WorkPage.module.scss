@@ -1,0 +1,38 @@
+/* The work machines page as a library: three panes the height of the window (people and folders, the place, the file
+   or machine), each scrolling on its own. Grounds group each part (surface="region"); theme tokens only. */
+.page { width: 100%; height: calc(100dvh - var(--phi-shell-top, 6rem)); min-height: 32rem; }
+
+.side, .place, .inspect { padding: var(--phi-space-2); min-width: 0; }
+.group { display: flex; flex-direction: column; gap: var(--phi-space-2); padding: var(--phi-space-3); border-radius: var(--phi-radius-lg, 1rem); }
+.bar { display: flex; flex-direction: column; gap: var(--phi-space-2); padding: var(--phi-space-2); border-radius: var(--phi-radius-lg, 1rem); }
+
+/* The place: tiles as the library lays them, or rows. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--phi-space-2); }
+.list { display: flex; flex-direction: column; gap: var(--phi-space-1); }
+.cell { position: relative; min-width: 0; }
+.tile.tile { width: 100%; height: 100%; align-items: stretch; text-align: start; border-radius: var(--phi-radius-md, 0.75rem); }
+.row.row { width: 100%; align-items: center; text-align: start; border-radius: var(--phi-radius-md, 0.75rem); }
+.picture {
+  display: grid; place-items: center; aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: var(--phi-radius-md, 0.75rem);
+  background: var(--phi-surface-sunken, var(--phi-color-surface-2)); color: var(--phi-color-text-secondary);
+  img { width: 100%; height: 100%; object-fit: contain; }
+}
+.rowPicture {
+  display: grid; place-items: center; flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: var(--phi-radius-sm, 0.5rem);
+  background: var(--phi-surface-sunken, var(--phi-color-surface-2)); color: var(--phi-color-text-secondary);
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.tick { position: absolute; top: var(--phi-space-2); inset-inline-end: var(--phi-space-2); }
+.list .tick { top: 50%; transform: translateY(-50%); }
+
+/* Counts and details: a label column and a value column. */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--phi-space-1) var(--phi-space-4); align-items: baseline; }
+.value { overflow-wrap: anywhere; }
+.name.name { margin: 0; overflow-wrap: anywhere; }
+
+/* The file shown: as large as the pane allows, whole. */
+.stage { display: grid; place-items: center; min-height: 14rem; padding: var(--phi-space-2); border-radius: var(--phi-radius-lg, 1rem); color: var(--phi-color-text-secondary); }
+.shown { display: block; max-width: 100%; max-height: 60vh; border-radius: var(--phi-radius-md, 0.75rem); }
+.paper { width: 100%; height: 60vh; border: 0; border-radius: var(--phi-radius-md, 0.75rem); }
+.words { width: 100%; max-height: 60vh; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--phi-font-mono, monospace); font-size: 0.75rem; }
+.log { display: flex; flex-direction: column; gap: var(--phi-space-1); max-height: 22rem; overflow: auto; }
