@@ -9,10 +9,11 @@ export type Look = { id: string; label: string; style: ThemeStyle; brand: string
 export const LOOKS: Look[] = LOOK_DATA.looks as Look[];
 /** Gradient level every app starts on (Settings / Appearance change it). */
 export const DEFAULT_GRADIENT = 'soft' as const;
-export const DEFAULT_LOOK = LOOKS[0];
+/** The one look every app opens in (looks.json `default`: Muse, as Phiegg opens); no app names its own. */
+export const DEFAULT_LOOK = LOOKS.find((l) => l.id === LOOK_DATA.default) ?? LOOKS[0];
 
 /** Bumped when the default look changes: stored style/brand/mode choices from before are dropped once so the new default shows. */
-const LOOK_VERSION = '4';
+const LOOK_VERSION = '5';
 export function migrateLook(): void {
   try {
     const ls = window.localStorage;
