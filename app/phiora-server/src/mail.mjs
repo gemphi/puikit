@@ -2,11 +2,12 @@
 //   RESEND_API_KEY            → https://api.resend.com/emails (PHI_MAIL_FROM required)
 //   PHI_MAIL_WEBHOOK (+ _KEY) → POST {to, from, subject, text} as JSON to any relay you run (bearer PHI_MAIL_KEY)
 //   none                      → dev outbox: appended to <dataDir>/outbox.jsonl and printed to the console
-import { appendFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export function mailerFromEnv(env, dataDir, fetchImpl = fetch) {
-  const from = env.PHI_MAIL_FROM || 'Phiace <no-reply@localhost>';
+  const from = env.PHI_MAIL_FROM || templates(env).from || 'Phiace <no-reply@localhost>';
   if (env.RESEND_API_KEY) {
     return {
       kind: 'resend', outbox: false,
@@ -35,8 +36,18 @@ export function mailerFromEnv(env, dataDir, fetchImpl = fetch) {
   };
 }
 
-/** The two account emails. `link` lands on the app, which finishes the step through the API. */
-export const verifyMail = (to, name, link) => ({ to, link, subject: 'Confirm your email for Phiace',
-  text: `Hi ${name},\n\nConfirm this address for your Phiace account:\n${link}\n\nThe link works once and expires in 24 hours. If you didn't ask for this, ignore this email.` });
-export const resetMail = (to, name, link) => ({ to, link, subject: 'Reset your Phiace password',
-  text: `Hi ${name},\n\nSomeone asked to reset the password for your Phiace account. To choose a new one:\n${link}\n\nThe link works once and expires in 30 minutes. If it wasn't you, ignore this email — your password stays the same.` });
+/** The account emails are templates in a file (data/mail.json, or PHI_MAIL_TEMPLATES), read again for each email, with
+ *  {placeholders} filled from what is sent: {app} {name} {email} {code} {link} {minutes} {hours}. */
+const here = dirname(fileURLToPath(import.meta.url));
+export const templatesFile = (env = process.env) => env.PHI_MAIL_TEMPLATES || join(here, '..', 'data', 'mail.json');
+export const templates = (env = process.env) => { try { return JSON.parse(readFileSync(templatesFile(env), 'utf8')); } catch { return { template: {} }; } };
+export const fill = (text, values) => String(text ?? '').replace(/\{(\w+)\}/g, (all, key) => (values[key] ?? all));
+/** An email made from a template: to whom, the template's name, and what fills its placeholders. */
+export function mailOf(name, to, values, env = process.env) {
+  const all = templates(env); const t = all.template?.[name] ?? {};
+  const v = { app: all.app ?? 'Phiace', email: to, ...values };
+  return { to, link: values.link, code: values.code, subject: fill(t.subject ?? name, v), text: fill(t.text ?? '', v) };
+}
+export const verifyMail = (to, name, link, code) => mailOf('verify', to, { name, link, code, hours: 24 });
+export const resetMail = (to, name, link) => mailOf('reset', to, { name, link, minutes: 30 });
+export const inviteMail = (to, name, code) => mailOf('invite', to, { name, code });

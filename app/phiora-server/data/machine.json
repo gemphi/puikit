@@ -1,0 +1,33 @@
+{
+  "_": "Work machines (src/machine.mjs, machine-view.mjs, machine-peek.mjs): what kind a file is by its ending, what it is served as, which kinds a machine is asked to picture, and the bounds of browsing and previews. Read once at start.",
+  "kind": {
+    "picture": ["png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff", "heic", "heif", "avif", "svg", "ico", "exr", "hdr", "psd"],
+    "video": ["mp4", "mov", "webm", "mkv", "avi", "m4v", "wmv", "mpg", "mpeg"],
+    "sound": ["mp3", "wav", "flac", "aac", "m4a", "ogg", "opus", "wma"],
+    "model": ["usd", "usda", "usdc", "usdz", "glb", "gltf", "fbx", "obj", "blend", "stl", "ply", "abc", "3ds", "dae", "reality", "rcproject"],
+    "document": ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "rtf", "csv", "odt", "ods", "odp", "key", "pages", "numbers"],
+    "code": ["rs", "py", "js", "mjs", "cjs", "ts", "tsx", "jsx", "c", "cc", "cpp", "cxx", "h", "hh", "hpp", "glsl", "hlsl", "wgsl", "osl", "metal", "cmake", "json", "toml", "yaml", "yml", "html", "css", "scss", "sh", "ps1", "bat", "go", "java", "kt", "swift", "lua", "cs", "sql", "xml"],
+    "archive": ["zip", "rar", "7z", "tar", "gz", "tgz", "xz", "bz2", "iso", "dmg"]
+  },
+  "other": "other",
+  "type": {
+    "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "bmp": "image/bmp", "svg": "image/svg+xml", "ico": "image/x-icon", "avif": "image/avif", "tif": "image/tiff", "tiff": "image/tiff",
+    "mp4": "video/mp4", "m4v": "video/mp4", "mov": "video/quicktime", "webm": "video/webm", "mkv": "video/x-matroska", "avi": "video/x-msvideo", "wmv": "video/x-ms-wmv",
+    "mp3": "audio/mpeg", "wav": "audio/wav", "flac": "audio/flac", "aac": "audio/aac", "m4a": "audio/mp4", "ogg": "audio/ogg", "opus": "audio/ogg",
+    "pdf": "application/pdf", "txt": "text/plain; charset=utf-8", "md": "text/plain; charset=utf-8", "csv": "text/plain; charset=utf-8", "json": "text/plain; charset=utf-8",
+    "usda": "text/plain; charset=utf-8", "glb": "model/gltf-binary", "gltf": "model/gltf+json",
+    "thumb": "image/jpeg",
+    "else": "application/octet-stream"
+  },
+  "thumbed": ["picture", "video", "model", "document"],
+  "limit": {
+    "fileMb": 2048,
+    "peekCacheGb": 10,
+    "peekQueue": 300,
+    "peekBeat": 24,
+    "soonSeconds": 2,
+    "watchedSeconds": 120,
+    "browseFiles": 4000,
+    "found": 400
+  }
+}

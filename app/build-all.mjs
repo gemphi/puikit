@@ -55,6 +55,9 @@ server {
   location ~* \\.(webp|avif|png|jpe?g|gif|svg|woff2?|mp4|webm|glb)$ { expires 7d; add_header Cache-Control "public, max-age=604800"; try_files $uri =404; }
   location = / { return 302 /${first}/; }
   location /api/ { proxy_pass ${apiUpstream}; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_read_timeout 60s; }
+  # Work machines send whole files (videos of gigabytes) and the page plays them by ranges: no body bound here (Phiora
+  # keeps its own, data/machine.json), nothing held whole on the way in or out, and time for a slow line.
+  location ^~ /api/machine/ { proxy_pass ${apiUpstream}machine/; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; client_max_body_size 0; proxy_request_buffering off; proxy_buffering off; proxy_read_timeout 900s; proxy_send_timeout 900s; }
 ${served.map((k) => `  location /${k}/ { add_header Cache-Control "no-cache"; try_files $uri $uri/ /${k}/index.html; }`).join('\n')}
 }
 `;

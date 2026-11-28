@@ -38,9 +38,11 @@ export async function accountRoute(route, { RESET_TTL, accountOf, browserOf, dem
       return send(res, 200, { ...me(u), ...(u.emailVerified ? {} : await sendVerify(req, u)) });
     }
     if (route === 'POST /auth/verify') {
-      const t = await store.takeToken('verify', String(((await readBody(req)) || {}).token || ''));
+      const body = (await readBody(req)) || {};
+      // A link's token, or the code from the email typed by the person signed in.
+      const t = body.code ? await store.takeToken('verifycode', u.id + ':' + String(body.code).trim()) : await store.takeToken('verify', String(body.token || ''));
       const acct = t && await store.user(t.userId);
-      if (!acct || acct.email !== t.data?.email) return fail(res, 400, 'bad_token', 'This link has expired or was already used.');
+      if (!acct || acct.email !== t.data?.email) return fail(res, 400, 'bad_token', body.code ? 'That code is wrong or has expired.' : 'This link has expired or was already used.');
       acct.emailVerified = true; await store.saveUser(acct);
       return send(res, 200, { ok: true, email: acct.email, ...(acct.id === u.id ? { me: me(acct) } : {}) });
     }
