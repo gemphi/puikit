@@ -1,0 +1,5 @@
+# What a release keeps besides the sites (dist-all) and the compose file and settings: the images the services run,
+# by image and service, in the order they are brought back up. A service that shares another's network (the call
+# line runs in Phiora's) comes after it and is recreated, so it joins the new one.
+app-phiora	phiora
+phiogy-line	phiogy
