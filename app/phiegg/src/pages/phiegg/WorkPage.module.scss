@@ -1,5 +1,6 @@
 /* The work machines page as a library: three panes the height of the window (people and folders, the place, the file
-   or machine), each scrolling on its own. Grounds group each part (surface="region"); theme tokens only. */
+   or machine), each scrolling on its own. Grounds group each part of the left and the middle (surface="region"); the
+   right shows its content on the pane's own ground, never another (the user, 2026-11-29). Theme tokens only. */
 .page { width: 100%; height: calc(100dvh - var(--phi-shell-top, 6rem)); min-height: 32rem; }
 
 .side, .place, .inspect { padding: var(--phi-space-2); min-width: 0; }

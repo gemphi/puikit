@@ -51,7 +51,7 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
   ];
   return (
     <Stack direction="column" gap={3} className={styles.inspect}>
-      <Box surface="region" className={styles.stage}>
+      <Box className={styles.stage}>
         {src ? <Shown f={f} src={src} poster={poster} /> : poster ? <img className={styles.shown} src={poster} alt={f.name} /> : <Icon name={(work.icon as Record<string, string>)[f.kind] ?? work.icon.other} size={56} />}
       </Box>
       {state && <Text size="sm" intent="muted" role="status">{state}</Text>}
@@ -64,9 +64,7 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
         {!f.synced && !f.big && f.file === 'ready' && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} href={peekUrl(machine.id, f, 'file', true)}>{work.action.download}</Button>}
         {!f.synced && !f.big && live && f.file === '' && !shows && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} onClick={ask}>{say(work.action.direct, { size: size(f.size) })}</Button>}
       </Stack>
-      <Box surface="region" className={styles.group}>
-        <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
-      </Box>
+      <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
     </Stack>
   );
 };

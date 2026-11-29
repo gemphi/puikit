@@ -15,6 +15,7 @@ import { OpensPost } from '../../components/Phiegg/OpensPost';
 import { Tile } from '../../components/Phiegg/Tile';
 import { entityColour, personColour } from '../../lib/colour';
 import type { Pool } from '../../types/phiegg';
+import styles from './FeedPage.module.scss';
 
 /** A live market moment in the feed: a drop's sold counter and moving value, or a stat quest to join, read live. */
 const MarketMoment: React.FC<{ pool: Pool; k: number; now: number }> = ({ pool, k, now }) => {
@@ -77,23 +78,23 @@ export const FeedPage: React.FC = () => {
         <Col span={4} xs={12} lg={4}>
           <PageSections id="feed-side" size="sm" sections={[
             { id: 'clubs', title: t('fdClubs'), actions: <SeeAll label={t('fdClubs')} onOpen={() => s.openList('clubs')} />, content: (
-              <Stack direction="column" gap={2}>{D.feed.suggestedClubIds.map((id) => { const c = itemOf('club', id)!; return (
+              <Stack direction="column" gap={2} className={styles.rows}>{D.feed.suggestedClubIds.map((id) => { const c = itemOf('club', id)!; return (
                 <ItemCard key={id} variant="flat" stackBelow="never" onClick={() => s.go('club', { clubId: c.id })} media={<EntityAvatar id={c.id} name={c.name} size="md" />} title={c.name} meta={fmt(c.holders) + ' ' + t('holders')} />); })}</Stack>) },
             { id: 'drops', title: t('drops'), actions: <SeeAll label={t('drops')} onOpen={() => s.openList('drops')} />, content: (
-              <Stack direction="column" gap={2}>{hot.slice(0, 5).map(({ pool, N }) => (
+              <Stack direction="column" gap={2} className={styles.rows}>{hot.slice(0, 5).map(({ pool, N }) => (
                 <Card key={pool.id} padding="sm" depth={1} onClick={() => s.go('pool', { poolId: pool.id })}><CardBody><Stack direction="column" gap={1}>
                   <Stack direction="row" justify="between" gap={2}><Text size="sm" weight="bold">{pool.name}</Text><Text size="xs" numeric>{usd(N.floor)}</Text></Stack>
                   <Text size="xs" intent="muted">{t('plSold', { sold: N.sold.toLocaleString('en-US'), supply: N.supply.toLocaleString('en-US') })}</Text>
                   <ProgressBar value={N.supply ? N.sold / N.supply : 0} size="sm" animate={false} /></Stack></CardBody></Card>))}</Stack>) },
             { id: 'events', title: t('fdEvents'), actions: <SeeAll label={t('fdEvents')} onOpen={() => s.openList('events')} />, content: (
-              <Stack direction="column" gap={2}>{D.feed.upcomingEventIds.map((id) => { const e = itemOf('event', id)!; return (
+              <Stack direction="column" gap={2} className={styles.rows}>{D.feed.upcomingEventIds.map((id) => { const e = itemOf('event', id)!; return (
                 <ItemCard key={id} variant="flat" stackBelow="never" onClick={() => s.go('events')} media={<EntityAvatar id={e.id} name={e.title} size="md" />} title={e.title} meta={itemOf('world', e.worldId)?.name} />); })}</Stack>) },
             { id: 'worlds', title: t('fdWorlds'), hidden: !worlds.length, actions: <SeeAll label={t('fdWorlds')} onOpen={() => s.go('worlds')} />, content: (
-              <Stack direction="column" gap={2}>{worlds.map((w) => { const m = worldMark(w); return (
+              <Stack direction="column" gap={2} className={styles.rows}>{worlds.map((w) => { const m = worldMark(w); return (
                 <ItemCard key={w.id} variant="flat" stackBelow="never" onClick={() => s.go('world', { worldId: w.id })} media={<OpensPost id={w.id} label={w.name}>{m ? <Avatar size="md" src={m} fit="contain" alt="" colors={entityPalette(w.id)} /> : <Avatar size="md" src={worldThumb(w)} alt="" />}</OpensPost>}
                   title={w.name} meta={t('insideNow', { n: fmt(w.visitorsNow) })} />); })}</Stack>) },
             { id: 'agents', title: t('fdAgents'), actions: <SeeAll label={t('fdAgents')} onOpen={() => s.go('agents-hub')} />, content: (
-              <Stack direction="column" gap={2}>{D.agents.agents.slice(0, 5).map((a) => (
+              <Stack direction="column" gap={2} className={styles.rows}>{D.agents.agents.slice(0, 5).map((a) => (
                 <ItemCard key={a.id} variant="flat" stackBelow="never" onClick={() => s.openPerson(a.id)} media={<PersonAvatar id={a.id} size="md" />} title={a.name} meta={a.role} />))}</Stack>) },
             { id: 'swaps', title: t('plSwap'), hidden: !swaps.history.length, content: (
               <Stack direction="column" gap={1}>{swaps.history.slice(0, 4).map((x) => <Text key={x.t} size="xs">{x.difference >= 0 ? '+' : '−'}{usd(Math.abs(x.difference))}</Text>)}</Stack>) },
