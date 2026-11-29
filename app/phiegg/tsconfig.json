@@ -52,6 +52,7 @@
   ],
   "exclude": [
     "../phi-kit/src/**/*.test.ts",
-    "../phi-kit/src/**/*.test.tsx"
+    "../phi-kit/src/**/*.test.tsx",
+    "../phi-kit/src/module/near.tsx"
   ]
 }

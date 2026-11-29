@@ -77,7 +77,7 @@ export const WelcomePage: React.FC = () => {
     <Box className={styles.page}>
       {/* The stage: Phiegg's reels, shows, drops and worlds as cards that fill it (kit CardStage); the first card's
           picture is the page's ground, blurred. A press opens a card as a post. */}
-      {cards[0] && <Backdrop><Image className={styles.ground} src={cards[0].image} alt="" /></Backdrop>}
+      {cards[0]?.image && <Backdrop><Image className={styles.ground} src={cards[0].image} alt="" /></Backdrop>}
       <Box as="section" className={styles.stage}>
         <CardStage cards={cards} kinds={L.stage.kinds} onOpen={(id) => s.openPost(id)} auto={L.stage.auto}
           labels={{ prev: t('slPrev'), next: t('slNext'), kinds: L.stage.kindsLabel }} />
