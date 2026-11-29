@@ -1,4 +1,4 @@
-import { Box, Stack, Title, WithHeadTools } from '@pui/components';
+import { Box, Gallery, Stack, Title, WithHeadTools } from '@pui/components';
 import React from 'react';
 import type { Block as B } from '../data';
 import { Agent } from '../blocks/Agent';
@@ -19,6 +19,7 @@ import { Help } from './help';
 import { Product } from './product';
 import { Query } from './query';
 import { Runway } from './runway';
+import s from '../kit.module.scss';
 
 export type ModuleProps = { b: B; onOpen: (it: GridItem) => void };
 export type ModuleView = React.FC<ModuleProps>;
@@ -31,6 +32,7 @@ export type ModuleView = React.FC<ModuleProps>;
 const MODULE: Record<string, ModuleView> = {
   agent: ({ b }) => <Agent b={b} />,
   bar: ({ b }) => <SiteBar b={b} />,
+  carousel: (p) => <Carousel {...p} />,
   chat: ({ b }) => <Chat b={b} />,
   faq: ({ b }) => <Faq b={b} />,
   feed: Feed,
@@ -54,6 +56,16 @@ const MODULE: Record<string, ModuleView> = {
   terminal: ({ b }) => <Terminal b={b} />,
 };
 
+/** `{ "kind": "carousel", "blocks": [...], "label", "prev", "next", "share", "pattern", "height" }`: its blocks side by
+ *  side in one row that slides left and right (the kit's Gallery: a swipe, or its arrows). Every one the same width
+ *  (`share` of the page, 0.62 by default), or the columns of `pattern` in turn (a share each, one card or two stacked)
+ *  at `height`; each card lays itself out by its own shape (a tall one stacks, a wide one sits side by side). */
+const Carousel: ModuleView = ({ b, onOpen }) => (
+  <Gallery className={b.height ? s.carousel + ' ' + s.shaped : s.carousel} pattern={b.pattern ?? [{ share: b.share ?? 0.62 }]} height={b.height ?? 'auto'} prevLabel={b.prev} nextLabel={b.next} aria-label={b.label}>
+    {((b.blocks ?? []) as B[]).map((c, i) => <Block key={i} b={c} onOpen={onOpen} />)}
+  </Gallery>
+);
+
 export const registerModule = (kind: string, view: ModuleView) => { MODULE[kind] = view; };
 
 /** One block of an app's config, drawn by its module. */
@@ -63,11 +75,13 @@ export const Block: React.FC<ModuleProps> = ({ b, onOpen }) => {
   // A titled block's heading is a header that takes tools: a list in it puts its total and layout right after the
   // title, its search and tabs in the room between, its filter and sort at the far end. With no title there is no
   // header, and the list draws its own bar.
-  if (!b.title) return <Stack as="section" direction="column" gap={3}><View b={b} onOpen={onOpen} /></Stack>;
+  // Every block is a container, so what is in it lays itself out by the block's own width (a hero or a site card folds
+  // to one column on a phone), whatever shell or page holds it.
+  if (!b.title) return <Stack as="section" direction="column" gap={3} className={s.block}><View b={b} onOpen={onOpen} /></Stack>;
   return (
     <WithHeadTools>{(slot) => (
       // A titled block is one card: its ground holds its heading and everything under it (the heading has none of its own).
-      <Stack as="section" direction="column" gap={3} surface="card">
+      <Stack as="section" direction="column" gap={3} surface="card" className={s.block}>
         <Stack direction="row" gap={2} align="center" wrap><Box minWidth="0"><Title level={2} size="lg">{b.title}</Title></Box>{slot.start}{slot.center}{slot.end}</Stack>
         <View b={b} onOpen={onOpen} />
       </Stack>)}

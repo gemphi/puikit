@@ -1,0 +1,22 @@
+// AppShell's grounds: the rail and the panel, and the page's sections taking turns. Included by styles.module.scss
+// (one module, one set of class names); kept apart so neither file passes the line limit.
+/* EVERY PART IS A CONTAINER ON ITS OWN GROUND. The rail and the second column each stand on a ground inside the
+   sidebar, side by side with no gap (below);
+   the page's own sections are the middle's containers. */
+/* Two grounds side by side, touching, both lit toward the page (right to left on the left sidebar, the user
+   2026-11-29): the rail's lit edge meets the panel's dark one, which is the seam. What is inside each runs against it:
+   the panel's groups from the window's edge, their rows toward the page again, and so on. */
+.rail { background: var(--pui-nav-w); border-radius: var(--phi-radius-lg, 1rem) 0 0 var(--phi-radius-lg, 1rem);
+  --pui-nav-item-soft: var(--pui-nav-a-soft); --pui-nav-item: var(--pui-nav-a); --pui-nav-item-strong: var(--pui-nav-a-strong); }
+.panel { background: var(--pui-nav-w); border-radius: 0 var(--phi-radius-lg, 1rem) var(--phi-radius-lg, 1rem) 0;
+  --pui-nav-item-soft: var(--pui-nav-against-soft); --pui-nav-item: var(--pui-nav-against); --pui-nav-item-strong: var(--pui-nav-against-strong); }
+.closed .rail { border-radius: var(--phi-radius-lg, 1rem); }
+/* THE PAGE'S SECTIONS TAKE TURNS: the first is lit from the right, the next
+   from the left, and so on down the page; what is inside each keeps the depth rules (tokens.scss). */
+.inner > :nth-child(odd) { --phi-surface: var(--phi-label-end); --phi-surface-soft: var(--phi-label-end-soft); --phi-surface-strong: var(--phi-label-end-strong);
+  /* and the pair the depth rules name, turned with it, so what is inside still runs against it (tokens.scss). */
+  --phi-with: var(--phi-label-end); --phi-with-soft: var(--phi-label-end-soft); --phi-with-strong: var(--phi-label-end-strong);
+  --phi-against: var(--phi-label); --phi-against-soft: var(--phi-label-soft); --phi-against-strong: var(--phi-label-strong);
+  --phi-row-ground: var(--phi-against); --phi-row-ground-strong: var(--phi-against-strong); --phi-row-holder: var(--phi-with);
+  --phi-control-ground: var(--phi-surface); --phi-control-ground-strong: var(--phi-surface-strong); }
+

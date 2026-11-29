@@ -177,3 +177,16 @@
 .held { position: sticky; top: var(--phi-space-2, 0.5rem); z-index: 2; flex: none; display: flex; --pui-rail-max: calc(100dvh - 8rem); }
 .shown { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 640px) { .beside { gap: var(--phi-space-2, 0.5rem); } }
+/* Content's tabs down the side (place="side", a page's sections): the normal tabs, each its full word, stacked in a
+   column at the left of what they show; no bar ground, the tab that is on lit as a row against its card and marked at
+   its start. A phone lays them in a row over the content again. */
+.side { flex-direction: column; align-items: stretch; gap: 2px; overflow: visible; mask-image: none; background-image: none; padding: 0; min-width: 11rem; }
+.side .tab { width: 100%; justify-content: flex-start; border-bottom: none; border-radius: var(--phi-radius-md); background-image: none; white-space: normal; text-align: start; }
+.side .tab:hover:not([aria-disabled='true']):not([aria-selected='true']) { background-image: var(--phi-row-ground); }
+.side .active { background-image: var(--phi-row-ground-strong); box-shadow: inset 2px 0 0 var(--phi-color-text-primary); }
+@media (max-width: 640px) {
+  .beside:has(.side) { flex-direction: column; }
+  .held:has(.side) { position: static; width: 100%; }
+  .side { flex-direction: row; overflow-x: auto; min-width: 0; }
+  .side .tab { width: auto; white-space: nowrap; }
+}

@@ -14,7 +14,7 @@ export type TabListItem = {
   disabled?: boolean;
 };
 
-export type TabPlacement = 'start' | 'center' | 'rail';
+export type TabPlacement = 'start' | 'center' | 'rail' | 'side';
 /**
  * Where the tabs inside stand, said by what holds them: a record's page and a full-screen view say `rail`, so the
  * tabs a page hands them (written as a row) are drawn as the bar at the left, and no page says it for itself.
@@ -32,7 +32,8 @@ type TabListProps = {
   /** `center` (the default): a page's row of tabs, centred at no more than half the content's width; more tabs than fit scroll sideways
    *  in place and the row stays under the header while the page scrolls. `rail`: the tabs as a bar standing at the
    *  side of what they head, each an icon over its word; what holds it (a record's page, a full-screen view) stands
-   *  it at the left, clear of the content. */
+   *  it at the left, clear of the content. `side`: content's own tabs, the normal ones, stacked down the left of what
+   *  they show (sections of a page), each its full word; a row again on a phone. */
   place?: TabPlacement;
   className?: string;
 };
@@ -93,8 +94,8 @@ export const TabList = ({ items, activeId, onChange, size = 'md', variant = 'def
     tabs[to].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   };
   return (<>
-    <Box ref={row} className={cn(styles.tabList, rail ? styles.rail : [styles[size], styles[variant], place === 'center' && styles.center], className)} role="tablist" aria-label={rest['aria-label']}
-      aria-orientation={rail ? 'vertical' : undefined} data-place={place} onKeyDown={onKeyDown}>
+    <Box ref={row} className={cn(styles.tabList, rail ? styles.rail : [styles[size], styles[variant], place === 'center' && styles.center, place === 'side' && styles.side], className)} role="tablist" aria-label={rest['aria-label']}
+      aria-orientation={rail || place === 'side' ? 'vertical' : undefined} data-place={place} onKeyDown={onKeyDown}>
       <Box as="span" className={styles.indicator} aria-hidden="true" />
       {items.map((item) => {
         const isActive = activeId === item.id;
@@ -126,6 +127,8 @@ export const TabList = ({ items, activeId, onChange, size = 'md', variant = 'def
 TabList.displayName = 'TabList';
 
 export type TabRailProps = Pick<TabListProps, 'items' | 'activeId' | 'onChange' | 'aria-label'> & {
+  /** `rail` (the default): the icon bar; `side`: normal tabs with their words, for content (a page's sections). */
+  place?: 'rail' | 'side';
   /** What the tab that is on shows. */
   children?: React.ReactNode;
   className?: string;
@@ -136,11 +139,11 @@ export type TabRailProps = Pick<TabListProps, 'items' | 'activeId' | 'onChange' 
  * content scrolls, a gap between them so the tabs never touch the content. One tab or none: the content alone.
  * (A whole page or a full-screen view stands the rail at its own edge: EntityLayout, FullScreen.)
  */
-export const TabRail = ({ items, activeId, onChange, children, className, ...rest }: TabRailProps) => {
+export const TabRail = ({ items, activeId, onChange, children, className, place = 'rail', ...rest }: TabRailProps) => {
   const on = items.find((x) => x.id === activeId);
   return (
     <Box className={cn(styles.beside, className)}>
-      {items.length > 1 && <Box className={styles.held}><TabList place="rail" items={items} activeId={activeId} onChange={onChange} aria-label={rest['aria-label']} /></Box>}
+      {items.length > 1 && <Box className={styles.held}><TabList place={place} items={items} activeId={activeId} onChange={onChange} aria-label={rest['aria-label']} /></Box>}
       <Box className={styles.shown} role="tabpanel" aria-label={typeof on?.label === 'string' ? on.label : undefined}>{children}</Box>
     </Box>
   );

@@ -63,7 +63,8 @@ export const SiteFooter: React.FC<{ b: Block }> = ({ b }) => (
 export const HeroSplit: React.FC<{ b: Block; actions: React.ReactNode; picture: React.ReactNode }> = ({ b, actions, picture }) => (
   <Box as="section" surface="card" className={s.heroSplit}>
     <div className={s.heroSplitWords}>
-      <h1 className={s.heroSplitTitle}>{b.heading}</h1>
+      {/* `glow`: the heading in lit lines of the theme's colours (kit.module.scss .glow), its copies drawn from data-text. */}
+      <h1 className={b.glow ? s.heroSplitTitle + ' ' + s.glow : s.heroSplitTitle} data-text={b.glow ? b.heading : undefined}>{b.heading}</h1>
       {b.body ? <p className={s.siteCardBody}>{b.body}</p> : null}
       {actions}
     </div>

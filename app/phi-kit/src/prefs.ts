@@ -6,6 +6,8 @@ export type MiniRow = { face?: number; name: string; at?: string; text?: string 
 export type Mini = { tabs?: 'top' | 'side'; feed?: 'headings' | 'partial' | 'full' | 'chat' | 'people' | 'voice' | 'profile' | 'form'; swatch?: string[]; dark?: boolean; split?: boolean;
   /** An app's screen with its real words: its heading, the side's tabs, the field's words, its rows, the faces' sheet. */
   title?: string; side?: string[]; field?: string; rows?: MiniRow[]; sheet?: string; cols?: number; tags?: string[];
+  /** Draw the screen abstract: the app's layout in shapes (strokes for words, rounds for faces), no real words or people. */
+  abstract?: boolean;
   /** The app drawn (a registry key: its mark and name in the header), the second column's heading, the search's word,
    *  the person's own face, a profile's banner picture and its buttons. */
   app?: string; group?: string; search?: string; me?: number; banner?: string; actions?: string[] };

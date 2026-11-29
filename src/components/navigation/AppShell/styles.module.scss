@@ -91,25 +91,30 @@
 
 /* The sidebar holder: rail and panel on one pane of glass, the one border in the shell. Its corner is md, a quarter
    of the theme's maximum, never more; everything inside it rounds one step down (sm, then xs). */
+/* The primary rail and the secondary panel are two grounds side by side, never one inside the other, always touching:
+   with the panel open the rail has no right corners and the panel no left ones; a closed rail has all four. */
 .nav { display: flex; flex: none; min-height: 0; margin: 0 0 var(--pui-shell-gap) var(--pui-shell-gap);
   overflow: hidden; }
 /* Its grounds, which the menu on a phone wears too (.phoneMenu, the sidebar itself in a drawer): one sidebar on a
    desk and on a phone, the same lights, the same rows; only a phone's sizes are a finger's. */
 .nav, .phoneMenu {
-  /* A sidebar disappears toward the edge of the window it stands at and is lit toward the page: the left one runs
-     from nothing at its left to light at its right, the right one (.navEnd) the other way. What you press inside it
-     (rail icons, menu rows) runs against it, lit at the window's edge and gone toward the page, so the two lights
-     cross and only meet in the middle. No ground and no blur of its own, and no colour but the page's one light. */
+  /* A sidebar has no ground of its own: its rail and its panel are its grounds, side by side with no gap, both lit at
+     the window's edge and gone toward the page (--pui-nav-a), so where the panel starts lit is its edge. A ground of
+     its own under them doubled the light into tall stripes (the user, 2026-11-29: "it's a mess"). What stands in them
+     takes turns from there: a menu group against its panel, its rows against the group. --pui-nav-ground names the
+     light the sidebar would have had, the one the pair below is turned against. No blur, no colour but the page's light. */
   --pui-nav-ground: var(--phi-label-back);
   /* The two ways a light can run in this sidebar: against it (lit at the window's edge) and with it (lit toward the
      page). Layers take turns: the sidebar runs with, a region in it (a menu group, with its heading) against, a row
      or a folding card in that region with, a row inside that card against. So no ground is ever filled edge to edge
      and each thing shows against what holds it. */
-  --pui-nav-against-soft: var(--phi-label-soft); --pui-nav-against: var(--phi-label); --pui-nav-against-strong: var(--phi-label-strong);
-  --pui-nav-with-soft: var(--phi-label-back-soft); --pui-nav-with: var(--phi-label-back);
+  --pui-nav-a-soft: var(--phi-label-soft); --pui-nav-a: var(--phi-label); --pui-nav-a-strong: var(--phi-label-strong);
+  --pui-nav-w-soft: var(--phi-label-back-soft); --pui-nav-w: var(--phi-label-back); --pui-nav-w-strong: var(--phi-label-back-strong);
+  --pui-nav-against-soft: var(--pui-nav-a-soft); --pui-nav-against: var(--pui-nav-a); --pui-nav-against-strong: var(--pui-nav-a-strong);
+  --pui-nav-with-soft: var(--pui-nav-w-soft); --pui-nav-with: var(--pui-nav-w); --pui-nav-with-strong: var(--pui-nav-w-strong);
   /* What a rail icon or a row stands on here: against the sidebar, until a region or a card says otherwise. */
   --pui-nav-item-soft: var(--pui-nav-against-soft); --pui-nav-item: var(--pui-nav-against); --pui-nav-item-strong: var(--pui-nav-against-strong);
-  background: var(--pui-nav-ground);
+  background: none;
   /* A look may draw a line round its sidebars (--phi-sidebar-edge, a whole border; Apple's hairline of light). */
   border: var(--phi-sidebar-edge, 0);
   backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -212,7 +217,8 @@
    each page fades and rises in as it arrives. A page's own inner scroll (a chat) draws no bar. */
 .inner { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; scrollbar-width: none; padding: var(--phi-space-2) var(--pui-shell-pad) var(--phi-space-8); }
 /* Every page's blocks stack the one gap apart, in every app: a hero never touches the cards under it. */
-.inner { display: flex; flex-direction: column; gap: var(--phi-gap); }
+/* Sections stand well apart, four times the gap inside them (the user, 2026-11-29), so each reads as its own group. */
+.inner { display: flex; flex-direction: column; gap: calc(var(--phi-gap) * 4); }
 /* backwards, not both: once in, the page lets go of its opacity and transform, which would otherwise make it a backdrop
    root and leave every glass inside it blurring nothing (the scene behind the page is outside it). */
 .inner > * { max-width: var(--pui-shell-content); margin-inline: auto; width: 100%; animation: puiPageIn var(--phi-duration-slow, 0.4s) var(--phi-ease, ease-out) backwards; }
@@ -263,8 +269,8 @@
 /* The right sidebar: the same holder mirrored. It is lit at its left, toward the page, and disappears to the right;
    its icons and rows are lit at the right and gone to the left. */
 .navEnd { margin: 0 var(--pui-shell-gap) var(--pui-shell-gap) 0; --pui-nav-ground: var(--phi-label);
-  --pui-nav-against-soft: var(--phi-label-back-soft); --pui-nav-against: var(--phi-label-back); --pui-nav-against-strong: var(--phi-label-back-strong);
-  --pui-nav-with-soft: var(--phi-label-soft); --pui-nav-with: var(--phi-label); }
+  --pui-nav-a-soft: var(--phi-label-back-soft); --pui-nav-a: var(--phi-label-back); --pui-nav-a-strong: var(--phi-label-back-strong);
+  --pui-nav-w-soft: var(--phi-label-soft); --pui-nav-w: var(--phi-label); --pui-nav-w-strong: var(--phi-label-strong); }
 
 /* Phone: no sidebar; the header shows the menu button and the glyph, the drawer carries the whole menu. */
 @media (max-width: 900px) {
@@ -285,13 +291,5 @@
 /* An item full screen (overlays/FullScreen) has the whole window: the header and the sidebar are not shown at all. */
 :global(html[data-pui-fullscreen]) .head, :global(html[data-pui-fullscreen]) .nav { visibility: hidden; }
 
-/* EVERY PART IS A CONTAINER ON ITS OWN GROUND. The rail and the second column each stand on a ground inside the
-   sidebar's, side by side with no gap, their lights opposed (the rail lit from the right, the column from the left);
-   the page's own sections are the middle's containers. */
-.rail { background: var(--phi-label-end); border-radius: var(--phi-radius-lg, 1rem) 0 0 var(--phi-radius-lg, 1rem); }
-.panel { background: var(--phi-label); border-radius: 0 var(--phi-radius-lg, 1rem) var(--phi-radius-lg, 1rem) 0; }
-.closed .rail { border-radius: var(--phi-radius-lg, 1rem); }
-/* THE PAGE'S SECTIONS TAKE TURNS: the first is lit from the right, the next
-   from the left, and so on down the page; what is inside each keeps the depth rules (tokens.scss). */
-.inner > :nth-child(odd) { --phi-surface: var(--phi-label-end); --phi-surface-soft: var(--phi-label-end-soft); --phi-surface-strong: var(--phi-label-end-strong); }
-
+/* The grounds of the rail, the panel and the page's sections. */
+@import './grounds';
