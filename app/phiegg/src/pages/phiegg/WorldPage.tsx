@@ -16,7 +16,7 @@ import { postTile } from '../../components/Phiegg/ShotCard';
 import { Connected } from '../../components/Phiegg/Connected';
 import { EntityAvatar } from '../../components/Phiegg/EntityAvatar';
 import { EntityPage } from '../../components/Phiegg/EntityPage';
-import { PageSections } from '../../components/Phiegg/PageSections';
+import { PageSections, iconOf } from '../../components/Phiegg/PageSections';
 import { AgentChat } from '../../components/Phiegg/AgentChat';
 import { PersonAvatar } from '../../components/Phiegg/PersonAvatar';
 import { ListView } from '../../components/Phiegg/Views';
@@ -112,7 +112,7 @@ export const WorldPage: React.FC = () => {
   const card = big ? <Image src={big} alt={w.name} fit="cover" fill />
     : <Tile image={worldImage(w)} tone={w.tone} ratio="1" big grid depth={{ worldId: w.id, clubId: w.clubId, personId: w.creatorId }} />;
   const hero = { card, onCard: big ? () => setFull(true) : undefined, cardLabel: t('isFull'),
-    tabs: tabs.length > 1 ? <TabList size="sm" variant="pills" aria-label={w.name} activeId={part ?? tabs[0].id} onChange={toPart} items={tabs.map((x) => ({ id: x.id, label: x.label }))} /> : undefined };
+    tabs: tabs.length > 1 ? <TabList size="sm" variant="pills" aria-label={w.name} activeId={part ?? tabs[0].id} onChange={toPart} items={tabs.map((x) => ({ id: x.id, label: x.label, icon: iconOf(x.id) }))} /> : undefined };
   const columns = [
     { id: 'world', title: w.name, label: t('wdWorld'), content: centre, minWidth: '20rem' },
     ...(agent ? [{ id: 'chat', title: <Stack direction="row" gap={2} align="center"><PersonAvatar id={agent.id} size="xs" /><Text size="sm" weight="semibold">{agent.name}</Text></Stack>,

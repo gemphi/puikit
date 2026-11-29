@@ -1,0 +1,4736 @@
+{
+ "about": "Once City's couches, a record each (kind couch), and the eight variants of each (kind couchVariant, its couch named by couchId): what each role of its parts is made of, a material of the kit and its colour. Sizes in centimetres. Written by phikit crates/appkit/app/phiogy/script/variant.py from its data/once/variant.tsv; Phiora seeds its records from here, as tree.json says.",
+ "couches": [
+  {
+   "id": "once_lounge_o_1",
+   "name": "Lounge chair O",
+   "thing": "lounge-o-1",
+   "family": "lounge",
+   "seats": 1,
+   "model": "once/lounge-o-1.usda",
+   "worldId": "w_once",
+   "width": 76,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_o_1_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_o_1_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_o_1_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_o_1_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_o_1_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_o_1_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_o_1_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_o_1_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_d_1",
+   "name": "Lounge chair D",
+   "thing": "lounge-d-1",
+   "family": "lounge",
+   "seats": 1,
+   "model": "once/lounge-d-1.usda",
+   "worldId": "w_once",
+   "width": 76,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_d_1_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_d_1_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_d_1_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_d_1_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_d_1_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_d_1_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_d_1_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_d_1_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_n_1",
+   "name": "Lounge chair n",
+   "thing": "lounge-n-1",
+   "family": "lounge",
+   "seats": 1,
+   "model": "once/lounge-n-1.usda",
+   "worldId": "w_once",
+   "width": 76,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_n_1_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_n_1_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_n_1_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_n_1_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_n_1_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_n_1_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_n_1_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_n_1_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_u_1",
+   "name": "Lounge chair u",
+   "thing": "lounge-u-1",
+   "family": "lounge",
+   "seats": 1,
+   "model": "once/lounge-u-1.usda",
+   "worldId": "w_once",
+   "width": 76,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_u_1_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_u_1_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_u_1_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_u_1_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_u_1_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_u_1_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_u_1_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_u_1_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_o_2",
+   "name": "Lounge settee O",
+   "thing": "lounge-o-2",
+   "family": "lounge",
+   "seats": 2,
+   "model": "once/lounge-o-2.usda",
+   "worldId": "w_once",
+   "width": 140,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_o_2_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_o_2_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_o_2_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_o_2_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_o_2_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_o_2_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_o_2_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_o_2_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_d_2",
+   "name": "Lounge settee D",
+   "thing": "lounge-d-2",
+   "family": "lounge",
+   "seats": 2,
+   "model": "once/lounge-d-2.usda",
+   "worldId": "w_once",
+   "width": 140,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_d_2_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_d_2_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_d_2_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_d_2_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_d_2_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_d_2_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_d_2_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_d_2_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_n_2",
+   "name": "Lounge settee n",
+   "thing": "lounge-n-2",
+   "family": "lounge",
+   "seats": 2,
+   "model": "once/lounge-n-2.usda",
+   "worldId": "w_once",
+   "width": 140,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_n_2_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_n_2_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_n_2_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_n_2_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_n_2_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_n_2_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_n_2_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_n_2_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_lounge_u_2",
+   "name": "Lounge settee u",
+   "thing": "lounge-u-2",
+   "family": "lounge",
+   "seats": 2,
+   "model": "once/lounge-u-2.usda",
+   "worldId": "w_once",
+   "width": 140,
+   "depth": 86,
+   "height": 106,
+   "seatHeight": 49,
+   "parts": {
+    "frame": [
+     "side",
+     "bar"
+    ],
+    "cushion": [
+     "seat",
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_lounge_u_2_1",
+     "number": 1,
+     "name": "Bianco",
+     "frame": "chrome",
+     "cushion": "nappa #f1ece3"
+    },
+    {
+     "id": "once_lounge_u_2_2",
+     "number": 2,
+     "name": "Cognac",
+     "frame": "chrome",
+     "cushion": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_lounge_u_2_3",
+     "number": 3,
+     "name": "Nero",
+     "frame": "chrome #3a3c40",
+     "cushion": "nappa #24211f"
+    },
+    {
+     "id": "once_lounge_u_2_4",
+     "number": 4,
+     "name": "Bouclé",
+     "frame": "brass",
+     "cushion": "boucle"
+    },
+    {
+     "id": "once_lounge_u_2_5",
+     "number": 5,
+     "name": "Sage",
+     "frame": "titanium",
+     "cushion": "linen #a7b39a"
+    },
+    {
+     "id": "once_lounge_u_2_6",
+     "number": 6,
+     "name": "Oxblood",
+     "frame": "chrome",
+     "cushion": "nappa #5e1b1f"
+    },
+    {
+     "id": "once_lounge_u_2_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "chrome",
+     "cushion": "channel #263a5c"
+    },
+    {
+     "id": "once_lounge_u_2_8",
+     "number": 8,
+     "name": "Blush",
+     "frame": "gilt",
+     "cushion": "velvet #d39aa2"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_l",
+   "name": "Couch L",
+   "thing": "couch-l",
+   "family": "letter",
+   "seats": 3,
+   "model": "once/couch-l.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 76,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_l_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_l_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_l_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_l_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_l_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_l_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_l_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_l_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_h",
+   "name": "Couch h",
+   "thing": "couch-h",
+   "family": "letter",
+   "seats": 2,
+   "model": "once/couch-h.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 80,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_h_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_h_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_h_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_h_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_h_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_h_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_h_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_h_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_n",
+   "name": "Couch n",
+   "thing": "couch-n",
+   "family": "letter",
+   "seats": 3,
+   "model": "once/couch-n.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 79,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_n_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_n_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_n_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_n_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_n_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_n_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_n_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_n_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_u",
+   "name": "Couch u",
+   "thing": "couch-u",
+   "family": "letter",
+   "seats": 1,
+   "model": "once/couch-u.usda",
+   "worldId": "w_once",
+   "width": 86,
+   "depth": 79,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_u_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_u_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_u_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_u_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_u_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_u_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_u_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_u_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_d",
+   "name": "Couch d",
+   "thing": "couch-d",
+   "family": "letter",
+   "seats": 1,
+   "model": "once/couch-d.usda",
+   "worldId": "w_once",
+   "width": 86,
+   "depth": 80,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_d_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_d_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_d_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_d_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_d_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_d_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_d_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_d_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_b",
+   "name": "Couch b",
+   "thing": "couch-b",
+   "family": "letter",
+   "seats": 3,
+   "model": "once/couch-b.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 80,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_b_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_b_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_b_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_b_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_b_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_b_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_b_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_b_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_r",
+   "name": "Couch r",
+   "thing": "couch-r",
+   "family": "letter",
+   "seats": 1,
+   "model": "once/couch-r.usda",
+   "worldId": "w_once",
+   "width": 86,
+   "depth": 76,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_r_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_r_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_r_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_r_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_r_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_r_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_r_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_r_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_e",
+   "name": "Couch e",
+   "thing": "couch-e",
+   "family": "letter",
+   "seats": 2,
+   "model": "once/couch-e.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 79,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_e_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_e_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_e_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_e_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_e_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_e_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_e_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_e_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_c",
+   "name": "Couch c",
+   "thing": "couch-c",
+   "family": "letter",
+   "seats": 1,
+   "model": "once/couch-c.usda",
+   "worldId": "w_once",
+   "width": 86,
+   "depth": 76,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_c_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_c_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_c_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_c_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_c_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_c_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_c_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_c_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_z",
+   "name": "Couch z",
+   "thing": "couch-z",
+   "family": "letter",
+   "seats": 1,
+   "model": "once/couch-z.usda",
+   "worldId": "w_once",
+   "width": 86,
+   "depth": 80,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_z_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_z_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_z_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_z_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_z_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_z_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_z_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_z_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_j",
+   "name": "Couch J",
+   "thing": "couch-j",
+   "family": "letter",
+   "seats": 2,
+   "model": "once/couch-j.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 76,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_j_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_j_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_j_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_j_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_j_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_j_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_j_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_j_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_w",
+   "name": "Couch w",
+   "thing": "couch-w",
+   "family": "letter",
+   "seats": 3,
+   "model": "once/couch-w.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 81,
+   "height": 88,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_w_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_w_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_w_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_w_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_w_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_w_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_w_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_w_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_bird",
+   "name": "Bird chaise",
+   "thing": "couch-bird",
+   "family": "letter",
+   "seats": 2,
+   "model": "once/couch-bird.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 76,
+   "height": 95,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "side",
+     "base",
+     "board"
+    ],
+    "cushion": [
+     "seat"
+    ],
+    "pillow": [
+     "back"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_bird_1",
+     "number": 1,
+     "name": "Cream",
+     "frame": "lacquer #efe4cf",
+     "cushion": "velvet #c9798f",
+     "pillow": "velvet #e9b8c4"
+    },
+    {
+     "id": "once_couch_bird_2",
+     "number": 2,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "pillow": "nappa #9a5a2e"
+    },
+    {
+     "id": "once_couch_bird_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "linen",
+     "pillow": "linen #e6dfd2"
+    },
+    {
+     "id": "once_couch_bird_4",
+     "number": 4,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "pillow": "velvet #3a3840"
+    },
+    {
+     "id": "once_couch_bird_5",
+     "number": 5,
+     "name": "Terrazzo",
+     "frame": "terrazzo",
+     "cushion": "boucle",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_bird_6",
+     "number": 6,
+     "name": "Emerald",
+     "frame": "lacquer #1f5a45",
+     "cushion": "velvet #2e6b52",
+     "pillow": "boucle"
+    },
+    {
+     "id": "once_couch_bird_7",
+     "number": 7,
+     "name": "Riviera",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "pillow": "linen #f1ece3"
+    },
+    {
+     "id": "once_couch_bird_8",
+     "number": 8,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "pillow": "velvet #d39a4a"
+    }
+   ]
+  },
+  {
+   "id": "once_ottoman_i",
+   "name": "Ottoman I",
+   "thing": "ottoman-i",
+   "family": "piece",
+   "seats": 2,
+   "model": "once/ottoman-i.usda",
+   "worldId": "w_once",
+   "width": 124,
+   "depth": 60,
+   "height": 52,
+   "seatHeight": 50,
+   "parts": {
+    "frame": [
+     "pill",
+     "arch"
+    ],
+    "cushion": [
+     "top",
+     "ring",
+     "seat"
+    ],
+    "trim": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_ottoman_i_1",
+     "number": 1,
+     "name": "Rose",
+     "frame": "lacquer #ee8fb5",
+     "cushion": "velvet #f2b3c8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_ottoman_i_2",
+     "number": 2,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_ottoman_i_3",
+     "number": 3,
+     "name": "Bouclé",
+     "frame": "lacquer #efe6d6",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_ottoman_i_4",
+     "number": 4,
+     "name": "Cognac",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "trim": "brass"
+    },
+    {
+     "id": "once_ottoman_i_5",
+     "number": 5,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_ottoman_i_6",
+     "number": 6,
+     "name": "Sage",
+     "frame": "oak",
+     "cushion": "linen #a7b39a",
+     "trim": "brass"
+    },
+    {
+     "id": "once_ottoman_i_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "channel #263a5c",
+     "trim": "chrome"
+    },
+    {
+     "id": "once_ottoman_i_8",
+     "number": 8,
+     "name": "Gold",
+     "frame": "gilt",
+     "cushion": "velvet #efe6d6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_pouf_o",
+   "name": "Pouf o",
+   "thing": "pouf-o",
+   "family": "piece",
+   "seats": 1,
+   "model": "once/pouf-o.usda",
+   "worldId": "w_once",
+   "width": 108,
+   "depth": 90,
+   "height": 47,
+   "seatHeight": 42,
+   "parts": {
+    "frame": [
+     "pill",
+     "arch"
+    ],
+    "cushion": [
+     "top",
+     "ring",
+     "seat"
+    ],
+    "trim": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_pouf_o_1",
+     "number": 1,
+     "name": "Rose",
+     "frame": "lacquer #ee8fb5",
+     "cushion": "velvet #f2b3c8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_pouf_o_2",
+     "number": 2,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_pouf_o_3",
+     "number": 3,
+     "name": "Bouclé",
+     "frame": "lacquer #efe6d6",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_pouf_o_4",
+     "number": 4,
+     "name": "Cognac",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "trim": "brass"
+    },
+    {
+     "id": "once_pouf_o_5",
+     "number": 5,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_pouf_o_6",
+     "number": 6,
+     "name": "Sage",
+     "frame": "oak",
+     "cushion": "linen #a7b39a",
+     "trim": "brass"
+    },
+    {
+     "id": "once_pouf_o_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "channel #263a5c",
+     "trim": "chrome"
+    },
+    {
+     "id": "once_pouf_o_8",
+     "number": 8,
+     "name": "Gold",
+     "frame": "gilt",
+     "cushion": "velvet #efe6d6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_stool_m",
+   "name": "Stool m",
+   "thing": "stool-m",
+   "family": "piece",
+   "seats": 1,
+   "model": "once/stool-m.usda",
+   "worldId": "w_once",
+   "width": 66,
+   "depth": 44,
+   "height": 50,
+   "seatHeight": 50,
+   "parts": {
+    "frame": [
+     "pill",
+     "arch"
+    ],
+    "cushion": [
+     "top",
+     "ring",
+     "seat"
+    ],
+    "trim": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_stool_m_1",
+     "number": 1,
+     "name": "Rose",
+     "frame": "lacquer #ee8fb5",
+     "cushion": "velvet #f2b3c8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_stool_m_2",
+     "number": 2,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #9c1730",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_stool_m_3",
+     "number": 3,
+     "name": "Bouclé",
+     "frame": "lacquer #efe6d6",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_stool_m_4",
+     "number": 4,
+     "name": "Cognac",
+     "frame": "walnut",
+     "cushion": "nappa #9a5a2e",
+     "trim": "brass"
+    },
+    {
+     "id": "once_stool_m_5",
+     "number": 5,
+     "name": "Noir",
+     "frame": "lacquer",
+     "cushion": "nappa #24211f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_stool_m_6",
+     "number": 6,
+     "name": "Sage",
+     "frame": "oak",
+     "cushion": "linen #a7b39a",
+     "trim": "brass"
+    },
+    {
+     "id": "once_stool_m_7",
+     "number": 7,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "channel #263a5c",
+     "trim": "chrome"
+    },
+    {
+     "id": "once_stool_m_8",
+     "number": 8,
+     "name": "Gold",
+     "frame": "gilt",
+     "cushion": "velvet #efe6d6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_1",
+   "name": "Scroll chair, tall arms, pill lattice",
+   "thing": "couch-scroll-1",
+   "family": "scroll",
+   "seats": 1,
+   "model": "once/couch-scroll-1.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_1_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_1_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_1_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_1_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_1_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_1_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_1_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_1_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_2",
+   "name": "Scroll settee, tall arms, pill lattice",
+   "thing": "couch-scroll-2",
+   "family": "scroll",
+   "seats": 2,
+   "model": "once/couch-scroll-2.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_2_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_2_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_2_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_2_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_2_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_2_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_2_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_2_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_3",
+   "name": "Scroll sofa, tall arms, pill lattice",
+   "thing": "couch-scroll-3",
+   "family": "scroll",
+   "seats": 3,
+   "model": "once/couch-scroll-3.usda",
+   "worldId": "w_once",
+   "width": 278,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_3_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_3_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_3_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_3_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_3_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_3_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_3_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_3_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_4",
+   "name": "Scroll grand sofa, tall arms, pill lattice",
+   "thing": "couch-scroll-4",
+   "family": "scroll",
+   "seats": 4,
+   "model": "once/couch-scroll-4.usda",
+   "worldId": "w_once",
+   "width": 341,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_4_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_4_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_4_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_4_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_4_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_4_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_4_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_4_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_5",
+   "name": "Scroll chair, low arms, pill lattice",
+   "thing": "couch-scroll-5",
+   "family": "scroll",
+   "seats": 1,
+   "model": "once/couch-scroll-5.usda",
+   "worldId": "w_once",
+   "width": 146,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_5_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_5_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_5_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_5_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_5_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_5_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_5_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_5_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_6",
+   "name": "Scroll settee, low arms, pill lattice",
+   "thing": "couch-scroll-6",
+   "family": "scroll",
+   "seats": 2,
+   "model": "once/couch-scroll-6.usda",
+   "worldId": "w_once",
+   "width": 209,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_6_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_6_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_6_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_6_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_6_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_6_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_6_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_6_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_7",
+   "name": "Scroll sofa, low arms, pill lattice",
+   "thing": "couch-scroll-7",
+   "family": "scroll",
+   "seats": 3,
+   "model": "once/couch-scroll-7.usda",
+   "worldId": "w_once",
+   "width": 273,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_7_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_7_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_7_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_7_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_7_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_7_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_7_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_7_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_8",
+   "name": "Scroll grand sofa, low arms, pill lattice",
+   "thing": "couch-scroll-8",
+   "family": "scroll",
+   "seats": 4,
+   "model": "once/couch-scroll-8.usda",
+   "worldId": "w_once",
+   "width": 336,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_8_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_8_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_8_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_8_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_8_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_8_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_8_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_8_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_9",
+   "name": "Scroll chair, tall arms, bead lattice",
+   "thing": "couch-scroll-9",
+   "family": "scroll",
+   "seats": 1,
+   "model": "once/couch-scroll-9.usda",
+   "worldId": "w_once",
+   "width": 150,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_9_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_9_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_9_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_9_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_9_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_9_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_9_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_9_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_10",
+   "name": "Scroll settee, tall arms, bead lattice",
+   "thing": "couch-scroll-10",
+   "family": "scroll",
+   "seats": 2,
+   "model": "once/couch-scroll-10.usda",
+   "worldId": "w_once",
+   "width": 214,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_10_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_10_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_10_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_10_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_10_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_10_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_10_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_10_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_11",
+   "name": "Scroll sofa, tall arms, bead lattice",
+   "thing": "couch-scroll-11",
+   "family": "scroll",
+   "seats": 3,
+   "model": "once/couch-scroll-11.usda",
+   "worldId": "w_once",
+   "width": 278,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_11_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_11_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_11_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_11_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_11_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_11_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_11_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_11_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_12",
+   "name": "Scroll grand sofa, tall arms, bead lattice",
+   "thing": "couch-scroll-12",
+   "family": "scroll",
+   "seats": 4,
+   "model": "once/couch-scroll-12.usda",
+   "worldId": "w_once",
+   "width": 341,
+   "depth": 87,
+   "height": 92,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_12_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_12_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_12_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_12_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_12_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_12_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_12_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_12_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_13",
+   "name": "Scroll chair, low arms, bead lattice",
+   "thing": "couch-scroll-13",
+   "family": "scroll",
+   "seats": 1,
+   "model": "once/couch-scroll-13.usda",
+   "worldId": "w_once",
+   "width": 146,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_13_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_13_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_13_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_13_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_13_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_13_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_13_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_13_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_14",
+   "name": "Scroll settee, low arms, bead lattice",
+   "thing": "couch-scroll-14",
+   "family": "scroll",
+   "seats": 2,
+   "model": "once/couch-scroll-14.usda",
+   "worldId": "w_once",
+   "width": 209,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_14_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_14_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_14_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_14_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_14_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_14_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_14_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_14_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_15",
+   "name": "Scroll sofa, low arms, bead lattice",
+   "thing": "couch-scroll-15",
+   "family": "scroll",
+   "seats": 3,
+   "model": "once/couch-scroll-15.usda",
+   "worldId": "w_once",
+   "width": 273,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_15_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_15_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_15_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_15_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_15_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_15_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_15_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_15_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_couch_scroll_16",
+   "name": "Scroll grand sofa, low arms, bead lattice",
+   "thing": "couch-scroll-16",
+   "family": "scroll",
+   "seats": 4,
+   "model": "once/couch-scroll-16.usda",
+   "worldId": "w_once",
+   "width": 336,
+   "depth": 87,
+   "height": 82,
+   "seatHeight": 46,
+   "parts": {
+    "frame": [
+     "back",
+     "arm",
+     "waist",
+     "column",
+     "base",
+     "plinth"
+    ],
+    "trim": [
+     "ring",
+     "foot",
+     "bead",
+     "head"
+    ],
+    "cushion": [
+     "seat"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_couch_scroll_16_1",
+     "number": 1,
+     "name": "Walnut",
+     "frame": "walnut",
+     "cushion": "linen",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_16_2",
+     "number": 2,
+     "name": "Ebony",
+     "frame": "lacquer",
+     "cushion": "velvet #5c0816",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_16_3",
+     "number": 3,
+     "name": "Oak",
+     "frame": "oak",
+     "cushion": "boucle",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_16_4",
+     "number": 4,
+     "name": "Scarlet",
+     "frame": "lacquer #b0232a",
+     "cushion": "velvet #e9b8c4",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_16_5",
+     "number": 5,
+     "name": "Jade",
+     "frame": "lacquer #2f7d58",
+     "cushion": "linen #cfe6d8",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_16_6",
+     "number": 6,
+     "name": "Navy",
+     "frame": "lacquer #263c76",
+     "cushion": "quilted #9cc7e8",
+     "trim": "brass"
+    },
+    {
+     "id": "once_couch_scroll_16_7",
+     "number": 7,
+     "name": "Ivory",
+     "frame": "lacquer #efe6d6",
+     "cushion": "velvet #c9798f",
+     "trim": "gilt"
+    },
+    {
+     "id": "once_couch_scroll_16_8",
+     "number": 8,
+     "name": "Plum",
+     "frame": "lacquer #3a1f6e",
+     "cushion": "velvet #b98ad6",
+     "trim": "gilt"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_chair",
+   "name": "Salon armchair",
+   "thing": "salon-chair",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-chair.usda",
+   "worldId": "w_once",
+   "width": 78,
+   "depth": 76,
+   "height": 108,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_chair_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_chair_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_chair_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_chair_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_chair_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_chair_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_sofa",
+   "name": "Salon sofa",
+   "thing": "salon-sofa",
+   "family": "salon",
+   "seats": 3,
+   "model": "once/salon-sofa.usda",
+   "worldId": "w_once",
+   "width": 190,
+   "depth": 84,
+   "height": 105,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_sofa_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_sofa_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_sofa_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_sofa_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_sofa_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_sofa_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_chaise",
+   "name": "Salon chaise",
+   "thing": "salon-chaise",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-chaise.usda",
+   "worldId": "w_once",
+   "width": 197,
+   "depth": 74,
+   "height": 94,
+   "seatHeight": 42,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_chaise_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_chaise_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_chaise_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_chaise_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_chaise_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chaise_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chaise_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_chaise_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_meridienne",
+   "name": "Salon meridienne",
+   "thing": "salon-meridienne",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-meridienne.usda",
+   "worldId": "w_once",
+   "width": 197,
+   "depth": 74,
+   "height": 99,
+   "seatHeight": 47,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_meridienne_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_meridienne_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_meridienne_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_meridienne_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_meridienne_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_meridienne_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_meridienne_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_meridienne_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_chair_red",
+   "name": "Salon armchair, red",
+   "thing": "salon-chair-red",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-chair-red.usda",
+   "worldId": "w_once",
+   "width": 78,
+   "depth": 76,
+   "height": 108,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_chair_red_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_chair_red_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_chair_red_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_chair_red_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_chair_red_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_red_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_red_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_chair_red_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_sofa_red",
+   "name": "Salon sofa, red",
+   "thing": "salon-sofa-red",
+   "family": "salon",
+   "seats": 3,
+   "model": "once/salon-sofa-red.usda",
+   "worldId": "w_once",
+   "width": 190,
+   "depth": 84,
+   "height": 105,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_sofa_red_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_sofa_red_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_sofa_red_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_sofa_red_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_sofa_red_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_red_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_red_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_sofa_red_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_chaise_red",
+   "name": "Salon chaise, red",
+   "thing": "salon-chaise-red",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-chaise-red.usda",
+   "worldId": "w_once",
+   "width": 197,
+   "depth": 74,
+   "height": 94,
+   "seatHeight": 42,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_chaise_red_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_chaise_red_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_chaise_red_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_chaise_red_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_chaise_red_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chaise_red_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chaise_red_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_chaise_red_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_meridienne_rose",
+   "name": "Salon meridienne, rose",
+   "thing": "salon-meridienne-rose",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-meridienne-rose.usda",
+   "worldId": "w_once",
+   "width": 197,
+   "depth": 74,
+   "height": 99,
+   "seatHeight": 47,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_meridienne_rose_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_meridienne_rose_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_meridienne_rose_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_meridienne_rose_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_meridienne_rose_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_meridienne_rose_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_meridienne_rose_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_meridienne_rose_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_chair_rose",
+   "name": "Salon armchair, rose",
+   "thing": "salon-chair-rose",
+   "family": "salon",
+   "seats": 1,
+   "model": "once/salon-chair-rose.usda",
+   "worldId": "w_once",
+   "width": 78,
+   "depth": 76,
+   "height": 108,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_chair_rose_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_chair_rose_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_chair_rose_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_chair_rose_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_chair_rose_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_rose_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_chair_rose_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_chair_rose_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  },
+  {
+   "id": "once_salon_sofa_rose",
+   "name": "Salon sofa, rose",
+   "thing": "salon-sofa-rose",
+   "family": "salon",
+   "seats": 3,
+   "model": "once/salon-sofa-rose.usda",
+   "worldId": "w_once",
+   "width": 190,
+   "depth": 84,
+   "height": 105,
+   "seatHeight": 46,
+   "parts": {
+    "trim": [
+     "gilt",
+     "rosette",
+     "scroll",
+     "leg",
+     "apron",
+     "shell",
+     "rail",
+     "post",
+     "foot"
+    ],
+    "velvet": [
+     "velvet",
+     "seat",
+     "pad",
+     "side",
+     "base",
+     "end",
+     "back"
+    ],
+    "button": [
+     "button"
+    ]
+   },
+   "variants": [
+    {
+     "id": "once_salon_sofa_rose_1",
+     "number": 1,
+     "name": "Ruby",
+     "trim": "gilt",
+     "velvet": "velvet",
+     "button": "velvet #360410"
+    },
+    {
+     "id": "once_salon_sofa_rose_2",
+     "number": 2,
+     "name": "Rose",
+     "trim": "gilt",
+     "velvet": "velvet #c0587f",
+     "button": "velvet #93305e"
+    },
+    {
+     "id": "once_salon_sofa_rose_3",
+     "number": 3,
+     "name": "Emerald",
+     "trim": "gilt",
+     "velvet": "velvet #1f5a45",
+     "button": "velvet #143d2f"
+    },
+    {
+     "id": "once_salon_sofa_rose_4",
+     "number": 4,
+     "name": "Sapphire",
+     "trim": "gilt",
+     "velvet": "velvet #1c3770",
+     "button": "velvet #12254d"
+    },
+    {
+     "id": "once_salon_sofa_rose_5",
+     "number": 5,
+     "name": "Ivory",
+     "trim": "gilt",
+     "velvet": "quilted #efe6d6",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_rose_6",
+     "number": 6,
+     "name": "Noir",
+     "trim": "lacquer",
+     "velvet": "velvet #1d1b20",
+     "button": "gilt"
+    },
+    {
+     "id": "once_salon_sofa_rose_7",
+     "number": 7,
+     "name": "Champagne",
+     "trim": "brass",
+     "velvet": "velvet #cdb48c",
+     "button": "brass"
+    },
+    {
+     "id": "once_salon_sofa_rose_8",
+     "number": 8,
+     "name": "Amethyst",
+     "trim": "gilt",
+     "velvet": "velvet #4b2a6b",
+     "button": "velvet #2f1846"
+    }
+   ]
+  }
+ ]
+}

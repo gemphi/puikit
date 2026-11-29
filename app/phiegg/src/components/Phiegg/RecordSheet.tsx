@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, Button, Card, CardBody, DataTable, Drawer, Page, Pressable, Rows, Stack, TabList, Tag, Text, Title } from '@pui/components';
+import { Box, Button, Card, CardBody, DataTable, Drawer, Page, Pressable, Rows, Stack, TabRail, Tag, Text, Title } from '@pui/components';
 import { useStore } from '@pui/store';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { apiSend, hasApi } from '@phi-kit/api';
@@ -11,6 +11,7 @@ import { itemOf, itemsOf } from '../../lib/data';
 import type { ID } from '../../types/phiegg';
 import { Tile } from './Tile';
 import { EntityAvatar } from './EntityAvatar';
+import { iconOf } from './PageSections';
 
 type Rec = Record<string, unknown> & { id: string };
 type Change = { seq: number; action: string; fields: string[] | Record<string, unknown> | null; byHandle?: string | null; at: number };
@@ -103,10 +104,10 @@ export const RecordView: React.FC<{ kind: string; id: ID; page?: boolean }> = ({
     : (itemsOf(r.kind) as Rec[]).filter((x) => ids(x[r.field]).includes(id));
   const relTabs = rels.map((r, i) => ({ r, id: 'rel' + i, rows: row ? relRows(r) : [] })).filter((x) => x.rows.length);
   const tabs = [
-    { id: 'info', label: 'Info' },
-    ...relTabs.map((x) => ({ id: x.id, label: x.r.label, count: x.rows.length })),
-    ...(siblings.length > 1 ? [{ id: 'more', label: 'More from ' + nameOf(parent), count: siblings.length - 1 }] : []),
-    { id: 'trail', label: 'Trail' },
+    { id: 'info', label: 'Info', icon: iconOf('info') },
+    ...relTabs.map((x) => ({ id: x.id, label: x.r.label, icon: iconOf(x.r.kind) ?? iconOf('related'), count: x.rows.length })),
+    ...(siblings.length > 1 ? [{ id: 'more', label: 'More from ' + nameOf(parent), icon: iconOf('more'), count: siblings.length - 1 }] : []),
+    { id: 'trail', label: 'Trail', icon: iconOf('trail') },
   ];
   const current = tabs.some((t) => t.id === tab) ? tab : 'info';
   // What its kind declares about it, then everything else it holds.
@@ -154,8 +155,8 @@ export const RecordView: React.FC<{ kind: string; id: ID; page?: boolean }> = ({
               depth={{ entityId: row.id, entityName: titleOf(kind, row), clubId: parent?.clubId as string | undefined, worldId: parent?.worldId as string | undefined }}
               badges={<><Tag round size="sm">{kindLabel(kind)}</Tag>{typeof row.rarity === 'string' && <Tag round size="sm" intent="primary">{row.rarity}</Tag>}</>} />
           </Stack>
-          <Stack direction="column" gap={4} flex="1" minWidth="0">
-            <TabList variant="pills" size="sm" aria-label="Sections" activeId={current} onChange={(id) => setTab(String(id))} items={tabs} />
+          <Box flex="1" minWidth="0"><TabRail aria-label="Sections" activeId={current} onChange={(id) => setTab(String(id))} items={tabs}>
+          <Stack direction="column" gap={4} minWidth="0">
 
             {current === 'info' && (
               <Rows cols={2} colsSm={1} minItemWidth="18rem">{groups.map((g) => (
@@ -186,6 +187,7 @@ export const RecordView: React.FC<{ kind: string; id: ID; page?: boolean }> = ({
                     { id: 'fields', header: 'Changed', cell: (c) => changedIds(c.fields).map((f) => fieldLabel(kind, f)).join(', ') || '·' },
                   ]} defaultSort={{ id: 'at', dir: 'desc' }} />)}
           </Stack>
+          </TabRail></Box>
         </Stack></Box>}
     </Shell>
   );

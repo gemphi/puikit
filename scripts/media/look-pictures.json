@@ -8,5 +8,42 @@
     { "look": "ls-tutu-08", "view": "FRONT", "source": "{DL}/@POSTS/ACRO-CIty/CHARACtER-09/OUTFIT-08-DRESS-FRONT.png", "note": "Magenta Bow, character 9" },
     { "look": "ls-tutu-08", "view": "BACK", "source": "{DL}/@POSTS/ACRO-CIty/CHARACtER-09/OUTFIT-08-DRESS-BACK.png", "note": "Magenta Bow, character 9" },
     { "look": "ls-s05-06", "view": "FRONT", "source": "{DL}/@POSTS/LOON-CIty/CHARACtER-06/LS-STYLE-05-LOOK-06-FRONT-OPTION-02-NEW-BOOTS.png", "note": "Style 05 Look 06, the plum colourway with new boots, character 6" }
-  ]
+  ],
+  "recolour": {
+    "_": "Colours no flagship render is near: app/phiegg/scripts/recolour-renders.py draws each `base` look in each `colour` (public/items/gen/<colour>-<base>/), so a shop's look of that colour has a picture and not a swatch. Teal joined when the barefoot Lagoon tutu, the one teal render, gave way to a finished render. A base is a render whose figure is grey or pale, so the garment takes the colour and the figure keeps its shape (a render coloured all over comes out flat).",
+    "colour": { "Plum": "#6e2a5e", "Sage": "#7a8a5e", "Ink": "#1f2a44", "Moss": "#5b6b3a", "Pearl": "#e6e0d4", "Silver": "#a8a9ad", "Graphite": "#4a4a4f", "Chocolate": "#5a3a26", "Ivory": "#efe9df", "Onyx": "#24211f", "Teal": "#2f8a86" },
+    "base": ["ls-s08-04", "ls-tutu-04"]
+  },
+  "assign": {
+    "_": "No look is shown barefoot. A look whose only renders were the barefoot mannequin takes a finished, shod render in its place, the nearest in colour (loosely: the render is of another design). It keeps only the views listed here; its other views and its opaque layers leave the data, and their files are moved aside by hand. `render` names a finished render under `root`: its views by file. Each look names its render.",
+    "root": "{DL}/NEW-PHIEGG-POSts/LS-welcome-screen",
+    "side": 1080,
+    "render": {
+      "beach-day": { "FRONT": "LS-RENDER-01-OPTION-04-POSE-01-BEACH-DAY.png", "BACK": "DRESS-01-OPTION-04-POSE-01-BEACH-DAY.png" },
+      "phantom-gold": { "FRONT": "LS-RENDER-01-OPTION-04-POSE-01-PHANTOM-GOLD.png", "BACK": "DRESS-01-OPTION-04-POSE-01-PHANTOM-GOLD.png" },
+      "violet-rain": { "FRONT": "LS-RENDER-01-OPTION-04-POSE-01-VIOLET-RAIN.png", "BACK": "DRESS-01-OPTION-04-POSE-01-VIOLET-RAIN.png" },
+      "phantom-grey": { "FRONT": "LS-RENDER-01-OPTION-04-POSE-01.png", "BACK": "DRESS-01-OPTION-04-POSE-01-PHANTOM-GREY.png" },
+      "bubblegum": { "FRONT": "DRESS-03-POSE-01-BUBBLEGUM.png" },
+      "night-sky": { "FRONT": "DRESS-03-POSE-01-NIGHT-SKY.png" },
+      "phantom-black": { "FRONT": "DRESS-03-POSE-01-PHANTOM-BLACK.png" },
+      "quicksand": { "FRONT": "DRESS-03-POSE-01-QUICKSAND.png" },
+      "70s-carpet": { "FRONT": "DRESS-03-POSE-02-70S-CARPET.png" },
+      "camo": { "FRONT": "DRESS-03-POSE-02-CAMO.png" },
+      "ice": { "FRONT": "DRESS-03-POSE-02-ICE.png" },
+      "orange-peel": { "FRONT": "DRESS-03-POSE-02-ORANGE-PEEL.png" },
+      "blood-cocoon": { "FRONT": "DRESS-03-POSE-03-BLOOD-CACOON.png" },
+      "watermelon": { "FRONT": "DRESS-03-POSE-03-WATERMELON.png" },
+      "design-06": { "FRONT": "DRESS-DESIGN-06-RENDER-01-A.png" },
+      "design-06-seated": { "FRONT": "DRESS-DESIGN-06-RENDER-01-B (1).png" }
+    },
+    "look": {
+      "ls-s08-01": "night-sky", "ls-s08-02": "violet-rain", "ls-s08-03": "watermelon", "ls-s08-04": "phantom-gold",
+      "ls-tutu-01": "70s-carpet", "ls-tutu-02": "violet-rain", "ls-tutu-03": "bubblegum", "ls-tutu-04": "ice", "ls-tutu-05": "blood-cocoon",
+      "ls-tutu-06": "quicksand", "ls-tutu-07": "70s-carpet", "ls-tutu-08": "design-06-seated", "ls-tutu-10": "quicksand",
+      "ls-ss-05": "beach-day", "ls-ss-07": "beach-day", "ls-ss-tutu": "phantom-grey",
+      "ls-dress-03": "orange-peel", "ls-dress-04": "ice", "ls-dress-05": "blood-cocoon", "ls-dress-06": "phantom-gold", "ls-dress-07": "watermelon", "ls-dress-08": "design-06-seated",
+      "ls-mini-03": "orange-peel", "ls-mini-04": "camo", "ls-mini-05": "design-06", "ls-mini-06": "design-06", "ls-mini-08": "camo",
+      "ls-set-03": "bubblegum", "ls-set-04": "ice", "ls-set-05": "phantom-grey", "ls-set-06": "phantom-black", "ls-set-08": "camo"
+    }
+  }
 }

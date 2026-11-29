@@ -9,7 +9,8 @@ import { phieggStore } from '../../state/phieggStore';
 const ICONS = (site as unknown as { sectionIcons: Record<string, string> }).sectionIcons;
 const LAYOUTS = (site as unknown as { layouts: { list: { id: string; label: string; icon: string }[] } }).layouts.list;
 const glyphOf = (name: string) => { const G = (L as unknown as Record<string, L.LucideIcon>)[name]; return G ? <Icon icon={G} size="sm" /> : null; };
-const iconOf = (id: string) => { const name = ICONS[id]; const G = name ? (L as unknown as Record<string, L.LucideIcon>)[name] : undefined; return G ? <Icon icon={G} size="sm" /> : undefined; };
+/** A section's glyph by its id (site.json sectionIcons): a section's header wears it, and so does the tab that goes to it. */
+export const iconOf = (id: string) => { const name = ICONS[id]; const G = name ? (L as unknown as Record<string, L.LucideIcon>)[name] : undefined; return G ? <Icon icon={G} size="sm" /> : undefined; };
 
 /**
  * The sections of a page or a sheet, one way everywhere: every section is a card on the app's gradient (never a bare
@@ -25,7 +26,7 @@ const tidy = (x: SectionDef): SectionDef => (typeof x.hint === 'string' && x.hin
   : x);
 /** A section marked `switchable` holds a grid: its header gets the one layout icon (tile, grid, list: site.json layouts),
  *  which sets the app's list view, so the grid under it (ViewGrid, ListView) follows. */
-export const PageSections: React.FC<{ id: string; sections: (SectionDef & { switchable?: boolean })[]; size?: 'sm' | 'lg'; variant?: 'card' | 'band' }> = ({ id, sections, size = 'lg', variant = 'card' }) => {
+export const PageSections: React.FC<{ id: string; sections: (SectionDef & { switchable?: boolean })[]; size?: 'sm' | 'lg'; variant?: 'card' | 'band' | 'bare' }> = ({ id, sections, size = 'lg', variant = 'card' }) => {
   const { view, setView } = useStore(phieggStore);
   const layouts = LAYOUTS.map((l) => ({ id: l.id, label: l.label, icon: glyphOf(l.icon) }));
   return (

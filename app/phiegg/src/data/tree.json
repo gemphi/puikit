@@ -243,6 +243,21 @@
    "list": "collections"
   },
   {
+   "kind": "couch",
+   "file": "couch",
+   "list": "couches",
+   "omit": [
+    "variants"
+   ]
+  },
+  {
+   "kind": "couchVariant",
+   "file": "couch",
+   "list": "couches",
+   "each": "variants",
+   "parent": "couchId"
+  },
+  {
    "kind": "kindSpec",
    "file": "kinds",
    "map": true,
