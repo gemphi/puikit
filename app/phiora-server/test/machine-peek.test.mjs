@@ -20,6 +20,11 @@ test('a machine is browsed as a library: folders with their counts, a folder\'s 
   assert.deepEqual([videos.place.items, videos.place.kinds], [2, { video: 1 }]);
   assert.deepEqual(placeOf(listing, { find: 'mp4', state }).files.map((f) => f.path), ['Videos/Screen Recordings/b.mp4', 'Videos/a.mp4']);
   assert.deepEqual(placeOf(listing, { under: 'Downloads', sort: 'size', state }).files.map((f) => f.name), ['c.png']);
+  // a page at a time, in order, and one kind where asked: the page asks for more as it is scrolled
+  const page = (from) => placeOf(listing, { find: '.', sort: 'name', count: 2, from, state });
+  assert.deepEqual([page(0).files.map((f) => f.name), page(0).more, page(2).files.map((f) => f.name), page(2).more], [['c.png', 'd.usda'], 2, ['a.mp4', 'b.mp4'], 0]);
+  const models = placeOf(listing, { find: '.', kind: 'model', state });
+  assert.deepEqual([models.files.map((f) => f.name), models.place.kinds], [['d.usda'], { video: 2, picture: 1, model: 1 }]);
 });
 
 test('previews: an admin asks to see a file, the machine hears it on its beat and beats soon, sends it, and the page plays it by ranges', async () => {

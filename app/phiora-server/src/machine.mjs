@@ -56,9 +56,14 @@ export function createMachines({ dataDir, env = process.env }) {
   const dir = (id) => { const d = join(root, id); mkdirSync(d, { recursive: true }); return d; };
   const manifestOf = (id) => { const f = join(dir(id), 'manifest.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; };
   const keepManifest = (id, m) => writeFileSync(join(dir(id), 'manifest.json'), JSON.stringify(m));
-  /** What a machine says it has, path → size, dates and when it was last told: what the admins pick from. */
-  const listingOf = (id) => readKept(join(dir(id), 'listing.json'));
-  const keepListing = (id, l) => writeFileSync(join(dir(id), 'listing.json'), JSON.stringify(l));
+  /** What a machine says it has, path → size, dates and when it was last told: what the admins pick from. Kept in
+   *  memory and written every few seconds, not on every part of a scan (`limit.listingWriteMs`). */
+  const listings = new Map(); const writing = new Set();
+  const listingOf = (id) => listings.get(id) ?? readKept(join(dir(id), 'listing.json'));
+  const keepListing = (id, l) => {
+    listings.set(id, l); if (writing.has(id)) return; writing.add(id);
+    setTimeout(() => { writing.delete(id); writeFileSync(join(dir(id), 'listing.json'), JSON.stringify(listings.get(id))); }, MACHINE_DATA.limit.listingWriteMs).unref();
+  };
   /** Room left on the server's disk past the reserve it always keeps free (data/machine.json `limit.reserveGb`). */
   const room = () => { const s = statfsSync(root); return s.bavail * s.bsize - MACHINE_DATA.limit.reserveGb * 1024 ** 3; };
   const log = (id, who, what, more = {}) => appendFileSync(join(dir(id), 'log.jsonl'), JSON.stringify({ at: Date.now(), who, what, ...more }) + '\n');
@@ -229,7 +234,8 @@ export function createMachines({ dataDir, env = process.env }) {
       const listing = listingOf(one.id); const mf = manifestOf(one.id); const ticked = new Set(one.pick ?? []);
       const state = (path) => ({ picked: ticked.has(path) || autoOf(one, path), auto: autoOf(one, path), synced: !!mf[path], versions: mf[path]?.versions.length ?? 0, ...peeks.stateOf(one, path, listing[path]?.mtime) });
       peeks.watch(one); save(all);
-      return send(res, 200, placeOf(listing, { under: String(searchParams.get('under') ?? ''), find: String(searchParams.get('find') ?? ''), sort: String(searchParams.get('sort') ?? 'new'), state }));
+      const ask = (k, or = '') => String(searchParams.get(k) ?? or);
+      return send(res, 200, placeOf(listing, { under: ask('under'), find: ask('find'), sort: ask('sort', 'new'), kind: ask('kind'), from: Number(ask('from')) || 0, count: Number(ask('count')) || 0, state }));
     }
     if (m[2] === 'peek' && req.method === 'GET') {
       const p = cleanPath(searchParams.get('path')); const kind = String(searchParams.get('kind') || 'thumb');

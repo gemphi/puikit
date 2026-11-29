@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Box, EmptyState, Panes } from '@pui/components';
 import { useMe } from '@phi-kit/auth';
 import work from '../../data/work.json';
@@ -45,38 +45,42 @@ const usePoll = (read: () => Promise<unknown>, ms: number, on: unknown[]) => {
 export const WorkPage: React.FC = () => {
   const me = useMe();
   const [where, go] = useWhere();
-  const [list, setList] = useState<Machine[]>([]);
+  // Nothing is said of the machines until Phiora has answered (a slow answer is not "no machines").
+  const [list, setList] = useState<Machine[]>();
   const [one, setOne] = useState<Machine>();
   const [tree, setTree] = useState<TreeFolder[]>([]);
   const [place, setPlace] = useState<Place>();
   // After a tick or a sync the machine sends soon: the place is read often for a while, so it shows when it has come.
   const [hurry, setHurry] = useState(0);
   const admin = !!me?.admin;
-  const id = where.m || list.find((m) => m.state === 'active')?.id || list[0]?.id || '';
+  const id = where.m || list?.find((m) => m.state === 'active')?.id || list?.[0]?.id || '';
+  // The place comes a page at a time, in its order: more is asked for as it is scrolled.
+  const [count, setCount] = useState(work.bound.page);
+  useEffect(() => setCount(work.bound.page), [id, where.at, where.q, where.s, where.k]);
 
   usePoll(() => (admin ? listMachines().then((l) => l && setList(l)) : Promise.resolve()), work.bound.slow, [admin]);
   const loadOne = useCallback(() => (admin && id ? readMachine(id).then((m) => m && setOne(m)) : Promise.resolve()), [admin, id]);
   usePoll(loadOne, work.bound.slow, [loadOne]);
   usePoll(() => (admin && id ? readTree(id).then(setTree) : Promise.resolve()), work.bound.slow * 4, [admin, id]);
-  const loadPlace = useCallback(() => (admin && id ? browse(id, where.at, where.q, where.s || 'new').then((p) => p && setPlace(p)) : Promise.resolve()), [admin, id, where.at, where.q, where.s]);
+  const loadPlace = useCallback(() => (admin && id ? browse(id, where.at, where.q, where.s || 'new', where.k, count).then((p) => p && setPlace(p)) : Promise.resolve()), [admin, id, where.at, where.q, where.s, where.k, count]);
   // While a preview is on its way the place is read often, else seldom.
   const waiting = Date.now() - hurry < work.bound.hurry || !!place?.files.some((f) => f.thumb === 'asked' || f.thumb === 'coming' || f.file === 'asked' || f.file === 'coming');
   usePoll(loadPlace, waiting ? work.bound.fast : work.bound.slow, [loadPlace]);
   useEffect(() => { setPlace(undefined); setOne(undefined); setTree([]); }, [id]);
 
-  // Pictures of what is shown, asked for once: the machine sends them while the page is open.
-  const machine = one ?? list.find((m) => m.id === id);
+  const machine = one ?? list?.find((m) => m.id === id);
   const live = !!machine && isOnline(machine) && machine.recording;
-  const thumbed = useMemo(() => (place?.files ?? []).filter((f) => f.thumb === '' && work.thumbed.includes(f.kind)).slice(0, work.bound.thumbs).map((f) => f.path), [place]);
-  // Read the place again at once: what was asked shows as on its way, and the page reads often until it has come.
-  useEffect(() => { if (live && thumbed.length) void askPeek(id, thumbed, 'thumb').then(() => loadPlace()); }, [live, id, thumbed.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Pictures only of the tiles on screen, in their order, as they come into view; then the place is read again at once,
+  // so what was asked shows as on its way. Nothing else is fetched until a file is pressed.
+  const look = useCallback((paths: string[]) => { if (live && paths.length) void askPeek(id, paths, 'thumb').then(() => loadPlace()); }, [live, id, loadPlace]);
 
   if (!admin) return <EmptyState icon={Denied} title={work.denied.title} description={work.denied.body} />;
   const reload = () => { setHurry(Date.now()); void loadOne(); void loadPlace(); void listMachines().then((l) => l && setList(l)); };
+  const more = () => setCount((n) => n + work.bound.page);
   const file = place?.files.find((f) => f.path === where.f);
   const panes = [
-    { id: 'side', weight: 1, node: <WorkSide list={list} machine={machine} tree={tree} where={where} go={go} reload={reload} /> },
-    { id: 'place', title: work.pane.place, weight: 2.6, node: machine ? <WorkPlace machine={machine} place={place} where={where} go={go} reload={reload} /> : <EmptyState icon={Empty} title={work.empty.title} description={work.empty.body} /> },
+    { id: 'side', weight: 1, node: <WorkSide list={list ?? []} machine={machine} tree={tree} where={where} go={go} reload={reload} /> },
+    { id: 'place', title: work.pane.place, weight: 2.6, node: machine ? <WorkPlace machine={machine} place={place} where={where} go={go} reload={reload} look={look} more={more} /> : list ? <EmptyState icon={Empty} title={work.empty.title} description={work.empty.body} /> : null },
     { id: 'inspect', title: work.pane.inspect, weight: 1.3, node: machine ? <WorkInspect machine={machine} file={file} live={live} reload={reload} /> : null },
   ];
   return <Box className={styles.page}><Panes panes={panes} reorderable={false} minPaneWidth={240} /></Box>;

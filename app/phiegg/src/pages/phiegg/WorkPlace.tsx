@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Box, Button, Input, Stack, Text } from '@pui/components';
 import work from '../../data/work.json';
 import { pull, say, size, sync, type Machine, type Place } from '../../lib/work';
@@ -13,7 +13,11 @@ import styles from './WorkPage.module.scss';
  * ticked to bring over or not (none is, until somebody ticks it), or marked as syncing by itself where its folder's auto
  * sync is on; and the place's counts, as Phiogy's library gives them.
  */
-export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where; go: (w: Partial<Where>, step?: boolean) => void; reload: () => void }> = ({ machine, place, where, go, reload }) => {
+export const WorkPlace: React.FC<{
+  machine: Machine; place?: Place; where: Where; go: (w: Partial<Where>, step?: boolean) => void; reload: () => void;
+  /** Ask the machine for pictures of these files (tiles that came on screen). */ look: (paths: string[]) => void;
+  /** Ask for the next page of the place (the end of it came on screen). */ more: () => void;
+}> = ({ machine, place, where, go, reload, look, more }) => {
   const [find, setFind] = useState(where.q);
   const [list, setList] = useState(false);
   // What is ticked is a choice on this page; nothing comes over until Pull is pressed.
@@ -22,7 +26,19 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
   useEffect(() => setFind(where.q), [where.q]);
   const parts = where.at ? where.at.split('/') : [];
   const kind = where.k || 'all';
-  const files = (place?.files ?? []).filter((f) => kind === 'all' || f.kind === kind);
+  const files = place?.files ?? [];
+  // Tiles that came on screen are gathered for a moment and asked for together, in the place's order.
+  const seen = useRef(new Set<string>()); const timer = useRef<number>(0);
+  const onScreen = (path: string) => {
+    seen.current.add(path); window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => { const order = files.map((f) => f.path); const paths = [...seen.current].sort((a, b) => order.indexOf(a) - order.indexOf(b)); seen.current.clear(); look(paths); }, work.bound.seenMs);
+  };
+  // The end of the place on screen: the next page.
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const at = end.current; if (!at || !place?.more) return;
+    const watch = new IntersectionObserver((hits) => hits.some((e) => e.isIntersecting) && more()); watch.observe(at); return () => watch.disconnect();
+  }, [place?.more, files.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const keep = (next: Set<string>) => setTicked(next);
   const tick = (path: string) => { const next = new Set(ticked); if (next.has(path)) next.delete(path); else next.add(path); keep(next); };
   // The ticks stay where the pull did not reach the server, so it can be pressed again.
@@ -64,9 +80,10 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
         : (
           <Box className={list ? styles.list : styles.grid}>
             {!where.q && place.folders.map((f) => <FolderTile key={f.path} f={f} list={list} open={() => go({ at: f.path, f: '' })} />)}
-            {files.map((f) => <FileTile key={f.path} id={machine.id} f={f} list={list} chosen={f.path === where.f} ticked={ticked.has(f.path)} tick={f.auto ? undefined : () => tick(f.path)} open={() => go({ f: f.path })} />)}
+            {files.map((f) => <FileTile key={f.path} id={machine.id} f={f} list={list} chosen={f.path === where.f} ticked={ticked.has(f.path)} tick={f.auto ? undefined : () => tick(f.path)} open={() => go({ f: f.path })}
+              seen={f.thumb === '' && work.thumbed.includes(f.kind) ? () => onScreen(f.path) : undefined} />)}
           </Box>)}
-      {!!place?.more && <Text size="sm" intent="muted">{say(work.place.more, { n: place.more })}</Text>}
+      {!!place?.more && <div ref={end}><Text size="sm" intent="muted">{say(work.place.more, { n: place.more })}</Text></div>}
       {place && (
         <Box surface="region" className={styles.group}>
           <Text as="span" size="sm" weight="semibold">{work.place.title}</Text>

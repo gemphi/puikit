@@ -39,9 +39,9 @@ export const record = (id: string, on: boolean) => apiPost(`/machine/${id}/recor
 export const choose = (id: string, folders: Folder[]) => apiPost(`/machine/${id}/folders`, { folders });
 /** The machine's folders, every one, with their counts: the tree on the left. */
 export const readTree = (id: string) => apiGet<{ folders: TreeFolder[] }>(`/machine/${id}/tree`).then((r) => r?.folders ?? []);
-/** One place: under a folder, or what a search finds anywhere. */
-export const browse = (id: string, under: string, find: string, sort: string) =>
-  apiGet<Place>(`/machine/${id}/browse?${new URLSearchParams({ under, find, sort })}`);
+/** One place: under a folder, or what a search finds anywhere; one kind where asked; its first `count` files, in order. */
+export const browse = (id: string, under: string, find: string, sort: string, kind: string, count: number) =>
+  apiGet<Place>(`/machine/${id}/browse?${new URLSearchParams({ under, find, sort, kind, count: String(count) })}`);
 /** Ask the machine for pictures of these files, or for one file itself, to show before it is synced. */
 export const askPeek = (id: string, paths: string[], kind: 'thumb' | 'file') => apiPost<{ asked: number }>(`/machine/${id}/peek`, { paths, kind });
 /** Where a preview is read from (the file's time keeps an old one from being shown for a changed file). */
