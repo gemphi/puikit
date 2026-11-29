@@ -16,8 +16,15 @@
   padding: 0 var(--phi-space-4) var(--phi-space-4); }
 .hero .title.title { font-size: clamp(2.25rem, 6vw, 4.5rem); }
 .hero .sub.sub { padding-bottom: 0; max-width: 44rem; }
-/* The tabs stand in the middle of the row whatever is at its end: three tracks, the tabs in the middle one, the
-   record's one action at the right end of the third. */
+/* The page's tabs are a rail at its left: the page keeps the rail's room (its width and a gap) clear, so nothing of
+   the content touches it. The rail's holder is held at the top of the scroll with no height; the bar hangs from it
+   half way up the screen under the shell's header. */
+.withRail { --pui-entity-rail: calc(4rem + var(--phi-gap)); padding-left: var(--pui-entity-rail); }
+.rail { position: sticky; top: 0; height: 0; z-index: 3; margin-bottom: calc(var(--phi-gap) * -1); }
+.railBar { position: absolute; left: calc(var(--pui-entity-rail) * -1); top: calc((100dvh - var(--pui-shell-head, 3.5rem)) / 2); transform: translateY(-50%);
+  display: flex; --pui-rail-max: calc(100dvh - var(--pui-shell-head, 3.5rem) - 4rem); }
+@media (max-width: 640px) { .withRail { --pui-entity-rail: calc(3.25rem + var(--phi-space-2, 0.5rem)); } }
+/* The record's one action keeps the right end of a row held at the top (three tracks, the action in the third). */
 .heroTabs { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--phi-space-3); min-width: 0; }
 .heroTabs > :not(.heroAction) { grid-column: 2; min-width: 0; max-width: 100%; }
 .heroAction { grid-column: 3; justify-self: end; }

@@ -1,0 +1,11 @@
+/* Screen: a device's frame round a page of the site, scaled to fit. The frame is the kit's surface; the corners are
+   shares of the theme's corner, rounder on a phone. Tokens only. */
+.screen {
+  position: relative; display: block; width: 100%; flex: none; overflow: hidden; isolation: isolate;
+  border-radius: var(--phi-radius-shape, var(--phi-radius-lg));
+  background: var(--phi-surface, var(--phi-color-background));
+  box-shadow: 0 0 0 0.35rem var(--phi-label, transparent);
+}
+.phone { border-radius: calc(var(--phi-radius-shape, var(--phi-radius-lg)) * 2); box-shadow: 0 0 0 0.5rem var(--phi-label, transparent); }
+.tablet { border-radius: calc(var(--phi-radius-shape, var(--phi-radius-lg)) * 1.5); }
+.page { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: transparent; color-scheme: normal; transition: opacity var(--phi-duration-slow, 0.4s) ease; }

@@ -1,0 +1,94 @@
+/* A small window drawn as a choice lays it. Its parts are the theme's ink let into nothing, so it reads in every
+   look; a choice with its own colours (a look, a mode) lays them as its ground, side to side. */
+.mini {
+  --mini-ink: color-mix(in srgb, var(--phi-color-text-primary) 22%, transparent);
+  --mini-ink-soft: color-mix(in srgb, var(--phi-color-text-primary) 12%, transparent);
+  position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6%; padding: 7%;
+  /* With no theme picked, the colours of the look that is on, side to side as a theme's card lays its swatch. */
+  background: var(--mini-ground, linear-gradient(90deg, var(--phi-color-background), var(--phi-color-primary), var(--phi-color-accent-2, var(--phi-color-primary))));
+}
+.dark { --mini-ink: rgba(255, 255, 255, 0.26); --mini-ink-soft: rgba(255, 255, 255, 0.12); }
+.light { --mini-ink: rgba(0, 0, 0, 0.18); --mini-ink-soft: rgba(0, 0, 0, 0.08); }
+.bar { flex: none; height: 6%; width: 38%; border-radius: 999px; background: var(--mini-ink); }
+.body { flex: 1; min-height: 0; display: flex; gap: 6%; }
+.side .body { flex-direction: row; }
+.top .body { flex-direction: column; }
+.tabs { flex: none; display: flex; gap: 4%; }
+.top .tabs { flex-direction: row; height: 9%; }
+.side .tabs { flex-direction: column; width: 22%; }
+.tab { flex: 1; border-radius: 999px; background: var(--mini-ink-soft); }
+.tab:first-child { background: var(--mini-ink); }
+.feed { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6%; }
+.line { flex: none; height: 7%; border-radius: 999px; background: var(--mini-ink); }
+.line:nth-child(2n) { width: 70%; background: var(--mini-ink-soft); }
+.hero { flex: 1.4; border-radius: 10%/16%; background: var(--mini-ink-soft); }
+.cards { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+.card { border-radius: 14%; background: var(--mini-ink); }
+/* An app's own screens drawn the same way (a room, people, a voice room, a profile, a form): faces are rounds of the
+   ink, words its strokes, a field a pill of the softer ink. */
+.row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 5%; }
+.dot { flex: none; height: 100%; max-height: 2.2em; aspect-ratio: 1; border-radius: 50%; background: var(--mini-ink); }
+.words { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14%; }
+.stroke { height: 26%; width: 46%; border-radius: 999px; background: var(--mini-ink); }
+.strokeSoft { height: 26%; width: 82%; border-radius: 999px; background: var(--mini-ink-soft); }
+.field { flex: none; height: 10%; border-radius: 999px; background: var(--mini-ink-soft); }
+.faces { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8%; align-content: center; }
+.face { aspect-ratio: 1; border-radius: 50%; background: var(--mini-ink); }
+.portrait { flex: none; height: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--mini-ink); }
+.pills { flex: none; height: 9%; display: flex; gap: 4%; }
+/* A screen with its real words (`rows`): an app drawn whole and small (mini.tsx appFrame). Every part is a group on
+   a gradient of the theme's ink, lit from one side and fading to the other, and the grounds take turns: left to right,
+   then right to left (--mini-to and --mini-fro). Words are the theme's text, sized by the window so they read at any
+   size. Nothing sits on the bare drawing. */
+.rich { container-type: size; font-size: clamp(6px, 3.2cqh, 14px); line-height: 1.2; color: var(--mini-text); padding: 3.5%;
+  --mini-to: linear-gradient(90deg, var(--mini-ink) 0%, var(--mini-ink-soft) 55%, transparent 100%);
+  --mini-fro: linear-gradient(270deg, var(--mini-ink) 0%, var(--mini-ink-soft) 55%, transparent 100%); }
+.dark { --mini-text: rgba(255, 255, 255, 0.96); --mini-text-soft: rgba(255, 255, 255, 0.76); }
+.light { --mini-text: rgba(0, 0, 0, 0.86); --mini-text-soft: rgba(0, 0, 0, 0.62); }
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5em; }
+/* A heading has no ground of its own: its container's ground holds it. */
+.head { flex: none; display: flex; align-items: center; gap: 0.6em; padding: 0.2em 0.3em; }
+.mark { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 700; white-space: nowrap; svg { width: 1.3em; height: 1.3em; } }
+.appName { font-size: 1.05em; }
+.search { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em; width: 34%; padding: 0.3em 0.7em; border-radius: 999px; background: var(--mini-fro); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; }
+.searchWord { overflow: hidden; text-overflow: ellipsis; }
+.me { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
+.frame { flex: 1; min-height: 0; display: flex; gap: 0.5em; }
+.rail { flex: none; display: flex; flex-direction: column; justify-content: space-between; padding: 0.45em 0.35em; border-radius: 0.9em; background: var(--mini-fro); }
+.railPlace { display: flex; flex-direction: column; align-items: center; gap: 0.45em; }
+.railMe { width: 1.5em; height: 1.5em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
+.railIcon { width: 1.5em; height: 1.5em; border-radius: 0.45em; background: var(--mini-ink-soft); }
+.railOn { background: var(--mini-text-soft); }
+.second { flex: none; width: 27%; display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em; border-radius: 0.9em; background: var(--mini-to); overflow: hidden; }
+.groupHead { font-weight: 700; padding: 0 0.3em 0.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.45em; padding: 0.5em; border-radius: 0.9em; background: var(--mini-fro); overflow: hidden; }
+.barText { flex: none; font-weight: 700; font-size: 1.1em; padding: 0.15em 0.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rich .feed { flex: 1; min-height: 0; gap: 0.4em; overflow: hidden; }
+.tabText { flex: none; padding: 0.35em 0.6em; border-radius: 999px; background: var(--mini-fro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabText:nth-child(even) { background: var(--mini-to); }
+.tabOn { background: var(--mini-ink); font-weight: 600; }
+.said { flex: none; display: flex; align-items: center; gap: 0.55em; padding: 0.4em 0.55em; border-radius: 0.9em; background: var(--mini-to); min-width: 0; }
+.said:nth-child(even) { background: var(--mini-fro); }
+.pic { flex: none; width: 2.2em; height: 2.2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
+.say { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at { margin-left: 0.5em; font-weight: 400; color: var(--mini-text-soft); }
+.text { color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fieldText { flex: none; padding: 0.45em 0.85em; border-radius: 999px; background: var(--mini-fro); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crowd { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; align-content: center; }
+.member { display: flex; flex-direction: column; align-items: center; gap: 0.3em; padding: 0.55em 0.3em; border-radius: 0.9em; background: var(--mini-to); min-width: 0; }
+.member:nth-child(even) { background: var(--mini-fro); }
+.picBig { width: 3.2em; height: 3.2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
+.profile { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3em; padding: 0 0 0.6em; border-radius: 0.9em; background: var(--mini-to); text-align: center; min-height: 0; overflow: hidden;
+  > * { flex: none; } }
+.banner { align-self: stretch; height: 28%; min-height: 2.5em; background-size: cover; background-position: center; border-radius: 0.9em 0.9em 0 0; }
+.portraitPic { width: 4em; height: 4em; margin-top: -2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; box-shadow: 0 0 0 0.2em var(--mini-ink-soft); }
+.name { font-weight: 700; font-size: 1.25em; }
+.about { color: var(--mini-text-soft); max-width: 90%; }
+.tags, .actions { display: flex; gap: 0.35em; flex-wrap: wrap; justify-content: center; }
+.tag { padding: 0.25em 0.65em; border-radius: 999px; background: var(--mini-ink); }
+.action { padding: 0.35em 0.8em; border-radius: 999px; background: var(--mini-fro); font-weight: 600; }
+.action:first-child { background: var(--mini-text-soft); color: var(--phi-color-background, #000); }
+/* A narrow window keeps its words: the second column gives way, then the rail and the app's name. */
+@container (max-width: 340px) { .second { display: none; } }
+@container (max-width: 240px) { .rail, .appName { display: none; } .search { width: auto; flex: 1; } }

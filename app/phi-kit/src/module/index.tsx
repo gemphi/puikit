@@ -7,6 +7,7 @@ import { Faq, Hero, News, Prose } from '../blocks/Content';
 import { Figure } from '../blocks/Figure';
 import { Form } from '../blocks/Form';
 import { Grid, type GridItem } from '../blocks/Grid';
+import { Stage } from '../blocks/Stage';
 import { Stats } from '../blocks/Stats';
 import { Swap } from '../blocks/Swap';
 import { Table } from '../blocks/Table';
@@ -46,6 +47,7 @@ const MODULE: Record<string, ModuleView> = {
   prose: ({ b }) => <Prose b={b} />,
   query: ({ b }) => <Query b={b} />,
   runway: ({ b }) => <Runway b={b} />,
+  stage: ({ b }) => <Stage b={b} />,
   stats: ({ b }) => <Stats b={b} />,
   swap: ({ b }) => <Swap b={b} />,
   table: ({ b, onOpen }) => <Table b={b} onRoute={(hash) => onOpen({ title: '', route: hash })} />,
@@ -64,7 +66,8 @@ export const Block: React.FC<ModuleProps> = ({ b, onOpen }) => {
   if (!b.title) return <Stack as="section" direction="column" gap={3}><View b={b} onOpen={onOpen} /></Stack>;
   return (
     <WithHeadTools>{(slot) => (
-      <Stack as="section" direction="column" gap={3}>
+      // A titled block is one card: its ground holds its heading and everything under it (the heading has none of its own).
+      <Stack as="section" direction="column" gap={3} surface="card">
         <Stack direction="row" gap={2} align="center" wrap><Box minWidth="0"><Title level={2} size="lg">{b.title}</Title></Box>{slot.start}{slot.center}{slot.end}</Stack>
         <View b={b} onOpen={onOpen} />
       </Stack>)}

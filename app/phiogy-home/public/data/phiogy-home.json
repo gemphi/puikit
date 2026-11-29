@@ -1,14 +1,87 @@
 {
  "app": "phiogy-home",
  "start": "home",
- "bare": true,
- "width": "80rem",
- "_": "phiogy.com, laid the way Discord lays its site: a top bar and a footer round every page (`top`, `foot`), the home (a split hero with figures standing round the app, site cards that take turns, a band of running words, the call to come in, a lineup), and the pages its links lead to: download, support (Phiogy's own help file), docs, news, about and the policies. Pictures: fresh captures of the web Phiogy (media store phiogy/shot/) and the mannequins of Phiegg's home page (phiegg:home/dress/).",
+ "_": "phiogy.com, on the shell every Phi app wears (its rail, header and grounds; `nav` is its menu), so it looks and feels like the rest of the house. The home: a split hero with figures standing round the app, site cards, and the call to come in with the lineup of figures at its foot, every part on the kit's surface; and the pages the menu leads to: download, support (Phiogy's own help file), docs, news, about and the policies. The app's screens are drawn in the look that is on (`mini`, settings.tsx Mini, as the theme cards are), so they change with the theme; pictures: the mannequins of Phiegg's home page (phiegg:home/dress/). Screens: a block's `screen` is a page of this site (`view`) on a phone, tablet or desk, the site rendered inside itself (kit Screen), so it is drawn by the real components in the theme that is on; the pages lobby, lounge and lora hold Phiogy's own room block on data/showcase.json; inside a screen its `mini` drawing stands in.",
  "nav": [
   {
    "id": "home",
    "label": "Home",
    "icon": "home"
+  },
+  {
+   "id": "download",
+   "label": "Download",
+   "icon": "box"
+  },
+  {
+   "id": "help",
+   "label": "Support",
+   "icon": "help",
+   "items": [
+    {
+     "id": "help",
+     "label": "Support",
+     "icon": "help"
+    },
+    {
+     "id": "help/safety",
+     "label": "Safety",
+     "icon": "check"
+    }
+   ],
+   "place": "center"
+  },
+  {
+   "id": "docs",
+   "label": "Docs",
+   "icon": "file",
+   "items": [
+    {
+     "id": "docs",
+     "label": "Docs",
+     "icon": "file"
+    },
+    {
+     "id": "docs/server",
+     "label": "Developers",
+     "icon": "terminal"
+    }
+   ],
+   "place": "center"
+  },
+  {
+   "id": "news",
+   "label": "News",
+   "icon": "bell",
+   "place": "center"
+  },
+  {
+   "id": "about",
+   "label": "About",
+   "icon": "users",
+   "items": [
+    {
+     "id": "about",
+     "label": "About",
+     "icon": "users"
+    },
+    {
+     "id": "guidelines",
+     "label": "Guidelines",
+     "icon": "check"
+    },
+    {
+     "id": "terms",
+     "label": "Terms",
+     "icon": "file"
+    },
+    {
+     "id": "privacy",
+     "label": "Privacy",
+     "icon": "bookmark"
+    }
+   ],
+   "place": "bottom"
   }
  ],
  "views": {
@@ -20,7 +93,6 @@
      "variant": "split",
      "heading": "Your club, all in one place",
      "body": "Phiogy is where clubs and their people hang out: rooms to write in, rooms to talk in, calls with camera and screen, and everyone one tap away.",
-     "image": "cdn:phiogy/shot/room.webp",
      "figures": [
       "phiegg:home/dress/dress-01-pose-01-phantom-gold.webp",
       "phiegg:home/dress/dress-03-pose-02-orange-peel.webp"
@@ -34,47 +106,273 @@
        "label": "Open Phiogy in your browser",
        "app": "phiogy"
       }
-     ]
+     ],
+     "mini": {
+      "tabs": "side",
+      "feed": "chat",
+      "title": "# lobby",
+      "side": [
+       "# lobby",
+       "# show and tell",
+       "# help",
+       "Lounge",
+       "Stage"
+      ],
+      "field": "Message #lobby",
+      "rows": [
+       {
+        "name": "Nova Gilt",
+        "face": 58,
+        "text": "That jacket has a waiting list.",
+        "at": "08:00"
+       },
+       {
+        "name": "Thea Montague",
+        "face": 59,
+        "text": "Night Pier suits you.",
+        "at": "08:49"
+       },
+       {
+        "name": "Roger Denham",
+        "face": 56,
+        "text": "It moves so well.",
+        "at": "09:38"
+       },
+       {
+        "name": "Carl Sternwood",
+        "face": 24,
+        "text": "Quietly the best look of the week.",
+        "at": "10:28"
+       },
+       {
+        "name": "Ellie Holloway",
+        "face": 1,
+        "text": "Trade you for mine.",
+        "at": "11:17"
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Phiace",
+      "search": "Search Phiogy",
+      "me": 5
+     },
+     "screen": {
+      "view": "lobby",
+      "device": "desktop"
+     }
     },
     {
      "kind": "hero",
      "variant": "card",
      "heading": "A home for every club",
      "body": "Each club and company keeps a host of its own, with text rooms, voice rooms and its people. Join the hosts you follow, or make yours in a minute.",
-     "image": "cdn:phiogy/shot/host.webp"
+     "mini": {
+      "tabs": "side",
+      "feed": "form",
+      "title": "Create your host",
+      "side": [
+       "Add a host",
+       "Phiace",
+       "Opal Atelier",
+       "The Swan Salon"
+      ],
+      "field": "Name your host",
+      "rows": [
+       {
+        "name": "Create my own",
+        "text": "lobby"
+       },
+       {
+        "name": "Collection",
+        "text": "announcements, holders, gallery, Lounge"
+       },
+       {
+        "name": "Studio",
+        "text": "brief, work, review, Bench"
+       },
+       {
+        "name": "Friends",
+        "text": "lobby, Lounge"
+       },
+       {
+        "name": "Club",
+        "text": "welcome, general, events, Stage"
+       }
+      ],
+      "app": "phiogy",
+      "group": "Hosts",
+      "search": "Search Phiogy",
+      "me": 5
+     }
     },
     {
      "kind": "hero",
      "variant": "card",
      "heading": "Drop in and talk",
      "body": "Voice rooms are always open. Walk into the Lounge, see who is there, and start talking; nothing is kept.",
-     "image": "cdn:phiogy/shot/voice.webp",
-     "flip": true
+     "flip": true,
+     "mini": {
+      "tabs": "side",
+      "feed": "voice",
+      "title": "Lounge",
+      "side": [
+       "# lobby",
+       "# show and tell",
+       "# help",
+       "Lounge",
+       "Stage"
+      ],
+      "field": "Drop in and talk. Nothing is kept.",
+      "rows": [
+       {
+        "name": "Tavi Rune",
+        "face": 27
+       },
+       {
+        "name": "Mina Okoro",
+        "face": 18
+       },
+       {
+        "name": "Lora Vale",
+        "face": 1
+       },
+       {
+        "name": "Zara Okafor",
+        "face": 51
+       },
+       {
+        "name": "Kai Moreau",
+        "face": 33
+       },
+       {
+        "name": "Lora's Spark",
+        "face": 21
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Phiace",
+      "search": "Search Phiogy",
+      "me": 5
+     },
+     "screen": {
+      "view": "lounge",
+      "device": "tablet"
+     }
     },
     {
      "kind": "hero",
      "variant": "card",
      "heading": "Everyone is one tap away",
      "body": "Every face opens a profile: who they are, what they make and where they hang out. Message them, follow them, ask them to be friends.",
-     "image": "cdn:phiogy/shot/direct.webp"
+     "mini": {
+      "tabs": "side",
+      "feed": "profile",
+      "title": "Lora Vale",
+      "side": [
+       "Lora Vale",
+       "Kairo Finch",
+       "Mina Okoro",
+       "Friends"
+      ],
+      "rows": [
+       {
+        "name": "Lora Vale",
+        "face": 1,
+        "text": "Host of Lora Land"
+       },
+       {
+        "name": "",
+        "text": "I run Lora Land and the Spark show. Ask me about looks, sets and who is on next."
+       }
+      ],
+      "tags": [
+       "Host",
+       "Shows",
+       "Looks"
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Direct",
+      "search": "Search Phiogy",
+      "me": 5,
+      "banner": "phiegg:worlds/w_atelier_nine.png",
+      "actions": [
+       "Message",
+       "Friends",
+       "Follow"
+      ]
+     },
+     "screen": {
+      "view": "lora",
+      "device": "phone"
+     }
     },
     {
      "kind": "hero",
      "variant": "card",
      "heading": "Find your people",
      "body": "Search anyone by name and start a conversation, or a call with camera, microphone and screen for up to 8 people.",
-     "image": "cdn:phiogy/shot/people.webp",
-     "flip": true
-    },
-    {
-     "kind": "marquee",
-     "items": [
-      "talk",
-      "call",
-      "share",
-      "make",
-      "hang out"
-     ]
+     "flip": true,
+     "mini": {
+      "tabs": "side",
+      "feed": "people",
+      "title": "Find or start a conversation",
+      "side": [
+       "Friends",
+       "Lora Vale",
+       "Kairo Finch",
+       "Mina Okoro"
+      ],
+      "field": "Search people",
+      "rows": [
+       {
+        "name": "Lora Vale",
+        "face": 1,
+        "text": "@lora"
+       },
+       {
+        "name": "Kairo Finch",
+        "face": 9,
+        "text": "@kairo"
+       },
+       {
+        "name": "Mina Okoro",
+        "face": 18,
+        "text": "@mina"
+       },
+       {
+        "name": "Tavi Rune",
+        "face": 27,
+        "text": "@tavi"
+       },
+       {
+        "name": "Sol Adeyemi",
+        "face": 36,
+        "text": "@sol"
+       },
+       {
+        "name": "Wren Calloway",
+        "face": 44,
+        "text": "@wren"
+       },
+       {
+        "name": "Inès Valcourt",
+        "face": 62,
+        "text": "@ines.v"
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Direct",
+      "search": "Search Phiogy",
+      "me": 5
+     }
     },
     {
      "kind": "hero",
@@ -93,37 +391,141 @@
     },
     {
      "kind": "grid",
-     "variant": "lineup",
-     "shape": "figure",
-     "toolbar": false,
+     "title": "Looks of the village",
+     "layout": "slide",
      "items": [
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-01-pose-01-violet-rain.webp"
+       "title": "Violet rain",
+       "sub": "Dress 1, pose 1",
+       "image": "phiegg:home/dress/dress-01-pose-01-violet-rain.webp",
+       "fields": [
+        [
+         "Dress",
+         "1"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "violet rain"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-03-pose-01-bubblegum.webp"
+       "title": "Bubblegum",
+       "sub": "Dress 3, pose 1",
+       "image": "phiegg:home/dress/dress-03-pose-01-bubblegum.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "bubblegum"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-03-pose-02-ice.webp"
+       "title": "Ice",
+       "sub": "Dress 3, pose 2",
+       "image": "phiegg:home/dress/dress-03-pose-02-ice.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "2"
+        ],
+        [
+         "Colourway",
+         "ice"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-01-pose-01-beach-day.webp"
+       "title": "Beach day",
+       "sub": "Dress 1, pose 1",
+       "image": "phiegg:home/dress/dress-01-pose-01-beach-day.webp",
+       "fields": [
+        [
+         "Dress",
+         "1"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "beach day"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-03-pose-03-watermelon.webp"
+       "title": "Watermelon",
+       "sub": "Dress 3, pose 3",
+       "image": "phiegg:home/dress/dress-03-pose-03-watermelon.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "3"
+        ],
+        [
+         "Colourway",
+         "watermelon"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-03-pose-01-night-sky.webp"
+       "title": "Night sky",
+       "sub": "Dress 3, pose 1",
+       "image": "phiegg:home/dress/dress-03-pose-01-night-sky.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "night sky"
+        ]
+       ]
       },
       {
-       "title": "",
-       "image": "phiegg:home/dress/dress-03-pose-02-camo.webp"
+       "title": "Camo",
+       "sub": "Dress 3, pose 2",
+       "image": "phiegg:home/dress/dress-03-pose-02-camo.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "2"
+        ],
+        [
+         "Colourway",
+         "camo"
+        ]
+       ]
       }
      ]
     }
@@ -134,9 +536,8 @@
    "blocks": [
     {
      "kind": "hero",
-     "variant": "wide",
+     "variant": "card",
      "heading": "Get Phiogy",
-     "subtitle": "Phiogy for Windows: the same hosts, rooms and calls as in your browser, in a window of its own. It is for approved members of Phiegg.",
      "actions": [
       {
        "label": "How to start it",
@@ -147,7 +548,62 @@
        "app": "phiogy"
       }
      ],
-     "image": "cdn:phiogy/shot/room.webp"
+     "mini": {
+      "tabs": "side",
+      "feed": "chat",
+      "title": "# lobby",
+      "side": [
+       "# lobby",
+       "# show and tell",
+       "# help",
+       "Lounge",
+       "Stage"
+      ],
+      "field": "Message #lobby",
+      "rows": [
+       {
+        "name": "Nova Gilt",
+        "face": 58,
+        "text": "That jacket has a waiting list.",
+        "at": "08:00"
+       },
+       {
+        "name": "Thea Montague",
+        "face": 59,
+        "text": "Night Pier suits you.",
+        "at": "08:49"
+       },
+       {
+        "name": "Roger Denham",
+        "face": 56,
+        "text": "It moves so well.",
+        "at": "09:38"
+       },
+       {
+        "name": "Carl Sternwood",
+        "face": 24,
+        "text": "Quietly the best look of the week.",
+        "at": "10:28"
+       },
+       {
+        "name": "Ellie Holloway",
+        "face": 1,
+        "text": "Trade you for mine.",
+        "at": "11:17"
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Phiace",
+      "search": "Search Phiogy",
+      "me": 5
+     },
+     "body": "Phiogy for Windows: the same hosts, rooms and calls as in your browser, in a window of its own. It is for approved members of Phiegg.",
+     "screen": {
+      "view": "lobby",
+      "device": "desktop"
+     }
     },
     {
      "kind": "access",
@@ -164,6 +620,62 @@
       "download": "Download {label}",
       "after": "Phiogy is not signed yet, so Windows asks first: press More info, then Run anyway."
      }
+    },
+    {
+     "kind": "prose",
+     "lead": "Download one zip, unpack it and open phiogy.exe. Windows warns you the first time, because the program is not signed yet.",
+     "sections": [
+      {
+       "title": "1. Download",
+       "body": "Phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder."
+      },
+      {
+       "title": "2. Unpack it",
+       "body": "Right-click the zip, choose Extract All, and pick where the Phiogy folder should live, for example Documents."
+      },
+      {
+       "title": "3. Open phiogy.exe",
+       "body": "Open the Phiogy folder and double-click phiogy.exe."
+      },
+      {
+       "title": "4. Run anyway",
+       "body": "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway."
+      },
+      {
+       "title": "5. It opens",
+       "body": "After Run anyway, the window opens in front of your other windows within a few seconds, at the sign-in page."
+      }
+     ]
+    },
+    {
+     "kind": "prose",
+     "lead": "Phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
+     "sections": [
+      {
+       "title": "Windows 10 or 11",
+       "body": "Windows 10 or Windows 11."
+      },
+      {
+       "title": "DirectX 11",
+       "body": "A graphics card with DirectX 11: Phiogy draws its window with it."
+      },
+      {
+       "title": "Internet",
+       "body": "An internet connection. The window meets the same server as the web Phiogy, over HTTPS."
+      },
+      {
+       "title": "One folder",
+       "body": "Room for one folder. phiogy-windows.zip unpacks to a Phiogy folder with phiogy.exe, README.txt and an asset folder."
+      },
+      {
+       "title": "No installer",
+       "body": "No installer. You open phiogy.exe where it is."
+      },
+      {
+       "title": "For calls",
+       "body": "A microphone, a camera and speakers, only if you want calls. They are used only while you are in a call."
+      }
+     ]
     },
     {
      "kind": "faq",
@@ -227,19 +739,272 @@
    ]
   },
   "about": {
-   "title": "About",
+   "title": "",
    "blocks": [
     {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "About Phiogy",
+     "actions": [
+      {
+       "label": "Open Phiogy in your browser",
+       "app": "phiogy"
+      },
+      {
+       "label": "Phiogy for Windows",
+       "view": "download"
+      }
+     ],
+     "mini": {
+      "tabs": "side",
+      "feed": "chat",
+      "title": "# lobby",
+      "side": [
+       "# lobby",
+       "# show and tell",
+       "# help",
+       "Lounge",
+       "Stage"
+      ],
+      "field": "Message #lobby",
+      "rows": [
+       {
+        "name": "Nova Gilt",
+        "face": 58,
+        "text": "That jacket has a waiting list.",
+        "at": "08:00"
+       },
+       {
+        "name": "Thea Montague",
+        "face": 59,
+        "text": "Night Pier suits you.",
+        "at": "08:49"
+       },
+       {
+        "name": "Roger Denham",
+        "face": 56,
+        "text": "It moves so well.",
+        "at": "09:38"
+       },
+       {
+        "name": "Carl Sternwood",
+        "face": 24,
+        "text": "Quietly the best look of the week.",
+        "at": "10:28"
+       },
+       {
+        "name": "Ellie Holloway",
+        "face": 1,
+        "text": "Trade you for mine.",
+        "at": "11:17"
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Phiace",
+      "search": "Search Phiogy",
+      "me": 5
+     },
+     "body": "Where clubs and their people hang out: rooms to write in, rooms to talk in, calls with camera and screen, and everyone one tap away.",
+     "screen": {
+      "view": "lobby",
+      "device": "desktop"
+     }
+    },
+    {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "Hosts",
+     "body": "A host is a club's home: its own text rooms, voice rooms and people, its roles and its rules. Make one for your collection, your studio, your friends or your club, or join the hosts you follow.",
+     "mini": {
+      "tabs": "side",
+      "feed": "form",
+      "title": "Create your host",
+      "side": [
+       "Add a host",
+       "Phiace",
+       "Opal Atelier",
+       "The Swan Salon"
+      ],
+      "field": "Name your host",
+      "rows": [
+       {
+        "name": "Create my own",
+        "text": "lobby"
+       },
+       {
+        "name": "Collection",
+        "text": "announcements, holders, gallery, Lounge"
+       },
+       {
+        "name": "Studio",
+        "text": "brief, work, review, Bench"
+       },
+       {
+        "name": "Friends",
+        "text": "lobby, Lounge"
+       },
+       {
+        "name": "Club",
+        "text": "welcome, general, events, Stage"
+       }
+      ],
+      "app": "phiogy",
+      "group": "Hosts",
+      "search": "Search Phiogy",
+      "me": 5
+     }
+    },
+    {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "Rooms and calls",
+     "body": "Text rooms keep the talk: replies, reactions, pins and pictures. Voice rooms are always open; a call takes camera, microphone and screen for up to 8 people.",
+     "flip": true,
+     "mini": {
+      "tabs": "side",
+      "feed": "voice",
+      "title": "Lounge",
+      "side": [
+       "# lobby",
+       "# show and tell",
+       "# help",
+       "Lounge",
+       "Stage"
+      ],
+      "field": "Drop in and talk. Nothing is kept.",
+      "rows": [
+       {
+        "name": "Tavi Rune",
+        "face": 27
+       },
+       {
+        "name": "Mina Okoro",
+        "face": 18
+       },
+       {
+        "name": "Lora Vale",
+        "face": 1
+       },
+       {
+        "name": "Zara Okafor",
+        "face": 51
+       },
+       {
+        "name": "Kai Moreau",
+        "face": 33
+       },
+       {
+        "name": "Lora's Spark",
+        "face": 21
+       }
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Phiace",
+      "search": "Search Phiogy",
+      "me": 5
+     },
+     "screen": {
+      "view": "lounge",
+      "device": "tablet"
+     }
+    },
+    {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "People",
+     "body": "Every face opens a profile: who they are, what they make, the clubs they are in. Message them, follow them, ask them to be friends, or mute them.",
+     "mini": {
+      "tabs": "side",
+      "feed": "profile",
+      "title": "Lora Vale",
+      "side": [
+       "Lora Vale",
+       "Kairo Finch",
+       "Mina Okoro",
+       "Friends"
+      ],
+      "rows": [
+       {
+        "name": "Lora Vale",
+        "face": 1,
+        "text": "Host of Lora Land"
+       },
+       {
+        "name": "",
+        "text": "I run Lora Land and the Spark show. Ask me about looks, sets and who is on next."
+       }
+      ],
+      "tags": [
+       "Host",
+       "Shows",
+       "Looks"
+      ],
+      "sheet": "phiegg:portraits/sheet-00.webp",
+      "cols": 8,
+      "app": "phiogy",
+      "group": "Direct",
+      "search": "Search Phiogy",
+      "me": 5,
+      "banner": "phiegg:worlds/w_atelier_nine.png",
+      "actions": [
+       "Message",
+       "Friends",
+       "Follow"
+      ]
+     },
+     "screen": {
+      "view": "lora",
+      "device": "phone"
+     }
+    },
+    {
      "kind": "prose",
-     "lead": "Phiogy is where clubs and their people hang out: rooms to write in, rooms to talk in, calls with camera and screen, and everyone one tap away.",
+     "lead": "Phiogy is one of Phiace's apps, and it is built the way the whole house is.",
      "sections": [
       {
        "title": "Part of Phiace",
-       "body": "Phiogy is one of Phiace's apps, with Phiegg, Phipad and Phisum. One account opens all of them."
+       "body": "Phiogy sits with Phiegg, Phipad and Phisum. One account opens all of them, and they share one look: the same shell, the same grounds and the same themes."
+      },
+      {
+       "title": "Your look",
+       "body": "Dark or light, solid, gradient or glass: Appearance sets it once for every Phi app. Themes such as Ripple come from the shop."
+      },
+      {
+       "title": "On your desk and in your browser",
+       "body": "Phiogy for Windows and the web Phiogy are the same app: the same hosts, rooms and calls, wherever you open it."
       },
       {
        "title": "One server",
        "body": "It runs on Phiora, the same server as phiegg.com, so a host, a room or a call is the same in the Windows app and in the browser."
+      },
+      {
+       "title": "Joining",
+       "body": "Phiegg is joined by invitation, or by a request an administrator approves. Once you are in, Phiogy is yours too."
+      },
+      {
+       "title": "Safety and privacy",
+       "body": "The guidelines say how we keep it a good place; Privacy says what is kept. The microphone and camera are used only while you are in a call."
+      }
+     ]
+    },
+    {
+     "kind": "faq",
+     "items": [
+      {
+       "q": "Do I need the Windows app?",
+       "a": "No. The web Phiogy does the same in your browser; the Windows app gives it a window of its own."
+      },
+      {
+       "q": "How many people can be in a call?",
+       "a": "Up to 8, with camera, microphone and screen."
+      },
+      {
+       "q": "Who can see my rooms?",
+       "a": "The people of the host they belong to; direct messages only the people in them."
       }
      ]
     }
@@ -309,150 +1074,42 @@
      ]
     }
    ]
-  }
- },
- "top": [
-  {
-   "kind": "bar",
-   "items": [
+  },
+  "lobby": {
+   "title": "",
+   "blocks": [
     {
-     "label": "Download",
-     "view": "download"
-    },
-    {
-     "label": "Discover",
-     "app": "phiogy"
-    },
-    {
-     "label": "Safety",
-     "view": "help/safety"
-    },
-    {
-     "label": "Support",
-     "view": "help"
-    },
-    {
-     "label": "Docs",
-     "view": "docs"
-    },
-    {
-     "label": "Developers",
-     "view": "docs/server"
-    },
-    {
-     "label": "News",
-     "view": "news"
+     "kind": "chat",
+     "variant": "room",
+     "app": "phiogy",
+     "source": "data/showcase.json",
+     "room": "lobby"
     }
-   ],
-   "action": {
-    "label": "Open Phiogy",
-    "app": "phiogy"
-   }
-  }
- ],
- "foot": [
-  {
-   "kind": "footer",
-   "body": "The village of creators: clubs, their rooms and their people, on your desk and in your browser.",
-   "columns": [
+   ]
+  },
+  "lounge": {
+   "title": "",
+   "blocks": [
     {
-     "title": "Product",
-     "items": [
-      {
-       "label": "Download",
-       "view": "download"
-      },
-      {
-       "label": "Open in your browser",
-       "app": "phiogy"
-      },
-      {
-       "label": "Phiegg",
-       "href": "https://phiegg.com/"
-      }
-     ]
-    },
+     "kind": "chat",
+     "variant": "room",
+     "app": "phiogy",
+     "source": "data/showcase.json",
+     "room": "lounge"
+    }
+   ]
+  },
+  "lora": {
+   "title": "",
+   "blocks": [
     {
-     "title": "Company",
-     "items": [
-      {
-       "label": "About",
-       "view": "about"
-      },
-      {
-       "label": "News",
-       "view": "news"
-      },
-      {
-       "label": "Phiace",
-       "href": "https://phiace.ai/"
-      },
-      {
-       "label": "Phipad",
-       "href": "https://phipad.com/"
-      },
-      {
-       "label": "Phisum",
-       "href": "https://phisum.com/"
-      }
-     ]
-    },
-    {
-     "title": "Resources",
-     "items": [
-      {
-       "label": "Support",
-       "view": "help"
-      },
-      {
-       "label": "Docs",
-       "view": "docs"
-      },
-      {
-       "label": "Safety",
-       "view": "help/safety"
-      },
-      {
-       "label": "Developers",
-       "view": "docs/server"
-      }
-     ]
-    },
-    {
-     "title": "Policies",
-     "items": [
-      {
-       "label": "Terms",
-       "view": "terms"
-      },
-      {
-       "label": "Privacy",
-       "view": "privacy"
-      },
-      {
-       "label": "Guidelines",
-       "view": "guidelines"
-      }
-     ]
-    },
-    {
-     "title": "Worlds",
-     "items": [
-      {
-       "label": "Bold Pups",
-       "href": "https://boldpups.xyz/"
-      },
-      {
-       "label": "Epic Pods",
-       "href": "https://epicpods.xyz/"
-      },
-      {
-       "label": "Bozo City",
-       "href": "https://bozo.city/"
-      }
-     ]
+     "kind": "chat",
+     "variant": "room",
+     "app": "phiogy",
+     "source": "data/showcase.json",
+     "room": "lora"
     }
    ]
   }
- ]
+ }
 }

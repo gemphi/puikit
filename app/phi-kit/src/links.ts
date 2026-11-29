@@ -13,7 +13,7 @@ export function resolveLinks(d: AppData): AppData {
   const leaves = (list: NavItem[], group?: string): (NavItem & { group?: string })[] =>
     list.flatMap((n) => (n.items?.length ? leaves(n.items, n.label) : [{ ...n, group: group ?? n.label }]));
   const fromMenus = (b: Block) => leaves(d.nav).filter((n) => n.id !== 'home' && d.views[n.id]).map((n) => ({
-    title: d.views[n.id].title || n.label, sub: n.group, body: d.views[n.id].sub || '', action: b.action ?? 'Open', href: '#/' + n.id, image: n.image,
+    title: d.views[n.id].title || n.label, sub: n.group, body: d.views[n.id].sub || '', action: b.action ?? 'Open', href: n.id, image: n.image,
   }));
   const fromPage = (b: Block) => {
     const src = d.views[b.page]?.blocks.find((x) => x.kind === (b.of ?? b.kind) && !x.from);

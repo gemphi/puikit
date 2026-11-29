@@ -15,6 +15,8 @@ export type PlayerProps = {
   selected?: boolean;
   /** The face fills the whole player, edge to edge (a card's picture): it still draws back under the pointer. */
   fill?: boolean;
+  /** `contain`: the whole picture shows, never cut (a standing figure on a clear ground); `cover` (the default) fills. */
+  fit?: 'cover' | 'contain';
   className?: string;
 };
 
@@ -26,7 +28,7 @@ export type PlayerProps = {
  * Under the pointer the face draws back to its size (it zooms out), the depth follows it in, the ground brightens and
  * a light crosses the face. Nothing moves where the person asked for less motion.
  */
-export const Player = ({ image, children, label, ratio = '16/10', selected, fill, className }: PlayerProps) => {
+export const Player = ({ image, children, label, ratio = '16/10', selected, fill, fit, className }: PlayerProps) => {
   const layer = (kind: string) => (
     <Box as="span" className={cn(styles.layer, styles[kind])} aria-hidden={kind !== 'face'}>
       {image ? <img src={image} alt={kind === 'face' ? label ?? '' : ''} draggable={false} /> : children}
@@ -34,7 +36,7 @@ export const Player = ({ image, children, label, ratio = '16/10', selected, fill
   );
   return (
     <Box as="span" role={label && !image ? 'img' : undefined} aria-label={label && !image ? label : undefined}
-      className={cn(styles.player, selected && styles.selected, fill && styles.fill, className)} style={{ '--pui-player-ratio': ratio } as React.CSSProperties}>
+      className={cn(styles.player, selected && styles.selected, fill && styles.fill, fit === 'contain' && styles.contain, className)} style={{ '--pui-player-ratio': ratio } as React.CSSProperties}>
       {layer('ground')}
       {layer('depth')}
       {layer('face')}

@@ -3,29 +3,9 @@ import { Box, ChoiceRow, Player, RadiusPicker, Stack, Text } from '@pui/componen
 import { useLayout, usePuiTheme, type Theme } from '@pui/providers';
 import { SURFACES, THEMES, useSurface, useThemeChoice } from './appearance';
 import { PREFS, type Mini as MiniSpec, type PrefGroup, type PrefOption } from './prefs';
+import { Mini } from './mini';
 import { Head } from './views';
 import css from './settings.module.scss';
-
-/** A small window drawn as a choice lays it: its tabs on top or at the side, its feed as headings, a partial feed or
- *  a full page; in its own colours where the choice has them (a look, a mode), else in the look that is on. */
-export const Mini: React.FC<{ mini?: MiniSpec }> = ({ mini = {} }) => {
-  const ground = mini.swatch && (mini.split ? `linear-gradient(90deg, ${mini.swatch[0]} 50%, ${mini.swatch[1]} 50%)` : `linear-gradient(90deg, ${mini.swatch.join(', ')})`);
-  const tone = mini.swatch ? (mini.dark || mini.split ? css.dark : css.light) : '';
-  const lines = (n: number) => Array.from({ length: n }, (_, i) => <Box as="span" key={i} className={css.line} />);
-  const cards = (n: number) => <Box as="span" className={css.cards}>{Array.from({ length: n }, (_, i) => <Box as="span" key={i} className={css.card} />)}</Box>;
-  const feed = mini.feed === 'headings' ? lines(5)
-    : mini.feed === 'partial' ? <><Box as="span" className={css.hero} />{cards(3)}</>
-    : <>{cards(3)}{cards(3)}</>;
-  return (
-    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
-      <Box as="span" className={css.bar} />
-      <Box as="span" className={css.body}>
-        <Box as="span" className={css.tabs}>{[0, 1, 2, 3].map((i) => <Box as="span" key={i} className={css.tab} />)}</Box>
-        <Box as="span" className={css.feed}>{feed}</Box>
-      </Box>
-    </Box>
-  );
-};
 
 const pictured = (options: PrefOption[]) => options.map((o) => ({ value: o.value, label: o.label, picture: o.mini ? { preview: <Mini mini={o.mini} /> } : undefined }));
 

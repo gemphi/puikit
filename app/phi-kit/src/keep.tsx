@@ -5,9 +5,10 @@
  * it is done.
  */
 import React from 'react';
-import { Button, Pressable, Stack, Text, Title, Toast } from '@pui/components';
+import { Box, Button, Pressable, Stack, Text, Title, Toast } from '@pui/components';
 import { Bookmark, BookmarkCheck, Clock } from 'lucide-react';
 import { persisted } from './api';
+import { Robot } from './drawing';
 import { clock, span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
@@ -36,7 +37,7 @@ export const KeepMenu: React.FC<{ store: string; room: string; label: string; id
 };
 
 /** The viewer's saved messages, those whose reminder came first; a press goes to the room. */
-export const Saved: React.FC<{ go: (room: string) => void }> = ({ go }) => {
+export const Saved: React.FC<{ go: (room: string) => void; robot?: string }> = ({ go, robot }) => {
   const all = KEPT.use();
   const list = Object.entries(all).sort(([, a], [, b]) => Number(!!b.told && !b.done) - Number(!!a.told && !a.done) || b.at - a.at);
   const put = (key: string, v?: Saved) => { const next = { ...KEPT.get() }; if (v) next[key] = v; else delete next[key]; KEPT.set(next); };
@@ -54,7 +55,7 @@ export const Saved: React.FC<{ go: (room: string) => void }> = ({ go }) => {
           </Pressable>
           {x.remind && !x.done && <Button variant="glass" size="sm" onClick={() => put(key, { ...x, done: true })}>{W.done}</Button>}
           <Button variant="glass" size="sm" onClick={() => put(key)}>{W.unsave}</Button>
-        </Stack>)) : <Text size="sm" intent="muted">{W.empty}</Text>}
+        </Stack>)) : <Box surface="region"><Stack direction="row" gap={3} align="center"><Robot src={robot} size="5rem" /><Text size="sm" intent="muted">{W.empty}</Text></Stack></Box>}
     </Stack>
   );
 };

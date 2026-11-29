@@ -80,7 +80,7 @@
   },
   "account": {
     "title": "You",
-    "guest": "Guest",
+    "guest": "Not signed in",
     "wallet": "Wallet",
     "total": "Total",
     "look": "Look",
@@ -154,7 +154,7 @@
     "nobody": "No friends here yet",
     "nothing": "No request waits",
     "unfound": "Nobody has that name",
-    "waits": "A request you send waits here. Nobody is on the other side to answer it yet."
+    "waits": "A request to someone without an account waits here: nobody is on the other side to answer it."
   },
   "list": {
     "layout": "Layout",
@@ -190,7 +190,7 @@
         "list",
         "deck",
         "grid"
-      ],
+      , "slide"],
       "sort": [
         "title",
         "sub",
@@ -263,8 +263,24 @@
     "facts": "Traits",
     "rarest": "Rarest trait",
     "related": "Related",
-    "tab": { "facts": "Traits", "stats": "Stats", "offers": "Offers", "trail": "Trail", "owners": "Owners", "sales": "Sales" },
-    "act": { "bag": "Add to bag", "inBag": "In the bag", "offer": "Make an offer", "like": "Like", "liked": "Liked", "comment": "Comment", "share": "Share", "shared": "Link copied" }
+    "tab": {
+      "facts": "Traits",
+      "stats": "Stats",
+      "offers": "Offers",
+      "trail": "Trail",
+      "owners": "Owners",
+      "sales": "Sales"
+    },
+    "act": {
+      "bag": "Add to bag",
+      "inBag": "In the bag",
+      "offer": "Make an offer",
+      "like": "Like",
+      "liked": "Liked",
+      "comment": "Comment",
+      "share": "Share",
+      "shared": "Link copied"
+    }
   },
   "near": {
     "connect": "Connect a NEAR wallet",

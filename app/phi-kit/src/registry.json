@@ -45,7 +45,8 @@
       }
     ],
     "config": true,
-    "font": "phifing-4"
+    "font": "phifing-4",
+    "domain": "phipad.com"
   },
   {
     "key": "phient",
@@ -388,7 +389,8 @@
       }
     ],
     "config": true,
-    "font": "phifing-4"
+    "font": "phifing-4",
+    "domain": "phisum.com"
   },
   {
     "key": "phione",
@@ -534,7 +536,8 @@
     "config": true,
     "font": "boldlook",
     "heading": "BoldLook",
-    "logo": "World Logo"
+    "logo": "World Logo",
+    "domain": "boldpups.xyz"
   },
   {
     "key": "epicpods",
@@ -567,7 +570,8 @@
     "config": true,
     "font": "chatty",
     "heading": "Chatty Whims",
-    "logo": "World Logo"
+    "logo": "World Logo",
+    "domain": "epicpods.xyz"
   },
   {
     "key": "phiogy-home",

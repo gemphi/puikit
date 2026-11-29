@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpDown, GalleryHorizontal, Layers, LayoutGrid, List, ListFilter, Search } from 'lucide-react';
+import { ArrowUpDown, GalleryHorizontal, GalleryHorizontalEnd, Layers, LayoutGrid, List, ListFilter, Search } from 'lucide-react';
 import { Stack } from '../../layout/Stack';
 import { HeadPart, HeadTools, useHeadSlot } from '../../layout/HeadTools';
 import { Button } from '../../primitives/Button';
@@ -11,11 +11,12 @@ import { Popover } from '../../overlays/Popover';
 import { Tooltip } from '../../overlays/Tooltip';
 import styles from './styles.module.scss';
 
-export type ViewMode = 'tile' | 'list' | 'deck' | 'grid';
-/** The layouts every list offers unless its data names its own: rows, decks, a grid. */
-export const VIEW_MODES: ViewMode[] = ['list', 'deck', 'grid'];
-const ICON: Record<ViewMode, typeof List> = { tile: GalleryHorizontal, list: List, deck: Layers, grid: LayoutGrid };
-const NAME: Record<ViewMode, string> = { tile: 'Tile', list: 'List', deck: 'Deck', grid: 'Grid' };
+export type ViewMode = 'tile' | 'list' | 'deck' | 'grid' | 'slide';
+/** The layouts every list offers unless its data names its own: rows, decks, a grid, and a slide (Gallery: one row to
+ *  the window's edges, cards of mixed widths). */
+export const VIEW_MODES: ViewMode[] = ['list', 'deck', 'grid', 'slide'];
+const ICON: Record<ViewMode, typeof List> = { tile: GalleryHorizontal, list: List, deck: Layers, grid: LayoutGrid, slide: GalleryHorizontalEnd };
+const NAME: Record<ViewMode, string> = { tile: 'Tile', list: 'List', deck: 'Deck', grid: 'Grid', slide: 'Slide' };
 
 export type ViewToolbarProps = {
   mode: ViewMode; onMode: (m: ViewMode) => void;
@@ -35,7 +36,7 @@ export type ViewToolbarProps = {
   onFilters?: () => void; filtersOpen?: boolean; activeFilters?: number;
   /** Shows the Sort button, apart from Filter; `sortLabel` (the sort that is on) is said in its tip. */
   onSort?: () => void; sortOpen?: boolean; sortLabel?: string;
-  labels?: { tile?: string; list?: string; deck?: string; grid?: string; layout?: string; search?: string; filters?: string; sort?: string; perView?: (n: number) => string };
+  labels?: { tile?: string; list?: string; deck?: string; grid?: string; slide?: string; layout?: string; search?: string; filters?: string; sort?: string; perView?: (n: number) => string };
 };
 
 /**

@@ -8,6 +8,7 @@ import { cn } from '../../../utils/cn';
 import { Box } from '../../layout/Box';
 import { Pressable } from '../../primitives/Pressable';
 import { Text } from '../../primitives/Text';
+import { TabList } from '../../navigation/TabList';
 import { usePortalTarget } from '../usePortalTarget';
 import styles from './styles.module.scss';
 
@@ -32,8 +33,8 @@ export type FullScreenProps = {
   moreLabel?: string;
   /** The colour behind the item (its own colour), else the page's. */
   tint?: string;
-  /** The item's menu (About, Stats, Join, Chat…): the sheet's first column, full height, its entries held in view;
-   *  give only the entries that can act. */
+  /** The item's menu (About, Stats, Join, Chat…): a bar of tabs standing at the left of the screen, clear of the
+   *  picture and of the sheet, in view the whole time; give only the entries that can act. */
   menu?: FullScreenMenuItem[];
   menuLabel?: string;
   /** The info button's name: it brings the sheet (the item's details) up over the picture. */
@@ -74,7 +75,7 @@ export const FullScreen: React.FC<FullScreenProps> = ({ media, children, actions
     return () => { window.removeEventListener('keydown', key); document.body.style.overflow = was; document.documentElement.removeAttribute('data-pui-fullscreen'); };
   }, [onClose, onPrev, onNext]);
   const view = (
-    <Box className={styles.root} role="dialog" aria-modal="true" aria-label={label} style={tint ? ({ '--pui-fs-tint': tint } as React.CSSProperties) : undefined}>
+    <Box className={cn(styles.root, menu.length > 0 && styles.hasRail)} role="dialog" aria-modal="true" aria-label={label} style={tint ? ({ '--pui-fs-tint': tint } as React.CSSProperties) : undefined}>
       {/* As the sheet comes up the picture rises a third as fast and the controls fade (--pui-fs-k, 0 to 1). */}
       <Box ref={scroller} className={styles.scroll} onScroll={(e: React.UIEvent<HTMLElement>) => {
         const el = e.currentTarget; const k = Math.min(1, el.scrollTop / (el.clientHeight / 3)); setUp(k > 0.5);
@@ -83,22 +84,14 @@ export const FullScreen: React.FC<FullScreenProps> = ({ media, children, actions
         {fill && <img className={styles.ground} src={fill} alt="" aria-hidden="true" />}
         <Box className={styles.stage}><Box className={styles.media}>{media}</Box></Box>
         {children && (
-          <Box ref={sheet} className={cn(styles.sheet, menu.length > 0 && styles.withMenu, 'phi-layers')}>
-            {/* The item's menu is the sheet's first column: full height, part of the content, its entries held in view. */}
-            {menu.length > 0 && (
-              <Box as="nav" className={styles.menu} aria-label={menuLabel}>
-                <Box className={styles.menuList}>
-                  {menu.map((m) => (
-                    <Pressable key={m.id} className={styles.menuItem} onClick={() => (m.section ? goTo(m.section) : m.onClick?.())} aria-label={m.label} title={m.label}>
-                      <Box as="span" className={styles.menuIcon}>{m.icon}</Box><Text as="span" size="xs" weight="semibold">{m.label}</Text>
-                    </Pressable>))}
-                </Box>
-              </Box>
-            )}
+          <Box ref={sheet} className={styles.sheet}>
             <Box className={styles.body}><FullScreenContext.Provider value={{ show, hide, up }}>{children}</FullScreenContext.Provider></Box>
           </Box>
         )}
       </Box>
+      {/* The item's menu: the kit's tabs as a rail at the left of the screen, clear of the picture and the sheet. */}
+      {menu.length > 0 && <TabList place="rail" className={styles.rail} aria-label={menuLabel} items={menu.map((m) => ({ id: m.id, label: m.label, icon: m.icon }))}
+        onChange={(id) => { const m = menu.find((x) => x.id === id); if (m?.section) goTo(m.section); else m?.onClick?.(); }} />}
       <Box className={styles.top}>
         <Pressable className={styles.round} onClick={onClose} aria-label={closeLabel} title={closeLabel}><X size={20} /></Pressable>
         <Title level={2} size="md" className={styles.title}>{label}</Title>

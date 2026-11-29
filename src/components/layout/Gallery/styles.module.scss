@@ -1,0 +1,26 @@
+/* Gallery: the row reaches out to the window's edges (--pui-gallery-l / -r, measured), standing over the side panel,
+   while its first card lines up with the page's words. Cards take their share of the page's width. Tokens only. */
+.gallery {
+  position: relative; z-index: 3;
+  margin-inline: calc(-1 * var(--pui-gallery-l, 0px)) calc(-1 * var(--pui-gallery-r, 0px));
+}
+.track {
+  display: flex; gap: var(--phi-space-3, 0.75rem); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+  padding-inline: var(--pui-gallery-l, 0px) var(--pui-gallery-r, 0px);
+  scroll-padding-inline: var(--pui-gallery-l, 0px);
+}
+.column {
+  flex: 0 0 calc((100% - var(--pui-gallery-l, 0px) - var(--pui-gallery-r, 0px)) * var(--pui-gallery-share, 0.5));
+  height: var(--pui-gallery-h); min-width: min(16rem, 80vw); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: var(--phi-space-3, 0.75rem);
+}
+.card {
+  flex: 1; min-height: 0; border-radius: var(--phi-radius-shape, var(--phi-radius-lg)); overflow: hidden; position: relative;
+  > * { width: 100%; height: 100%; }
+}
+.steps {
+  display: flex; justify-content: flex-end; gap: var(--phi-space-2, 0.5rem);
+  padding: var(--phi-space-3, 0.75rem) var(--pui-gallery-r, 0px) 0 var(--pui-gallery-l, 0px);
+}
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }

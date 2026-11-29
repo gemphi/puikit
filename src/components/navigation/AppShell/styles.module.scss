@@ -284,3 +284,14 @@
 
 /* An item full screen (overlays/FullScreen) has the whole window: the header and the sidebar are not shown at all. */
 :global(html[data-pui-fullscreen]) .head, :global(html[data-pui-fullscreen]) .nav { visibility: hidden; }
+
+/* EVERY PART IS A CONTAINER ON ITS OWN GROUND. The rail and the second column each stand on a ground inside the
+   sidebar's, side by side with no gap, their lights opposed (the rail lit from the right, the column from the left);
+   the page's own sections are the middle's containers. */
+.rail { background: var(--phi-label-end); border-radius: var(--phi-radius-lg, 1rem) 0 0 var(--phi-radius-lg, 1rem); }
+.panel { background: var(--phi-label); border-radius: 0 var(--phi-radius-lg, 1rem) var(--phi-radius-lg, 1rem) 0; }
+.closed .rail { border-radius: var(--phi-radius-lg, 1rem); }
+/* THE PAGE'S SECTIONS TAKE TURNS: the first is lit from the right, the next
+   from the left, and so on down the page; what is inside each keeps the depth rules (tokens.scss). */
+.inner > :nth-child(odd) { --phi-surface: var(--phi-label-end); --phi-surface-soft: var(--phi-label-end-soft); --phi-surface-strong: var(--phi-label-end-strong); }
+

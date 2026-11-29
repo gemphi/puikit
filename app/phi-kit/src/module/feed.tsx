@@ -42,7 +42,7 @@ export const Feed: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
     void fetchRows(pull).then((r) => setRows((r?.rows as Row[] | undefined) ?? []));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  const open = (id: string) => onOpen({ title: '', route: '#/' + (pull?.kind ?? 'post') + '/' + encodeURIComponent(id) });
+  const open = (id: string) => onOpen({ title: '', route: (pull?.kind ?? 'post') + '/' + encodeURIComponent(id) });
   return (
     <PostList
       variant={b.variant ?? 'card'}

@@ -1,7 +1,14 @@
 import PREF_DATA from './prefs.json';
 
 /** A setting's picture: a small window drawn as the choice lays it (settings.tsx `Mini`). */
-export type Mini = { tabs?: 'top' | 'side'; feed?: 'headings' | 'partial' | 'full'; swatch?: string[]; dark?: boolean; split?: boolean };
+/** A line of a drawn screen with its real words: a face (a cell of the sheet), a name, its time, the line under it. */
+export type MiniRow = { face?: number; name: string; at?: string; text?: string };
+export type Mini = { tabs?: 'top' | 'side'; feed?: 'headings' | 'partial' | 'full' | 'chat' | 'people' | 'voice' | 'profile' | 'form'; swatch?: string[]; dark?: boolean; split?: boolean;
+  /** An app's screen with its real words: its heading, the side's tabs, the field's words, its rows, the faces' sheet. */
+  title?: string; side?: string[]; field?: string; rows?: MiniRow[]; sheet?: string; cols?: number; tags?: string[];
+  /** The app drawn (a registry key: its mark and name in the header), the second column's heading, the search's word,
+   *  the person's own face, a profile's banner picture and its buttons. */
+  app?: string; group?: string; search?: string; me?: number; banner?: string; actions?: string[] };
 /** One option of a group: its value, its name, its picture, and for a feed the list layout it opens in. */
 export type PrefOption = { value: string; label: string; mini?: Mini; mode?: string };
 /** A group of Settings: what it sets (`kind`), its name, its options when they are data. */
