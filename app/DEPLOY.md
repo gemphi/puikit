@@ -46,6 +46,25 @@ cannot be signed into. To start empty, bring up db + phiora without running `npm
 - Logs:    `docker compose logs -f phiora`
 - Health:  `curl https://<host>/api/health`
 
+## 6a. Releases and rollback (always on)
+Every deploy is a release that can be brought back with one command (`deploy/release.sh`, on the server, in
+`gemphi/puikit/app`). A release keeps the sites (`dist-all`, `nginx.conf` among them), the compose file, the settings
+(`.env`) and the images of `deploy/release.tsv` (Phiora, the call line), named by the git tag that was deployed.
+People's data (the database, Phiora's volume) is never part of a release and is never touched by a rollback.
+
+```bash
+bash deploy/release.sh keep v0.5.0   # after every deploy: keep what is live now as that release
+bash deploy/release.sh back          # bring back the release before the current one
+bash deploy/release.sh back v0.4.0   # or a named one
+bash deploy/release.sh list          # the releases kept, the live one marked
+```
+
+Before bringing a release back, what is live is kept as `live-<time>` (sites, compose file, settings, images), so a
+rollback is undone the same way: `bash deploy/release.sh back live-<time>`. Nothing is deleted: what a rollback
+replaces moves into that `live-<time>`. Caddy is not part of a release (it is changed by hand: validate, back up,
+restart). Tested on a stand-in server with a docker that records its calls: keep, back, back again by name, a web
+server still reading an older `nginx.conf`, and the services brought up in order.
+
 ## 7. Calls (optional)
 A room's call is kept by Phiogy's line, a Rust program (`phikit/crates/appkit/app/phiogy`), with Phiora in front
 of it; without it Phiora keeps the rooms itself.

@@ -96,6 +96,11 @@ a.button,
      that is on). Lit from the left to nothing at the right, like the surface itself. */
   --phi-surface-soft: linear-gradient(90deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
   --phi-surface-strong: linear-gradient(90deg, var(--phi-shade-1) var(--phi-light-from), var(--phi-shade-3) var(--phi-light-mid), transparent var(--phi-light-to));
+  /* PANES RUN UP AND DOWN (only panes: content stays side to side). The same light turned: a page's header is lit
+     from its top and fades down into the body, its footer from its foot and fades up into it, so neither has an edge
+     or a card of its own; each sinks into the page. Every site's bar, menu and footer wear these, never a colour. */
+  --phi-pane-top: linear-gradient(180deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-pane-foot: linear-gradient(0deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
   /* Once the surface turned over (from the top, when the surface was lit from its foot). Now the surface itself: the
      names stay so nothing that reads them has to change. */
   --phi-surface-down: var(--phi-surface);

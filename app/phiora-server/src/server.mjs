@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, createHash } from 'node:crypto';
 import { createStore } from './store.mjs';
-import { ensureWallet, swap, spend, earn, USD, LedgerError } from './ledger.mjs';
+import { ensureWallet, LedgerError } from './ledger.mjs';
 import { loadCatalog, buy, offer, sell } from './shop.mjs';
 import { loadMenus, menuOf } from './menu.mjs';
 import { modelFromEnv } from './model.mjs';
@@ -16,11 +16,15 @@ import { ItemError, activityOf, addActivity, setTheme, themes } from './items.mj
 import { narrowOf, normalizeSources, seedItems, themeRows, treeOf } from './tree.mjs';
 import { APP_KINDS, appList, composeApp } from './apps.mjs';
 import { rowsOf } from './rows.mjs';
-import { RecordError, createRecord, deleteRecord, readRecord, updateRecord } from './records.mjs';
+import { RecordError } from './records.mjs';
+import { recordRoute } from './record-route.mjs';
 import { DelegationError, delegationSecret, signDelegation, verifyDelegation } from './delegation.mjs';
 import { accountRoute } from './account.mjs';
+import { signRoute } from './sign.mjs';
 import { memberRoute } from './member.mjs';
 import { callRoute, createCalls } from './call.mjs';
+import { MachineError, createMachines } from './machine.mjs';
+import { createAccess } from './access.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APPS = resolve(here, '..', '..');                       // puikit/app
@@ -128,8 +132,11 @@ export function createPhiora({
   const token = () => randomBytes(24).toString('base64url');
   async function sendVerify(req, u) {
     const t = token(); await store.dropTokens('verify', u.id); await store.putToken('verify', t, u.id, { email: u.email }, VERIFY_TTL);
-    const link = linkFor(req, 'phi_verify', t); await mailer.send(verifyMail(u.email, u.name, link));
-    return devLinks && loopback(req) ? { devLink: link } : {};
+    // A six-digit code too, to type where a link cannot be opened (the desktop app): kept for this person only.
+    const code = String(randomBytes(4).readUInt32BE() % 1000000).padStart(6, '0');
+    await store.dropTokens('verifycode', u.id); await store.putToken('verifycode', u.id + ':' + code, u.id, { email: u.email }, VERIFY_TTL);
+    const link = linkFor(req, 'phi_verify', t); await mailer.send(verifyMail(u.email, u.name, link, code));
+    return devLinks && loopback(req) ? { devLink: link, devCode: code } : {};
   }
   const accountOf = async (login) => {
     const l = String(login || '').trim().toLowerCase(); if (!l) return null;
@@ -145,6 +152,10 @@ export function createPhiora({
   const writeHits = new Map();
   // Calls between the browsers in a room (call.mjs): who is in each, and their signals passed on.
   const calls = createCalls(env);
+  // Work machines (machine.mjs): enrolled by an admin, consented to by the person at each, kept in sync.
+  const machines = createMachines({ dataDir, env });
+  // Who is in (access.mjs): joined by invitation or an approved request; only they download the apps.
+  const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
 
   const server = createServer(async (req, res) => {
     const origin = req.headers.origin;
@@ -203,9 +214,12 @@ export function createPhiora({
         catch (e) { if (e instanceof DelegationError) return fail(res, 401, e.code, e.message); throw e; }
       }
 
+      // A machine asks with its key and no session; it is not a visitor, so it is not given a guest account.
+      if (req.headers['x-machine-key']) { await machines.keyRoute(route, { req, res, send, readBody, searchParams }); if (res.writableEnded) return; }
+
       const { sid, u } = await sessionOf(req, res);
 
-      const me = (x) => publicMe(x, { canDemo: demoLogin });
+      const me = (x) => publicMe(x, { canDemo: demoLogin, admin: machines.isAdmin(x) });
       if (route === 'GET /me') return send(res, 200, me(u));
       // What you made, across kinds: the records whose ownerId is you (a profile's projects, rounds, pledges …).
       if (route === 'GET /tree/mine') {
@@ -224,46 +238,23 @@ export function createPhiora({
       // The account routes (account.mjs); one that answered has ended the response.
       await accountRoute(route, { RESET_TTL, accountOf, browserOf, demoLogin, devLinks, fail, forgots, linkFor, loopback, mailer, me, readBody, req, res, seedHandles, seedUsers, send, sendVerify, sessionId, sid, signins, store, token, u });
       if (res.writableEnded) return;
+      // One sign-in for every app's domain (sign.mjs).
+      await signRoute(route, { delegation, fail, me, readBody, req, res, send, sid, store, u });
+      if (res.writableEnded) return;
       // A member's own routes (member.mjs); one that answered has ended the response.
       await memberRoute(route, { SERVER_DOCS, catalog, designers, docRead, fail, money, pathname, readBody, req, res, searchParams, send, store, u });
       if (res.writableEnded) return;
+      // Work machines: the person's consent, and the admins' view of them.
+      await machines.userRoute(route, { req, res, send, readBody, pathname, searchParams, u });
+      if (res.writableEnded || res.headersSent) return;
+      await access.route(route, { req, res, send, readBody, pathname, u });
+      if (res.writableEnded || res.headersSent) return;
       // A room's call (call.mjs); one it took has answered, or is held open as the room's line.
       await callRoute(route, { calls, fail, pathname, readBody, req, res, searchParams, send, u });
       if (res.headersSent) return;
-      // Records in the items database: read with who may change them, create, edit, delete (30 changes a minute each).
-      const rec = pathname.match(/^\/tree\/item\/([A-Za-z][A-Za-z0-9]{0,39})\/([\w.:-]{1,120})$/);
-      if (rec && req.method === 'GET') return send(res, 200, await readRecord(store, u, editors, rec[1], decodeURIComponent(rec[2])));
-      if ((rec && (req.method === 'PATCH' || req.method === 'DELETE')) || route === 'POST /tree/item') {
-        const now = Date.now(); const hits = (writeHits.get(u.id) || []).filter((t) => now - t < 60000);
-        if (hits.length >= 30) return fail(res, 429, 'rate', 'Slow down a little.');
-        hits.push(now); writeHits.set(u.id, hits);
-        if (route === 'POST /tree/item') {
-          const bd = (await readBody(req)) || {};
-          // Backing a round: creating an order that names a round first moves the pledge from the backer's wallet to
-          // the round (Phiora is the one place money moves), so an underfunded back is refused before any order is
-          // written, and the round's raised total and backer count go up.
-          if (bd.kind === 'order' && bd.fields && bd.fields.roundId) {
-            const rid = String(bd.fields.roundId);
-            const got = await store.getItem('round', rid);
-            if (!got) return fail(res, 404, 'no_round', 'That round is gone.');
-            const rnd = got.doc; // getItem returns a wrapper: the record is under .doc
-            const coin = String(rnd.coin || 'usd').toLowerCase();
-            const amt = Number(bd.fields.amount ?? bd.fields.totalUsd ?? rnd.minTicket ?? 0);
-            try { spend(ensureWallet(u), { coin, amt, what: 'Backed ' + (rnd.name || 'round') }); }
-            catch (e) { if (e instanceof LedgerError) return fail(res, 400, e.code, e.message); throw e; }
-            bd.fields = { ...bd.fields, amount: amt, coin, totalUsd: Math.round(amt * (USD[coin] || 1)) };
-            const created = await createRecord(store, u, bd, editors, createKinds);
-            const raised = Math.round((Number(rnd.raised) || 0) + amt * (USD[coin] || 1));
-            const backers = (Number(rnd.backers) || 0) + 1;
-            await store.saveItem('round', rid, { ...rnd, raised, backers }, { by: u.id, origin: got.origin, owner: got.owner }, { action: 'update', fields: ['raised', 'backers'] });
-            await store.saveUser(u);
-            return send(res, 201, { ...created, wallet: u.wallet, history: u.history, round: { id: rid, raised, backers } });
-          }
-          return send(res, 201, await createRecord(store, u, bd, editors, createKinds));
-        }
-        if (req.method === 'PATCH') return send(res, 200, await updateRecord(store, u, editors, rec[1], decodeURIComponent(rec[2]), await readBody(req)));
-        return send(res, 200, await deleteRecord(store, u, editors, rec[1], decodeURIComponent(rec[2])));
-      }
+      // Records in the items database (record-route.mjs); one that answered has ended the response.
+      await recordRoute(route, { createKinds, editors, fail, pathname, readBody, req, res, send, store, u, writeHits });
+      if (res.writableEnded) return;
       if (route === 'POST /chat') {
         const now = Date.now(); const hits = (chatHits.get(u.id) || []).filter((t) => now - t < 60000);
         if (hits.length >= 30) return fail(res, 429, 'rate', 'Slow down a little.');
@@ -278,6 +269,7 @@ export function createPhiora({
       if (e instanceof AuthError) return fail(res, e.status, e.code, e.message);
       if (e instanceof ItemError) return fail(res, e.status, e.code, e.message);
       if (e instanceof RecordError) return fail(res, e.status, e.code, e.message);
+      if (e instanceof MachineError) return fail(res, e.status, e.code, e.message);
       if (e.code === 413) return fail(res, 413, 'too_large', 'Body over 256 KB.');
       if (e.code === 400) return fail(res, 400, 'bad_json', 'Body is not JSON.');
       console.error(e); return fail(res, 500, 'internal', 'Something went wrong.');

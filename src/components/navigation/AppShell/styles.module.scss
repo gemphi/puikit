@@ -92,7 +92,10 @@
 /* The sidebar holder: rail and panel on one pane of glass, the one border in the shell. Its corner is md, a quarter
    of the theme's maximum, never more; everything inside it rounds one step down (sm, then xs). */
 .nav { display: flex; flex: none; min-height: 0; margin: 0 0 var(--pui-shell-gap) var(--pui-shell-gap);
-  overflow: hidden;
+  overflow: hidden; }
+/* Its grounds, which the menu on a phone wears too (.phoneMenu, the sidebar itself in a drawer): one sidebar on a
+   desk and on a phone, the same lights, the same rows; only a phone's sizes are a finger's. */
+.nav, .phoneMenu {
   /* A sidebar disappears toward the edge of the window it stands at and is lit toward the page: the left one runs
      from nothing at its left to light at its right, the right one (.navEnd) the other way. What you press inside it
      (rail icons, menu rows) runs against it, lit at the window's edge and gone toward the page, so the two lights
@@ -252,12 +255,9 @@
 /* A menu opened from the bar: every row on a ground lit from top to bottom, with room between the rows. */
 /* The drawer is drawn outside the shell, so the shell's own sizes are said again here (a finger's height for a row). */
 .phoneMenu, .tabsIn { --pui-shell-control: 2.75rem; --pui-shell-icon: 1.25rem; --pui-shell-stroke: 1.75; }
-.phoneMenu { display: flex; flex-direction: column; gap: var(--phi-space-3); }
+.phoneMenu { display: flex; flex-direction: column; gap: var(--phi-space-3); padding: var(--phi-space-2); border-radius: var(--phi-radius-md); }
 .phoneMenu > * { align-self: stretch; }
 .phoneMenu .panelGroup { gap: var(--phi-space-2); flex: 1 1 auto; width: 100%; box-sizing: border-box; }
-.phoneMenu :is(.navRow, .pullRow) { background-image: var(--phi-surface); }
-.phoneMenu :is(.navRow, .pullRow):hover { background-image: var(--phi-surface-strong); }
-.phoneMenu .navRow[aria-current='page'] { background-image: var(--phi-surface-strong), var(--phi-surface); }
 .tabIcon svg { width: var(--pui-shell-icon) !important; height: var(--pui-shell-icon) !important; stroke-width: var(--pui-shell-stroke); }
 
 /* The right sidebar: the same holder mirrored. It is lit at its left, toward the page, and disappears to the right;

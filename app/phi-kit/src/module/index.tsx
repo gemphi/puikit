@@ -12,6 +12,7 @@ import { Swap } from '../blocks/Swap';
 import { Table } from '../blocks/Table';
 import { Terminal } from '../blocks/Terminal';
 import { Marquee, SiteBar, SiteFooter } from '../blocks/Site';
+import { Access } from './access';
 import { Feed } from './feed';
 import { Help } from './help';
 import { Product } from './product';
@@ -34,6 +35,7 @@ const MODULE: Record<string, ModuleView> = {
   feed: Feed,
   figure: ({ b }) => <Figure b={b} />,
   footer: ({ b }) => <SiteFooter b={b} />,
+  access: ({ b }) => <Access b={b} />,
   form: ({ b }) => <Form b={b} />,
   grid: Grid,
   help: ({ b }) => <Help b={b} />,

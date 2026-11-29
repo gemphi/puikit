@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Divider, Frame, Image, Stack, Tag, Text, Title } from '@pui/components';
+import { Box, Frame, Image, Stack, Tag, Text, Title } from '@pui/components';
 import { assetUrl, type Block } from '../data';
 import s from '../kit.module.scss';
 import { HeroSplit, Ways } from './Site';
@@ -53,11 +53,17 @@ const heroPicture = (b: Block) => (b.image ? (
   <Frame ratio={b.ratio ?? '16/10'} rounded="lg" width={`min(100%, ${b.pictureWidth ?? '26rem'})`} flex={`0 1 ${b.pictureWidth ?? '26rem'}`}><Image src={assetUrl(b.image)} alt="" fit="cover" fill /></Frame>
 ) : null);
 
-/** Dated news / announcement list. */
+/** A section's ground: the kit's one surface, the brand's light, round every section of a page (a story, a part of
+ *  an About, a question), never a line between them. The same on a phone as on a desk. */
+const Ground: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <Box surface="region" style={{ padding: 'var(--phi-space-4)', borderRadius: 'var(--phi-radius-lg, 1rem)' }}>{children}</Box>
+);
+
+/** Dated news / announcement list: each story on its ground. */
 export const News: React.FC<{ b: Block }> = ({ b }) => (
   <Stack direction="column" gap={3}>
     {(b.items || []).map((n: any, i: number) => (
-      <Stack key={i} direction="column" gap={2}>
+      <Ground key={i}>
         <Stack direction="row" gap={4} align="start">
           {n.image ? <Frame ratio="4/3" rounded="md" width="8.5rem" flex="none"><Image src={assetUrl(n.image)} alt="" fit="cover" fill loading="lazy" /></Frame> : null}
           <Stack direction="column" gap={1} minWidth="0">
@@ -66,28 +72,24 @@ export const News: React.FC<{ b: Block }> = ({ b }) => (
             <Text size="sm" intent="secondary">{n.body}</Text>
           </Stack>
         </Stack>
-        <Divider />
-      </Stack>
+      </Ground>
     ))}
   </Stack>
 );
 
-/** Long-form prose sections (About). */
+/** Long-form prose sections (About, the policies): the lead, then each section on its ground. */
 export const Prose: React.FC<{ b: Block }> = ({ b }) => (
-  <Stack direction="column" gap={4} maxWidth="70ch">
-    {b.lead ? <Text size="lg" intent="secondary">{b.lead}</Text> : null}
+  <Stack direction="column" gap={3} maxWidth="70ch">
+    {b.lead ? <Ground><Text size="lg" intent="secondary">{b.lead}</Text></Ground> : null}
     {(b.sections || []).map((sec: any, i: number) => (
-      <Stack key={i} direction="column" gap={1}><Title level={2} size="lg">{sec.title}</Title><Text size="sm" intent="secondary">{sec.body}</Text></Stack>
+      <Ground key={i}><Stack direction="column" gap={1}><Title level={2} size="lg">{sec.title}</Title><Text size="sm" intent="secondary">{sec.body}</Text></Stack></Ground>
     ))}
   </Stack>
 );
 
-/** Question / answer list (FAQ). */
+/** Question / answer list (FAQ): each question on its ground. */
 export const Faq: React.FC<{ b: Block }> = ({ b }) => (
-  <Stack direction="column" gap={0} maxWidth="70ch">{(b.items || []).map((f: any, i: number) => (
-    <Stack key={i} direction="column" gap={1} paddingY={4}>
-      <Text weight="bold">{f.q}</Text><Text size="sm" intent="secondary">{f.a}</Text>
-      <Divider />
-    </Stack>
+  <Stack direction="column" gap={3} maxWidth="70ch">{(b.items || []).map((f: any, i: number) => (
+    <Ground key={i}><Stack direction="column" gap={1}><Text weight="bold">{f.q}</Text><Text size="sm" intent="secondary">{f.a}</Text></Stack></Ground>
   ))}</Stack>
 );

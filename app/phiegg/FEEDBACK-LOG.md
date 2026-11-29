@@ -1055,3 +1055,54 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
 - "replace all the plus icons with our 2 vertical bars" - **Done** for the star-with-a-plus a message is marked with: it is the mark's two bars (`asset/icon/phiogy-bar.svg`, drawn by `script/logo.py`). The plain plus of "Find or start a conversation" was left: say if that one too
 - "every user: thumbnail must have a bg ... all tehh labels in the table s must have bgs", "ths profile calling is messad up the icons need bgs and nthe profiole needs bgs in sections and tabs and content" - **Open**: a person's pane beside a room, faces' own grounds and a table's labels are not done
 - "presenting beauty like a fashion show ... Bentley ... Apple ... many layers of light ... big rounded iPhone theme, which is mostly dark ... those three bars, two bars as well above the cards", "a lot of users ... grid options ... flexible and responsive", "every window should be draggable and resizable", "profile should be really like having sections ... Chanel shop or Dior ... All the accordions have pictures" - **Open**, not begun: each is a piece of its own
+
+## Work sync as a library, hard to join, one look, the house's icons (2026-11-28)
+- Ask: "Publish as written" - **Done**: the help and the docs, saying plainly what is not shared yet (737e3228).
+- Ask: "Yes, put it back" - **Done**: the web Phiogy's download page is back (970e76bb).
+- Ask: "thanks done" (a picture of /work) - **Answered**: nothing was copied, because no file was ticked to sync.
+- Ask: "it must be like the current asset library ... see all the people online on the left ... videos and they're not showing ... I can play video before sync ... I should be able to know what I'm syncing", "this structure" (a picture of the desktop library), "on each click we show the 3rd drawer ... with correct details ... an internal tool ... for great collaboration, Reality Composer does this too" - **Done** (7d10b5fa, Phiora 82664c3c):
+  - /work is three columns: people and their machines on the left, each online or not, with the machine's own folders switched on to sync and every folder as a tree; the open folder as tiles or a list in the middle; the pressed file's details on the right.
+  - Pictures and videos show from Windows' own thumbnails, and a video plays from the machine before it is synced.
+  - Phiora takes files up to 2 GB through its own route.
+  - **Open**: not seen signed in as an administrator, since the browser pane is not signed in; the Windows app waits for the user's sign-in before it syncs again.
+- Ask: "the download link only gets sent when someone has been approved ... Phione is the one auth service ... they must get an invite or submit a request ... we must be hard to join", "but also don't affect the current set of test users" - **Done** (21b84515, 82664c3c):
+  - The zip is private and `/api/download` lets in only people who are in; a stranger gets 401.
+  - Approvals happen on Phione's Access page.
+  - Accounts made before 2026-11-28 17:03 UTC are in.
+  - **Open**: mail goes only to the outbox, because there is no Resend key.
+- Ask: "put my gradients on all sections, the About pages, the phone, everywhere", "all sections get it", "the footer must sink into the body", "the header must have a top-down gradient too, with the menu, and not distort our rules", "don't hard code styles per app", "mobile and desktop mustn't change how sidebar and sections behave" - **Done** in the kit (c6082571):
+  - Every section stands on a ground, and the footer sinks into the body.
+  - The header and its menu run top down, the only things that do (`--phi-pane-top`, `--phi-pane-foot`).
+  - The phone menu has the desktop's grounds, and no app carries its own style.
+- Ask: "Yes, all live", "pr first" - **Done**: PR 6 was merged first, then everything went live.
+- Ask: "Yes, Muse everywhere" - **Done** (14f45295): one look for every app, light or dark as the system is, and no app names its own.
+  - **Open**: the web Phiogy, which waits on the rooms work, and Phiogy for Windows still wear their blue.
+- Ask: "push your files and not waste time we've a demo" - **Done**: pushed.
+- Ask: "shit icon now you've introduced new icons and we told to reuse the same base" - **Done** (4c7ab7bd): /work draws the house's own icons on the font (24 of them, in the media store's `icon/`) instead of Lucide.
+- Ask: "NEXT" - **Done**:
+  - The kit's empty state takes any icon part, not only Lucide's.
+  - /work's two empty states wear the house shield and monitor again.
+  - This log has today's asks.
+
+## Work sync for real files, tested locally, and releases that roll back (2026-11-29)
+- Ask: "i cant sign in why? with hello.phiogy?" - **Answered and fixed** (phikit, not committed: the files carry other sessions' work):
+  - The tries went to another session's `--local` test window, which asks a Phiora on this machine.
+  - Every Phiogy window kept its sign-in in one file, so a test window on another server signed the person out of phiegg.com.
+  - Each other server's sign-in now has a file of its own (`session-<place>`); the test `a_test_phiora_keeps_its_session_apart_from_the_app_s_own_server` passes.
+- Ask: "test all and fix ... relax the rules until we go live ... so I can always sync my files" - **Done** (server and page):
+  - With `PHI_MACHINE_PICK=0`, everything that changed in a machine's folders syncs, with no ticking.
+  - Nothing is taken past a reserve of free disk (`limit.reserveGb`, 8).
+  - A person signing in again on the same machine keeps that machine, so the admins see it once (there were three records of one).
+  - /work lists machines at `/machine/`: the bare `/machine` met a redirect to http on the live nginx, which the browser blocks.
+  - Downloads (68 GB) is off on the server, more than it has room for.
+- Ask: "is there a reason why you're not testing this locally?", "I'm expecting to test local web and local app" - **Done**:
+  - A local Phiora with ticking off, the page behind a stand-in of the live nginx (the same redirect), and Phiogy pointed at it.
+  - All 22 files of Documents and Videos synced, a new file came at once on Sync now, and a video played.
+- Ask: "what does this mean" (What happened) - **Answered**: the machine's history of who viewed, downloaded or asked to sync which file.
+- Ask: "fix and deploy to PR ... merge and create a tag ... with a rollback feature always on" - **Done, waits for approval**:
+  - The tick controls are hidden where everything syncs (`pickMode`).
+  - `deploy/release.sh keep|back|list`: every deploy kept as a release, and one command brings the last back. What was live is kept first, so a rollback can be undone, and nothing is deleted.
+  - Tested on a stand-in server, 17 checks.
+- **Open**:
+  - Merge, tag, and deploy with `release.sh keep`, after the user approves the pull request.
+  - The phikit session fix, to be committed apart.

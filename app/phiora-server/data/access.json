@@ -1,0 +1,25 @@
+{
+  "_": "Who is in (src/access.mjs): Phiegg is joined by invitation or by a request an administrator approves, and only people who are in may download its apps. Every account made before `since` (28 November 2026, 17:03 UTC) was in already and stays in. The downloads are files in <data>/downloads, by these names only. Every word said, and the mail sent on being let in, are here. Read once at start.",
+  "since": 1795885400000,
+  "download": {
+    "phiogy-windows.zip": "Phiogy for Windows"
+  },
+  "link": "https://phiogy.com/download",
+  "mail": {
+    "subject": "You are in: Phiogy for Windows",
+    "text": "Hello {name},\n\nAn administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:\n{link}\n\nThe download opens only while you are signed in, so the link is no use to anyone else."
+  },
+  "refuse": {
+    "sign_in": "Sign in first.",
+    "not_in": "Phiogy for Windows is for approved members of Phiegg. Ask to join, or use your invitation.",
+    "denied": "Your request was not approved.",
+    "admin_only": "Administrators only.",
+    "no_file": "No such download.",
+    "no_person": "No such person.",
+    "who": "Name a handle or an email."
+  },
+  "limit": {
+    "note": 400,
+    "list": 1000
+  }
+}

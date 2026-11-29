@@ -8,3 +8,7 @@
 # the items manifest (tree.json) and every data file it names, plus Phiegg's menus (phiegg.json): production seeds
 # the one database from them when it is empty
 !phiegg/src/data/*.json
+# Work machines: the kinds of files and the bounds of browsing and previews (src/machine-view.mjs)
+!phiora-server/data/machine.json
+# Who is in: the downloads and the words of joining (src/access.mjs)
+!phiora-server/data/access.json

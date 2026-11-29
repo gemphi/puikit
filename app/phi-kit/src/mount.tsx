@@ -13,12 +13,12 @@ import { applySavedFont } from './fonts';
 import './appearance';
 import { DEFAULT_GRADIENT, DEFAULT_LOOK, LOOKS, migrateLook } from './looks';
 
-/** Boot a Phi app: the SpaceX look (rocket-interior style + brand), dark by default, unless the app names its own look
- *  and mode, and the look's own face unless the app names a font (an id from fonts.ts). Users switch look and mode in
- *  Settings / Appearance and the font in the header menu.
+/** Boot a Phi app: the one look every app opens in (looks.json `default`, Muse), in the system's light or dark, and
+ *  the look's own face unless the app names a font (an id from fonts.ts). No app names a look or a mode of its own;
+ *  people switch look and mode in Settings / Appearance and the font in the header menu.
  *  PhiSvg dresses the page in the kit's SVG grounds in the looks that wear them.
  *  AccountLinks finishes emailed account links (?phi_verify / ?phi_reset) in whichever app they land on. */
-export const mountWith = (node: React.ReactNode, lookId?: string, mode: 'light' | 'dark' = 'dark', fontId?: string, heading?: string, logo?: string) => {
+export const mountWith = (node: React.ReactNode, lookId?: string, mode: 'light' | 'dark' | 'system' = 'system', fontId?: string, heading?: string, logo?: string) => {
   migrateLook();
   applySavedFont(fontId, heading, logo);
   const look = LOOKS.find((l) => l.id === lookId);

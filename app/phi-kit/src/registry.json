@@ -45,8 +45,6 @@
       }
     ],
     "config": true,
-    "look": "muse",
-    "mode": "light",
     "font": "phifing-4"
   },
   {
@@ -390,8 +388,6 @@
       }
     ],
     "config": true,
-    "look": "apple",
-    "mode": "light",
     "font": "phifing-4"
   },
   {
@@ -486,9 +482,7 @@
         "sw": 0
       }
     ],
-    "config": true,
-    "look": "muse",
-    "mode": "light"
+    "config": true
   },
   {
     "key": "phiogy",
@@ -507,8 +501,6 @@
       }
     ],
     "config": true,
-    "look": "phiogy",
-    "mode": "dark",
     "font": "soft"
   },
   {
@@ -540,8 +532,6 @@
       }
     ],
     "config": true,
-    "look": "muse",
-    "mode": "light",
     "font": "boldlook",
     "heading": "BoldLook",
     "logo": "World Logo"
@@ -575,8 +565,6 @@
       }
     ],
     "config": true,
-    "look": "muse",
-    "mode": "light",
     "font": "chatty",
     "heading": "Chatty Whims",
     "logo": "World Logo"
@@ -598,8 +586,6 @@
       }
     ],
     "config": true,
-    "look": "phiogy",
-    "mode": "dark",
     "font": "pill-open",
     "domain": "phiogy.com"
   }

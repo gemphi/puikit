@@ -1,0 +1,225 @@
+{
+  "_": "The work machines page (/work): the team's machines as one library, laid as Phiogy's library is: the people and their machines on the left (who is online), the machine's own folders and its folder tree; the place open in the middle, as pictures; and on the right whatever was pressed, shown and played before it is synced. An administrator ticks what syncs. Every word, icon name and bound on it is here. Its icons are the house's own, drawn on the font (phikit appkit asset/icon, kept in the media store at icon/): never a borrowed set.",
+  "title": "Work",
+  "sub": "The team's machines, as a library. Press a person to open their machine, a folder to go in, a file to see it on the right. Tick what is to be synced to this server.",
+  "denied": {
+    "title": "Administrators only",
+    "body": "Sign in as an administrator to see the team's machines."
+  },
+  "enroll": {
+    "placeholder": "Invite by handle or email",
+    "button": "Invite",
+    "code": "Invited {name}",
+    "hint": "When they sign in on Phiogy, their machine joins already connected. No code is needed.",
+    "waiting": "Waiting for {name} to sign in on Phiogy"
+  },
+  "empty": {
+    "title": "No machines yet",
+    "body": "Ask a team member to sign in on Phiogy; their machine shows here."
+  },
+  "state": {
+    "invited": "Invited",
+    "active": "Joined",
+    "revoked": "Taken off"
+  },
+  "tag": {
+    "recording": "Syncing",
+    "paused": "Paused",
+    "behind": "Behind",
+    "waiting": "Waiting to connect"
+  },
+  "online": {
+    "seconds": 90,
+    "here": "Online",
+    "away": "Away"
+  },
+  "pane": {
+    "place": "Library",
+    "inspect": "Details"
+  },
+  "people": "People",
+  "system": {
+    "title": "This machine",
+    "folders": [
+      {
+        "path": "Desktop",
+        "icon": "monitor"
+      },
+      {
+        "path": "Documents",
+        "icon": "book"
+      },
+      {
+        "path": "Downloads",
+        "icon": "download"
+      },
+      {
+        "path": "Pictures",
+        "icon": "image"
+      },
+      {
+        "path": "Videos",
+        "icon": "video"
+      },
+      {
+        "path": "Music",
+        "icon": "music"
+      }
+    ],
+    "sync": "Sync {name}",
+    "files": "{n} files"
+  },
+  "tree": "Folders",
+  "action": {
+    "sync": "Sync now",
+    "pause": "Pause",
+    "resume": "Resume",
+    "revoke": "Take off",
+    "connect": "Connect",
+    "all": "Tick all here",
+    "none": "Untick all here",
+    "tick": "Tick to sync",
+    "untick": "Untick",
+    "download": "Download",
+    "show": "Show it here",
+    "bring": "Bring it over to watch ({size})"
+  },
+  "go": {
+    "back": "Back",
+    "forward": "Forward",
+    "up": "Up a folder",
+    "top": "All folders"
+  },
+  "find": "Search this machine",
+  "kind": {
+    "all": "All",
+    "picture": "Pictures",
+    "video": "Videos",
+    "sound": "Sound",
+    "model": "Models",
+    "document": "Documents",
+    "code": "Code",
+    "archive": "Archives",
+    "other": "Other"
+  },
+  "kindOne": {
+    "folder": "Folder",
+    "picture": "Picture",
+    "video": "Video",
+    "sound": "Sound",
+    "model": "Model",
+    "document": "Document",
+    "code": "Code",
+    "archive": "Archive",
+    "other": "File"
+  },
+  "icon": {
+    "folder": "folder",
+    "picture": "image",
+    "video": "video",
+    "sound": "music",
+    "model": "box",
+    "document": "file",
+    "code": "type",
+    "archive": "package",
+    "other": "file",
+    "machine": "monitor"
+  },
+  "sort": {
+    "new": "Newest",
+    "name": "Name",
+    "size": "Largest"
+  },
+  "place": {
+    "title": "This place",
+    "items": "Items",
+    "folders": "Folders",
+    "files": "Files",
+    "size": "Size",
+    "synced": "On the server",
+    "picked": "Ticked to sync",
+    "empty": "Nothing here.",
+    "more": "{n} more here: search to find them.",
+    "listing": "Nothing listed yet. The machine lists its files within a minute of joining.",
+    "tile": "{kind} · {size}"
+  },
+  "inspect": {
+    "none": "Press a file to see it here, or a folder to go in.",
+    "name": "Name",
+    "folder": "Folder",
+    "kind": "Kind",
+    "size": "Size",
+    "made": "Made",
+    "changed": "Changed",
+    "server": "On the server",
+    "versions": "Yes, {n} versions",
+    "notYet": "Not yet",
+    "picked": "Ticked to sync",
+    "yes": "Yes",
+    "no": "No",
+    "asked": "Asked {host} for it. It comes within a few seconds while this page is open.",
+    "coming": "Coming from {host}: {got} of {size}",
+    "nothing": "{host} has no picture of this file.",
+    "unshown": "This kind of file is not shown here. Tick it to sync, then download it.",
+    "big": "Over the {size} a file can be to sync or show.",
+    "away": "{host} is away, so nothing can be brought from it now.",
+    "paused": "Syncing is paused on this machine, so nothing is brought from it.",
+    "version": "Yes, 1 version"
+  },
+  "machine": {
+    "person": "Person",
+    "host": "Machine",
+    "seen": "Last heard",
+    "files": "On the server",
+    "waiting": "Waiting to send",
+    "error": "Last error",
+    "log": "What happened"
+  },
+  "field": {
+    "never": "Never",
+    "ago": "{n} min ago",
+    "now": "just now"
+  },
+  "bound": {
+    "showBytes": 209715200,
+    "fileBytes": 2147483648,
+    "thumbs": 120,
+    "fast": 3000,
+    "slow": 15000,
+    "hurry": 60000
+  },
+  "thumbed": [
+    "picture",
+    "video",
+    "model",
+    "document"
+  ],
+  "view": {
+    "grid": "Show as pictures",
+    "list": "Show as a list"
+  },
+  "showable": [
+    "picture",
+    "video",
+    "sound"
+  ],
+  "iconAt": "cdn:icon/{name}.svg",
+  "ui": {
+    "back": "chevron-left",
+    "forward": "chevron-right",
+    "up": "arrow-up",
+    "along": "chevron-right",
+    "find": "search",
+    "grid": "layout-grid",
+    "list": "list",
+    "sync": "rotate",
+    "show": "play",
+    "download": "download",
+    "tick": "square",
+    "ticked": "check-circle",
+    "invite": "plus",
+    "connect": "share-2",
+    "denied": "shield",
+    "empty": "monitor"
+  }
+}

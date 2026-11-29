@@ -95,7 +95,9 @@
 
 /* A product page's parts (blocks/Site.tsx): the top bar, the split hero with figures standing round its picture,
    the band of running words, the footer. Gradients of the theme's colours only; no shadows. */
-.siteBar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 6px 4px; }
+/* The bar and its menu: a pane, lit from the top and fading down into the page (--phi-pane-top). */
+.siteBar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(12px, 2cqi, 24px) 28px;
+  background: var(--phi-pane-top); }
 .siteBrand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: var(--phi-font-heading); font-size: 22px; }
 .siteBarLinks { display: flex; gap: clamp(12px, 2.4cqi, 28px); flex-wrap: wrap; justify-content: center;
   a { color: inherit; text-decoration: none; opacity: 0.85; font-size: 15px; } a:hover { opacity: 1; } }
@@ -115,9 +117,9 @@
 @keyframes marqueeRun { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marqueeRun { animation: none; } }
 
-.siteFooter { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(auto-fit, minmax(140px, 1fr)); gap: 28px; padding: clamp(24px, 4cqi, 48px);
-  border-radius: clamp(28px, 6cqi, 96px) clamp(28px, 6cqi, 96px) 0 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--phi-color-primary) 30%, transparent), color-mix(in srgb, var(--phi-color-background) 70%, transparent)); }
+/* The footer sinks into the page: no card and no edge, a pane lit from its foot and fading up into the body. */
+.siteFooter { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(auto-fit, minmax(140px, 1fr)); gap: 28px; padding: clamp(48px, 7cqi, 96px) clamp(24px, 4cqi, 48px) clamp(24px, 4cqi, 48px);
+  background: var(--phi-pane-foot); }
 .siteFooterBrand { display: flex; flex-direction: column; gap: 12px; p { margin: 0; color: var(--phi-color-text-secondary); max-width: 32ch; } }
 .siteFooterCol { display: flex; flex-direction: column; gap: 10px;
   h3 { margin: 0 0 4px; font-size: 14px; color: var(--phi-color-text-secondary); font-weight: var(--phi-font-weight-normal, 400); }

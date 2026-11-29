@@ -27,8 +27,8 @@
      ],
      "actions": [
       {
-       "label": "Download for Windows",
-       "href": "https://cdn.phiogy.com/phiogy/phiogy-windows.zip"
+       "label": "Phiogy for Windows",
+       "view": "download"
       },
       {
        "label": "Open Phiogy in your browser",
@@ -82,8 +82,8 @@
      "heading": "That is the end of the page. Come hang out.",
      "actions": [
       {
-       "label": "Download for Windows",
-       "href": "https://cdn.phiogy.com/phiogy/phiogy-windows.zip"
+       "label": "Phiogy for Windows",
+       "view": "download"
       },
       {
        "label": "Open Phiogy in your browser",
@@ -136,12 +136,8 @@
      "kind": "hero",
      "variant": "wide",
      "heading": "Get Phiogy",
-     "subtitle": "Phiogy for Windows: the same hosts, rooms and calls as in your browser, in a window of its own.",
+     "subtitle": "Phiogy for Windows: the same hosts, rooms and calls as in your browser, in a window of its own. It is for approved members of Phiegg.",
      "actions": [
-      {
-       "label": "Download for Windows",
-       "href": "https://cdn.phiogy.com/phiogy/phiogy-windows.zip"
-      },
       {
        "label": "How to start it",
        "view": "docs/desk/start"
@@ -154,8 +150,28 @@
      "image": "cdn:phiogy/shot/room.webp"
     },
     {
+     "kind": "access",
+     "words": {
+      "title": "Phiogy for Windows",
+      "guest": "Phiegg is joined by invitation, or by a request an administrator approves. Sign in to ask to join, or to download once you are in.",
+      "signIn": "Sign in",
+      "none": "You are not in yet. Ask to join, and an administrator of Phiegg reads your request.",
+      "note": "Who you are and what you make (optional)",
+      "ask": "Ask to join",
+      "asked": "You asked to join on {date}. Once an administrator lets you in, the download shows here.",
+      "refused": "Your request to join was not approved.",
+      "in": "You are in.",
+      "download": "Download {label}",
+      "after": "Phiogy is not signed yet, so Windows asks first: press More info, then Run anyway."
+     }
+    },
+    {
      "kind": "faq",
      "items": [
+      {
+       "q": "How do I get it?",
+       "a": "By invitation, or by asking to join here. An administrator of Phiegg lets you in, and the download then shows on this page while you are signed in."
+      },
       {
        "q": "What does the Windows app need?",
        "a": "Windows 10 or 11 and a graphics card with DirectX 11."
