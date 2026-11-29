@@ -7,6 +7,7 @@ import { useWallet, fmt, LABEL, USD, type Coin } from './wallet';
 import type { GridItem } from './blocks';
 import { FieldList, cardPicture } from './blocks/GridExtra';
 import { Profile, type ProfileSpec } from './Profile';
+import { hrefOf } from './address';
 
 /** A page's head, the same on every page of every app: its title and one line under it. `action` puts the page's own
  *  controls (a status tag, a refresh, a primary button) at the end of the head's row. */
@@ -68,6 +69,6 @@ export const ItemPanel: React.FC<{ it: GridItem; onClose: () => void }> = ({ it,
     {it.fields?.length ? <FieldList list={it.fields} /> : null}
     {it.cost ? <Text as="span" size="xs" intent="muted">Cost · {it.cost.toLocaleString('en-US')} USD</Text> : null}
     {it.meta ? <Text as="span" size="xs" intent="muted" mono>{it.meta}</Text> : null}
-    {it.app ? <Button variant="glass" href={it.href || appUrl(it.app)}>Open in {it.app[0].toUpperCase() + it.app.slice(1)}</Button> : null}
+    {it.app ? <Button variant="glass" href={it.href ? hrefOf(it.href) : appUrl(it.app)}>Open in {it.app[0].toUpperCase() + it.app.slice(1)}</Button> : null}
   </>
 );

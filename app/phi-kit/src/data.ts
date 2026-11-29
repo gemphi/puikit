@@ -1,5 +1,6 @@
 import registry from './registry.json';
 import { resolveLinks } from './links';
+import { hostSite, siteKey } from './address';
 
 export type IconPath = { d: string; tf?: string; fill: string; stroke: string; sw: number };
 export type AppMeta = { look?: string; mode?: 'light' | 'dark'; /** The face the app reads in until a person picks one (an id from fonts.ts). */ font?: string;
@@ -13,6 +14,7 @@ export type NavItem = { id: string; label: string; icon: string; /** A person of
   /** A heading over its `items` (a space's text and voice rooms): it folds them and is no page. */ head?: boolean;
   /** A room of the `people` file (a voice room): who is in it shows folded under the entry. */ crowd?: string;
   /** How many things wait behind the entry (requests to answer), shown as its count. */ count?: number;
+  /** Where on the rail it stands: at the top (the default), in the middle or at the foot, by the person. */ place?: 'top' | 'center' | 'bottom';
   /** A group's own picture on the rail, a cell of a sheet, in place of its icon (a host's portrait). */ mark?: { sheet: string; cols: number; index: number }; items?: NavItem[]; image?: string; pull?: Record<string, unknown>; previews?: import('./blocks/Grid').GridItem[] };
 export type Block = { kind: string; title?: string; [k: string]: any };
 export type View = { title: string; sub?: string; blocks: Block[] };
@@ -31,6 +33,8 @@ export type AppData = { app: string; start?: string; bare?: boolean;
   /** The menu group that lists direct conversations (its id): the way to find anyone, and everyone the viewer began a
    *  conversation with, join it. */
   direct?: string;
+  /** The app's robot: a picture for each kind of page (`empty`, `home`, ...), shown where a page is empty or waiting. */
+  robot?: Record<string, string>;
   /** The right sidebar: groups like `nav`, shown as icons at the right edge, each opening its menu. */
   side?: NavItem[]; views: Record<string, View>; profile?: import('./Profile').ProfileSpec };
 
@@ -39,11 +43,9 @@ export const appMeta = (key: string) => APPS.find((a) => a.key === key) as AppMe
 
 /** Under the one host (app/phi) every config app is the same running app at /<key>/. */
 export const HOSTED = import.meta.env.VITE_PHI_HOST === '1';
-/** The app a page is: the first segment of its address, or, at the root of an app's own domain (its `domain` in
- *  registry.json, which Caddy serves at `/`), that app. */
-export const currentAppKey = () => window.location.pathname.split('/')[1]
-  || APPS.find((a) => a.domain && a.domain === window.location.hostname.replace(/^www\./, ''))?.key || '';
-/** Where this app's own files are served from. */
+/** The app a page is (address.ts: the path's first segment when it names a config app, else the host's). */
+export const currentAppKey = siteKey;
+/** Where this app's own files are served from: /<key>/ on every host, whatever its places' addresses start with. */
 export const appBase = () => (HOSTED ? '/' + currentAppKey() + '/' : (import.meta.env.BASE_URL as string));
 /** The media store (phiegg.com/cdn on the server; in dev the host serves media/phi-media at /cdn). */
 const MEDIA = ((import.meta.env.VITE_PHI_MEDIA as string | undefined) ?? '/cdn').replace(/\/$/, '');
@@ -58,6 +60,12 @@ const DEV_HOST = ((import.meta.env.VITE_PHI_HOST_URL as string | undefined) ?? '
 export const appUrl = (key: string) => {
   const base = import.meta.env.VITE_PHI_APPS_BASE as string | undefined;
   const a = appMeta(key);
+  // A site opened by its host links the others by theirs: <key>.localhost on this machine, else the app's domain.
+  if (HOSTED && a?.config && hostSite() && !window.location.pathname.startsWith('/' + currentAppKey() + '/')) {
+    const { protocol, hostname, port } = window.location;
+    if (hostname.endsWith('.localhost')) return protocol + '//' + key + '.localhost' + (port ? ':' + port : '') + '/';
+    if (a.domain) return 'https://' + a.domain + '/';
+  }
   if (HOSTED && a?.config) return '/' + key + '/';
   if (base) return base.replace(/\/?$/, '/') + key + '/';
   if (a?.config) return DEV_HOST + key + '/';

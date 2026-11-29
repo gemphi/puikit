@@ -11,10 +11,12 @@ import { Bag } from './bag';
 import { FindPeople, directWith, useDirect } from './direct';
 import { Friends, useFriendEntry } from './friends';
 import { Inbox, inboxOf, unreadOf, useNotice } from './notice';
+import { useNews } from './room';
 import { Saved } from './keep';
 import { InvitePage } from './invite';
 import { useRoles } from './role';
 import { useStatus } from './status';
+import { Loading, Moving, startMoving, stopMoving } from './loading';
 import words from './words.json';
 import talk from './talk.json';
 import { PhiShell } from './PhiShell';
@@ -25,9 +27,8 @@ import { SettingsView } from './settings';
 import { Profile, useMine, buildAccountNav } from './Profile';
 import { AppLanding } from './AppLanding';
 import { RecordSheet } from './RecordSheet';
+import { followLinks, go as goTo, onAddress, readAddress } from './address';
 
-/** The address, split: a page (#/pools) or a record (#/round/<id>). Two path segments mean a record, routed by kind. */
-const readRoute = () => { const m = window.location.hash.match(/^#\/?([\w.-]+)(?:\/([^?]+))?/); return { seg0: m?.[1] ?? '', seg1: m?.[2] ? decodeURIComponent(m[2]) : '' }; };
 
 /** A whole Phi app from its data file: sections from `nav`, pages from `views`, built-ins You + Settings. */
 export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
@@ -35,7 +36,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const [data, setData] = React.useState<AppData | null>(null);
   const [err, setErr] = React.useState('');
   const [people, setPeople] = React.useState<People | null>(null);
-  const [route, setRoute] = React.useState(readRoute);
+  const [route, setRoute] = React.useState(readAddress);
+  // A new place is drawn in the background (a transition), so the press answers at once: the bar runs over the top
+  // while the next page is made (loading.tsx), and stops once it is drawn.
+  React.useEffect(() => { stopMoving(); }, [route]);
   const [open, setOpen] = React.useState<GridItem | null>(null);
   const lastTab = React.useRef('');
 
@@ -48,7 +52,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
     loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
   }, [appKey, me?.id]);
   React.useEffect(() => { if (data?.people) void loadPeople(data.people).then(setPeople, () => setPeople(null)); }, [data?.people]);
-  React.useEffect(() => { const f = () => setRoute(readRoute()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  // The address is the place (address.ts): a path, followed in the page, walked by back and forward.
+  React.useEffect(() => { followLinks(); return onAddress(() => { startMoving(); React.startTransition(() => setRoute(readAddress())); }); }, []);
   React.useEffect(() => { document.title = app ? app.name + ' · ' + app.tagline : appKey; }, [app, appKey]);
 
   // Every app opens on the same Welcome landing (built from its own data); it leads the rail.
@@ -67,7 +72,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // The inbox (mentions and replies, counting the unread) and saved messages follow friends, in an app with rooms.
   const notice = useNotice(); const roles = useRoles(appKey, people);
   const rooms = people as Parameters<typeof inboxOf>[1] | null;
-  const inbox = rooms?.room ? [{ id: '_inbox', label: talk.notice.inbox, icon: 'bell', count: unreadOf(inboxOf(appKey, rooms, notice), notice) || undefined }, { id: '_saved', label: talk.keep.list, icon: 'bookmark' }] : [];
+  // Read once each time the rooms or the viewer's notices change, not on every drawing: it reads every message.
+  const news = useNews(appKey);
+  const unread = React.useMemo(() => (rooms?.room ? unreadOf(inboxOf(appKey, rooms, notice, news), notice) : 0), [appKey, rooms, notice, news]);
+  const inbox = rooms?.room ? [{ id: '_inbox', label: talk.notice.inbox, icon: 'bell', count: unread || undefined }, { id: '_saved', label: talk.keep.list, icon: 'bookmark' }] : [];
   const direct = useDirect(appKey, people, data?.nav.find((n) => n.id === data.direct)?.items ?? []);
   const own = (data?.nav ?? []).map((n) => (data?.direct && n.id === data.direct ? { ...n, items: [friends, ...inbox, ...(n.items ?? []), ...direct] } : n));
   const nav = data ? [...(data.start ? own : [WELCOME, ...own]), ...hosts.nav, ...(hosts.on ? [{ id: '_hosts', label: words.host.add, icon: 'plus' }] : []), ...shops.nav, ...(shops.on ? [{ id: '_shops', label: words.shop.add, icon: 'compass' }] : [])] : [];
@@ -75,14 +83,15 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // A record route (#/round/<id>): a second segment on a name that is not one of this app's pages.
   // An invite link (#/<invite>/<code>, the page the role file names) opens the host it is to.
   const invite = roles.invite && route.seg0 === roles.invite ? route.seg1 : null;
-  const record = route.seg1 && !invite && !views[route.seg0] && !shops.owns(route.seg0) ? { kind: route.seg0, id: route.seg1 } : null;
+  // Until the app's data is in, no address is a record: a page of it may be one of its views.
+  const record = data && route.seg1 && !invite && !views[route.seg0] && !shops.owns(route.seg0) ? { kind: route.seg0, id: route.seg1 } : null;
   // A record the app's own data holds (a token of one of its grids) is a page of its own; any other is Phiora's.
   const held = record ? ownItem(views, record.kind, record.id) : null;
   // A card opens over the page it was opened from (or, reached by its address, the grid that holds it).
   const tab = record ? (lastTab.current || held?.view || start) : (route.seg0 || start);
   if (!record) lastTab.current = tab;
   const cur = tab;
-  const go = (x: string) => { const h = x.replace(/^#/, ''); window.location.hash = h.startsWith('/') ? h : '/' + h; setOpen(null); };
+  const go = (x: string) => { goTo(x); setOpen(null); };
   const openItem = (it: GridItem) => { if (it.route) go(it.route); else setOpen(it); };
   // Which page creates a kind (for a record's actions): the view whose form block has that createKind.
   const formFor = (createKind: string) => Object.entries(views).find(([, v]) => v.blocks.some((b) => b.kind === 'form' && b.createKind === createKind))?.[0];
@@ -103,8 +112,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
     </Box>);
 
   let page: React.ReactNode;
-  if (invite) page = <InvitePage app={appKey} code={invite} hosts={hosts} nav={nav} go={go} />;
-  else if (cur === '_welcome') page = data ? <AppLanding data={data} go={go} /> : <Spinner />;
+  if (invite) page = <InvitePage app={appKey} code={invite} go={go} />;
+  else if (cur === '_welcome') page = data ? <AppLanding data={data} go={go} /> : <Loading />;
   else if (onAccount) page = <Profile spec={data?.profile} section={section} mine={mine} onOpen={openItem} />;
   else if (cur === '_settings') page = <SettingsView />;
   else if (cur === '_hosts') page = <Hosts hosts={hosts} go={go} />;
@@ -112,10 +121,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   else if (cur === '_bag') page = <Bag app={appKey} />;
   else if (cur === '_people') page = <FindPeople app={appKey} people={people} go={go} />;
   else if (cur === '_friends') page = <Friends app={appKey} people={people} go={go} />;
-  else if (cur === '_inbox') page = <Inbox app={appKey} file={rooms} go={go} />;
-  else if (cur === '_saved') page = <Saved go={go} />;
+  else if (cur === '_inbox') page = <Inbox app={appKey} file={rooms} go={go} robot={data?.robot?.empty} />;
+  else if (cur === '_saved') page = <Saved go={go} robot={data?.robot?.empty} />;
   else if (err) page = <Text intent="secondary" maxWidth="60ch" marginTop={2}>{err}</Text>;
-  else if (!data) page = <Spinner />;
+  else if (!data) page = <Loading />;
   else if (!v) page = <Text intent="secondary" maxWidth="60ch" marginTop={2}>Nothing here yet.</Text>;
   else page = (
     <>
@@ -127,7 +136,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // A page that is the whole app (`"bare": true`), a show or a lookbook: no rail and no bar, the page alone.
   // `width` keeps a bare page in one centred column (a product page), its blocks spaced like the shell's.
   // A card of the app's own data opens over the page it is on, never as a page of its own.
-  const sheet = held ? <ItemSheet b={held.b} list={held.list} at={held.at} go={go} close={() => go('#/' + tab)} /> : null;
+  const sheet = held ? <ItemSheet b={held.b} list={held.list} at={held.at} go={go} close={() => go(tab)} /> : null;
   // Its `top` and `foot` stand round every page of it; the column is a container, so its parts lay themselves out by
   // the width they have (one column on a phone).
   if (data?.bare) {
@@ -141,9 +150,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
 
   return (
     <PhiShell app={app} nav={nav} side={data?.side} view={cur} onView={go} onRecord={openItem} account={account} people={shown} right={open ? <ItemPanel it={open} onClose={() => setOpen(null)} /> : null}>
+      <Moving />
       {page}
       {sheet}
-      {record && !held ? <RecordSheet kind={record.kind} id={record.id} onClose={() => go('#/' + cur)} go={go} formFor={formFor} /> : null}
+      {record && !held ? <RecordSheet kind={record.kind} id={record.id} onClose={() => go(cur)} go={go} formFor={formFor} /> : null}
     </PhiShell>
   );
 };

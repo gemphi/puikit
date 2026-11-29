@@ -7,6 +7,8 @@ import { ListView } from '../ListView';
 import type { Wear } from '../looks';
 import { CardExtra, Facet, LaneRow, Lineup, More, cardPicture, cardTag, inFacet } from './GridExtra';
 import { LIST, countOf, facetsFor, layoutOf, sortsFor, textOf, type GridRow } from './GridList';
+import { hrefOf } from '../address';
+import { SlideTile } from './SlideTile';
 
 export type GridItem = { id?: string; kind?: string; route?: string; title: string; sub?: string; body?: string; action?: string; done?: string; app?: string; href?: string; cost?: number; meta?: string; image?: string; fields?: [string, string][];
   /** A card's picture when it is no file of its own: a cell of a sheet (`sprite`, a portrait), or colours (`swatch`: a
@@ -48,7 +50,7 @@ export const Grid: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
       title={it.title} meta={it.sub} aside={cardTag(it)}
       actions={it.action ? (
         it.app || it.href
-          ? <Button variant="glass" href={it.href || appUrl(it.app!)} onClick={stop}>{it.action}</Button>
+          ? <Button variant="glass" href={it.href ? hrefOf(it.href) : appUrl(it.app!)} onClick={stop}>{it.action}</Button>
           : <Button variant="glass" aria-pressed={b.onAct ? !!it.selected : undefined} onClick={(e) => { stop(e); if (b.onAct) b.onAct(it); else setDone((d) => ({ ...d, [i]: !d[i] })); }}>{!b.onAct && done[i] ? it.done || 'Done' : it.action}</Button>
       ) : undefined}>
       {it.body ? <Text as="p" size="sm" intent="secondary">{it.body}</Text> : null}
@@ -73,7 +75,7 @@ export const Grid: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
       // Cards with pictures take the mosaic's sizes; cards of words alone keep their own height, so none stands half empty.
       // `mosaic: false` keeps every picture card one size (a collection of portraits); `pageSize` pages a long one.
       mosaic={b.mosaic ?? rows.some((r) => r.it.image)} pageSize={b.pageSize} tabs={tabs ?? undefined} lead={more ?? undefined}
-      render={(r, m) => card(r.it, r.i, m === 'list')}
+      render={(r, m) => (m === 'slide' && r.it.image ? <SlideTile it={r.it} figure={b.shape === 'figure'} onOpen={() => onOpen(r.it)} /> : card(r.it, r.i, m === 'list'))}
       // Tile: one sideways row of cards a fixed width.
       slider={(list) => <Box scroll="x" paddingBottom={2}><Stack direction="row" gap={3} align="stretch">{list.map((r) => <Box key={r.i} width={TILE_W} flex="none">{card(r.it, r.i, false)}</Box>)}</Stack></Box>}
       labels={{ tile: LIST.tile, list: LIST.list, deck: LIST.deck, grid: LIST.grid, layout: LIST.layout, filters: LIST.filter, sort: LIST.sort, search: LIST.search, all: LIST.all, clear: LIST.clear }} />

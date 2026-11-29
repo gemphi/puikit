@@ -3,6 +3,7 @@ import React from 'react';
 import { assetUrl, type Block } from '../data';
 import type { GridItem } from '../blocks/Grid';
 import { FieldList, cardPicture, cardTag } from '../blocks/GridExtra';
+import { pathOf } from '../address';
 
 /** What a product's own page shows past its card: a look's views, its story, its facts and what it gives. */
 type Page = { viewList?: { label: string; image: string }[]; body?: string; fieldList?: [string, string][]; pointList?: string[] };
@@ -25,7 +26,7 @@ export const Product: React.FC<{ b: Block }> = ({ b }) => {
   const shown = views[angle] ?? views[0];
   return (
     <Stack as="article" direction="column" gap={4} ref={top}>
-      {b.trail?.length ? <Breadcrumbs items={(b.trail as Step[]).map((t) => ({ label: t.label, href: t.view ? '#/' + t.view : undefined }))} /> : null}
+      {b.trail?.length ? <Breadcrumbs items={(b.trail as Step[]).map((t) => ({ label: t.label, href: t.view ? pathOf(t.view) : undefined }))} /> : null}
       <Stack autoFill="22rem" gap={5} align="start">
         <Stack direction="column" gap={3}>
           {shown

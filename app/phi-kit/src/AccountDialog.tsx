@@ -39,7 +39,7 @@ export const AccountPanel: React.FC<{ onDone?: () => void; link?: AccountLink | 
 
   if (me.guest) return (
     <Stack direction="column" gap={3}>
-      <Stack direction="row" gap={2} align="center"><Tag minimal round>Guest</Tag><Text size="sm" intent="muted">Create an account to keep what you buy and save here.</Text></Stack>
+      <Text size="sm" intent="muted">Sign in, or create an account, to keep what you buy and save in every Phiace app.</Text>
       {mode !== 'reset' && <TabList size="sm" variant="pills" aria-label="Account" activeId={mode} onChange={(id) => go(id as typeof mode)}
         items={[{ id: 'signin', label: 'Sign in' }, { id: 'register', label: 'Create account' }, ...(me.canDemo ? [{ id: 'demo', label: 'Demo members' }] : [])]} />}
 

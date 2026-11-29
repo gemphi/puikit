@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Button, DataTable, Deck, FacetFilters, FilterLayout, Rows, Stack, StageSlider, Text, VIEW_MODES, ViewToolbar, facetsOf, matchFacets, type DataTableColumn, type ViewMode } from '@pui/components';
+import { Box, Button, DataTable, Deck, FacetFilters, FilterLayout, Gallery, Rows, Stack, StageSlider, Text, VIEW_MODES, ViewToolbar, facetsOf, matchFacets, type DataTableColumn, type ViewMode } from '@pui/components';
 
 export type ListFacet<T> = { id: string; label: string; get: (r: T) => string | undefined };
 export type ListSort<T> = { id: string; label: string; by: (a: T, b: T) => number };
@@ -141,6 +141,7 @@ export function ListView<T>({ rows, keyOf, text, facets = [], sorts = [], render
           : mode === 'tile' ? (slider ? slider(slice) : tile === 'stage' ? stage() : cards(perView))
           : mode === 'list' ? lines()
           : mode === 'deck' ? decks()
+          : mode === 'slide' ? <Gallery prevLabel={labels.prev} nextLabel={labels.next}>{slice.map((r) => <React.Fragment key={keyOf(r)}>{card(r)}</React.Fragment>)}</Gallery>
           : cards(cols, minItemWidth)}
       </FilterLayout>
       {pages > 1 ? (

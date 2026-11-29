@@ -39,7 +39,7 @@ export const ItemSheet: React.FC<{ b: Block; list: GridItem[]; at: number; go: (
   // Every section folds (the kit's Accordion, as the account drawer and the sidebars fold).
   const [opened, setOpened] = React.useState<Record<string, boolean>>({ facts: true, related: true });
   const fold = (id: string) => setOpened((o) => ({ ...o, [id]: !o[id] }));
-  const open = (x?: GridItem) => { if (x) go('#/' + x.kind + '/' + x.id); };
+  const open = (x?: GridItem) => { if (x) go(x.kind + '/' + x.id); };
 
   // How many of the grid share each fact, and each card's standing (the rarer its facts, the higher).
   const { share, rank } = React.useMemo(() => {

@@ -124,14 +124,14 @@ export const RecordSheet: React.FC<{ kind: string; id: string; onClose: () => vo
     { id: 'value', header: 'Value', cell: (r) => <Text as="span" size="sm" weight="medium">{r.value}</Text> },
   ];
   const recordCard = (r: Row, k: string, meta?: React.ReactNode) => (
-    <ItemCard key={k + r.id} layout="auto" mediaSize="sm" onClick={() => go('#/' + k + '/' + r.id)}
+    <ItemCard key={k + r.id} layout="auto" mediaSize="sm" onClick={() => go(k + '/' + r.id)}
       media={<Avatar size="sm" src={assetUrl(text(r.image))} alt="" initials={initials(nameOf(r))} seed={r.id} />}
       title={nameOf(r)} meta={meta} />
   );
 
   // The kind's create-actions (e.g. a round's "Back this round" → an order): these are the Buy/Offer of this record.
   const specActions = spec?.actions?.length ? spec.actions.filter((a) => formFor?.(a.create)) : [];
-  const runAction = (a: { create: string; link: string }) => { const fv = formFor?.(a.create); if (fv) { onClose(); go('#/' + fv + '?' + a.link + '=' + encodeURIComponent(id)); } };
+  const runAction = (a: { create: string; link: string }) => { const fv = formFor?.(a.create); if (fv) { onClose(); go(fv + '?' + a.link + '=' + encodeURIComponent(id)); } };
   // Backable: a create-action that makes an `order` linking by `roundId`. The server settles it — the pledge moves
   // from the wallet to the round — so the primary button takes an amount and backs in one tap rather than a form.
   const backAction = (spec?.actions ?? []).find((a) => a.create === 'order' && a.link === 'roundId');

@@ -51,9 +51,9 @@ export const itemOf = (p: Pull, r: Row): GridItem => {
     id: r.id, title, sub: text(dig(r, p.sub)) || undefined, body: text(dig(r, p.body)) || undefined,
     image: artRef(dig(r, p.image ?? 'image')) ?? (p.art?.length ? p.art[hash(r.id) % p.art.length] : undefined),
     // Clicking the card opens the record here, routed by kind (#/<kind>/<id>); an action button (if any) acts separately.
-    kind: p.kind, route: '#/' + p.kind + '/' + encodeURIComponent(r.id),
-    fields, ...(p.act ? { action: p.act.label, href: '#/' + p.act.view + '?' + p.act.param + '=' + encodeURIComponent(r.id) }
-      : p.open && route ? { app: p.open, href: appUrl(p.open) + '#/' + route(r.id), action: 'Open' } : {}),
+    kind: p.kind, route: p.kind + '/' + encodeURIComponent(r.id),
+    fields, ...(p.act ? { action: p.act.label, href: p.act.view + '?' + p.act.param + '=' + encodeURIComponent(r.id) }
+      : p.open && route ? { app: p.open, href: appUrl(p.open) + route(r.id), action: 'Open' } : {}),
   };
 };
 
@@ -67,7 +67,7 @@ export async function resolvePulls(d: AppData): Promise<AppData> {
     if (b.pull && b.kind === 'table') {
       const p = b.pull as Pull; const r = await fetchRows(p); const fields = p.fields ?? [];
       // Each row carries a route to its record sheet (#/<kind>/<id>), so a pulled table is as clickable as a grid.
-      return r && r.rows.length && fields.length ? { ...b, cols: b.cols ?? fields.map(human), rows: r.rows.map((x) => fields.map((f) => text(dig(x, f)))), routes: r.rows.map((x) => '#/' + p.kind + '/' + encodeURIComponent(x.id)) } : b;
+      return r && r.rows.length && fields.length ? { ...b, cols: b.cols ?? fields.map(human), rows: r.rows.map((x) => fields.map((f) => text(dig(x, f)))), routes: r.rows.map((x) => p.kind + '/' + encodeURIComponent(x.id)) } : b;
     }
     if (b.pull) { const items = await pullItems(b.pull as Pull); return items.length ? { ...b, items } : b; }
     if (b.kind === 'stats' && b.items?.some((x: { count?: Pull }) => x.count)) {
