@@ -3,6 +3,7 @@ import { Box, Button, Frame, Image, ProgressBar, SpriteImage, Stack, Swatch, Tab
 import { assetUrl } from '../data';
 import s from '../kit.module.scss';
 import type { GridItem } from './Grid';
+import { hrefOf, pathOf } from '../address';
 
 /** The optional parts of the one Grid: a card's tinted head, tag, figure, meter and point list, and the grid's lane,
  *  facet and "more" rows. A site asks for them by data (`tone`, `mark`, `tag`, `progress`, `laneSet`, `facet`). */
@@ -97,7 +98,7 @@ export const inFacet = (items: GridItem[], list: string[] | undefined, value: st
 
 /** The link from a short grid to the full page (`more: { label, view }`). */
 export const More: React.FC<{ more: { label: string; view?: string; href?: string } }> = ({ more }) => (
-  <Stack direction="row" justify="end"><Button variant="glass" href={more.href || '#/' + more.view}>{more.label}</Button></Stack>
+  <Stack direction="row" justify="end"><Button variant="glass" href={more.href ? hrefOf(more.href) : pathOf(more.view ?? '')}>{more.label}</Button></Stack>
 );
 
 /** A grid's `variant: "lineup"`: its faces stand side by side on the theme's sweep (kit.module.scss .lineup), each

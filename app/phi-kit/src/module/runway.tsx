@@ -1,6 +1,7 @@
 import { Box, Button, Frame, Image, Pressable, Rows, Stack, Swatch, Text, Title } from '@pui/components';
 import React from 'react';
 import { assetUrl, type Block } from '../data';
+import { onAddress, queryOf, setQuery } from '../address';
 
 type Swatch = { name: string; hex: string };
 type Item = { name: string; about?: string };
@@ -63,12 +64,11 @@ const LookPage: React.FC<{ look: Look; looks: Look[]; onLook: (id: string | null
  */
 export const Runway: React.FC<{ b: Block }> = ({ b }) => {
   const looks = (b.looks ?? []) as Look[];
-  const read = () => window.location.hash.match(/[?&]look=([\w-]+)/)?.[1] ?? null;
+  const read = () => queryOf().look ?? null;
   const [lookId, setLookId] = React.useState(read);
-  React.useEffect(() => { const f = () => setLookId(read()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  React.useEffect(() => onAddress(() => setLookId(read())), []);
   const choose = (id: string | null) => {
-    const page = window.location.hash.split('?')[0] || '#/';
-    window.location.hash = id ? page + '?look=' + id : page;
+    setQuery({ look: id });
     window.scrollTo({ top: 0 });
   };
   const look = looks.find((l) => l.id === lookId);

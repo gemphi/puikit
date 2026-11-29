@@ -7,6 +7,8 @@ import { useMe } from '../auth';
 import { AccountPanel } from '../AccountDialog';
 import { NavIcon } from '../icons';
 import { pullItems, type Pull } from '../pulls';
+// Values handed in the address (/back-round?fundingId=…): a card's "Back this round" opens the form filled in.
+import { pathOf, queryOf } from '../address';
 
 /**
  * One field of a data-driven form. Controls: text · textarea · select · radio · number · date · link (pick a record
@@ -24,8 +26,6 @@ type StepDef = { id: string; label: string; icon?: string; title?: string; lede?
 type Option = { value: string; label: string; title?: string };
 
 const trim = (s: string, n = 36) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
-/** Values handed in the address (`#/back-round?fundingId=…`): a card's "Back this round" opens the form filled in. */
-const fromHash = (): Record<string, string> => Object.fromEntries(new URLSearchParams(window.location.hash.split('?')[1] ?? ''));
 const missing = (f: FieldDef, v: string) => !!f.required && (f.control === 'consent' ? v !== 'yes' : !v.trim());
 
 /** A step's fields: flat, or in titled sections when the fields name a `group`. */
@@ -58,7 +58,7 @@ const Control: React.FC<{ f: FieldDef; value: string; options?: Option[]; onChan
 export const Form: React.FC<{ b: Block }> = ({ b }) => {
   const defs: StepDef[] = b.steps ?? (b.fields ? [{ id: 'only', label: '', fields: b.fields }] : []);
   const allFields = defs.flatMap((s) => s.fields ?? []);
-  const blank = () => ({ ...Object.fromEntries(allFields.map((f) => [f.id, f.value ?? ''])), ...fromHash() });
+  const blank = () => ({ ...Object.fromEntries(allFields.map((f) => [f.id, f.value ?? ''])), ...queryOf() });
   const me = useMe();
   const guest = hasApi && (!me || me.guest);
   const [vals, setVals] = React.useState<Record<string, string>>(blank);
@@ -122,7 +122,7 @@ export const Form: React.FC<{ b: Block }> = ({ b }) => {
         <Text intent="secondary">{b.done ?? 'Received. It is on your profile and under review.'}</Text>
         <Text size="sm" weight="medium">{done.name}</Text>
         <Stack direction="row" gap={2} wrap>
-          <Button variant="glass" href="#/_you">See it on your profile</Button>
+          <Button variant="glass" href={pathOf('_you')}>See it on your profile</Button>
           <Button variant="glass" onClick={() => { setVals(blank()); setAt(0); setDone(null); }}>{b.againLabel ?? 'Submit another'}</Button>
         </Stack>
       </Stack>

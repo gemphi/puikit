@@ -16,6 +16,7 @@ export * from './Main';
 export * from './Footer';
 export type { Breakpoint, ResponsiveValue } from '../shared/responsive';
 export * from './Columns';
+export * from './Gallery';
 export * from './Rows';
 export * from './Sections';
 export * from './FilterLayout';

@@ -51,7 +51,7 @@ export const ItemSheet: React.FC<{ id: string }> = ({ id }) => {
   // ── left: what goes with the item, each its own region (heading, background, fold and expand): its angles, the lots
   // it is in, the looks alike (its pool's), and what it links to. A region with nothing in it is not shown.
   const left = (
-    <PageSections id="item-side" size="sm" sections={[
+    <PageSections id="item-side" size="sm" variant="bare" sections={[
       { id: 'angles', title: t('isAngles'), content: (
         <Stack direction="column" gap={2}>
           <Rows cols={3} colsSm={3} minItemWidth="5rem">{Object.keys(views).map((k) => (

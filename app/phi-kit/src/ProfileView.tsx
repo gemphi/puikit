@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, Button, Label, Stack, StatusRail, TabList, Tag, Text, Textarea, Title } from '@pui/components';
+import { Box, Button, Label, Stack, StatusRail, TabRail, Tag, Text, Textarea, Title } from '@pui/components';
 import type { LucideIcon } from 'lucide-react';
 import { persisted } from './api';
 import words from './words.json';
@@ -52,24 +52,26 @@ const Note: React.FC<{ id: string }> = ({ id }) => {
 };
 
 /** What is on record about them, and the viewer's own note: under the identity on a page, after the relations in a popup. */
-const Facts: React.FC<{ r: ProfileRecord }> = ({ r }) => (
+const Facts: React.FC<{ r: ProfileRecord; bare?: boolean }> = ({ r, bare }) => (
   <>
     {r.facts?.length ? (
-      <Stack direction="column" gap={0} surface="region">
+      <Stack direction="column" gap={0} surface={bare ? undefined : 'region'}>
         {r.facts.map(([l, v]) => (
           <Stack key={l} direction="row" justify="between" gap={3} paddingY={1} className={css.fact}>
             <Text as="span" size="sm" intent="muted">{l}</Text><Text as="span" size="sm" align="right">{v}</Text>
           </Stack>))}
       </Stack>) : null}
-    {r.note && <Box surface="region"><Note id={r.id} /></Box>}
+    {r.note && <Box surface={bare ? undefined : 'region'}><Note id={r.id} /></Box>}
   </>
 );
 
 /** Who it is: banner, picture, name, what they are, what to do, their numbers, words and memberships. */
-const Identity: React.FC<{ r: ProfileRecord; heading: 1 | 2; line?: boolean; children?: React.ReactNode }> = ({ r, heading, line, children }) => {
+const Identity: React.FC<{ r: ProfileRecord; heading: 1 | 2; line?: boolean; bare?: boolean; children?: React.ReactNode }> = ({ r, heading, line, bare, children }) => {
+  // Beside a page (a drawer, the right-hand column) nothing has a ground of its own: the parts sit straight on the column.
+  const card = bare ? undefined : 'card'; const region = bare ? undefined : 'region';
   const main = (r.actions ?? []).filter((a) => a.primary); const rest = (r.actions ?? []).filter((a) => !a.primary);
   const actions = (main.length > 0 || rest.length > 0 || r.controls) && (
-    <Stack direction="row" gap={2} wrap align="center" surface="region">
+    <Stack direction="row" gap={2} wrap align="center" surface={region}>
       {/* Every action is the one button, lit from its foot and never filled; the one that is on is only pressed. */}
       {main.map((a) => <Button key={a.id} variant="glass" iconLeft={a.icon} aria-pressed={a.on} onClick={a.onClick}>{a.label}</Button>)}
       {rest.map((a) => <Button key={a.id} variant="glass" icon={<a.icon size={16} />} aria-label={a.label} title={a.label} aria-pressed={a.on} onClick={a.onClick} />)}
@@ -77,7 +79,7 @@ const Identity: React.FC<{ r: ProfileRecord; heading: 1 | 2; line?: boolean; chi
     </Stack>
   );
   const name = (
-    <Stack direction="column" gap={1} minWidth="0" flex="1" surface="region">
+    <Stack direction="column" gap={1} minWidth="0" flex="1" surface={region}>
       <Title level={heading} size={line ? 'md' : 'xl'} lineHeight={1.15} className={css.name}>{r.name}</Title>
       {(r.handle || r.role) && <Text size="sm" intent="muted" className={css.name}>{[r.handle && '@' + r.handle, r.role].filter(Boolean).join(' · ')}</Text>}
     </Stack>
@@ -87,32 +89,32 @@ const Identity: React.FC<{ r: ProfileRecord; heading: 1 | 2; line?: boolean; chi
   return (
     // Every part of the card is a region of its own (who it is, what to do, its numbers, its words, where it belongs,
     // its tags, its facts, the note), so each runs against the card and what you press runs against its region (tokens.scss).
-    <Stack as="section" direction="column" gap={2} surface="card" aria-label={r.name} className={css.card}>
+    <Stack as="section" direction="column" gap={2} surface={card} aria-label={r.name} className={css.card}>
       {/* The picture stands over the name, with no column beside it, so this part is lit from its foot. */}
-      <Stack direction="column" gap={3} surface="region">
+      <Stack direction="column" gap={3} surface={region}>
         <Box className={css.top}>
           {r.banner && <Box className={css.banner}>{r.banner}</Box>}
           <Box className={r.banner ? css.face : undefined}>{r.avatar}</Box>
         </Box>
         {name}
-        {r.status && <Box surface="region"><Label icon={r.status.icon}>{r.status.label}</Label></Box>}
+        {r.status && <Box surface={region}><Label icon={r.status.icon}>{r.status.label}</Label></Box>}
       </Stack>
       {actions}
       {r.counts?.length ? (
-        <Stack direction="row" gap={2} wrap surface="region">
-          {r.counts.map(([l, v]) => <Stack key={l} direction="column" gap={0} flex="1" surface="region"><Text as="span" font="heading" size="lg" lineHeight={1.1}>{v}</Text><Text as="span" size="xs" intent="muted">{l}</Text></Stack>)}
+        <Stack direction="row" gap={2} wrap surface={region}>
+          {r.counts.map(([l, v]) => <Stack key={l} direction="column" gap={0} flex="1" surface={region}><Text as="span" font="heading" size="lg" lineHeight={1.1}>{v}</Text><Text as="span" size="xs" intent="muted">{l}</Text></Stack>)}
         </Stack>) : null}
       {(r.bio || r.more || r.about) && (
-        <Stack direction="column" gap={2} surface="region">
+        <Stack direction="column" gap={2} surface={region}>
           {r.about}
           {r.bio && <Text size="sm">{r.bio}</Text>}
           {r.more && <Text size="sm" intent="muted">{r.more}</Text>}
         </Stack>)}
       {r.marks?.length ? (
-        <Stack direction="column" gap={1} surface="region">
+        <Stack direction="column" gap={1} surface={region}>
           {r.marks.map((m) => <Button key={m.id} variant="glass" icon={m.media} onClick={m.onClick}>{m.label}</Button>)}
         </Stack>) : null}
-      {r.tags?.length ? <Stack direction="row" gap={1} wrap surface="region">{r.tags.map((x) => <Tag key={x} minimal round size="sm">{x}</Tag>)}</Stack> : null}
+      {r.tags?.length ? <Stack direction="row" gap={1} wrap surface={region}>{r.tags.map((x) => <Tag key={x} minimal round size="sm">{x}</Tag>)}</Stack> : null}
       {children}
     </Stack>
   );
@@ -127,9 +129,10 @@ const Relations: React.FC<{ r: ProfileRecord }> = ({ r }) => {
   return (
     <Stack direction="column" gap={3} minWidth="0">
       {r.rail?.length ? <StatusRail aria-label={W.highlights} items={r.rail} /> : null}
-      {panes.length > 1 && <TabList size="sm" variant="pills" place="start" aria-label={r.name} activeId={on.id} onChange={setTab}
-        items={panes.map((p) => ({ id: p.id, label: p.label, icon: p.icon, count: p.count }))} />}
-      {on && <Box key={on.id} role="tabpanel" aria-label={on.label}>{on.body()}</Box>}
+      {/* The tabs are the kit's rail: a bar at the left of what they show, a gap between, held in view as it scrolls. */}
+      {on && <TabRail aria-label={r.name} activeId={on.id} onChange={setTab} items={panes.map((p) => ({ id: p.id, label: p.label, icon: p.icon, count: p.count }))}>
+        <Box key={on.id}>{on.body()}</Box>
+      </TabRail>}
     </Stack>
   );
 };
@@ -152,12 +155,14 @@ export const ProfileView: React.FC<{ record: ProfileRecord; variant?: 'page' | '
   }, []);
   if (variant === 'line') return <Identity r={r} heading={2} line />;
   const two = (variant === 'page' || !!wide) && roomy;
+  // A popup stands beside a page (a drawer, the right-hand column): no grounds there (the user, 29 Nov 2026).
+  const bare = variant === 'popup';
   return (
     <Box ref={root} className={css.root}>
       <Box className={[css.grid, two ? css.two : ''].join(' ')}>
-        <Box className={css.side}><Identity r={r} heading={variant === 'page' ? 1 : 2}>{two && <Facts r={r} />}</Identity></Box>
+        <Box className={css.side}><Identity r={r} heading={variant === 'page' ? 1 : 2} bare={bare}>{two && <Facts r={r} bare={bare} />}</Identity></Box>
         <Relations r={r} />
-        {!two && (r.facts?.length || r.note) ? <Stack direction="column" gap={2} surface="card"><Facts r={r} /></Stack> : null}
+        {!two && (r.facts?.length || r.note) ? <Stack direction="column" gap={2} surface={bare ? undefined : 'card'}><Facts r={r} bare={bare} /></Stack> : null}
       </Box>
     </Box>
   );

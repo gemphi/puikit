@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from 'react';
 import { apiGet, apiSend, hasApi, refreshAll, type ApiResult } from './api';
 
-export type Me = { id: string; name: string; handle: string | null; guest: boolean; canDemo?: boolean };
+export type Me = { id: string; name: string; handle: string | null; guest: boolean; canDemo?: boolean; /** An administrator of this server (PHI_ADMINS). */ admin?: boolean };
 export type DemoUser = { id: string; name: string; handle: string };
 
 let me: Me | undefined;

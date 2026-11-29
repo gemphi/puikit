@@ -1268,3 +1268,21 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - Tests: machine, machine-peek and machine-sync, 5 of 5 pass.
 - **Open**:
   - phiegg.com still runs the old rule and is pulling Videos: it needs the user's go to deploy.
+
+### 2026-11-29 - v0.6.0 live: Work sync by request
+
+- **Status**: live on phiegg.com.
+  - gemphi/puikit#8 merged as 12d0633a, tag v0.6.0 pushed.
+  - Rollback: `bash deploy/release.sh back before-v0.6.0`.
+- **Done**:
+  - Phiora pulls only what is pulled, or what is in a folder with auto sync on (off everywhere).
+  - `PHI_MACHINE_PICK` is gone from `.env`.
+  - The user's machine record lists Documents, Downloads and Videos again; Downloads came in with 20,029 files.
+  - Nothing has been sent since the deploy, and no PUTs in the next five minutes.
+  - The new page is laid over the live page's media folders.
+  - The feed's right column has no second ground, checked live in dark.
+- **Open**:
+  - The page's members-only side (eeaa610e) went out with this page.
+  - Two feed pictures 404 on phiegg.com (`items/gen/sage-tutu-07`, `ivory-tutu-07`); they were already missing before v0.6.0.
+  - main does not build alone: it imports phi-kit files never committed (signin, address, drawing and others).
+  - One half-sent video (`store/in-*`) is left in Phiora's store from the restart; it was not deleted.

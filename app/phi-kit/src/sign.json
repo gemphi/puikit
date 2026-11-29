@@ -1,0 +1,7 @@
+{
+  "_": "Where every app signs in (signin.tsx): the site that keeps the one sign-in (a key of registry.json, its `domain` the address), and the place on it the sign-in opens at. Every other site sends a person there and is handed the sign-in back.",
+  "home": "phiogy-home",
+  "place": "signin",
+  "back": "back",
+  "pass": "phi_sign"
+}

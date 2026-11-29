@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Button, DataTable, Deck, FacetFilters, FilterLayout, Rows, Stack, StageSlider, Text, VIEW_MODES, ViewToolbar, facetsOf, matchFacets, type DataTableColumn, type ViewMode } from '@pui/components';
+import { Box, Button, DataTable, Deck, FacetFilters, FilterLayout, Gallery, Rows, Stack, StageSlider, Text, VIEW_MODES, ViewToolbar, facetsOf, matchFacets, type DataTableColumn, type ViewMode } from '@pui/components';
 
 export type ListFacet<T> = { id: string; label: string; get: (r: T) => string | undefined };
 export type ListSort<T> = { id: string; label: string; by: (a: T, b: T) => number };
@@ -8,7 +8,7 @@ export type ListSort<T> = { id: string; label: string; by: (a: T, b: T) => numbe
 export type ListViewState = { mode: ViewMode; cols: number };
 /** The list's words, for an app that has its own (a translation); each falls back to the English default. */
 export type ListViewLabels = {
-  tile?: string; list?: string; deck?: string; grid?: string; layout?: string; filters?: string; close?: string;
+  tile?: string; list?: string; deck?: string; grid?: string; slide?: string; layout?: string; filters?: string; close?: string;
   search?: string; sort?: string; all?: string; clear?: string; order?: string; forward?: string; backward?: string;
   prev?: string; next?: string; position?: (k: number, n: number) => string;
 };
@@ -128,7 +128,7 @@ export function ListView<T>({ rows, keyOf, text, facets = [], sorts = [], render
         count={total ?? line} noun={word || undefined} center={tabs} search={text ? q : undefined} onSearch={text ? setQ : undefined}
         onFilters={facets.length ? () => setOpen(open === 'filter' ? null : 'filter') : undefined} filtersOpen={open === 'filter'} activeFilters={active}
         onSort={sorts.length ? () => setOpen(open === 'sort' ? null : 'sort') : undefined} sortOpen={open === 'sort'} sortLabel={sorts.find((x) => x.id === sort)?.label}
-        labels={{ tile: labels.tile, list: labels.list, deck: labels.deck, grid: labels.grid, layout: labels.layout, search: words.search, filters: words.filters, sort: words.sort }} /> : tabs}
+        labels={{ tile: labels.tile, list: labels.list, deck: labels.deck, grid: labels.grid, slide: labels.slide, layout: labels.layout, search: words.search, filters: words.filters, sort: words.sort }} /> : tabs}
       {lead}
       <FilterLayout open={open !== null} onClose={() => setOpen(null)} title={open === 'sort' ? words.sort : words.filters} closeLabel={labels.close}
         filters={open === 'sort'
@@ -141,6 +141,7 @@ export function ListView<T>({ rows, keyOf, text, facets = [], sorts = [], render
           : mode === 'tile' ? (slider ? slider(slice) : tile === 'stage' ? stage() : cards(perView))
           : mode === 'list' ? lines()
           : mode === 'deck' ? decks()
+          : mode === 'slide' ? <Gallery prevLabel={labels.prev} nextLabel={labels.next}>{slice.map((r) => <React.Fragment key={keyOf(r)}>{card(r)}</React.Fragment>)}</Gallery>
           : cards(cols, minItemWidth)}
       </FilterLayout>
       {pages > 1 ? (

@@ -8,6 +8,7 @@ import { PhiSvg } from '@pui/components';
 import { appMeta } from './data';
 import { PhiApp } from './PhiApp';
 import { AccountLinks } from './AccountDialog';
+import { SignInHost } from './signin';
 import { applySavedFont } from './fonts';
 // The themes (theme.json) join the kit's palettes before the first paint, so a saved theme is there when it is read.
 import './appearance';
@@ -24,7 +25,7 @@ export const mountWith = (node: React.ReactNode, lookId?: string, mode: 'light' 
   const look = LOOKS.find((l) => l.id === lookId);
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
-      <PuiProvider defaultTheme={mode} defaultThemeStyle={(look ?? DEFAULT_LOOK).style} defaultBrand={(look ?? DEFAULT_LOOK).brand} defaultPalette={(look ?? DEFAULT_LOOK).palette} defaultGradientLevel={look?.gradient ?? DEFAULT_GRADIENT}>{node}<AccountLinks /><PhiSvg /></PuiProvider>
+      <PuiProvider defaultTheme={mode} defaultThemeStyle={(look ?? DEFAULT_LOOK).style} defaultBrand={(look ?? DEFAULT_LOOK).brand} defaultPalette={(look ?? DEFAULT_LOOK).palette} defaultGradientLevel={look?.gradient ?? DEFAULT_GRADIENT}>{node}<AccountLinks /><SignInHost /><PhiSvg /></PuiProvider>
     </React.StrictMode>
   );
 };

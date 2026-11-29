@@ -12,7 +12,7 @@ describe('ViewToolbar', () => {
     expect(screen.getByText('Apps')).toBeTruthy();
     expect(screen.queryByRole('menu')).toBeNull();
     fireEvent.click(screen.getByLabelText('Layout · Grid'));
-    expect(screen.getAllByRole('menuitemradio').map((x) => x.textContent)).toEqual(['List', 'Deck', 'Grid']);
+    expect(screen.getAllByRole('menuitemradio').map((x) => x.textContent)).toEqual(['List', 'Deck', 'Grid', 'Slide']);
     expect(screen.getByRole('menuitemradio', { name: 'Grid' }).getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Deck' }));
     expect(onMode).toHaveBeenCalledWith('deck');

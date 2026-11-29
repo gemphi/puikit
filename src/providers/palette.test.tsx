@@ -7,8 +7,9 @@ import { PuiProvider, usePuiTheme } from './PuiProvider';
 const root = () => document.documentElement;
 
 describe('seeded palettes', () => {
-  it('carries the 16 phiber v2 + Phiegg palettes and the 8 of Boldland', () => {
-    expect(PALETTES).toHaveLength(24);
+  it('carries the 16 phiber v2 + Phiegg palettes, the 8 of Boldland and the blue of Phiogy', () => {
+    expect(PALETTES).toHaveLength(25);
+    expect(PALETTES.map((p) => p.id)).toContain('phiogy');
     expect(PALETTES.map((p) => p.id)).toContain('apple');
     expect(PALETTES.map((p) => p.id)).toContain('opal');
   });
