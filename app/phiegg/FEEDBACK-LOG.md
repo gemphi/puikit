@@ -1099,10 +1099,10 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - A local Phiora with ticking off, the page behind a stand-in of the live nginx (the same redirect), and Phiogy pointed at it.
   - All 22 files of Documents and Videos synced, a new file came at once on Sync now, and a video played.
 - Ask: "what does this mean" (What happened) - **Answered**: the machine's history of who viewed, downloaded or asked to sync which file.
-- Ask: "fix and deploy to PR ... merge and create a tag ... with a rollback feature always on" - **Done, waits for approval**:
+- Ask: "fix and deploy to PR ... merge and create a tag ... with a rollback feature always on" - **Done**: merged as gemphi/puikit#7, tagged v0.5.0, live on phiegg.com and kept on the server as release v0.5.0:
   - The tick controls are hidden where everything syncs (`pickMode`).
   - `deploy/release.sh keep|back|list`: every deploy kept as a release, and one command brings the last back. What was live is kept first, so a rollback can be undone, and nothing is deleted.
   - Tested on a stand-in server, 17 checks.
 - **Open**:
-  - Merge, tag, and deploy with `release.sh keep`, after the user approves the pull request.
+  - The release kept before it is before-v0.5.0: `bash deploy/release.sh back` on the server brings it back.
   - The phikit session fix, to be committed apart.
