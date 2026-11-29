@@ -1,0 +1,27 @@
+# The A records at GoDaddy that point at the Phiace server, read by
+# godaddy.ps1. The server's address is its Elastic IP (fixed since
+# 30 November 2026, when a stop and start lost 13.63.125.132).
+# A row: the domain and the record's name (`@` is the domain itself).
+# A `www` that is a CNAME to `@` has no A record and is left as it is.
+#
+address	16.170.136.144
+phiegg.com	@
+phiegg.com	www
+phiegg.com	cdn
+phiegg.com	ora
+phiogy.com	@
+phiogy.com	www
+phiber.ai	@
+phiber.ai	www
+phiace.ai	@
+phiace.ai	www
+phipad.com	@
+phipad.com	www
+phipad.xyz	@
+phipad.xyz	www
+phisum.com	@
+phisum.com	www
+phiecs.com	@
+phiecs.com	www
+boldpups.xyz	@
+boldpups.xyz	www
