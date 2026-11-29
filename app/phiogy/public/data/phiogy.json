@@ -1,5 +1,6 @@
 {
   "app": "phiogy",
+  "members": true,
   "start": "lora",
   "people": "data/room.json",
   "direct": "direct",

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Box, Spinner, Stack, Text } from '@pui/components';
-import { appMeta, loadApp, type AppData } from './data';
+import { appMeta, Barred, loadApp, type AppData } from './data';
+import { useMe } from './auth';
+import { Access } from './module/access';
 import { resolvePulls } from './pulls';
 import { loadPeople, type People } from './people';
 import { Hosts, madeRoom, useHosts } from './hosts';
@@ -38,7 +40,13 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const lastTab = React.useRef('');
 
   // The page paints from the app document at once; the records it pulls from Phiora (menus, sections, counts) land after.
-  React.useEffect(() => { loadApp(appKey).then((d) => { setData(d); return resolvePulls(d).then(setData); }, (e) => setErr(String(e.message || e))); }, [appKey]);
+  // A members' app (`members: true` in its config) that Phiora refuses this visitor is barred; it is asked again
+  // whenever who is signed in changes, so signing in, or being let in, opens it.
+  const [barred, setBarred] = React.useState(false);
+  const me = useMe();
+  React.useEffect(() => {
+    loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
+  }, [appKey, me?.id]);
   React.useEffect(() => { if (data?.people) void loadPeople(data.people).then(setPeople, () => setPeople(null)); }, [data?.people]);
   React.useEffect(() => { const f = () => setRoute(readRoute()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
   React.useEffect(() => { document.title = app ? app.name + ' · ' + app.tagline : appKey; }, [app, appKey]);
@@ -87,6 +95,12 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const account = data?.profile ? buildAccountNav(data.profile, mine) : undefined;
   const section = cur === '_wallet' ? 'wallet' : cur === '_account' ? 'account' : cur.startsWith('_you_') ? cur.slice(5) : undefined;
   const onAccount = ['_you', '_wallet', '_account'].includes(cur) || cur.startsWith('_you_');
+
+  // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
+  if (barred) return (
+    <Box as="main" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
+      <Box style={{ width: 'min(32rem, 100%)' }}><Access b={{ kind: 'access', words: words.members }} /></Box>
+    </Box>);
 
   let page: React.ReactNode;
   if (invite) page = <InvitePage app={appKey} code={invite} hosts={hosts} nav={nav} go={go} />;

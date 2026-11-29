@@ -6,6 +6,8 @@
 //   anyone signed in  GET /access                 how they stand (in, asked, refused, not yet) and what they may download
 //                     POST /access/request        ask to join, with a note
 //                     GET /download/<name>        a download, for people who are in
+//   anyone            GET /access/in/<app>        204 where they may have that app (`refusal`), else 401 or 403: what
+//                                                 nginx asks before it serves a members' app's data files (server.mjs)
 //   admin             GET /access/people          the requests, the decisions and the invitations
 //                     POST /access/decide         let a person in, or not: { id, state: 'in' | 'refused' }
 //                     POST /access/invite         invite a handle or an email: in as soon as that account is read
@@ -109,5 +111,16 @@ export function createAccess({ dataDir, env = process.env, store, mailer, isAdmi
     }
   }
 
-  return { route, stateOf };
+  /** Why a person may not have an app, or null when they may. An app whose document says it is for members
+   *  (`members: true`, written in its config like any of its props) is for people who are in, as a download is; any
+   *  other app is anyone's. */
+  async function refusal(u, doc) {
+    if (!doc?.members) return null;
+    if (!u || u.guest) return { status: 401, code: 'sign_in', message: WORD.sign_in };
+    const s = await stateOf(u);
+    if (s.state === 'in') return null;
+    return { status: 403, code: s.state === 'refused' ? 'denied' : 'members', message: WORD[s.state === 'refused' ? 'denied' : 'members'] };
+  }
+
+  return { route, stateOf, refusal };
 }
