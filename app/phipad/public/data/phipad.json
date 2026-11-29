@@ -273,28 +273,28 @@
               "tone": "accent",
               "body": "Cities, districts and venues people walk into, for a club's members or for everyone.",
               "action": "Apply to Virtual worlds",
-              "href": "#/apply"
+              "href": "apply"
             },
             {
               "title": "Agentic worlds",
               "tone": "sage",
               "body": "Worlds lived in by agents: shopkeepers, hosts and citizens that act on their own.",
               "action": "Apply to Agentic worlds",
-              "href": "#/apply"
+              "href": "apply"
             },
             {
               "title": "AR",
               "tone": "ink",
               "body": "Layers over the street: wearables, signs and places that show through a phone or glasses.",
               "action": "Apply to AR",
-              "href": "#/apply"
+              "href": "apply"
             },
             {
               "title": "Avatars and identity",
               "tone": "neutral",
               "body": "Who you are across worlds: avatars and profiles you own and take with you.",
               "action": "Apply to Avatars and identity",
-              "href": "#/apply"
+              "href": "apply"
             }
           ]
         }
