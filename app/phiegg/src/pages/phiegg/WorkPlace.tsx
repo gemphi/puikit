@@ -25,7 +25,8 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
   const files = (place?.files ?? []).filter((f) => kind === 'all' || f.kind === kind);
   const keep = (next: Set<string>) => setTicked(next);
   const tick = (path: string) => { const next = new Set(ticked); if (next.has(path)) next.delete(path); else next.add(path); keep(next); };
-  const pullTicked = () => void pull(machine.id, [...ticked]).then(() => { setTicked(new Set()); reload(); });
+  // The ticks stay where the pull did not reach the server, so it can be pressed again.
+  const pullTicked = () => void pull(machine.id, [...ticked]).then((done) => { if (done) setTicked(new Set()); reload(); });
   const all = (on: boolean) => { const next = new Set(ticked); for (const f of files) if (!f.big && !f.auto) { if (on) next.add(f.path); else next.delete(f.path); } keep(next); };
   const kinds = Object.entries(place?.place.kinds ?? {}).sort((a, b) => b[1] - a[1]);
   const facts: [string, string][] = place ? [
