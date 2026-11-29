@@ -28,6 +28,7 @@
     "soonSeconds": 2,
     "watchedSeconds": 120,
     "browseFiles": 4000,
-    "found": 400
+    "found": 400,
+    "reserveGb": 8
   }
 }

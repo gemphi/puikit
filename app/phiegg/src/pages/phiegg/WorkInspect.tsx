@@ -36,7 +36,7 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
   useEffect(() => { if (f && shows && live && !src && f.file === '' && f.size <= work.bound.showBytes) ask(); }, [f?.path, live]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!f) return <WorkMachine machine={machine} reload={reload} none={work.inspect.none} />;
   const poster = f.thumb === 'ready' ? peekUrl(machine.id, f, 'thumb') : undefined;
-  const ticked = (machine.pick ?? []).includes(f.path);
+  const ticking = !!machine.pickMode; const ticked = (machine.pick ?? []).includes(f.path);
   const tick = () => void pick(machine.id, ticked ? (machine.pick ?? []).filter((p) => p !== f.path) : [...(machine.pick ?? []), f.path]).then(reload);
   const state = f.big ? say(work.inspect.big, { size: size(work.bound.fileBytes) })
     : !shows ? work.inspect.unshown
@@ -46,7 +46,8 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
   const rows: [string, string][] = [
     [work.inspect.name, f.name], [work.inspect.folder, f.path.split('/').slice(0, -1).join('/')], [work.inspect.kind, (work.kindOne as Record<string, string>)[f.kind] ?? work.kindOne.other],
     [work.inspect.size, size(f.size)], [work.inspect.made, new Date(f.created).toLocaleString()], [work.inspect.changed, new Date(f.mtime).toLocaleString()],
-    [work.inspect.server, f.synced ? (f.versions === 1 ? work.inspect.version : say(work.inspect.versions, { n: f.versions })) : work.inspect.notYet], [work.inspect.picked, ticked ? work.inspect.yes : work.inspect.no],
+    [work.inspect.server, f.synced ? (f.versions === 1 ? work.inspect.version : say(work.inspect.versions, { n: f.versions })) : work.inspect.notYet],
+    ...(ticking ? [[work.inspect.picked, ticked ? work.inspect.yes : work.inspect.no] as [string, string]] : []),
   ];
   return (
     <Stack direction="column" gap={3} className={styles.inspect}>
@@ -57,7 +58,7 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
       {shows && !src && live && f.file === '' && <Stack direction="row"><Button variant="glass" size="sm" icon={<Icon name={work.ui.show} />} onClick={ask}>{f.size > work.bound.showBytes ? say(work.action.bring, { size: size(f.size) }) : work.action.show}</Button></Stack>}
       <Title level={3} size="md" className={styles.name}>{f.name}</Title>
       <Stack direction="row" gap={1} wrap>
-        {!f.big && <Button variant="glass" size="sm" icon={<Icon name={ticked ? work.ui.ticked : work.ui.tick} />} onClick={tick}>{ticked ? work.action.untick : work.action.tick}</Button>}
+        {ticking && !f.big && <Button variant="glass" size="sm" icon={<Icon name={ticked ? work.ui.ticked : work.ui.tick} />} onClick={tick}>{ticked ? work.action.untick : work.action.tick}</Button>}
         {f.synced && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} href={fileUrl(machine.id, f.path, false)}>{work.action.download}</Button>}
       </Stack>
       <Box surface="region" className={styles.group}>

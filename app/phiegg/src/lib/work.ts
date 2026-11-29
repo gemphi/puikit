@@ -8,7 +8,7 @@ export type Version = { sha: string; size: number; mtime: number; at: number };
 export type Machine = {
   id: string; name: string; state: 'invited' | 'active' | 'revoked'; person?: string; connected?: { at: number; by: string } | null; recording: boolean; behind: boolean;
   folders: Folder[]; found: { path: string; files: number }[]; host?: string; user?: { id: string; name: string; handle: string | null };
-  lastSeen?: number; status?: { pending: number; error: string }; files: number; bytes: number; pick?: string[]; log?: LogRow[];
+  lastSeen?: number; status?: { pending: number; error: string }; files: number; bytes: number; pick?: string[]; pickMode?: boolean; log?: LogRow[];
 };
 /** How a preview stands: here, the machine has none, arriving, asked for, or not asked. */
 export type Peek = 'ready' | 'none' | 'coming' | 'asked' | '';
@@ -25,7 +25,7 @@ export type Place = {
 };
 export type TreeFolder = { path: string; files: number; bytes: number };
 
-export const listMachines = () => apiGet<{ machines: Machine[] }>('/machine').then((r) => r?.machines);
+export const listMachines = () => apiGet<{ machines: Machine[] }>('/machine/').then((r) => r?.machines);
 export const readMachine = (id: string) => apiGet<Machine>(`/machine/${id}`);
 /** An invitation for a person, by their handle or email: when they sign in on Phiogy and consent, the machine is theirs. */
 export const invite = (person: string) => apiPost<{ id: string; person: string }>('/machine/enroll', { name: person, person });
