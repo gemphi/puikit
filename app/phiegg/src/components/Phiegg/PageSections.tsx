@@ -25,7 +25,7 @@ const tidy = (x: SectionDef): SectionDef => (typeof x.hint === 'string' && x.hin
   : x);
 /** A section marked `switchable` holds a grid: its header gets the one layout icon (tile, grid, list: site.json layouts),
  *  which sets the app's list view, so the grid under it (ViewGrid, ListView) follows. */
-export const PageSections: React.FC<{ id: string; sections: (SectionDef & { switchable?: boolean })[]; size?: 'sm' | 'lg'; variant?: 'card' | 'band' }> = ({ id, sections, size = 'lg', variant = 'card' }) => {
+export const PageSections: React.FC<{ id: string; sections: (SectionDef & { switchable?: boolean })[]; size?: 'sm' | 'lg'; variant?: 'card' | 'band' | 'bare' }> = ({ id, sections, size = 'lg', variant = 'card' }) => {
   const { view, setView } = useStore(phieggStore);
   const layouts = LAYOUTS.map((l) => ({ id: l.id, label: l.label, icon: glyphOf(l.icon) }));
   return (
