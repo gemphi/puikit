@@ -66,7 +66,10 @@
         "icon": "music"
       }
     ],
-    "sync": "Sync {name}",
+    "list": "List {name} here",
+    "auto": "Auto sync",
+    "autoOf": "Auto sync {name}",
+    "hint": "A folder listed here shows its files, nothing is copied. Tick a file to bring it over, or turn on auto sync for a folder.",
     "files": "{n} files"
   },
   "tree": "Folders",
@@ -78,11 +81,15 @@
     "connect": "Connect",
     "all": "Tick all here",
     "none": "Untick all here",
-    "tick": "Tick to sync",
+    "tick": "Tick",
     "untick": "Untick",
     "download": "Download",
     "show": "Show it here",
-    "bring": "Bring it over to watch ({size})"
+    "bring": "Bring it over to watch ({size})",
+    "pull": "Pull",
+    "unpull": "Call off the pull",
+    "pullTicked": "Pull ticked ({n})",
+    "direct": "Get it from the machine ({size})"
   },
   "go": {
     "back": "Back",
@@ -137,11 +144,13 @@
     "files": "Files",
     "size": "Size",
     "synced": "On the server",
-    "picked": "Ticked to sync",
+    "picked": "Coming over",
     "empty": "Nothing here.",
-    "more": "{n} more here: search to find them.",
+    "more": "{n} more below.",
     "listing": "Nothing listed yet. The machine lists its files within a minute of joining.",
-    "tile": "{kind} · {size}"
+    "tile": "{kind} · {size}",
+    "auto": "Auto sync",
+    "coming": "Coming"
   },
   "inspect": {
     "none": "Press a file to see it here, or a folder to go in.",
@@ -154,17 +163,18 @@
     "server": "On the server",
     "versions": "Yes, {n} versions",
     "notYet": "Not yet",
-    "picked": "Ticked to sync",
+    "picked": "Coming over",
     "yes": "Yes",
     "no": "No",
     "asked": "Asked {host} for it. It comes within a few seconds while this page is open.",
     "coming": "Coming from {host}: {got} of {size}",
     "nothing": "{host} has no picture of this file.",
-    "unshown": "This kind of file is not shown here. Tick it to sync, then download it.",
+    "unshown": "This kind of file is not shown here. Pull it to keep it, or get it from the machine to download it.",
     "big": "Over the {size} a file can be to sync or show.",
     "away": "{host} is away, so nothing can be brought from it now.",
     "paused": "Syncing is paused on this machine, so nothing is brought from it.",
-    "version": "Yes, 1 version"
+    "version": "Yes, 1 version",
+    "auto": "Yes, its folder syncs by itself"
   },
   "machine": {
     "person": "Person",
@@ -183,10 +193,11 @@
   "bound": {
     "showBytes": 209715200,
     "fileBytes": 2147483648,
-    "thumbs": 120,
     "fast": 3000,
     "slow": 15000,
-    "hurry": 60000
+    "hurry": 60000,
+    "page": 60,
+    "seenMs": 250
   },
   "thumbed": [
     "picture",

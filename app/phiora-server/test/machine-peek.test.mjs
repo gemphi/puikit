@@ -20,6 +20,11 @@ test('a machine is browsed as a library: folders with their counts, a folder\'s 
   assert.deepEqual([videos.place.items, videos.place.kinds], [2, { video: 1 }]);
   assert.deepEqual(placeOf(listing, { find: 'mp4', state }).files.map((f) => f.path), ['Videos/Screen Recordings/b.mp4', 'Videos/a.mp4']);
   assert.deepEqual(placeOf(listing, { under: 'Downloads', sort: 'size', state }).files.map((f) => f.name), ['c.png']);
+  // a page at a time, in order, and one kind where asked: the page asks for more as it is scrolled
+  const page = (from) => placeOf(listing, { find: '.', sort: 'name', count: 2, from, state });
+  assert.deepEqual([page(0).files.map((f) => f.name), page(0).more, page(2).files.map((f) => f.name), page(2).more], [['c.png', 'd.usda'], 2, ['a.mp4', 'b.mp4'], 0]);
+  const models = placeOf(listing, { find: '.', kind: 'model', state });
+  assert.deepEqual([models.files.map((f) => f.name), models.place.kinds], [['d.usda'], { video: 2, picture: 1, model: 1 }]);
 });
 
 test('previews: an admin asks to see a file, the machine hears it on its beat and beats soon, sends it, and the page plays it by ranges', async () => {
@@ -46,7 +51,7 @@ test('previews: an admin asks to see a file, the machine hears it on its beat an
     const joined = await kai('POST', '/machine/consent', { host: 'KAI-PC', text: 'I agree.' }); const id = joined.body.id; const m = machine(joined.body.key);
     // a file of any size is listed; one over the bound is never asked for, and shows as too large
     await m('POST', '/machine/index', { files: [{ path: 'Videos/cut.mp4', size: 11, mtime: 5, created: 5 }, { path: 'Videos/long.mp4', size: 3 * 1024 ** 3, mtime: 6, created: 6 }, { path: 'Videos/notes.rs', size: 2, mtime: 1, created: 1 }] });
-    await noor('POST', `/machine/${id}/pick`, { paths: ['Videos/cut.mp4', 'Videos/long.mp4'] });
+    await noor('POST', `/machine/${id}/pull`, { paths: ['Videos/cut.mp4', 'Videos/long.mp4'] });
     assert.deepEqual((await m('POST', '/machine/index', { files: [{ path: 'Videos/long.mp4', size: 3 * 1024 ** 3, mtime: 6 }] })).body.want, []);
     const place = (await noor('GET', `/machine/${id}/browse?under=Videos`)).body;
     assert.deepEqual(place.files.map((f) => [f.name, f.big, f.picked]), [['long.mp4', true, true], ['cut.mp4', false, true], ['notes.rs', false, false]]);
@@ -67,10 +72,14 @@ test('previews: an admin asks to see a file, the machine hears it on its beat an
     assert.equal((await noor('GET', `/machine/${id}/peek?path=Videos%2Fcut.mp4&kind=file`, undefined, { range: 'bytes=0-' })).status, 206);
     const part = await noor('GET', `/machine/${id}/peek?path=Videos%2Fcut.mp4&kind=file`, undefined, { range: 'bytes=6-' });
     assert.deepEqual([part.status, part.headers.get('content-type'), part.headers.get('content-range'), part.bytes.toString()], [206, 'video/mp4', 'bytes 6-10/11', 'video']);
+    // downloaded straight from the machine: the preview copy, as a file to save
+    const got = await noor('GET', `/machine/${id}/peek?path=Videos%2Fcut.mp4&kind=file&download=1`);
+    assert.deepEqual([got.status, got.headers.get('content-type'), /^attachment/.test(got.headers.get('content-disposition')), got.bytes.toString()], [200, 'application/octet-stream', true, 'hello video']);
     const now = (await noor('GET', `/machine/${id}/browse?under=Videos`)).body.files.find((f) => f.name === 'cut.mp4');
     assert.deepEqual([now.thumb, now.file, now.synced], ['ready', 'ready', false], 'a preview is not a sync');
-    // a file that has synced plays from the store, by ranges too
-    await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=5', 'hello video');
+    // a file that has synced (it was ticked) plays from the store, by ranges too
+    await noor('POST', `/machine/${id}/pull`, { paths: ['Videos/cut.mp4'] });
+    assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=5', 'hello video')).status, 200);
     const played = await noor('GET', `/machine/${id}/file?path=Videos%2Fcut.mp4&inline=1`, undefined, { range: 'bytes=0-4' });
     assert.deepEqual([played.status, played.headers.get('content-type'), played.bytes.toString()], [206, 'video/mp4', 'hello']);
     const log = (await noor('GET', `/machine/${id}`)).body.log.map((l) => l.what);

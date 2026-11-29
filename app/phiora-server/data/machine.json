@@ -29,6 +29,7 @@
     "watchedSeconds": 120,
     "browseFiles": 4000,
     "found": 400,
-    "reserveGb": 8
+    "reserveGb": 8,
+    "listingWriteMs": 5000
   }
 }

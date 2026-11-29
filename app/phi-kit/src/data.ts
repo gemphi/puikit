@@ -79,6 +79,11 @@ export function assetUrl(ref?: string): string | undefined {
   return appBase() + ref;
 }
 
+/** Phiora's refusal of a members' app to this visitor: 401 to one who is not signed in, 403 to one who is not in. */
+export class Barred extends Error {
+  constructor(readonly status: number, message: string) { super(message); }
+}
+
 /** An app's menus and pages: from Phiora (GET {VITE_PHI_API}/app/<key>, composed from its app, menu, page and block
  *  records) or, with no API, from public/data/<key>.json, the file that seeds them. Linked blocks resolve here. */
 export const loadApp = async (key: string): Promise<AppData> => {
@@ -86,7 +91,10 @@ export const loadApp = async (key: string): Promise<AppData> => {
   const file = appBase() + 'data/' + key + '.json';
   // An API that cannot be reached is no answer, like one that has not been told about the app yet: the app still has
   // its own file, so the site opens either way.
-  let r = api ? await fetch(api.replace(/\/$/, '') + '/app/' + key).catch(() => null) : null;
+  let r = api ? await fetch(api.replace(/\/$/, '') + '/app/' + key, { credentials: 'include' }).catch(() => null) : null;
+  // A members' app (`members: true` in its config) that Phiora refused this visitor: nothing of it is shown, and its
+  // own file is not read in its place (the server keeps that file to members too).
+  if (r && (r.status === 401 || r.status === 403)) throw new Barred(r.status, ((await r.json().catch(() => null)) as { message?: string } | null)?.message ?? '');
   if (!r?.ok) r = await fetch(file);
   if (!r.ok) throw new Error('Could not load ' + key + ' (' + r.status + ')');
   return resolveLinks(await fillSources(await r.json()));

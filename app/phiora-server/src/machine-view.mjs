@@ -42,9 +42,10 @@ export function treeOf(listing) {
 /**
  * One place of a machine: `under` a folder ('' is the top), its folders and files; or, with `find`, the files whose
  * path holds those words, wherever they are. `state(path)` says how a file stands besides the listing (picked, synced,
- * a preview here). Sorted newest made first, else by `sort` (name, size). The place's counts come with it.
+ * a preview here). Sorted newest made first, else by `sort` (name, size), only one `kind` where asked; a page of it at
+ * a time, `count` from `from`, in that order (the page asks for more as it is scrolled). The place's counts come with it.
  */
-export function placeOf(listing, { under = '', find = '', sort = 'new', state }) {
+export function placeOf(listing, { under = '', find = '', sort = 'new', kind = '', from = 0, count = 0, state }) {
   const top = under ? under + '/' : ''; const words = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const files = []; const folders = new Map();
   for (const [path, f] of Object.entries(listing)) {
@@ -57,10 +58,12 @@ export function placeOf(listing, { under = '', find = '', sort = 'new', state })
   }
   const order = { new: (a, b) => (b[1].created || b[1].mtime) - (a[1].created || a[1].mtime), name: (a, b) => a[0].localeCompare(b[0]), size: (a, b) => b[1].size - a[1].size }[sort] ?? (() => 0);
   files.sort((a, b) => order(a, b) || a[0].localeCompare(b[0]));
-  const big = MACHINE_DATA.limit.fileMb * 1024 * 1024; const most = words.length ? MACHINE_DATA.limit.found : MACHINE_DATA.limit.browseFiles;
-  const shown = files.slice(0, most).map(([path, f]) => ({ path, name: path.split('/').at(-1), kind: kindOf(path), size: f.size, mtime: f.mtime, created: f.created, big: f.size > big, ...state(path) }));
+  const big = MACHINE_DATA.limit.fileMb * 1024 * 1024; const bound = words.length ? MACHINE_DATA.limit.found : MACHINE_DATA.limit.browseFiles;
+  const most = Math.min(count > 0 ? count : bound, bound); const start = Math.max(0, Math.floor(from));
+  const listed = kind ? files.filter(([path]) => kindOf(path) === kind) : files;
+  const shown = listed.slice(start, start + most).map(([path, f]) => ({ path, name: path.split('/').at(-1), kind: kindOf(path), size: f.size, mtime: f.mtime, created: f.created, big: f.size > big, ...state(path) }));
   const counts = {}; for (const [path] of files) { const k = kindOf(path); counts[k] = (counts[k] ?? 0) + 1; }
   const place = { items: files.length + folders.size, folders: folders.size, files: files.length, bytes: files.reduce((n, [, f]) => n + (f.size || 0), 0), kinds: counts,
     picked: shown.filter((f) => f.picked).length, synced: shown.filter((f) => f.synced).length };
-  return { under, find, folders: [...folders.values()].sort((a, b) => a.name.localeCompare(b.name)), files: shown, more: Math.max(0, files.length - most), place };
+  return { under, find, folders: [...folders.values()].sort((a, b) => a.name.localeCompare(b.name)), files: shown, more: Math.max(0, listed.length - start - most), place };
 }

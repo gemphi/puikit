@@ -101,6 +101,19 @@
     "layout": "Layout",
     "appearance": "Appearance"
   },
+  "members": {
+    "title": "Members",
+    "guest": "This app is for members of Phiegg. Sign in to come in.",
+    "signIn": "Sign in",
+    "none": "You are signed in, but not in yet. Ask to join, or use your invitation.",
+    "note": "A note for the administrators (optional)",
+    "ask": "Ask to join",
+    "asked": "You asked on {date}. You can come in once an administrator lets you in.",
+    "refused": "Your request was not approved.",
+    "in": "You are in.",
+    "download": "Download {label}",
+    "after": ""
+  },
   "host": {
     "add": "Add a host",
     "create": "Create your host",

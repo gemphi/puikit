@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Stack, Text, Title } from '@pui/components';
 import work from '../../data/work.json';
-import { askPeek, fileUrl, peekUrl, pick, say, size, type Machine, type PlaceFile } from '../../lib/work';
+import { askPeek, fileUrl, peekUrl, pull, say, size, type Machine, type PlaceFile } from '../../lib/work';
 import { Icon } from './WorkSide';
 import { WorkMachine } from './WorkMachine';
 import styles from './WorkPage.module.scss';
@@ -36,8 +36,8 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
   useEffect(() => { if (f && shows && live && !src && f.file === '' && f.size <= work.bound.showBytes) ask(); }, [f?.path, live]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!f) return <WorkMachine machine={machine} reload={reload} none={work.inspect.none} />;
   const poster = f.thumb === 'ready' ? peekUrl(machine.id, f, 'thumb') : undefined;
-  const ticking = !!machine.pickMode; const ticked = (machine.pick ?? []).includes(f.path);
-  const tick = () => void pick(machine.id, ticked ? (machine.pick ?? []).filter((p) => p !== f.path) : [...(machine.pick ?? []), f.path]).then(reload);
+  const coming = (machine.pick ?? []).includes(f.path);
+  const bring = () => void pull(machine.id, [f.path], !coming).then(reload);
   const state = f.big ? say(work.inspect.big, { size: size(work.bound.fileBytes) })
     : !shows ? work.inspect.unshown
       : src ? '' : !live ? (machine.recording ? say(work.inspect.away, { host }) : work.inspect.paused)
@@ -47,23 +47,24 @@ export const WorkInspect: React.FC<{ machine: Machine; file?: PlaceFile; live: b
     [work.inspect.name, f.name], [work.inspect.folder, f.path.split('/').slice(0, -1).join('/')], [work.inspect.kind, (work.kindOne as Record<string, string>)[f.kind] ?? work.kindOne.other],
     [work.inspect.size, size(f.size)], [work.inspect.made, new Date(f.created).toLocaleString()], [work.inspect.changed, new Date(f.mtime).toLocaleString()],
     [work.inspect.server, f.synced ? (f.versions === 1 ? work.inspect.version : say(work.inspect.versions, { n: f.versions })) : work.inspect.notYet],
-    ...(ticking ? [[work.inspect.picked, ticked ? work.inspect.yes : work.inspect.no] as [string, string]] : []),
+    [work.inspect.picked, f.auto ? work.inspect.auto : coming ? work.inspect.yes : work.inspect.no],
   ];
   return (
     <Stack direction="column" gap={3} className={styles.inspect}>
-      <Box surface="region" className={styles.stage}>
+      <Box className={styles.stage}>
         {src ? <Shown f={f} src={src} poster={poster} /> : poster ? <img className={styles.shown} src={poster} alt={f.name} /> : <Icon name={(work.icon as Record<string, string>)[f.kind] ?? work.icon.other} size={56} />}
       </Box>
       {state && <Text size="sm" intent="muted" role="status">{state}</Text>}
       {shows && !src && live && f.file === '' && <Stack direction="row"><Button variant="glass" size="sm" icon={<Icon name={work.ui.show} />} onClick={ask}>{f.size > work.bound.showBytes ? say(work.action.bring, { size: size(f.size) }) : work.action.show}</Button></Stack>}
       <Title level={3} size="md" className={styles.name}>{f.name}</Title>
       <Stack direction="row" gap={1} wrap>
-        {ticking && !f.big && <Button variant="glass" size="sm" icon={<Icon name={ticked ? work.ui.ticked : work.ui.tick} />} onClick={tick}>{ticked ? work.action.untick : work.action.tick}</Button>}
+        {!f.big && !f.auto && <Button variant={coming ? 'glass' : 'primary'} size="sm" icon={<Icon name={work.ui.sync} />} onClick={bring}>{coming ? work.action.unpull : work.action.pull}</Button>}
         {f.synced && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} href={fileUrl(machine.id, f.path, false)}>{work.action.download}</Button>}
+        {/* Not on the server: downloaded straight from the machine, as a preview copy that is not kept. */}
+        {!f.synced && !f.big && f.file === 'ready' && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} href={peekUrl(machine.id, f, 'file', true)}>{work.action.download}</Button>}
+        {!f.synced && !f.big && live && f.file === '' && !shows && <Button variant="glass" size="sm" icon={<Icon name={work.ui.download} />} onClick={ask}>{say(work.action.direct, { size: size(f.size) })}</Button>}
       </Stack>
-      <Box surface="region" className={styles.group}>
-        <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
-      </Box>
+      <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
     </Stack>
   );
 };

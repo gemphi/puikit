@@ -25,9 +25,7 @@ export const WorkMachine: React.FC<{ machine: Machine; reload: () => void; none:
     <Stack direction="column" gap={3} className={styles.inspect}>
       <Text size="sm" intent="muted">{none}</Text>
       <Title level={3} size="md">{m.host || m.name}</Title>
-      <Box surface="region" className={styles.group}>
-        <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
-      </Box>
+      <Box className={styles.facts}>{rows.map(([k, v]) => <React.Fragment key={k}><Text size="sm" intent="muted">{k}</Text><Text size="sm" className={styles.value}>{v}</Text></React.Fragment>)}</Box>
       <Stack direction="row" gap={1} wrap>
         {m.state === 'active' && m.recording && <Button variant="glass" size="sm" icon={<Icon name={work.ui.sync} />} onClick={() => act(() => sync(m.id))}>{work.action.sync}</Button>}
         {/* The first press connects it: the administrator's consent, given once. */}
@@ -35,12 +33,12 @@ export const WorkMachine: React.FC<{ machine: Machine; reload: () => void; none:
         {m.state === 'active' && connected(m) && <Button variant="glass" size="sm" onClick={() => act(() => record(m.id, !m.recording))}>{m.recording ? work.action.pause : work.action.resume}</Button>}
         {m.state !== 'revoked' && <Button variant="glass" size="sm" onClick={() => act(() => revoke(m.id))}>{work.action.revoke}</Button>}
       </Stack>
-      <Box surface="region" className={styles.group}>
+      <Stack direction="column" gap={2}>
         <Text as="span" size="sm" weight="semibold">{work.machine.log}</Text>
         <Box className={styles.log}>
           {(m.log ?? []).map((l) => <Text key={`${l.at}${l.what}${l.path ?? ''}`} size="xs" intent="muted">{new Date(l.at).toLocaleString()} · {l.who} · {l.what}{l.path ? ` · ${l.path}` : ''}</Text>)}
         </Box>
-      </Box>
+      </Stack>
     </Stack>
   );
 };

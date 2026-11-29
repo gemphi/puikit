@@ -1,0 +1,5 @@
+/* The feed's right column: each section already has its ground, so the rows in it (clubs, drops, events, worlds,
+   agents) take none of their own at rest, and their pictures no holder behind them; the light comes up under the
+   pointer as it does on any card (the card's own hover face wins over these). Decided for this column (the user,
+   2026-11-29: "never another background on the right content"), not a rule for every list. */
+.rows > * { --phi-self-row: transparent; --pui-card-face: transparent; --phi-self-holder: none; }

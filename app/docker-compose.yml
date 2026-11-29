@@ -42,7 +42,6 @@ services:
       # Work sync: who may see and manage the work machines (handles or ids, comma-separated), and whether a machine
       # syncs only the files they tick (1) or everything that changed in its folders (0).
       PHI_ADMINS: ${PHI_ADMINS:-}
-      PHI_MACHINE_PICK: ${PHI_MACHINE_PICK:-1}
       PHI_CREATE_KINDS: ${PHI_CREATE_KINDS:-comment,order}
       # Mail (account verification / password reset) via Resend.
       RESEND_API_KEY: ${RESEND_API_KEY:-}

@@ -126,6 +126,12 @@ export function createPhiora({
     const nsid = await store.newSession(u.id, ua); res.setHeader('set-cookie', sidCookie(nsid));
     return { sid: nsid, u };
   }
+  /** Who a request is, without making anybody: the person of its session while it is live, else null (a gate asks this,
+   *  so a stranger at a locked door is not given a guest account each time). */
+  async function knownOf(req) {
+    const sid = cookies(req).phi_sid; const s = sid ? await store.session(sid) : undefined;
+    return s && Date.now() - s.at <= IDLE ? ((await store.user(s.userId)) ?? null) : null;
+  }
   const loopback = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
   /** Links in account emails land on the app that asked (when its origin is allowed), else PHI_PUBLIC_URL. */
   const linkFor = (req, param, token) => (originOk(req.headers.origin) ? req.headers.origin : publicUrl) + '/?' + param + '=' + token;
@@ -183,11 +189,24 @@ export function createPhiora({
       // An app's menus and pages are records (apps.mjs); the document is composed from them. Before the database has
       // them (or for an app it does not hold) the app's own file answers.
       if (route === 'GET /app') return send(res, 200, { apps: appList(await appRecords()) });
+      // An app's document: its records, else its own file; with whether it came from the records.
+      const appDoc = async (key) => {
+        const doc = composeApp(await appRecords(), key); if (doc) return { doc, kept: true };
+        const f = join(appsDir, key, 'public', 'data', key + '.json');
+        return existsSync(f) ? { doc: JSON.parse(readFileSync(f, 'utf8')), kept: false } : null;
+      };
+      // A members' app (`members: true` in its config) is for people who are in (access.mjs): its document is refused
+      // to anyone else, and so are its data files, which nginx serves only after /access/in/<key> says yes.
+      const barred = async (doc) => (doc.members ? access.refusal(await knownOf(req), doc) : null);
       if (req.method === 'GET' && (m = pathname.match(/^\/app\/([\w-]+)$/))) {
-        const doc = composeApp(await appRecords(), m[1]);
-        if (doc) return send(res, 200, doc, { 'cache-control': 'no-cache' });
-        const f = join(appsDir, m[1], 'public', 'data', m[1] + '.json');
-        return existsSync(f) ? send(res, 200, JSON.parse(readFileSync(f, 'utf8')), { 'cache-control': 'public, max-age=60' }) : fail(res, 404, 'no_app', 'No app ' + m[1] + '.');
+        const got = await appDoc(m[1]);
+        if (!got) return fail(res, 404, 'no_app', 'No app ' + m[1] + '.');
+        const no = await barred(got.doc); if (no) return fail(res, no.status, no.code, no.message);
+        return send(res, 200, got.doc, { 'cache-control': got.doc.members ? 'private, no-store' : got.kept ? 'no-cache' : 'public, max-age=60' });
+      }
+      if (req.method === 'GET' && (m = pathname.match(/^\/access\/in\/([\w-]+)$/))) {
+        const got = await appDoc(m[1]); const no = got && (await barred(got.doc));
+        return no ? fail(res, no.status, no.code, no.message) : send(res, 204, undefined, { 'cache-control': 'private, no-store' });
       }
 
       // Every record of every kind, public: the data files plus live designer themes. Clients index the links.
