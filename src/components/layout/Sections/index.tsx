@@ -55,8 +55,9 @@ export type SectionsProps = {
   /** Header size: `sm` inside sheets and cards, `lg` for the sections of a page. */
   size?: 'sm' | 'lg';
   /** `card` (default) frames every section; `plain` leaves the page background. */
-  /** card: a surface; plain: no surface, a rule under the head; band: no surface, a band of light that hugs its content. */
-  variant?: 'card' | 'plain' | 'band';
+  /** card: a surface; plain: no surface, a rule under the head; band: no surface, a band of light that hugs its content;
+   *  bare: nothing of its own at all, the section straight on the page (a page's right-hand column). */
+  variant?: 'card' | 'plain' | 'band' | 'bare';
   expandLabel?: string; collapseLabel?: string; foldLabel?: string; closeLabel?: string; upLabel?: string; downLabel?: string; resetLabel?: string;
 };
 
@@ -102,7 +103,7 @@ export const Sections = ({ sections, className, reorderable = false, storageKey,
         const isExp = expanded === x.id; const isFold = !!folded[x.id] && !isExp; const at = open.indexOf(x);
         return (
           <WithHeadTools key={x.id}>{(slot) => (
-          <Box as="section" className={cn(styles.section, variant === 'card' ? 'phi-layers' : 'phi-region', isExp && styles.exp, isFold && styles.folded)} aria-label={name(x)} data-section={x.id}>
+          <Box as="section" className={cn(styles.section, { card: 'phi-layers', plain: 'phi-region', band: 'phi-region', bare: undefined }[variant], isExp && styles.exp, isFold && styles.folded)} aria-label={name(x)} data-section={x.id}>
             <Box className={styles.head}>
               <Box className={styles.title}>
                 <SectionTitle title={x.title} size={size} icon={x.icon} />

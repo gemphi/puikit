@@ -9,6 +9,7 @@ import { Title } from '../../primitives/Title';
 import { ShownTitle, useTitleShown } from '../ShownTitle';
 import { columnStore, dragWidth, useColumnEntries } from '../Columns/store';
 import { useShell } from '../../navigation/AppShell/context';
+import { TabPlace } from '../../navigation/TabList';
 import styles from './styles.module.scss';
 
 /** One column of an entity page. A column with a `width` sits at the side; the one without is the middle and grows. */
@@ -39,7 +40,8 @@ export type EntityLayoutProps = {
 
 /** The parts of a profile's opening. */
 export type EntityHero = {
-  /** The page's row of tabs (a TabList): at the foot of the first screen, then held at the top as the page scrolls. */
+  /** The page's tabs (a TabList, written as a row): drawn as a rail at the left of the page, half way up the screen
+   *  and clear of the content, in view the whole time the page scrolls. */
   tabs?: React.ReactNode;
   /** The record's own picture, a square in the centre under the first screen. */
   card?: React.ReactNode;
@@ -105,14 +107,17 @@ export const EntityLayout: React.FC<EntityLayoutProps> = ({ title, sub, action, 
     return () => { cancelAnimationFrame(frame); from.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); stage?.style.removeProperty('--pui-hero-p'); };
   }, [opens, stage]);
   return (
-    <Box ref={pageRef} className={[styles.page, hero ? styles.withHero : ''].join(' ')}>
+    <Box ref={pageRef} className={[styles.page, hero ? styles.withHero : '', hero?.tabs ? styles.withRail : ''].join(' ')}>
       {backdrop}
+      {/* The page's tabs: held at the top of the scroll with no height of its own, the rail hangs from it half way
+          up the screen, in the room the page keeps clear at its left. */}
+      {hero?.tabs && <Box className={styles.rail}><Box className={styles.railBar}><TabPlace.Provider value="rail">{hero.tabs}</TabPlace.Provider></Box></Box>}
       {hero ? (<>
         <Box as="header" ref={headRef} className={styles.hero}>
           <Title level={1} className={styles.title}>{title}</Title>
           {sub && <Text intent="secondary" className={styles.sub}>{sub}</Text>}
         </Box>
-        {(hero.tabs || action) && <Box className={styles.heroTabs}>{hero.tabs}{action && <Box className={styles.heroAction}>{action}</Box>}</Box>}
+        {action && <Box className={styles.heroTabs}><Box className={styles.heroAction}>{action}</Box></Box>}
         {hero.card && (hero.onCard
           ? <Pressable className={styles.heroCard} aria-label={hero.cardLabel} title={hero.cardLabel} onClick={hero.onCard}>{hero.card}</Pressable>
           : <Box className={styles.heroCard}>{hero.card}</Box>)}

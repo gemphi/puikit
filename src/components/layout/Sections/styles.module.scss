@@ -76,6 +76,12 @@
 .band .head { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: var(--phi-layer-in) var(--phi-layer-in) 0 calc(var(--phi-layer-in) / 2); }
 .band .body { overflow: visible; padding: calc(var(--phi-layer-in) / 2) var(--phi-layer-in) calc(var(--phi-layer-in) / 2) calc(var(--phi-layer-in) / 2); }
 
+/* Bare: nothing of its own, no ground, light, shadow or edge; the section sits straight on the page, its title and
+   content lined up with the column's edge (the user, 29 Nov 2026: no extra grounds on the right-hand content). */
+.bare .section { box-shadow: none; background: none; border: 0; }
+.bare .head { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding-inline: 0; }
+.bare .body { overflow: visible; padding-inline: 0; }
+
 /* The layout switch: one icon for the layout shown; under the pointer its choices drop below it as a row of glass. */
 .layout { position: relative; display: inline-flex; flex: none; }
 .layoutMenu {

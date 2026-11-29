@@ -58,3 +58,5 @@
 @media (prefers-reduced-motion: reduce) {
   .layer, .face > *, .sheen { transition: none; }
 }
+/* The whole picture, never cut: a figure stands in its card. */
+.contain .layer img { object-fit: contain; }
