@@ -10,8 +10,10 @@
 //   admin        GET /machine/<id>/tree|browse (its folders and files, as a library), GET|POST /machine/<id>/peek (previews)
 //   the machine  PUT /machine/peek               a preview it was asked for (machine-peek.mjs)
 //
-// Nobody syncs by hand: once connected, the machine syncs by itself, and what is synced, when it is paused or
-// forced, is the admins'. The person keeps one right, to leave.
+// Nothing is pulled unless asked for: once connected, the machine lists its folders (names, sizes and dates, and
+// pictures when asked), and only what an admin pulls is sent (once: pulled again for a newer one), or every file of a
+// folder whose auto sync an admin turned on (off until they do). Any file can be previewed or downloaded straight from
+// the machine without being kept. What is listed, ticked and synced is the admins'. The person keeps one right, to leave.
 //
 // A file synced is kept by its content, and a path keeps every version of it: a sync adds, it never overwrites.
 //
@@ -40,7 +42,8 @@ export function cleanPath(p) {
   if (!s || s.length > 400 || parts.some((x) => !x || x === '.' || x === '..' || !FOLDER.test(x)) || /^[A-Za-z]:/.test(s)) throw new MachineError(400, 'bad_path', 'That path cannot be kept.');
   return parts.join('/');
 }
-const folderList = (list) => (Array.isArray(list) ? list : []).slice(0, 40).map((f) => ({ path: cleanPath(f?.path ?? f), label: String(f?.label ?? f?.path ?? f).slice(0, 60) }));
+/** The folders a machine lists, each with whether it syncs by itself (`auto`): never unless somebody turned it on. */
+const folderList = (list) => (Array.isArray(list) ? list : []).slice(0, 40).map((f) => ({ path: cleanPath(f?.path ?? f), label: String(f?.label ?? f?.path ?? f).slice(0, 60), auto: f?.auto === true }));
 
 export function createMachines({ dataDir, env = process.env }) {
   const root = env.PHI_MACHINE_DIR ? env.PHI_MACHINE_DIR : join(dataDir, 'machines'); mkdirSync(join(root, 'store'), { recursive: true });
@@ -56,15 +59,15 @@ export function createMachines({ dataDir, env = process.env }) {
   /** What a machine says it has, path → size, dates and when it was last told: what the admins pick from. */
   const listingOf = (id) => readKept(join(dir(id), 'listing.json'));
   const keepListing = (id, l) => writeFileSync(join(dir(id), 'listing.json'), JSON.stringify(l));
-  // A machine syncs only what the admins pick, unless PHI_MACHINE_PICK is 0: then everything that changed in its folders.
-  const PICK = env.PHI_MACHINE_PICK !== '0';
   /** Room left on the server's disk past the reserve it always keeps free (data/machine.json `limit.reserveGb`). */
   const room = () => { const s = statfsSync(root); return s.bavail * s.bsize - MACHINE_DATA.limit.reserveGb * 1024 ** 3; };
   const log = (id, who, what, more = {}) => appendFileSync(join(dir(id), 'log.jsonl'), JSON.stringify({ at: Date.now(), who, what, ...more }) + '\n');
   const isAdmin = (u) => !!u && !u.guest && (admins.has(u.id) || admins.has(u.handle));
-  /** Whether the admins tick what this machine syncs: only where the server picks (PICK) and the machine has a list. */
-  const ticking = (m) => PICK && Array.isArray(m.pick);
-  const pub = (m) => { const { keyHash, codeHash, ...rest } = m; return { ...rest, pickMode: ticking(m) }; };
+  /** Whether a file is in a folder of the machine's that syncs by itself. */
+  const autoOf = (m, p) => (m.folders ?? []).some((f) => f.auto && (p === f.path || p.startsWith(f.path + '/')));
+  /** What the server pulls from a machine: a file asked for (`pick`, until it comes), or one in a folder that syncs by itself. */
+  const pullOf = (m) => { const ticked = new Set(m.pick ?? []); return (p) => ticked.has(p) || autoOf(m, p); };
+  const pub = (m) => { const { keyHash, codeHash, ...rest } = m; return rest; };
   const need = (all, id) => { const m = ID.test(id) && all[id]; if (!m) throw new MachineError(404, 'no_machine', 'No such machine.'); return m; };
   const blob = (hash) => join(root, 'store', hash.slice(0, 2), hash);
   /** The file as it is now, in the machine's folder: a link to the stored content, or a copy where a link cannot be made. */
@@ -119,18 +122,20 @@ export function createMachines({ dataDir, env = process.env }) {
       const listing = listingOf(m.id); const now = Date.now();
       for (const f of files) listing[cleanPath(f.path)] = { size: Number(f.size) || 0, mtime: Number(f.mtime) || 0, created: Number(f.created) || Number(f.mtime) || 0, seen: now };
       keepListing(m.id, listing);
-      // Where the admins pick, only what they picked is asked for; else everything that changed.
+      // Only what was ticked, or is in a folder that syncs by itself, and has changed since it was last sent.
       // Never past the server's reserve: what would leave less free waits for a later beat.
-      const picked = PICK && Array.isArray(m.pick) ? new Set(m.pick) : null; let left = room();
+      const pulls = pullOf(m); let left = room();
       const want = files.filter((f) => {
         const p = cleanPath(f.path); const last = mf[p]?.versions.at(-1); const size = Number(f.size) || 0;
-        const fits = size <= MAX && size <= left && (!picked || picked.has(p)) && (!last || last.size !== f.size || last.mtime !== f.mtime);
+        const fits = size <= MAX && size <= left && pulls(p) && (!last || last.size !== f.size || last.mtime !== f.mtime);
         left -= fits ? size : 0; return fits;
       }).map((f) => cleanPath(f.path));
       m.lastSync = Date.now(); save(all); return send(res, 200, { want });
     }
     if (route === 'PUT /machine/file') {
       const p = cleanPath(searchParams.get('path')); const mtime = Number(searchParams.get('mtime')) || 0;
+      // A file nobody asked for is not taken, whatever the machine was told before (an untick, auto sync turned off).
+      if (!pullOf(m)(p)) throw new MachineError(409, 'not_asked', 'Nobody asked for that file.');
       const { tmp, hash, size } = await receive(req, MAX);
       const target = blob(hash); mkdirSync(join(root, 'store', hash.slice(0, 2)), { recursive: true });
       if (existsSync(target)) rmSync(tmp, { force: true }); else renameSync(tmp, target);
@@ -138,6 +143,8 @@ export function createMachines({ dataDir, env = process.env }) {
       if (!last || last.sha !== hash) { (mf[p] ??= { versions: [] }).versions.push({ sha: hash, size, mtime, at: Date.now() }); keepManifest(m.id, mf); }
       else { last.mtime = mtime; keepManifest(m.id, mf); }
       mirror(m.id, p, hash);
+      // Pulled once: it is no longer asked for (read again, a beat or an admin may have changed the index while it came).
+      const fresh = load(); if (fresh[m.id]?.pick?.includes(p)) { fresh[m.id].pick = fresh[m.id].pick.filter((x) => x !== p); save(fresh); }
       return send(res, 200, { ok: true, sha: hash, size });
     }
     if (route === 'PUT /machine/peek') {
@@ -169,7 +176,7 @@ export function createMachines({ dataDir, env = process.env }) {
       for (const x of same.filter((x) => x !== again)) { Object.assign(x, { state: 'revoked', recording: false }); log(x.id, u.handle || u.id, 'taken off: the same machine joined again'); }
       const m = invited || again || (() => {
         const id = 'm_' + randomBytes(6).toString('hex');
-        all[id] = { id, name: String(b.host || 'Work machine').slice(0, 60), state: 'invited', recording: false, person: u.handle || u.id, folders: folderList(FOLDERS), found: [], ...(PICK ? { pick: [] } : {}), createdAt: Date.now(), createdBy: u.handle || u.id };
+        all[id] = { id, name: String(b.host || 'Work machine').slice(0, 60), state: 'invited', recording: false, person: u.handle || u.id, folders: folderList(FOLDERS), found: [], pick: [], createdAt: Date.now(), createdBy: u.handle || u.id };
         log(id, u.handle || u.id, 'joined by signing in; no invitation');
         return all[id];
       })();
@@ -187,24 +194,24 @@ export function createMachines({ dataDir, env = process.env }) {
       const b = (await readBody(req)) || {}; const all = load(); const id = 'm_' + randomBytes(6).toString('hex'); const code = codeOf();
       // The person it is for: their handle or email; when they sign in on Phiogy and consent, it is theirs, no code.
       const person = String(b.person || b.name || '').trim().replace(/^@/, '').slice(0, 80);
-      all[id] = { id, name: String(b.name || 'Work machine').slice(0, 60), state: 'invited', recording: false, person, code, codeHash: sha(code), folders: folderList(b.folders ?? FOLDERS), found: [], ...(PICK ? { pick: [] } : {}), createdAt: Date.now(), createdBy: u.handle || u.id };
+      all[id] = { id, name: String(b.name || 'Work machine').slice(0, 60), state: 'invited', recording: false, person, code, codeHash: sha(code), folders: folderList(b.folders ?? FOLDERS), found: [], pick: [], createdAt: Date.now(), createdBy: u.handle || u.id };
       save(all); log(id, u.handle || u.id, 'enrolled; invitation issued', { person });
       return send(res, 201, { id, code, person, folders: all[id].folders });
     }
     // With the slash too: the page asks /machine/, which the web server passes on as it is (no redirect).
     if (route === 'GET /machine' || route === 'GET /machine/') return send(res, 200, { machines: Object.values(load()).map((m) => ({ ...pub(m), ...counts(m.id, m) })) });
-    const m = pathname.match(/^\/machine\/(m_[a-f0-9]{12})(?:\/(files|file|folders|recording|sync|code|revoke|listing|pick|tree|browse|peek))?$/); if (!m) return;
+    const m = pathname.match(/^\/machine\/(m_[a-f0-9]{12})(?:\/(files|file|folders|recording|sync|code|revoke|listing|pull|tree|browse|peek))?$/); if (!m) return;
     const all = load(); const one = need(all, m[1]); const who = u.handle || u.id;
     if (!m[2] && req.method === 'GET') return send(res, 200, { ...pub(one), ...counts(one.id, one), log: readLog(one.id) });
     if (m[2] === 'files' && req.method === 'GET') {
       log(one.id, who, 'listed files');
       return send(res, 200, { files: Object.entries(manifestOf(one.id)).map(([path, f]) => ({ path, versions: f.versions.map(({ sha: s, size, mtime, at }) => ({ sha: s, size, mtime, at })) })).sort((a, b) => a.path.localeCompare(b.path)) });
     }
-    // What is on the machine, newest made first, with whether each is picked and synced.
+    // What is on the machine, newest made first, with whether each is ticked, in a folder that syncs by itself, and synced.
     if (m[2] === 'listing' && req.method === 'GET') {
-      const mf = manifestOf(one.id); const picked = new Set(one.pick ?? []);
-      const files = Object.entries(listingOf(one.id)).map(([path, f]) => ({ path, ...f, picked: !ticking(one) || picked.has(path), synced: !!mf[path] })).sort((a, b) => b.created - a.created || a.path.localeCompare(b.path));
-      return send(res, 200, { pickMode: ticking(one), files });
+      const mf = manifestOf(one.id); const ticked = new Set(one.pick ?? []);
+      const files = Object.entries(listingOf(one.id)).map(([path, f]) => ({ path, ...f, picked: ticked.has(path), auto: autoOf(one, path), synced: !!mf[path] })).sort((a, b) => b.created - a.created || a.path.localeCompare(b.path));
+      return send(res, 200, { files });
     }
     if (m[2] === 'file' && req.method === 'GET') {
       const p = cleanPath(searchParams.get('path')); const f = manifestOf(one.id)[p]; if (!f) throw new MachineError(404, 'no_file', 'No such file.');
@@ -219,14 +226,14 @@ export function createMachines({ dataDir, env = process.env }) {
     // beating soon, so previews asked for come while the page is open.
     if (m[2] === 'tree' && req.method === 'GET') return send(res, 200, { folders: treeOf(listingOf(one.id)) });
     if (m[2] === 'browse' && req.method === 'GET') {
-      const listing = listingOf(one.id); const mf = manifestOf(one.id); const picked = new Set(one.pick ?? []);
-      const state = (path) => ({ picked: !ticking(one) || picked.has(path), synced: !!mf[path], versions: mf[path]?.versions.length ?? 0, ...peeks.stateOf(one, path, listing[path]?.mtime) });
+      const listing = listingOf(one.id); const mf = manifestOf(one.id); const ticked = new Set(one.pick ?? []);
+      const state = (path) => ({ picked: ticked.has(path) || autoOf(one, path), auto: autoOf(one, path), synced: !!mf[path], versions: mf[path]?.versions.length ?? 0, ...peeks.stateOf(one, path, listing[path]?.mtime) });
       peeks.watch(one); save(all);
       return send(res, 200, placeOf(listing, { under: String(searchParams.get('under') ?? ''), find: String(searchParams.get('find') ?? ''), sort: String(searchParams.get('sort') ?? 'new'), state }));
     }
     if (m[2] === 'peek' && req.method === 'GET') {
       const p = cleanPath(searchParams.get('path')); const kind = String(searchParams.get('kind') || 'thumb');
-      if (peeks.serve(req, res, one, p, kind, who)) return;
+      if (peeks.serve(req, res, one, p, kind, who, searchParams.get('download') === '1')) return;
       return send(res, 404, { error: 'no_preview', ...peeks.stateOf(one, p, listingOf(one.id)[p]?.mtime) });
     }
     if (req.method !== 'POST') return;
@@ -238,7 +245,10 @@ export function createMachines({ dataDir, env = process.env }) {
       if (kind === 'file' && asked.length) log(one.id, who, 'asked to preview', { path: asked[0] });
       return send(res, 200, { asked: asked.length });
     }
-    if (m[2] === 'folders') { one.folders = folderList(b.folders); save(all); log(one.id, who, 'folders set', { folders: one.folders.map((f) => f.path) }); return send(res, 200, { folders: one.folders }); }
+    if (m[2] === 'folders') {
+      one.folders = folderList(b.folders); one.syncNow = true; save(all);
+      log(one.id, who, 'folders set', { folders: one.folders.map((f) => f.path), auto: one.folders.filter((f) => f.auto).map((f) => f.path) }); return send(res, 200, { folders: one.folders });
+    }
     if (m[2] === 'recording') {
       if (one.state !== 'active') throw new MachineError(409, 'not_active', 'That machine has not consented.');
       // The first time it is turned on is the administrator connecting it: their consent, once, kept.
@@ -251,11 +261,12 @@ export function createMachines({ dataDir, env = process.env }) {
       const code = codeOf(); Object.assign(one, { code, codeHash: sha(code) }); save(all); log(one.id, who, 'new invitation code');
       return send(res, 200, { code });
     }
-    // The files the admins picked: only those are synced; the machine is asked to sync on its next beat.
-    if (m[2] === 'pick') {
-      const listing = listingOf(one.id);
-      one.pick = (Array.isArray(b.paths) ? b.paths : []).map(String).filter((p) => listing[p]).slice(0, 20000); one.syncNow = true;
-      save(all); log(one.id, who, 'picked files to sync', { count: one.pick.length }); return send(res, 200, { pick: one.pick });
+    // Files an admin pulls (or calls off with `on: false`): each is sent once, and the machine syncs on its next beat.
+    if (m[2] === 'pull') {
+      const listing = listingOf(one.id); const paths = (Array.isArray(b.paths) ? b.paths : []).map(String).filter((p) => listing[p]);
+      const queue = new Set(one.pick ?? []); for (const p of paths) { if (b.on === false) queue.delete(p); else queue.add(p); }
+      one.pick = [...queue].slice(0, 20000); one.syncNow = true;
+      save(all); log(one.id, who, b.on === false ? 'pull called off' : 'pulled', { count: paths.length, ...(paths.length === 1 ? { path: paths[0] } : {}) }); return send(res, 200, { pick: one.pick });
     }
     if (m[2] === 'sync') {
       if (one.state !== 'active' || !one.recording) throw new MachineError(409, 'not_recording', 'That machine is not recording.');

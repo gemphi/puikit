@@ -85,11 +85,12 @@ export function createPeek({ root, dir, log }) {
   }
 
   /** A preview to the page: the picture, or the file to play or read. */
-  function serve(req, res, m, path, kind, who) {
+  function serve(req, res, m, path, kind, who, download = false) {
     const meta = metaOf(m.id, kind, path); const file = at(m.id, kind, path);
     if (!meta || meta.none || !existsSync(file)) return false;
-    if (kind === 'file' && !req.headers.range?.match(/^bytes=[1-9]/)) log(m.id, who, 'previewed', { path });
-    sendFile(req, res, file, { type: kind === 'thumb' ? MACHINE_DATA.type.thumb : typeOf(path), name: path.split('/').at(-1), inline: true });
+    if (kind === 'file' && !req.headers.range?.match(/^bytes=[1-9]/)) log(m.id, who, download ? 'downloaded from the machine' : 'previewed', { path });
+    // Downloaded straight from the machine (`download`): as a file to save, not shown.
+    sendFile(req, res, file, { type: download ? MACHINE_DATA.type.else : kind === 'thumb' ? MACHINE_DATA.type.thumb : typeOf(path), name: path.split('/').at(-1), inline: !download });
     return true;
   }
 

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Avatar, Box, Button, Input, Pressable, Stack, Switch, Tag, Text, Title, Tree, type TreeNode } from '@pui/components';
 import { Drawing } from '@phi-kit/drawing';
 import work from '../../data/work.json';
-import { choose, invite, isOnline, say, type Machine, type TreeFolder } from '../../lib/work';
+import { choose, invite, isOnline, say, type Folder, type Machine, type TreeFolder } from '../../lib/work';
 import type { Where } from './WorkPage';
 import styles from './WorkPage.module.scss';
 
@@ -26,17 +26,21 @@ const nest = (folders: TreeFolder[], at: string): TreeNode[] => {
 
 /**
  * The left of the page: the people and their machines, who is online and how each stands, a way to invite one; the
- * open machine's own folders, each switched on to sync or not; and every folder it has listed, as a tree.
+ * open machine's own folders, each switched on to be listed or not, and a listed one to sync by itself or not (off until
+ * somebody turns it on); and every folder it has listed, as a tree.
  */
 export const WorkSide: React.FC<{ list: Machine[]; machine?: Machine; tree: TreeFolder[]; where: Where; go: (w: Partial<Where>) => void; reload: () => void }> = ({ list, machine, tree, where, go, reload }) => {
   const [name, setName] = useState('');
   const [made, setMade] = useState('');
   const nodes = useMemo(() => nest(tree, where.at), [tree, where.at]);
   const add = () => { const who = name.trim(); if (!who) return; void invite(who).then((r) => { if (r) setMade(who); setName(''); reload(); }); };
-  const chosen = machine?.folders.map((f) => f.path) ?? [];
-  const toggle = (path: string) => machine && void choose(machine.id, chosen.includes(path) ? chosen.filter((p) => p !== path) : [...chosen, path]).then(reload);
+  const chosen: Folder[] = machine?.folders ?? [];
+  const listed = (path: string) => chosen.find((f) => f.path === path);
+  const keep = (next: Folder[]) => machine && void choose(machine.id, next).then(reload);
+  const toggle = (path: string) => keep(listed(path) ? chosen.filter((f) => f.path !== path) : [...chosen, { path }]);
+  const autoSync = (path: string) => keep(chosen.map((f) => (f.path === path ? { ...f, auto: !f.auto } : f)));
   const count = (path: string) => machine?.found.find((f) => f.path === path)?.files;
-  const system = work.system.folders.filter((f) => count(f.path) !== undefined || chosen.includes(f.path));
+  const system = work.system.folders.filter((f) => count(f.path) !== undefined || !!listed(f.path));
   return (
     <Stack direction="column" gap={3} className={styles.side}>
       <Box surface="region" className={styles.group}>
@@ -62,14 +66,18 @@ export const WorkSide: React.FC<{ list: Machine[]; machine?: Machine; tree: Tree
       {machine && system.length > 0 && (
         <Box surface="region" className={styles.group}>
           <Title level={3} size="sm">{work.system.title}</Title>
+          <Text size="xs" intent="muted">{work.system.hint}</Text>
           {system.map((f) => (
-            <Stack key={f.path} direction="row" gap={2} align="center">
-              <Pressable row gap={2} fill hover pad="sm" selected={where.at === f.path} onClick={() => go({ at: f.path, f: '', q: '' })}>
-                <Icon name={f.icon} />
-                <Text as="span" size="sm" truncate>{f.path}</Text>
-                {count(f.path) !== undefined && <Text as="span" size="xs" intent="muted">{say(work.system.files, { n: count(f.path) ?? 0 })}</Text>}
-              </Pressable>
-              <Switch checked={chosen.includes(f.path)} onChange={() => toggle(f.path)} aria-label={say(work.system.sync, { name: f.path })} />
+            <Stack key={f.path} direction="column" gap={1}>
+              <Stack direction="row" gap={2} align="center">
+                <Pressable row gap={2} fill hover pad="sm" selected={where.at === f.path} onClick={() => go({ at: f.path, f: '', q: '' })}>
+                  <Icon name={f.icon} />
+                  <Text as="span" size="sm" truncate>{f.path}</Text>
+                  {count(f.path) !== undefined && <Text as="span" size="xs" intent="muted">{say(work.system.files, { n: count(f.path) ?? 0 })}</Text>}
+                </Pressable>
+                <Switch checked={!!listed(f.path)} onChange={() => toggle(f.path)} aria-label={say(work.system.list, { name: f.path })} />
+              </Stack>
+              {listed(f.path) && <Switch label={work.system.auto} checked={!!listed(f.path)?.auto} onChange={() => autoSync(f.path)} aria-label={say(work.system.autoOf, { name: f.path })} />}
             </Stack>))}
         </Box>)}
       {machine && nodes.length > 0 && (

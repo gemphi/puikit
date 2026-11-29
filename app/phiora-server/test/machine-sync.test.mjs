@@ -7,17 +7,18 @@ import { createPhiora } from '../src/server.mjs';
 
 const ORIGIN = 'http://localhost:3101';
 
-// The user, 2026-11-28: "we need this to work so I can always sync my files". With PHI_MACHINE_PICK=0 a connected
-// machine syncs everything that changed in its folders, never past the server's reserve of free disk; and signing in
-// again on the same machine keeps that machine, so the admins see it once.
-test('sync everything: no ticking with picking off, the reserve kept, one machine however often it joins', async () => {
+// The user, 2026-11-29: "don't auto download: we see what we want and download only that", and "if we want to auto
+// sync we will decide, you can't decide for us". A connected machine lists everything in its folders (Downloads too) and
+// sends nothing until an admin ticks a file, or turns a folder's auto sync on (off until they do); never past the
+// server's reserve of free disk; and signing in again on the same machine keeps that machine, so the admins see it once.
+test('nothing is pulled unless asked: a tick, or a folder whose auto sync an admin turned on; one machine however often it joins', async () => {
   const root = mkdtempSync(join(tmpdir(), 'phiora-machine-sync-'));
   const shop = join(root, 'shop'); mkdirSync(shop);
   writeFileSync(join(shop, 'core.json'), JSON.stringify({ users: [{ id: 'u_noor', name: 'Noor Hale', handle: 'noor.hale' }, { id: 'u_kai', name: 'Kai M', handle: 'kai.m' }] }));
   const items = join(root, 'items'); mkdirSync(items);
   writeFileSync(join(items, 'tree.json'), JSON.stringify({ sources: [{ kind: 'person', file: 'core', list: 'users' }] }));
   writeFileSync(join(items, 'core.json'), JSON.stringify({ users: [{ id: 'u_noor', name: 'Noor Hale' }, { id: 'u_kai', name: 'Kai M' }] }));
-  const env = { PHI_QUIET: '1', PHI_STORE: 'json', PHI_ADMINS: 'noor.hale', PHI_MACHINE_DIR: join(root, 'work'), PHI_MACHINE_PICK: '0', PHI_MACHINE_MAX_MB: '1000000000000' };
+  const env = { PHI_QUIET: '1', PHI_STORE: 'json', PHI_ADMINS: 'noor.hale', PHI_MACHINE_DIR: join(root, 'work'), PHI_MACHINE_MAX_MB: '1000000000000' };
   const phiora = createPhiora({ env, dataDir: join(root, 'data'), shopDataDir: shop, appsDir: root, itemsDir: items });
   await new Promise((ok) => phiora.server.listen(0, ok)); const base = 'http://localhost:' + phiora.server.address().port;
   const client = () => { let cookie = ''; return async (method, path, body) => {
@@ -33,14 +34,35 @@ test('sync everything: no ticking with picking off, the reserve kept, one machin
     // Kai signs in on Phiogy with no invitation: the machine waits for an admin, who connects it.
     const first = await kai('POST', '/machine/consent', { consent: true, confirmed: true, host: 'KAI-PC', text: 'I agree.' });
     assert.equal(first.status, 200); assert.equal(first.body.recording, false);
+    assert.deepEqual(first.body.folders.map((f) => [f.path, f.auto]), [['Documents', false], ['Downloads', false], ['Videos', false]], 'Downloads listed; nothing syncs by itself');
     assert.equal((await noor('POST', `/machine/${first.body.id}/recording`, { on: true })).status, 200);
-    // Everything that changed is asked for, no ticking; a file larger than the server's room past its reserve waits.
-    const m = machine(first.body.key);
-    const files = [{ path: 'Documents/a.txt', size: 3, mtime: 1 }, { path: 'Videos/cut.mp4', size: 5, mtime: 1 }, { path: 'Downloads/huge.iso', size: 1e15, mtime: 1 }];
-    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, ['Documents/a.txt', 'Videos/cut.mp4']);
-    // Nothing to tick: the page is told so (no tick boxes), and every file counts as going to sync.
-    assert.equal((await noor('GET', '/machine/')).body.machines.find((x) => x.id === first.body.id).pickMode, false);
-    assert.deepEqual((await noor('GET', `/machine/${first.body.id}/browse?under=Documents`)).body.files.map((f) => f.picked), [true]);
+    const id = first.body.id; const m = machine(first.body.key);
+    const files = [{ path: 'Documents/a.txt', size: 3, mtime: 1 }, { path: 'Documents/b.txt', size: 4, mtime: 1 }, { path: 'Videos/cut.mp4', size: 5, mtime: 1 }, { path: 'Downloads/huge.iso', size: 1e15, mtime: 1 }, { path: 'Downloads/setup.exe', size: 7, mtime: 1 }];
+    // Everything is listed, nothing is asked for: the admins see every file and pull none until they choose.
+    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, []);
+    const listing = (await noor('GET', `/machine/${id}/listing`)).body.files;
+    assert.deepEqual(listing.map((f) => f.path).sort(), files.map((f) => f.path).sort(), 'every file is listed, Downloads too');
+    assert.ok(listing.every((f) => !f.picked && !f.auto && !f.synced));
+    // A file the machine was told to send before (another rule, or since unticked) is refused.
+    assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=1', 'hello')).status, 409);
+    // Pull asks for just that file, once: when it has come it is asked for no more.
+    assert.deepEqual((await noor('POST', `/machine/${id}/pull`, { paths: ['Downloads/setup.exe'] })).body.pick, ['Downloads/setup.exe']);
+    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, ['Downloads/setup.exe']);
+    assert.equal((await m('PUT', '/machine/file?path=Downloads%2Fsetup.exe&mtime=1', 'abcde')).status, 200);
+    assert.deepEqual((await noor('GET', `/machine/${id}`)).body.pick, []);
+    // Auto sync turned on for Documents by an admin: every changed file in it comes by itself, and nothing else.
+    const set = await noor('POST', `/machine/${id}/folders`, { folders: [{ path: 'Documents', auto: true }, { path: 'Downloads' }, { path: 'Videos' }] });
+    assert.deepEqual(set.body.folders.map((f) => [f.path, f.auto]), [['Documents', true], ['Downloads', false], ['Videos', false]]);
+    assert.equal((await m('POST', '/machine/beat', {})).body.sync, true, 'the machine syncs at once when the folders change');
+    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, ['Documents/a.txt', 'Documents/b.txt']);
+    const docs = (await noor('GET', `/machine/${id}/browse?under=Documents`)).body.files;
+    assert.deepEqual(docs.map((f) => [f.picked, f.auto]), [[true, true], [true, true]], 'the page sees them as syncing by themselves');
+    // Auto sync off again: they are no longer asked for.
+    await noor('POST', `/machine/${id}/folders`, { folders: [{ path: 'Documents' }, { path: 'Downloads' }, { path: 'Videos' }] });
+    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, []);
+    // Ticked, but larger than the room past the server's reserve: it waits.
+    await noor('POST', `/machine/${id}/pull`, { paths: ['Downloads/huge.iso'] });
+    assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, []);
     // The page asks for the list with the slash (no redirect on the web server), and gets the same list.
     assert.deepEqual((await noor('GET', '/machine/')).body, (await noor('GET', '/machine')).body);
     // Signed out and in again on the same machine: the same machine, still connected and syncing, under a new key.

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Input, Stack, Text } from '@pui/components';
 import work from '../../data/work.json';
-import { pick, say, size, sync, type Machine, type Place } from '../../lib/work';
+import { pull, say, size, sync, type Machine, type Place } from '../../lib/work';
 import type { Where } from './WorkPage';
 import { FileTile, FolderTile } from './WorkTile';
 import { Icon } from './WorkSide';
@@ -10,27 +10,28 @@ import styles from './WorkPage.module.scss';
 /**
  * The middle of the page: where you are on the machine (back, forward, up, and each folder of the way), a search of
  * the whole machine, the kinds to show, how to sort and lay them; the place's folders and files as pictures, each
- * ticked to sync or not; and the place's counts, as Phiogy's library gives them.
+ * ticked to bring over or not (none is, until somebody ticks it), or marked as syncing by itself where its folder's auto
+ * sync is on; and the place's counts, as Phiogy's library gives them.
  */
 export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where; go: (w: Partial<Where>, step?: boolean) => void; reload: () => void }> = ({ machine, place, where, go, reload }) => {
   const [find, setFind] = useState(where.q);
   const [list, setList] = useState(false);
-  const [ticked, setTicked] = useState<Set<string>>(new Set(machine.pick ?? []));
-  useEffect(() => setTicked(new Set(machine.pick ?? [])), [machine.id, (machine.pick ?? []).length]); // eslint-disable-line react-hooks/exhaustive-deps
+  // What is ticked is a choice on this page; nothing comes over until Pull is pressed.
+  const [ticked, setTicked] = useState<Set<string>>(new Set());
+  useEffect(() => setTicked(new Set()), [machine.id]);
   useEffect(() => setFind(where.q), [where.q]);
   const parts = where.at ? where.at.split('/') : [];
   const kind = where.k || 'all';
   const files = (place?.files ?? []).filter((f) => kind === 'all' || f.kind === kind);
-  const keep = (next: Set<string>) => { setTicked(next); void pick(machine.id, [...next]).then(reload); };
+  const keep = (next: Set<string>) => setTicked(next);
   const tick = (path: string) => { const next = new Set(ticked); if (next.has(path)) next.delete(path); else next.add(path); keep(next); };
-  // Where everything syncs (the server picks nothing), there is nothing to tick.
-  const ticking = !!machine.pickMode;
-  const all = (on: boolean) => { const next = new Set(ticked); for (const f of files) if (!f.big) { if (on) next.add(f.path); else next.delete(f.path); } keep(next); };
+  const pullTicked = () => void pull(machine.id, [...ticked]).then(() => { setTicked(new Set()); reload(); });
+  const all = (on: boolean) => { const next = new Set(ticked); for (const f of files) if (!f.big && !f.auto) { if (on) next.add(f.path); else next.delete(f.path); } keep(next); };
   const kinds = Object.entries(place?.place.kinds ?? {}).sort((a, b) => b[1] - a[1]);
   const facts: [string, string][] = place ? [
     [work.place.items, String(place.place.items)], [work.place.folders, String(place.place.folders)],
     ...kinds.map(([k, n]): [string, string] => [(work.kind as Record<string, string>)[k] ?? k, String(n)]),
-    [work.place.size, size(place.place.bytes)], [work.place.synced, String(place.place.synced)], ...(ticking ? [[work.place.picked, String(place.place.picked)] as [string, string]] : []),
+    [work.place.size, size(place.place.bytes)], [work.place.synced, String(place.place.synced)], [work.place.picked, String(place.place.picked)],
   ] : [];
   return (
     <Stack direction="column" gap={3} className={styles.place}>
@@ -51,8 +52,9 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
           <Button variant="glass" size="sm" icon={<Icon name={list ? work.ui.grid : work.ui.list} />} aria-label={list ? work.view.grid : work.view.list} onClick={() => setList(!list)} />
         </Stack>
         <Stack direction="row" gap={1} align="center" wrap>
-          {ticking && <Button variant="glass" size="sm" onClick={() => all(true)}>{work.action.all}</Button>}
-          {ticking && <Button variant="glass" size="sm" onClick={() => all(false)}>{work.action.none}</Button>}
+          <Button variant="glass" size="sm" onClick={() => all(true)}>{work.action.all}</Button>
+          <Button variant="glass" size="sm" onClick={() => all(false)}>{work.action.none}</Button>
+          <Button variant="primary" size="sm" icon={<Icon name={work.ui.download} />} disabled={!ticked.size} onClick={pullTicked}>{say(work.action.pullTicked, { n: ticked.size })}</Button>
           {machine.recording && <Button variant="glass" size="sm" icon={<Icon name={work.ui.sync} />} onClick={() => void sync(machine.id).then(reload)}>{work.action.sync}</Button>}
         </Stack>
       </Box>
@@ -61,7 +63,7 @@ export const WorkPlace: React.FC<{ machine: Machine; place?: Place; where: Where
         : (
           <Box className={list ? styles.list : styles.grid}>
             {!where.q && place.folders.map((f) => <FolderTile key={f.path} f={f} list={list} open={() => go({ at: f.path, f: '' })} />)}
-            {files.map((f) => <FileTile key={f.path} id={machine.id} f={f} list={list} chosen={f.path === where.f} ticked={ticked.has(f.path)} tick={ticking ? () => tick(f.path) : undefined} open={() => go({ f: f.path })} />)}
+            {files.map((f) => <FileTile key={f.path} id={machine.id} f={f} list={list} chosen={f.path === where.f} ticked={ticked.has(f.path)} tick={f.auto ? undefined : () => tick(f.path)} open={() => go({ f: f.path })} />)}
           </Box>)}
       {!!place?.more && <Text size="sm" intent="muted">{say(work.place.more, { n: place.more })}</Text>}
       {place && (

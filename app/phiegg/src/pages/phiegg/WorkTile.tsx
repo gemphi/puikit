@@ -24,7 +24,7 @@ export const FolderTile: React.FC<{ f: PlaceFolder; list: boolean; open: () => v
 );
 
 /** A file in the place: its picture (or its kind's icon), its name, its kind and size, how it stands, and its tick
- *  where the admins tick what syncs (no `tick` where everything syncs). */
+ *  (none where its folder syncs by itself: it says so instead). */
 export const FileTile: React.FC<{ id: string; f: PlaceFile; list: boolean; chosen: boolean; ticked: boolean; tick?: () => void; open: () => void }> = ({ id, f, list, chosen, ticked, tick, open }) => {
   const picture = pictureOf(id, f);
   return (
@@ -36,7 +36,7 @@ export const FileTile: React.FC<{ id: string; f: PlaceFile; list: boolean; chose
         <Stack direction="column" gap={0} minWidth="0" flex="1">
           <Text as="span" size="sm" weight="semibold" truncate>{f.name}</Text>
           <Text as="span" size="xs" intent="muted" truncate>{say(work.place.tile, { kind: (work.kindOne as Record<string, string>)[f.kind] ?? work.kindOne.other, size: size(f.size) })}</Text>
-          {(f.synced || f.big) && <Stack direction="row" gap={1}>{f.synced && <Tag size="sm" minimal round intent="success">{work.place.synced}</Tag>}{f.big && <Tag size="sm" minimal round intent="warning">{size(work.bound.fileBytes)}+</Tag>}</Stack>}
+          {(f.synced || f.big || f.auto || f.picked) && <Stack direction="row" gap={1}>{f.synced && <Tag size="sm" minimal round intent="success">{work.place.synced}</Tag>}{f.auto && <Tag size="sm" minimal round>{work.place.auto}</Tag>}{f.picked && !f.auto && !f.synced && <Tag size="sm" minimal round>{work.place.coming}</Tag>}{f.big && <Tag size="sm" minimal round intent="warning">{size(work.bound.fileBytes)}+</Tag>}</Stack>}
         </Stack>
       </Pressable>
       {tick && !f.big && <Box className={styles.tick}><Checkbox checked={ticked} onChange={tick} aria-label={ticked ? work.action.untick : work.action.tick} /></Box>}

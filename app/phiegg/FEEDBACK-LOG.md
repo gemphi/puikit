@@ -1250,3 +1250,21 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
 - **Open**:
   - The release kept before it is before-v0.5.0: `bash deploy/release.sh back` on the server brings it back.
   - The phikit session fix, to be committed apart.
+
+### 2026-11-29 - Work sync: nothing comes over unless asked
+
+- **Ask** (the user):
+  - "Don't auto download. The idea is not to blind pull everything: we see what we want and download only that."
+  - "You left out Downloads because you auto-synced. If we want auto sync we will decide, you can't decide for us."
+  - "I must click Pull, or Pull all ticked, or I can preview and download directly."
+- **Status**: built and tested locally (local Phiora 4392, the local page on 3200, the real Phiogy app); not on phiegg.com yet.
+- **Done**:
+  - Phiora pulls nothing by itself: a file comes over only when an admin presses Pull, or Pull ticked, once each. A newer version needs another Pull.
+  - Every listed folder has its own Auto sync switch, off until somebody turns it on. Then every changed file in it comes by itself.
+  - Downloads is listed again: names, sizes and pictures only, nothing copied.
+  - A file that was not pulled can be previewed, or downloaded straight from the machine, without being kept on the server.
+  - The machine's old queue is refused: a file nobody asked for gets 409.
+  - The server-wide `PHI_MACHINE_PICK` setting is gone.
+  - Tests: machine, machine-peek and machine-sync, 5 of 5 pass.
+- **Open**:
+  - phiegg.com still runs the old rule and is pulling Videos: it needs the user's go to deploy.

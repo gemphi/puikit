@@ -62,14 +62,17 @@ test('work machines: an admin invites, the person joins, files sync as versions,
     const offer = [{ path: 'Documents/old.txt', size: 3, mtime: 1, created: 1 }, { path: 'Videos/cut.mp4', size: 5, mtime: 1, created: 2 }, { path: '../escape', size: 1, mtime: 1 }];
     assert.deepEqual((await m('POST', '/machine/index', { files: offer })).body.want, []);
     const listing = (await noor('GET', `/machine/${id}/listing`)).body;
-    assert.deepEqual([listing.pickMode, ...listing.files.map((f) => [f.path, f.picked])], [true, ['Videos/cut.mp4', false], ['Documents/old.txt', false]]);
-    assert.equal((await kai('POST', `/machine/${id}/pick`, { paths: ['Videos/cut.mp4'] })).status, 403);
-    assert.deepEqual((await noor('POST', `/machine/${id}/pick`, { paths: ['Videos/cut.mp4', 'not/listed.txt'] })).body.pick, ['Videos/cut.mp4']);
+    assert.deepEqual(listing.files.map((f) => [f.path, f.picked, f.auto]), [['Videos/cut.mp4', false, false], ['Documents/old.txt', false, false]]);
+    assert.equal((await kai('POST', `/machine/${id}/pull`, { paths: ['Videos/cut.mp4'] })).status, 403);
+    assert.deepEqual((await noor('POST', `/machine/${id}/pull`, { paths: ['Videos/cut.mp4', 'not/listed.txt'] })).body.pick, ['Videos/cut.mp4']);
     // sync: what is picked and the server lacks is asked for, a file arrives, the same file is not asked again, a changed one is a new version
     const want = await m('POST', '/machine/index', { files: offer });
     assert.deepEqual(want.body.want, ['Videos/cut.mp4']);
     assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=1', 'hello')).status, 200);
     assert.deepEqual((await m('POST', '/machine/index', { files: [{ path: 'Videos/cut.mp4', size: 5, mtime: 1 }] })).body.want, []);
+    // pulled once: a newer one is not taken until it is pulled again
+    assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=2', 'hello again')).status, 409);
+    await noor('POST', `/machine/${id}/pull`, { paths: ['Videos/cut.mp4'] });
     assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=2', 'hello again')).status, 200);
     assert.equal((await m('PUT', '/machine/file?path=..%2Fx&mtime=2', 'no')).status, 400);
     // everything is in the one folder on the server, and the machine's files stand there as they are now
