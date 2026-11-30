@@ -1,0 +1,825 @@
+{
+ "_": "Phiogy's welcome (phi-kit data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
+ "start": "home",
+ "nav": [
+  {
+   "id": "home",
+   "label": "Home",
+   "icon": "home"
+  },
+  {
+   "id": "download",
+   "label": "Download",
+   "icon": "box"
+  },
+  {
+   "id": "help",
+   "label": "Support",
+   "icon": "help",
+   "items": [
+    {
+     "id": "help",
+     "label": "Support",
+     "icon": "help"
+    },
+    {
+     "id": "help/safety",
+     "label": "Safety",
+     "icon": "check"
+    }
+   ],
+   "place": "center"
+  },
+  {
+   "id": "docs",
+   "label": "Docs",
+   "icon": "file",
+   "items": [
+    {
+     "id": "docs",
+     "label": "Docs",
+     "icon": "file"
+    },
+    {
+     "id": "docs/server",
+     "label": "Developers",
+     "icon": "terminal"
+    }
+   ],
+   "place": "center"
+  },
+  {
+   "id": "news",
+   "label": "News",
+   "icon": "bell",
+   "place": "center"
+  },
+  {
+   "id": "about",
+   "label": "About",
+   "icon": "users",
+   "items": [
+    {
+     "id": "about",
+     "label": "About",
+     "icon": "users"
+    },
+    {
+     "id": "guidelines",
+     "label": "Guidelines",
+     "icon": "check"
+    },
+    {
+     "id": "terms",
+     "label": "Terms",
+     "icon": "file"
+    },
+    {
+     "id": "privacy",
+     "label": "Privacy",
+     "icon": "bookmark"
+    }
+   ],
+   "place": "bottom"
+  }
+ ],
+ "views": {
+  "home": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "hero",
+     "variant": "split",
+     "heading": "Your club, all in one place",
+     "glow": true,
+     "figures": [
+      "phiegg:home/dress/dress-01-pose-01-phantom-gold.webp",
+      "phiegg:home/dress/dress-03-pose-02-orange-peel.webp"
+     ],
+     "actions": [
+      {
+       "label": "Download",
+       "view": "download"
+      },
+      {
+       "label": "Web app",
+       "signin": true
+      }
+     ],
+     "image": "cdn:phiogy/shot/room.webp"
+    },
+    {
+     "kind": "carousel",
+     "label": "What Phiogy does",
+     "prev": "Before",
+     "next": "Next",
+     "blocks": [
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "A home for every club",
+       "body": "Every club gets its own rooms and people. Make yours in a minute.",
+       "image": "cdn:phiogy/shot/host.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Drop in and talk",
+       "body": "Voice rooms are always open. Nothing is kept.",
+       "image": "cdn:phiogy/shot/voice.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Everyone is one tap away",
+       "body": "Tap a face to see who they are and what they make.",
+       "image": "cdn:phiogy/shot/direct.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Find your people",
+       "body": "Search by name. Call up to 8 people with camera and screen.",
+       "image": "cdn:phiogy/shot/people.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Replies and reactions",
+       "body": "Answer one message, react to any, pin what matters.",
+       "image": "cdn:phiogy/shot/room.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Calls for up to 8",
+       "body": "Camera, microphone and screen, with your people.",
+       "image": "cdn:phiogy/shot/voice.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Your own look",
+       "body": "Pick a theme once. Every Phi app wears it.",
+       "image": "cdn:phiogy/help/shot/account-look-dark.png"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "On your phone",
+       "body": "Rooms, calls and profiles fit the screen in your hand.",
+       "image": "cdn:phiogy/shot/room.webp"
+      }
+     ],
+     "pattern": [
+      {
+       "share": 0.62
+      },
+      {
+       "share": 0.42,
+       "stack": 2
+      },
+      {
+       "share": 0.62
+      },
+      {
+       "share": 0.42,
+       "stack": 2
+      },
+      {
+       "share": 0.42,
+       "stack": 2
+      }
+     ],
+     "height": "var(--site-hero-h)"
+    },
+    {
+     "kind": "hero",
+     "variant": "wide",
+     "heading": "Come hang out.",
+     "actions": [
+      {
+       "label": "Download",
+       "view": "download"
+      },
+      {
+       "label": "Web app",
+       "signin": true
+      }
+     ]
+    },
+    {
+     "kind": "grid",
+     "title": "Looks of the village",
+     "layout": "slide",
+     "items": [
+      {
+       "title": "Violet rain",
+       "sub": "Dress 1, pose 1",
+       "image": "phiegg:home/dress/dress-01-pose-01-violet-rain.webp",
+       "fields": [
+        [
+         "Dress",
+         "1"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "violet rain"
+        ]
+       ]
+      },
+      {
+       "title": "Bubblegum",
+       "sub": "Dress 3, pose 1",
+       "image": "phiegg:home/dress/dress-03-pose-01-bubblegum.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "bubblegum"
+        ]
+       ]
+      },
+      {
+       "title": "Ice",
+       "sub": "Dress 3, pose 2",
+       "image": "phiegg:home/dress/dress-03-pose-02-ice.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "2"
+        ],
+        [
+         "Colourway",
+         "ice"
+        ]
+       ]
+      },
+      {
+       "title": "Beach day",
+       "sub": "Dress 1, pose 1",
+       "image": "phiegg:home/dress/dress-01-pose-01-beach-day.webp",
+       "fields": [
+        [
+         "Dress",
+         "1"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "beach day"
+        ]
+       ]
+      },
+      {
+       "title": "Watermelon",
+       "sub": "Dress 3, pose 3",
+       "image": "phiegg:home/dress/dress-03-pose-03-watermelon.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "3"
+        ],
+        [
+         "Colourway",
+         "watermelon"
+        ]
+       ]
+      },
+      {
+       "title": "Night sky",
+       "sub": "Dress 3, pose 1",
+       "image": "phiegg:home/dress/dress-03-pose-01-night-sky.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "1"
+        ],
+        [
+         "Colourway",
+         "night sky"
+        ]
+       ]
+      },
+      {
+       "title": "Camo",
+       "sub": "Dress 3, pose 2",
+       "image": "phiegg:home/dress/dress-03-pose-02-camo.webp",
+       "fields": [
+        [
+         "Dress",
+         "3"
+        ],
+        [
+         "Pose",
+         "2"
+        ],
+        [
+         "Colourway",
+         "camo"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "download": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "Get Phiogy",
+     "actions": [
+      {
+       "label": "How to start it",
+       "view": "docs/desk/start"
+      },
+      {
+       "label": "Web app",
+       "signin": true
+      }
+     ],
+     "body": "The same hosts, rooms and calls, in a window of its own. For approved Phiegg members.",
+     "image": "cdn:phiogy/shot/room.webp"
+    },
+    {
+     "kind": "access",
+     "words": {
+      "title": "Phiogy for Windows",
+      "guest": "Phiegg is joined by invitation, or by a request an administrator approves. Sign in to ask to join, or to download once you are in.",
+      "signIn": "Sign in",
+      "none": "You are not in yet. Ask to join, and an administrator of Phiegg reads your request.",
+      "note": "Who you are and what you make (optional)",
+      "ask": "Ask to join",
+      "asked": "You asked to join on {date}. Once an administrator lets you in, the download shows here.",
+      "refused": "Your request to join was not approved.",
+      "in": "You are in.",
+      "download": "Download {label}",
+      "after": "Phiogy is not signed yet, so Windows asks first: press More info, then Run anyway."
+     }
+    },
+    {
+     "kind": "prose",
+     "lead": "Download one zip, unpack it and open phiogy.exe. Windows warns you the first time, because the program is not signed yet.",
+     "sections": [
+      {
+       "title": "1. Download",
+       "body": "Phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder."
+      },
+      {
+       "title": "2. Unpack it",
+       "body": "Right-click the zip, choose Extract All, and pick where the Phiogy folder should live, for example Documents."
+      },
+      {
+       "title": "3. Open phiogy.exe",
+       "body": "Open the Phiogy folder and double-click phiogy.exe."
+      },
+      {
+       "title": "4. Run anyway",
+       "body": "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway."
+      },
+      {
+       "title": "5. It opens",
+       "body": "After Run anyway, the window opens in front of your other windows within a few seconds, at the sign-in page."
+      }
+     ]
+    },
+    {
+     "kind": "prose",
+     "lead": "Phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
+     "sections": [
+      {
+       "title": "Windows 10 or 11",
+       "body": "Windows 10 or Windows 11."
+      },
+      {
+       "title": "DirectX 11",
+       "body": "A graphics card with DirectX 11: Phiogy draws its window with it."
+      },
+      {
+       "title": "Internet",
+       "body": "An internet connection. The window meets the same server as the web Phiogy, over HTTPS."
+      },
+      {
+       "title": "One folder",
+       "body": "Room for one folder. phiogy-windows.zip unpacks to a Phiogy folder with phiogy.exe, README.txt and an asset folder."
+      },
+      {
+       "title": "No installer",
+       "body": "No installer. You open phiogy.exe where it is."
+      },
+      {
+       "title": "For calls",
+       "body": "A microphone, a camera and speakers, only if you want calls. They are used only while you are in a call."
+      }
+     ]
+    },
+    {
+     "kind": "faq",
+     "items": [
+      {
+       "q": "How do I get it?",
+       "a": "By invitation, or by asking to join here. An administrator of Phiegg lets you in, and the download then shows on this page while you are signed in."
+      },
+      {
+       "q": "What does the Windows app need?",
+       "a": "Windows 10 or 11 and a graphics card with DirectX 11."
+      },
+      {
+       "q": "Is anything installed?",
+       "a": "No. Phiogy is a folder you keep where you like, with phiogy.exe and its asset folder beside it."
+      },
+      {
+       "q": "Windows says it protected my PC. What do I do?",
+       "a": "Phiogy is not signed yet, so Windows does not know its publisher. Press More info, then Run anyway. The window opens in front within a few seconds."
+      },
+      {
+       "q": "Is there a Mac app?",
+       "a": "Not yet. Open Phiogy in your browser: your hosts, rooms and calls are the same there."
+      }
+     ]
+    }
+   ]
+  },
+  "help": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "help",
+     "source": "data/help.json"
+    }
+   ]
+  },
+  "docs": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "help",
+     "source": "data/docs.json"
+    }
+   ]
+  },
+  "news": {
+   "title": "News",
+   "blocks": [
+    {
+     "kind": "news",
+     "items": [
+      {
+       "date": "27 November 2026",
+       "tag": "Site",
+       "title": "phiogy.com, made over",
+       "body": "One look with every Phi app: light or dark, on any screen.",
+       "image": "phiegg:home/scene/crew-close-up.webp"
+      },
+      {
+       "date": "24 November 2026",
+       "tag": "Access",
+       "title": "Joining by invitation",
+       "body": "Phiogy opens to approved Phiegg members. Ask, and an administrator lets you in.",
+       "image": "phiegg:world/bozo-city/view/three-quarter-1280.webp"
+      },
+      {
+       "date": "20 November 2026",
+       "tag": "Windows",
+       "title": "Phiogy for Windows",
+       "body": "The same hosts, rooms and calls, in a window of its own.",
+       "image": "phiegg:home/city/city-three-quarter.webp"
+      },
+      {
+       "date": "16 November 2026",
+       "tag": "Calls",
+       "title": "Calls for up to 8",
+       "body": "Camera, microphone and screen, for up to 8 people at once.",
+       "image": "phiegg:home/scene/ride-pink.webp"
+      },
+      {
+       "date": "12 November 2026",
+       "tag": "Voice",
+       "title": "Voice rooms stay open",
+       "body": "Walk into the Lounge any time. Nothing said is kept.",
+       "image": "phiegg:world/city-ruins/view/close-up-2-1280.webp"
+      },
+      {
+       "date": "6 November 2026",
+       "tag": "Profiles",
+       "title": "Every face opens a profile",
+       "body": "Who they are, what they make and the clubs they are in.",
+       "image": "phiegg:home/dress/dress-03-pose-01-night-sky.webp"
+      },
+      {
+       "date": "30 October 2026",
+       "tag": "Hosts",
+       "title": "Make a host in a minute",
+       "body": "Start from a club, a studio, a collection or friends; the rooms come with it.",
+       "image": "phiegg:world/desert/view/front-1280.webp"
+      },
+      {
+       "date": "24 October 2026",
+       "tag": "Rooms",
+       "title": "Replies, reactions and pins",
+       "body": "Answer one message, react to any, pin the ones that matter.",
+       "image": "phiegg:home/dress/dress-01-pose-01-violet-rain.webp"
+      },
+      {
+       "date": "17 October 2026",
+       "tag": "Direct",
+       "title": "Direct talks and friends",
+       "body": "Talk one to one, add friends, keep the rest quiet.",
+       "image": "phiegg:world/lava-city/view/close-up-1-1280.webp"
+      },
+      {
+       "date": "10 October 2026",
+       "tag": "Looks",
+       "title": "Light, dark and your own look",
+       "body": "Pick a theme once and every Phi app wears it.",
+       "image": "phiegg:look/ls-mini-04/front.webp"
+      },
+      {
+       "date": "2 October 2026",
+       "tag": "Phones",
+       "title": "Made for phones",
+       "body": "Rooms, calls and profiles fit the screen in your hand.",
+       "image": "phiegg:home/dress/dress-03-pose-02-ice.webp"
+      },
+      {
+       "date": "25 September 2026",
+       "tag": "Search",
+       "title": "Find anyone by name",
+       "body": "Search people, then start a talk or a call from the result.",
+       "image": "phiegg:world/forest/view/top-1280.webp"
+      },
+      {
+       "date": "16 September 2026",
+       "tag": "Safety",
+       "title": "Mute and tell",
+       "body": "Quiet a person or a room, and tell a host's administrators.",
+       "image": "phiegg:world/roid-city/view/side-1280.webp"
+      },
+      {
+       "date": "8 September 2026",
+       "tag": "Phiace",
+       "title": "One account, every Phi app",
+       "body": "Sign in once for Phiogy, Phiegg and the rest.",
+       "image": "phiegg:home/animal/animal-pose-06-green.webp"
+      },
+      {
+       "date": "28 August 2026",
+       "tag": "Pictures",
+       "title": "Pictures in rooms",
+       "body": "Drop a picture in a room; tap it to see it whole.",
+       "image": "phiegg:home/dress/dress-03-pose-03-watermelon.webp"
+      },
+      {
+       "date": "12 August 2026",
+       "tag": "Phiogy",
+       "title": "Phiogy opens its doors",
+       "body": "Rooms to write in, rooms to talk in, everyone one tap away.",
+       "image": "phiegg:home/city/city-side.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "about": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "hero",
+     "variant": "card",
+     "heading": "About Phiogy",
+     "actions": [
+      {
+       "label": "Download",
+       "view": "download"
+      },
+      {
+       "label": "Web app",
+       "signin": true
+      }
+     ],
+     "body": "Where clubs and their people hang out.",
+     "image": "cdn:phiogy/shot/room.webp"
+    },
+    {
+     "kind": "carousel",
+     "label": "What Phiogy is made of",
+     "prev": "Before",
+     "next": "Next",
+     "blocks": [
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Hosts",
+       "body": "A club's home: its rooms, its people, its rules.",
+       "image": "cdn:phiogy/shot/host.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "Rooms and calls",
+       "body": "Write, talk, or call up to 8 people with camera and screen.",
+       "flip": true,
+       "image": "cdn:phiogy/shot/voice.webp"
+      },
+      {
+       "kind": "hero",
+       "variant": "card",
+       "heading": "People",
+       "body": "Every face opens a profile. Message, follow, add as a friend.",
+       "image": "cdn:phiogy/shot/direct.webp"
+      }
+     ]
+    },
+    {
+     "kind": "prose",
+     "lead": "Phiogy is one of Phiace's apps, and it is built the way the whole house is.",
+     "sections": [
+      {
+       "title": "Part of Phiace",
+       "body": "Phiogy sits with Phiegg, Phipad and Phisum. One account opens all of them, and they share one look: the same shell, the same grounds and the same themes."
+      },
+      {
+       "title": "Your look",
+       "body": "Dark or light, solid, gradient or glass: Appearance sets it once for every Phi app. Themes such as Ripple come from the shop."
+      },
+      {
+       "title": "On your desk and in your browser",
+       "body": "Phiogy for Windows and the web Phiogy are the same app: the same hosts, rooms and calls, wherever you open it."
+      },
+      {
+       "title": "One server",
+       "body": "It runs on Phiora, the same server as phiegg.com, so a host, a room or a call is the same in the Windows app and in the browser."
+      },
+      {
+       "title": "Joining",
+       "body": "Phiegg is joined by invitation, or by a request an administrator approves. Once you are in, Phiogy is yours too."
+      },
+      {
+       "title": "Safety and privacy",
+       "body": "The guidelines say how we keep it a good place; Privacy says what is kept. The microphone and camera are used only while you are in a call."
+      }
+     ]
+    },
+    {
+     "kind": "faq",
+     "items": [
+      {
+       "q": "Do I need the Windows app?",
+       "a": "No. The web Phiogy does the same in your browser; the Windows app gives it a window of its own."
+      },
+      {
+       "q": "How many people can be in a call?",
+       "a": "Up to 8, with camera, microphone and screen."
+      },
+      {
+       "q": "Who can see my rooms?",
+       "a": "The people of the host they belong to; direct messages only the people in them."
+      }
+     ]
+    }
+   ]
+  },
+  "terms": {
+   "title": "Terms",
+   "blocks": [
+    {
+     "kind": "prose",
+     "lead": "The rules for using Phiogy, in plain words.",
+     "sections": [
+      {
+       "title": "Using Phiogy",
+       "body": "Use Phiogy lawfully, and follow the guidelines in every host and room you are in."
+      },
+      {
+       "title": "Your account",
+       "body": "Keep your password to yourself. One account opens every Phi app."
+      },
+      {
+       "title": "Joining",
+       "body": "Phiogy is for approved Phiegg members. An administrator lets you in, and can take access away."
+      },
+      {
+       "title": "What you share",
+       "body": "What you write, say or post stays yours. Phiogy shows it to the people of the room you share it in."
+      },
+      {
+       "title": "Hosts",
+       "body": "A host's administrators set its rooms, roles and rules, and can remove what breaks them."
+      },
+      {
+       "title": "Leaving",
+       "body": "You can leave any host or room at any time."
+      },
+      {
+       "title": "Changes",
+       "body": "When these terms change, we say so in News."
+      }
+     ]
+    }
+   ]
+  },
+  "privacy": {
+   "title": "Privacy",
+   "blocks": [
+    {
+     "kind": "prose",
+     "lead": "What Phiogy keeps, and what it does not.",
+     "sections": [
+      {
+       "title": "Your account",
+       "body": "Your handle, your name and your password. An email only if you add one: it is how a forgotten password comes back."
+      },
+      {
+       "title": "Messages",
+       "body": "What you write in a room is seen by the people of that room. A direct talk is seen by the two of you."
+      },
+      {
+       "title": "Voice rooms",
+       "body": "Nothing said in a voice room is recorded or kept."
+      },
+      {
+       "title": "Calls",
+       "body": "The microphone and camera are used only while you are in a call."
+      },
+      {
+       "title": "Signing in",
+       "body": "A cookie keeps you signed in on each Phi site."
+      },
+      {
+       "title": "Your profile",
+       "body": "Change your name, picture and words on your profile at any time."
+      }
+     ]
+    }
+   ]
+  },
+  "guidelines": {
+   "title": "Guidelines",
+   "blocks": [
+    {
+     "kind": "prose",
+     "lead": "How we keep Phiogy a good place to hang out.",
+     "sections": [
+      {
+       "title": "Be kind",
+       "body": "Talk to people the way you would want to be talked to. No harassment, threats or hate."
+      },
+      {
+       "title": "Respect privacy",
+       "body": "Do not share someone's messages, pictures or files without asking them."
+      },
+      {
+       "title": "Be yourself",
+       "body": "Do not pretend to be someone else, a person or a club."
+      },
+      {
+       "title": "No spam",
+       "body": "No floods of messages, links or invitations nobody asked for."
+      },
+      {
+       "title": "Right room",
+       "body": "Keep the talk in the room it belongs to. Hosts may set their own rules too."
+      },
+      {
+       "title": "Keep it legal",
+       "body": "Nothing unlawful, in a room, a call or a file."
+      },
+      {
+       "title": "Tell someone",
+       "body": "When something is wrong in a host, tell its administrators."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

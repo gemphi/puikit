@@ -9,8 +9,9 @@ export type GalleryProps = {
   children: React.ReactNode;
   /** The columns in turn: each its share of the page's width (0.5: half the page) and how many cards it stacks (1 or
    *  2). By default a half, a quarter of two, a double of two thirds, two fifths of two: never one size, as Phiegg's
-   *  mosaic, while one card shows a third at the edge and the next takes half the page, as Apple's product pages slide. */
-  pattern?: { share: number; stack?: number }[];
+   *  mosaic, while one card shows a third at the edge and the next takes half the page, as Apple's product pages slide.
+   *  `square` makes a column as wide as the row is tall, whatever its share. */
+  pattern?: { share: number; stack?: number; square?: boolean }[];
   /** The cards' height (any CSS length). */
   height?: string;
   prevLabel?: string; nextLabel?: string;
@@ -44,23 +45,30 @@ export const Gallery = ({ children, pattern = PATTERN, height = 'min(64vh, 34rem
     window.addEventListener('resize', fit);
     return () => { seen.disconnect(); window.removeEventListener('resize', fit); };
   }, []);
+  // An arrow lands on the next column's start (or the one before), never between two: the column nearest where the
+  // row stands, then one along, where the row's snap would put it.
   const step = (way: number) => {
     const el = track.current; if (!el) return;
-    const card = el.querySelector<HTMLElement>('[data-gallery-card]');
-    el.scrollBy({ left: way * (card ? card.offsetWidth : el.clientWidth / 2), behavior: 'smooth' });
+    const columns = Array.from(el.querySelectorAll<HTMLElement>('[data-gallery-card]'));
+    if (!columns.length) return;
+    // Where the row stands for each column (the last ones stop at the row's end), so one press is always one move.
+    const end = el.scrollWidth - el.clientWidth;
+    const stops = [...new Set(columns.map((c) => Math.min(end, c.offsetLeft - columns[0].offsetLeft)))];
+    const at = stops.reduce((best, x, i) => (Math.abs(x - el.scrollLeft) < Math.abs(stops[best] - el.scrollLeft) ? i : best), 0);
+    el.scrollTo({ left: stops[Math.max(0, Math.min(stops.length - 1, at + way))], behavior: 'smooth' });
   };
   // The cards gathered into the pattern's columns, in turn.
   const cards = React.Children.toArray(children);
-  const columns: { share: number; cards: React.ReactNode[] }[] = [];
+  const columns: { share: number; square?: boolean; cards: React.ReactNode[] }[] = [];
   for (let at = 0, k = 0; at < cards.length; k++) {
     const p = pattern[k % pattern.length]; const n = Math.max(1, p.stack ?? 1);
-    columns.push({ share: p.share, cards: cards.slice(at, at + n) }); at += n;
+    columns.push({ share: p.share, square: p.square, cards: cards.slice(at, at + n) }); at += n;
   }
   return (
     <Box ref={outer} as="section" className={cn(styles.gallery, className)} aria-roledescription="carousel" aria-label={rest['aria-label']} style={{ '--pui-gallery-h': height } as React.CSSProperties}>
       <Box ref={track} className={styles.track} role="list">
         {columns.map((col, i) => (
-          <Box key={i} data-gallery-card className={styles.column} style={{ '--pui-gallery-share': col.share } as React.CSSProperties}>
+          <Box key={i} data-gallery-card className={col.square ? cn(styles.column, styles.square) : styles.column} style={{ '--pui-gallery-share': col.share } as React.CSSProperties}>
             {col.cards.map((c, j) => <Box key={j} role="listitem" className={styles.card}>{c}</Box>)}
           </Box>
         ))}

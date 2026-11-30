@@ -21,8 +21,8 @@ export type RailProps = {
 const glyph = (l: { label: string; icon?: React.ReactNode }) => l.icon ?? <span className={styles.railGlyph}>{l.label.slice(0, 1)}</span>;
 
 /**
- * The rail of menu groups: the first groups at the top, the `center` ones in the middle, and at the foot the `bottom`
- * ones, the app switcher and the foot entries (You, Settings). Every button is the same square.
+ * The rail of menu groups: the first groups at the top, the one menu in the middle (AppShell folds the `center` and
+ * `bottom` groups into it), and at the foot the app switcher and the person. Every button is the same square.
  */
 export const Rail: React.FC<RailProps> = ({ label, groups, footGroups, footLeaves, railId, groupOfView, view, apps, pick, pickApps, go }) => {
   const btn = (id: string, l: string, icon: React.ReactNode, on: boolean, onClick: () => void, count?: number) => (
@@ -38,7 +38,8 @@ export const Rail: React.FC<RailProps> = ({ label, groups, footGroups, footLeave
         {at('bottom').map(group)}
         {apps && btn(APPS, apps.label, apps.icon ?? <Grid3x3 size={20} />, railId === APPS, pickApps)}
         {footGroups.map(group)}
-        {footLeaves.map((f) => btn(f.id, f.label, glyph(f), view === f.id, () => go(f.id)))}
+        {/* The person only: the other foot entries (Settings) keep their rows at the panel's foot and the header's tools. */}
+        {footLeaves.slice(0, 1).map((f) => btn(f.id, f.label, glyph(f), view === f.id, () => go(f.id)))}
       </Stack>
     </Box>
   );

@@ -1,0 +1,5 @@
+kind	folder	from	to
+token	pfts	^cdn:token/(.+)$	$1
+club	club	^cdn:epicpods/group/(.+)$	epicpods/$1
+world	city	^phiegg:world/(.+)$	$1
+font	font	^cdn:fonts/(.+)$	$1

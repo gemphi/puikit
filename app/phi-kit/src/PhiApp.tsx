@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Spinner, Stack, Text } from '@pui/components';
-import { appMeta, Barred, loadApp, type AppData } from './data';
+import { appMeta, Barred, loadApp, loadWelcome, type AppData } from './data';
 import { useMe } from './auth';
 import { Access } from './module/access';
 import { resolvePulls } from './pulls';
@@ -52,6 +52,13 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
     loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
   }, [appKey, me?.id]);
   React.useEffect(() => { if (data?.people) void loadPeople(data.people).then(setPeople, () => setPeople(null)); }, [data?.people]);
+  // ONE APP, SIGNED IN OR NOT: whoever is not signed in, or not let in yet, sees the app's welcome (its public menu and
+  // pages, data/welcome.json); a member sees the app. The same for every app, decided here and nowhere else.
+  const [welcome, setWelcome] = React.useState<AppData | null>(null);
+  React.useEffect(() => { void loadWelcome(appKey).then(setWelcome, () => setWelcome(null)); }, [appKey]);
+  // Accounts exist only with Phiora (VITE_PHI_API); with none there is no one to keep out, and the app shows.
+  const guest = barred || (!!import.meta.env.VITE_PHI_API && !me);
+  const site = guest && welcome ? welcome : data;
   // The address is the place (address.ts): a path, followed in the page, walked by back and forward.
   React.useEffect(() => { followLinks(); return onAddress(() => { startMoving(); React.startTransition(() => setRoute(readAddress())); }); }, []);
   React.useEffect(() => { document.title = app ? app.name + ' · ' + app.tagline : appKey; }, [app, appKey]);
@@ -59,7 +66,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // Every app opens on the same Welcome landing (built from its own data); it leads the rail.
   const WELCOME = { id: '_welcome', label: 'Welcome', icon: 'rocket', items: [{ id: '_welcome', label: 'Welcome', icon: 'rocket' }] };
   // An app whose first page says it all (`"start": "show"`) opens there and has no Welcome.
-  const start = data?.start ?? '_welcome';
+  const start = site?.start ?? '_welcome';
   // The hosts a person is in are groups of the menu after the app's own, and one more entry adds a host.
   const hosts = useHosts(data);
   // The shops a person has open are groups too, each with its own menu, and one more entry picks a shop.
@@ -77,9 +84,12 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const unread = React.useMemo(() => (rooms?.room ? unreadOf(inboxOf(appKey, rooms, notice, news), notice) : 0), [appKey, rooms, notice, news]);
   const inbox = rooms?.room ? [{ id: '_inbox', label: talk.notice.inbox, icon: 'bell', count: unread || undefined }, { id: '_saved', label: talk.keep.list, icon: 'bookmark' }] : [];
   const direct = useDirect(appKey, people, data?.nav.find((n) => n.id === data.direct)?.items ?? []);
-  const own = (data?.nav ?? []).map((n) => (data?.direct && n.id === data.direct ? { ...n, items: [friends, ...inbox, ...(n.items ?? []), ...direct] } : n));
-  const nav = data ? [...(data.start ? own : [WELCOME, ...own]), ...hosts.nav, ...(hosts.on ? [{ id: '_hosts', label: words.host.add, icon: 'plus' }] : []), ...shops.nav, ...(shops.on ? [{ id: '_shops', label: words.shop.add, icon: 'compass' }] : [])] : [];
-  const views = data?.views ?? {};
+  const own = (site?.nav ?? []).map((n) => (data?.direct && n.id === data.direct ? { ...n, items: [friends, ...inbox, ...(n.items ?? []), ...direct] } : n));
+  // The hosts and shops a member is in are theirs alone: a visitor's menu is the welcome's.
+  const theirs = site === data ? [...hosts.nav, ...(hosts.on ? [{ id: '_hosts', label: words.host.add, icon: 'plus' }] : []), ...shops.nav, ...(shops.on ? [{ id: '_shops', label: words.shop.add, icon: 'compass' }] : [])] : [];
+  const nav = site ? [...(site.start ? own : [WELCOME, ...own]), ...theirs] : [];
+  // A member still reaches the welcome's pages (its news, its policies) by their address.
+  const views = { ...(welcome?.views ?? {}), ...(site?.views ?? {}) };
   // A record route (#/round/<id>): a second segment on a name that is not one of this app's pages.
   // An invite link (#/<invite>/<code>, the page the role file names) opens the host it is to.
   const invite = roles.invite && route.seg0 === roles.invite ? route.seg1 : null;
@@ -97,7 +107,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const formFor = (createKind: string) => Object.entries(views).find(([, v]) => v.blocks.some((b) => b.kind === 'form' && b.createKind === createKind))?.[0];
   // A room with no page written for it (a host's, of the catalogue or made here) is drawn as a room all the same.
   const isRoom = !!data?.people && (!!people?.room?.[cur] || !!madeRoom(appKey, cur) || !!directWith(cur));
-  const v = data && (data.views[cur] ?? shops.view(cur, route.seg1) ?? (isRoom ? { title: '', blocks: [{ kind: 'chat', variant: 'room', app: appKey, source: data.people, room: cur }] } : undefined));
+  const v = site && (views[cur] ?? shops.view(cur, route.seg1) ?? (isRoom ? { title: '', blocks: [{ kind: 'chat', variant: 'room', app: appKey, source: data.people, room: cur }] } : undefined));
 
   // The account (You) is a dashboard: the shell's foot gets its sub-nav, filled with your own records (useMine).
   const mine = useMine(data?.profile);
@@ -106,14 +116,14 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const onAccount = ['_you', '_wallet', '_account'].includes(cur) || cur.startsWith('_you_');
 
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
-  if (barred) return (
+  if (barred && !welcome) return (
     <Box as="main" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
       <Box style={{ width: 'min(32rem, 100%)' }}><Access b={{ kind: 'access', words: words.members }} /></Box>
     </Box>);
 
   let page: React.ReactNode;
   if (invite) page = <InvitePage app={appKey} code={invite} go={go} />;
-  else if (cur === '_welcome') page = data ? <AppLanding data={data} go={go} /> : <Loading />;
+  else if (cur === '_welcome') page = site ? <AppLanding data={site} go={go} /> : <Loading />;
   else if (onAccount) page = <Profile spec={data?.profile} section={section} mine={mine} onOpen={openItem} />;
   else if (cur === '_settings') page = <SettingsView />;
   else if (cur === '_hosts') page = <Hosts hosts={hosts} go={go} />;
@@ -124,7 +134,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   else if (cur === '_inbox') page = <Inbox app={appKey} file={rooms} go={go} robot={data?.robot?.empty} />;
   else if (cur === '_saved') page = <Saved go={go} robot={data?.robot?.empty} />;
   else if (err) page = <Text intent="secondary" maxWidth="60ch" marginTop={2}>{err}</Text>;
-  else if (!data) page = <Loading />;
+  else if (!site) page = <Loading />;
   else if (!v) page = <Text intent="secondary" maxWidth="60ch" marginTop={2}>Nothing here yet.</Text>;
   else page = (
     <>

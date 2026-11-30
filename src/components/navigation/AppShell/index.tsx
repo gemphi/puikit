@@ -77,12 +77,18 @@ const readOpen = () => { try { return localStorage.getItem(KEY) !== '0'; } catch
  */
 export const AppShell: React.FC<AppShellProps> = ({
   collapseKey,
-  brand, groups, view, onView, rail, onRail, apps, appsLabel = 'Apps', appsIcon, foot = [], tabs, phoneRail, tools, right, side, onPreview, crumbs, headerRight, labels, children, className = '',
+  brand, groups: given, view, onView, rail, onRail, apps, appsLabel = 'Apps', appsIcon, foot = [], tabs, phoneRail, tools, right, side, onPreview, crumbs, headerRight, labels, children, className = '',
 }) => {
   // The person's layout choices (feed, tabs, the window's ground) on the root, kept per person: every app with a
   // shell hears them.
   useLayoutRoot(usePuiTheme().userId);
   const L: AppShellLabels = { openMenu: 'Open the menu', closeMenu: 'Close the menu', menu: 'Menu', moreApps: 'More apps', fold: (l, o) => (o ? 'Fold ' : 'Open ') + l, ...labels };
+  // THE RAIL HOLDS FEW: the first groups at the top, ONE menu in the middle, the person at the foot. Groups set in the
+  // middle or at the foot become that one menu: its icon opens them in the second column, each its own run there.
+  const folded = given.filter((g) => g.place === 'center' || g.place === 'bottom');
+  const groups: AppShellGroup[] = folded.length > 1
+    ? [...given.filter((g) => !folded.includes(g)), { id: '__menu', label: L.menu, icon: <MenuIcon size={20} />, place: 'center', items: folded.flatMap((g) => entriesOf(g)), sections: folded.map((g) => ({ id: g.id, items: entriesOf(g), place: g.place === 'bottom' ? 'bottom' : 'top' })) }]
+    : given;
   const footGroups = foot.filter((f): f is AppShellGroup => Array.isArray(f.items) && f.items.length > 0);
   const footLeaves = foot.filter((f) => !f.items?.length);
   const allGroups = [...groups, ...footGroups];

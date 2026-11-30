@@ -50,22 +50,21 @@ export function applyFont(id: string): void {
   if (!family) {
     root.removeProperty('--phi-font-family');
     root.removeProperty('--phi-font-heading');
-    match(true);
+    light();
   } else {
     const stack = `"${family}", ${FALLBACK}`;
     root.setProperty('--phi-font-family', stack);
     root.setProperty('--phi-font-heading', stack);
-    // The looks ask Phifing's emphasis at 600, where its Regular answers (paired by darkness, phi-fonts.css). Every
-    // other face keeps its own Regular at 400 for emphasis, as before.
-    match(family.startsWith('Phifing'));
+    // No thick text: emphasis keeps the light weight in every face (the user, 2026-11-29: "avoid thick and high
+    // weight text"); a heading or a name stands out by its size and place, never by a heavier cut.
+    light();
   }
   if (headingFamily) root.setProperty('--phi-font-heading', `"${headingFamily}", var(--phi-font-family)`);
 }
 
-function match(phifing: boolean): void {
+function light(): void {
   const root = document.documentElement.style;
-  if (phifing) root.removeProperty('--phi-font-weight-bold');
-  else root.setProperty('--phi-font-weight-bold', '400');
+  for (const w of ['--phi-font-weight-medium', '--phi-font-weight-semibold', '--phi-font-weight-bold']) root.setProperty(w, 'var(--phi-font-weight-normal)');
 }
 
 /** Put the saved choice back on boot; with nothing saved, the app's own default (`defaultId`), else the look's face. */

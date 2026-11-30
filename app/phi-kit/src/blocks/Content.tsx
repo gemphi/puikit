@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Box, Frame, Image, Player, Screen, Stack, Tag, Text, Title, type ScreenDevice } from '@pui/components';
+import { Box, Frame, Image, Player, Screen, Stack, TabRail, Tag, Text, Title, type ScreenDevice } from '@pui/components';
 import { assetUrl, type Block } from '../data';
 import s from '../kit.module.scss';
 import { Mini } from '../mini';
@@ -93,39 +93,49 @@ const Ground: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <Box surface="region" style={{ padding: 'var(--phi-space-4)', borderRadius: 'var(--phi-radius-lg, 1rem)' }}>{children}</Box>
 );
 
-/** Dated news / announcement list: one card holding every story, each story on its ground. */
-export const News: React.FC<{ b: Block }> = ({ b }) => (
-  <Stack direction="column" gap={3} surface="card">
-    {(b.items || []).map((n: any, i: number) => (
-      <Ground key={i}>
-        <Stack direction="row" gap={4} align="start">
-          {n.image ? <Frame ratio="4/3" rounded="md" width="8.5rem" flex="none"><Image src={assetUrl(n.image)} alt="" fit="cover" fill loading="lazy" /></Frame> : null}
-          <Stack direction="column" gap={1} minWidth="0">
-            <Stack direction="row" gap={2} wrap align="baseline">{n.tag ? <Text size="xs" weight="medium" as="span">{n.tag}</Text> : null}<Text size="xs" intent="muted" as="span">{n.date}</Text></Stack>
-            <Title level={3} size="md">{n.title}</Title>
-            <Text size="sm" intent="secondary">{n.body}</Text>
-          </Stack>
-        </Stack>
-      </Ground>
-    ))}
-  </Stack>
+/** One story: its picture, its tag and date, its title and one line, on the kit's surface. `wide` lays the picture
+ *  beside the words (the newest story), which fold under it in a narrow block. */
+const Story: React.FC<{ n: any; wide?: boolean }> = ({ n, wide }) => (
+  <Box surface="card" className={wide ? s.storyWide : s.story}>
+    {n.image ? <Frame ratio={wide ? '16/9' : '16/10'} rounded="md"><Image src={assetUrl(n.image)} alt="" fit="cover" fill loading="lazy" /></Frame> : null}
+    <Stack direction="column" gap={1} minWidth="0">
+      <Stack direction="row" gap={2} wrap align="baseline">{n.tag ? <Text size="xs" as="span">{n.tag}</Text> : null}<Text size="xs" intent="muted" as="span">{n.date}</Text></Stack>
+      <Title level={wide ? 2 : 3} size={wide ? 'xl' : 'md'}>{n.title}</Title>
+      <Text size="sm" intent="secondary">{n.body}</Text>
+    </Stack>
+  </Box>
 );
 
-/** Long-form prose sections (About, the policies, the steps of a how-to): one card holding them all, its lead across
- *  the top on the card's own ground (no strip of its own), then each section on its ground in rows that are always
- *  full (kit.module.scss .sectionGrid), never one long column. */
-export const Prose: React.FC<{ b: Block }> = ({ b }) => (
-  <Stack direction="column" gap={3} surface="card">
-    {b.lead ? <Text size="lg" intent="secondary">{b.lead}</Text> : null}
-    <div className={s.sectionGrid}>{(b.sections || []).map((sec: any, i: number) => (
-      <Ground key={i}><Stack direction="column" gap={1}><Title level={2} size="lg">{sec.title}</Title><Text size="sm" intent="secondary">{sec.body}</Text></Stack></Ground>
-    ))}</div>
-  </Stack>
-);
+/** A newsroom: the newest story wide, the rest in a grid of picture cards that is one column on a phone. */
+export const News: React.FC<{ b: Block }> = ({ b }) => {
+  const [lead, ...rest] = (b.items || []) as any[];
+  return (
+    <Stack direction="column" gap={3}>
+      {lead ? <Story n={lead} wide /> : null}
+      {rest.length ? <div className={s.newsGrid}>{rest.map((n, i) => <Story key={i} n={n} />)}</div> : null}
+    </Stack>
+  );
+};
+
+/** Long-form prose sections (About, the policies, the steps of a how-to): one card, its lead across the top, then the
+ *  sections as normal tabs down the left (the kit's TabRail, place side) and the one picked on the right. */
+export const Prose: React.FC<{ b: Block }> = ({ b }) => {
+  const sections = (b.sections || []) as { title: string; body: string }[];
+  const [on, setOn] = React.useState('0');
+  const shown = sections[Number(on)] ?? sections[0];
+  return (
+    <Stack direction="column" gap={3} surface="card">
+      {b.lead ? <Text size="lg" intent="secondary">{b.lead}</Text> : null}
+      <TabRail place="side" items={sections.map((sec, i) => ({ id: String(i), label: sec.title }))} activeId={on} onChange={setOn} aria-label={b.lead ?? 'Sections'}>
+        {shown ? <Stack direction="column" gap={2}><Title level={2} size="xl">{shown.title}</Title><Text intent="secondary" maxWidth="64ch">{shown.body}</Text></Stack> : null}
+      </TabRail>
+    </Stack>
+  );
+};
 
 /** Question / answer list (FAQ): one card holding every question, each on its ground, in the same rows as prose. */
 export const Faq: React.FC<{ b: Block }> = ({ b }) => (
   <Box surface="card"><div className={s.sectionGrid}>{(b.items || []).map((f: any, i: number) => (
-    <Ground key={i}><Stack direction="column" gap={1}><Text weight="bold">{f.q}</Text><Text size="sm" intent="secondary">{f.a}</Text></Stack></Ground>
+    <Ground key={i}><Stack direction="column" gap={1}><Text>{f.q}</Text><Text size="sm" intent="secondary">{f.a}</Text></Stack></Ground>
   ))}</div></Box>
 );

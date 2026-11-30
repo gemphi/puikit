@@ -10,6 +10,19 @@ import css from './mini.module.scss';
 
 const span = (className: string, children?: React.ReactNode, style?: React.CSSProperties, key?: React.Key) => <Box as="span" key={key} className={className} style={style}>{children}</Box>;
 
+/** Whether a ground's colours are dark on the whole (their mean luminance under a half), so the words on it are drawn
+ *  light whatever the mode; undefined when one is not a hex colour, and the mode decides. */
+const darkGround = (colors: string[]) => {
+  const lum = colors.map((c) => {
+    const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim())?.[1];
+    if (!hex) return NaN;
+    const full = hex.length === 3 ? hex.replace(/./g, (x) => x + x) : hex;
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  });
+  return lum.some(Number.isNaN) ? undefined : lum.reduce((a, x) => a + x, 0) / lum.length < 0.5;
+};
+
 /** A face: its cell of the portrait sheet (`sheet`, `cols` a side, the sheet square), else a round of the ink. */
 const pic = (mini: MiniSpec, face: number | undefined, className: string, key?: React.Key) => {
   const cols = mini.cols ?? 8;
@@ -32,7 +45,7 @@ const said = (mini: MiniSpec, r: MiniRow, i: number) => (
 /** A screen with its real words (`rows` given): a room's talk, people, a form, a voice room, a profile. */
 const filled = (mini: MiniSpec, rows: MiniRow[]) => {
   const field = mini.field ? span(css.fieldText, mini.field) : null;
-  // Each part of the feed is a group on a ground of its own; the grounds take turns, left to right then right to left.
+  // Each part of the feed is a group on a ground of its own, running against the panel that holds it.
   switch (mini.feed) {
     case 'chat': return <>{rows.map((r, i) => said(mini, r, i))}{field}</>;
     case 'voice': return <>{field}<Box as="span" className={css.crowd}>{rows.map((r, i) => <Box as="span" key={i} className={css.member}>{pic(mini, r.face, css.picBig)}{span(css.who, r.name)}</Box>)}</Box></>;
@@ -55,8 +68,8 @@ const filled = (mini: MiniSpec, rows: MiniRow[]) => {
 /**
  * A screen of an app (`app` names it in the registry), drawn whole and small: its header (the app's mark and name, the
  * search with its icon, the person's face), the rail of icons, the second column (its `group` and `side` entries) and
- * the main part (its `title` over the feed). Every part is a group on its own gradient ground, the grounds taking turns
- * left to right and right to left; a narrow window lets the second column, then the rail, give way.
+ * the main part (its `title` over the feed). Every part is a group on its own gradient ground, running against the
+ * drawing's, and what is in it against it in turn; a narrow window lets the second column, then the rail, give way.
  */
 const appFrame = (mini: MiniSpec, rows: MiniRow[]) => {
   const app = mini.app ? appMeta(mini.app) : undefined;
@@ -68,10 +81,10 @@ const appFrame = (mini: MiniSpec, rows: MiniRow[]) => {
         {pic(mini, mini.me, css.me)}
       </Box>
       <Box as="span" className={css.frame}>
-        {/* The rail in its three places, as the shell's: the first at the top, more in the middle, the person at the foot. */}
+        {/* The rail in its three places, as the shell's: the first at the top, the one menu in the middle, the person at the foot. */}
         <Box as="span" className={css.rail}>
           {span(css.railPlace, [0, 1].map((i) => span(i ? css.railIcon : css.railIcon + ' ' + css.railOn, null, undefined, i)))}
-          {span(css.railPlace, [0, 1, 2].map((i) => span(css.railIcon, null, undefined, i)))}
+          {span(css.railPlace, span(css.railIcon))}
           {span(css.railPlace, <>{span(css.railIcon)}{pic(mini, mini.me, css.railMe)}</>)}
         </Box>
         {mini.side?.length ? (
@@ -117,10 +130,15 @@ export const Mini: React.FC<{ mini?: MiniSpec }> = ({ mini = {} }) => {
   const { isDark } = usePuiTheme();
   const swatch = mini.swatch ?? pick?.swatch;
   const ground = swatch && (mini.split ? `linear-gradient(90deg, ${swatch[0]} 50%, ${swatch[1]} 50%)` : `linear-gradient(90deg, ${swatch.join(', ')})`);
-  const tone = (mini.swatch ? mini.dark || mini.split : isDark) ? css.dark : css.light;
+  // On the theme's swatch (which keeps its colours in either mode) the ground decides, not the mode: a dark ground
+  // (Phiogy's navy-to-blue) takes light inks for its parts and light words, so its shapes show; a dark shade on it
+  // made them vanish. A choice's own colours, or a ground that cannot be read, follow the mode.
+  const lightWords = mini.swatch ? undefined : swatch && darkGround(swatch);
+  const tone = (lightWords ?? (mini.swatch ? mini.dark || mini.split : isDark)) ? css.dark : css.light;
+  const words = lightWords == null ? '' : lightWords ? css.wordsLight : css.wordsDark;
   const rich = !!mini.rows?.length;
   return (
-    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, rich ? css.rich : ''].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
+    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, words, rich ? css.rich : ''].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
       {rich ? appFrame(mini, mini.rows!) : <>
         {span(css.bar)}
         <Box as="span" className={css.body}>

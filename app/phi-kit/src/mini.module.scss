@@ -37,58 +37,65 @@
 .portrait { flex: none; height: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--mini-ink); }
 .pills { flex: none; height: 9%; display: flex; gap: 4%; }
 /* A screen with its real words (`rows`): an app drawn whole and small (mini.tsx appFrame). Every part is a group on
-   a gradient of the theme's ink, lit from one side and fading to the other, and the grounds take turns: left to right,
-   then right to left (--mini-to and --mini-fro). Words are the theme's text, sized by the window so they read at any
-   size. Nothing sits on the bare drawing. */
-.rich { container-type: size; font-size: clamp(6px, 3.2cqh, 14px); line-height: 1.2; color: var(--mini-text); padding: 3.5%;
-  --mini-to: linear-gradient(90deg, var(--mini-ink) 0%, var(--mini-ink-soft) 55%, transparent 100%);
-  --mini-fro: linear-gradient(270deg, var(--mini-ink) 0%, var(--mini-ink-soft) 55%, transparent 100%); }
+   a gradient of the theme's ink that is gone by 64% of its width, never stretched across. Every child runs against its
+   parent: the drawing's ground runs left to right, so its parts run right to left (--mini-to), touching with no gap
+   and all the same way, so where the next one starts solid is what shows it; a part inside one of them runs left to
+   right again (--mini-fro), and one inside that right to left. Words are the theme's text, sized by the window so they read at any
+   size, small, so a screen shows many compact details rather than a few big blocks. Nothing sits on the bare drawing. */
+.rich { container-type: size; font-size: clamp(5px, 2.2cqh, 9.5px); line-height: 1.2; color: var(--mini-text); padding: 3.5%;
+  --mini-to: linear-gradient(270deg, var(--mini-ink) 0%, var(--mini-ink-soft) 32%, transparent 64%);
+  --mini-fro: linear-gradient(90deg, var(--mini-ink) 0%, var(--mini-ink-soft) 32%, transparent 64%); }
 .dark { --mini-text: rgba(255, 255, 255, 0.96); --mini-text-soft: rgba(255, 255, 255, 0.76); }
 .light { --mini-text: rgba(0, 0, 0, 0.86); --mini-text-soft: rgba(0, 0, 0, 0.62); }
-.app { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5em; }
+/* The words take the tone of the ground (mini.tsx darkGround), the inks the mode's: deep grounds, words that read. */
+.wordsLight { --mini-text: rgba(255, 255, 255, 0.96); --mini-text-soft: rgba(255, 255, 255, 0.76); }
+.wordsDark { --mini-text: rgba(0, 0, 0, 0.86); --mini-text-soft: rgba(0, 0, 0, 0.62); }
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.4em; }
 /* A heading has no ground of its own: its container's ground holds it. */
 .head { flex: none; display: flex; align-items: center; gap: 0.6em; padding: 0.2em 0.3em; }
-.mark { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 700; white-space: nowrap; svg { width: 1.3em; height: 1.3em; } }
+.mark { display: inline-flex; align-items: center; gap: 0.35em; font-weight: var(--phi-font-weight-normal); white-space: nowrap; svg { width: 1.3em; height: 1.3em; } }
 .appName { font-size: 1.05em; }
-.search { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em; width: 34%; padding: 0.3em 0.7em; border-radius: 999px; background: var(--mini-fro); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; }
+.search { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em; width: 34%; padding: 0.3em 0.7em; border-radius: 999px; background: var(--mini-to); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; }
 .searchWord { overflow: hidden; text-overflow: ellipsis; }
-.me { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
-.frame { flex: 1; min-height: 0; display: flex; gap: 0.5em; }
-.rail { flex: none; display: flex; flex-direction: column; justify-content: space-between; padding: 0.45em 0.35em; border-radius: 0.9em; background: var(--mini-fro); }
-.railPlace { display: flex; flex-direction: column; align-items: center; gap: 0.45em; }
-.railMe { width: 1.5em; height: 1.5em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
-.railIcon { width: 1.5em; height: 1.5em; border-radius: 0.45em; background: var(--mini-ink-soft); }
-.railOn { background: var(--mini-text-soft); }
-.second { flex: none; width: 27%; display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em; border-radius: 0.9em; background: var(--mini-to); overflow: hidden; }
-.groupHead { font-weight: 700; padding: 0 0.3em 0.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.45em; padding: 0.5em; border-radius: 0.9em; background: var(--mini-fro); overflow: hidden; }
-.barText { flex: none; font-weight: 700; font-size: 1.1em; padding: 0.15em 0.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rich .feed { flex: 1; min-height: 0; gap: 0.4em; overflow: hidden; }
-.tabText { flex: none; padding: 0.35em 0.6em; border-radius: 999px; background: var(--mini-fro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tabText:nth-child(even) { background: var(--mini-to); }
-.tabOn { background: var(--mini-ink); font-weight: 600; }
-.said { flex: none; display: flex; align-items: center; gap: 0.55em; padding: 0.4em 0.55em; border-radius: 0.9em; background: var(--mini-to); min-width: 0; }
-.said:nth-child(even) { background: var(--mini-fro); }
-.pic { flex: none; width: 2.2em; height: 2.2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
-.say { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
-.who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.at { margin-left: 0.5em; font-weight: 400; color: var(--mini-text-soft); }
+.me { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background-color: var(--mini-text-soft); background-repeat: no-repeat; }
+.frame { flex: 1; min-height: 0; display: flex; gap: 0; border-radius: 0.7em; overflow: hidden; }
+.rail { flex: none; display: flex; flex-direction: column; justify-content: space-between; padding: 0.5em 0.3em; background: var(--mini-to); }
+.railPlace { display: flex; flex-direction: column; align-items: center; gap: 0.55em; }
+.railMe { width: 1.1em; height: 1.1em; border-radius: 50%; background-color: var(--mini-text-soft); background-repeat: no-repeat; }
+/* The rail's icons as small rounds of the word colour, never blocks: faint at rest, whole and ringed when on. */
+.railIcon { width: 0.75em; height: 0.75em; border-radius: 50%; background: color-mix(in srgb, var(--mini-text) 45%, transparent); }
+.railOn { background: var(--mini-text); box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--mini-text) 22%, transparent); }
+.second { flex: none; width: 24%; display: flex; flex-direction: column; gap: 0.25em; padding: 0.45em; background: var(--mini-to); overflow: hidden; }
+.groupHead { font-weight: var(--phi-font-weight-normal); padding: 0 0.3em 0.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35em; padding: 0.45em; background: var(--mini-to); overflow: hidden; }
+.barText { flex: none; font-weight: var(--phi-font-weight-normal); font-size: 1.05em; padding: 0.15em 0.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rich .feed { flex: 1; min-height: 0; gap: 0.25em; overflow: hidden; }
+/* Each side entry is its own pill, running against the column (as the drawing always had them), small; the one that
+   is on a stronger one. */
+.tabText { flex: none; padding: 0.2em 0.5em; border-radius: 999px; background: var(--mini-fro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabOn { background: linear-gradient(90deg, var(--mini-ink) 0%, var(--mini-ink) 32%, var(--mini-ink-soft) 64%, transparent 100%); font-weight: var(--phi-font-weight-normal); }
+.said { flex: none; display: flex; align-items: center; gap: 0.45em; padding: 0.25em 0.4em; border-radius: 0.6em; background: var(--mini-fro); min-width: 0; }
+/* A face stands on a round of the screen's word colour (light on a dark screen, dark on a light one), so a blue
+   robot or a dark mannequin always shows, whatever the ground. */
+.pic { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background-color: var(--mini-text-soft); background-repeat: no-repeat; }
+.say { display: flex; flex-direction: column; gap: 0.05em; min-width: 0; }
+.who { font-weight: var(--phi-font-weight-normal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at { margin-left: 0.5em; font-weight: var(--phi-font-weight-normal); color: var(--mini-text-soft); }
 .text { color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fieldText { flex: none; padding: 0.45em 0.85em; border-radius: 999px; background: var(--mini-fro); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crowd { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; align-content: center; }
-.member { display: flex; flex-direction: column; align-items: center; gap: 0.3em; padding: 0.55em 0.3em; border-radius: 0.9em; background: var(--mini-to); min-width: 0; }
-.member:nth-child(even) { background: var(--mini-fro); }
-.picBig { width: 3.2em; height: 3.2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; }
-.profile { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3em; padding: 0 0 0.6em; border-radius: 0.9em; background: var(--mini-to); text-align: center; min-height: 0; overflow: hidden;
+.fieldText { flex: none; padding: 0.25em 0.7em; border-radius: 999px; background: var(--mini-fro); color: var(--mini-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crowd { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3em; align-content: start; }
+.member { display: flex; flex-direction: column; align-items: center; gap: 0.2em; padding: 0.35em 0.2em; border-radius: 0.6em; background: var(--mini-fro); min-width: 0; }
+.picBig { width: 2.3em; height: 2.3em; border-radius: 50%; background-color: var(--mini-text-soft); background-repeat: no-repeat; }
+.profile { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.25em; padding: 0 0 0.5em; border-radius: 0.7em; background: var(--mini-fro); text-align: center; min-height: 0; overflow: hidden;
   > * { flex: none; } }
-.banner { align-self: stretch; height: 28%; min-height: 2.5em; background-size: cover; background-position: center; border-radius: 0.9em 0.9em 0 0; }
-.portraitPic { width: 4em; height: 4em; margin-top: -2em; border-radius: 50%; background-color: var(--mini-ink); background-repeat: no-repeat; box-shadow: 0 0 0 0.2em var(--mini-ink-soft); }
-.name { font-weight: 700; font-size: 1.25em; }
+.banner { align-self: stretch; height: 24%; min-height: 2.2em; background-size: cover; background-position: center; border-radius: 0.7em 0.7em 0 0; }
+.portraitPic { width: 3em; height: 3em; margin-top: -1.5em; border-radius: 50%; background-color: var(--mini-text-soft); background-repeat: no-repeat; box-shadow: 0 0 0 0.2em var(--mini-ink-soft); }
+.name { font-weight: var(--phi-font-weight-normal); font-size: 1.15em; }
 .about { color: var(--mini-text-soft); max-width: 90%; }
 .tags, .actions { display: flex; gap: 0.35em; flex-wrap: wrap; justify-content: center; }
-.tag { padding: 0.25em 0.65em; border-radius: 999px; background: var(--mini-ink); }
-.action { padding: 0.35em 0.8em; border-radius: 999px; background: var(--mini-fro); font-weight: 600; }
+.tag { padding: 0.12em 0.55em; border-radius: 999px; background: var(--mini-ink); }
+.action { padding: 0.18em 0.65em; border-radius: 999px; background: var(--mini-to); font-weight: var(--phi-font-weight-normal); }
 .action:first-child { background: var(--mini-text-soft); color: var(--phi-color-background, #000); }
 /* A narrow window keeps its words: the second column gives way, then the rail and the app's name. */
-@container (max-width: 340px) { .second { display: none; } }
-@container (max-width: 240px) { .rail, .appName { display: none; } .search { width: auto; flex: 1; } }
+@container (max-width: 250px) { .second { display: none; } }
+@container (max-width: 170px) { .rail, .appName { display: none; } .search { width: auto; flex: 1; } }
