@@ -10,7 +10,7 @@ Applications and workbenches for Phient UI (`@pui/components`), structured accor
 
 A module has a singular name and lives once in `puiapp/src/module`. An app turns one on by naming it in its config, e.g. `{ "kind": "feed", "pull": { "kind": "shot" } }`, and never keeps its own copy. Code that only one app needs still lands in core, or that app contributes it with `registerModule`.
 
-Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own ports until they move onto the host.
+Apps with their own code (`phiegg`, `phione`) still run on their own ports until they move onto the host.
 
 ---
 
@@ -31,7 +31,7 @@ Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own p
 | [`phiber`](./phiber) | `3109` | **Phiber**: The 4D spatial platform. Organic theme, puiapp shell. |
 | [`phinux`](./phinux) | `3110` | **Phinux**: Open-source trading. Organic theme, puiapp shell. |
 | [`phiret`](./phiret) | `3111` | **Phiret**: The real estate council. Organic theme, puiapp shell. |
-| [`phidao`](./phidao) | `3112` | **Phidao**: The members platform. Organic theme, puiapp shell. |
+| [`phidao`](./phidao) | host `/phidao/` | **Phidao**: The members platform. A config app on the host: data only (`public/data/phidao.json`). |
 | [`phisum`](./phisum) | host `/phisum/` | **Phisum** (phisum.com): the virtual world fund — 100T EGG for teams, cohort by cohort through Phipad; EGG on NEAR (`NEAR-PLAN.md`). A config app on the host. |
 | [`phiapp`](./phiapp) | `3114` | **Phiapp**: the shared app every Phi app is configured on; the landing and demo (the site's root opens it); data only, served by `puiapp` (whose tests are in `puiapp/test`). |
 | [`phiogy`](./phiogy) | `3118` | **Phiogy**: talk and community - direct messages, spaces with channels, pictures and reactions, the member profile beside the stream. A config app on the host (`/phiogy/`), the chat block's `room` variant; Gradient look, Phi-Soft face. |
@@ -99,7 +99,7 @@ npm test
 
 ## Phiace apps (Organic theme)
 
-Every `phi*` app is a full 8-page app: **Home, News, About, FAQ** plus its domain pages, all ending with You + Settings. `phiegg` and `phidao` are bespoke (their own `src/pages`); the rest render from `public/data/<key>.json` (nav + views + blocks) through `puiapp`'s `PhiApp`. Block kinds: hero, news, prose, faq, chat, grid, table, terminal, swap, stats; the host adds near (NEAR sign-in and the EGG balance).
+Every `phi*` app is a full 8-page app: **Home, News, About, FAQ** plus its domain pages, all ending with You + Settings. `phiegg` is bespoke (its own `src/pages`); the rest render from `public/data/<key>.json` (nav + views + blocks) through `puiapp`'s `PhiApp`. Block kinds: hero, news, prose, faq, chat, choice, grid, table, terminal, swap, stats; the host adds near (NEAR sign-in and the EGG balance).
 
 
 Every `phi*` app is a thin Vite wrapper around `puiapp` plus one data file:

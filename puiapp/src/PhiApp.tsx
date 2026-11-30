@@ -159,7 +159,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   }
 
   return (
-    <PhiShell app={app} nav={nav} side={data?.side} view={cur} onView={go} onRecord={openItem} account={account} people={shown} right={open ? <ItemPanel it={open} onClose={() => setOpen(null)} /> : null}>
+    <PhiShell app={app} nav={nav} side={data?.side} view={cur} onView={go} onRecord={openItem} account={account} people={shown} right={open ? <><ItemPanel it={open} onClose={() => setOpen(null)} />{(open.blocks ?? []).map((b, i) => <Block key={i} b={b} onOpen={() => undefined} />)}</> : null}>
       <Moving />
       {page}
       {sheet}

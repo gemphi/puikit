@@ -57,7 +57,9 @@ export const ownItem = (views: AppData['views'], kind: string, id: string) => {
   return found;
 };
 
-export const ItemPanel: React.FC<{ it: GridItem; onClose: () => void }> = ({ it, onClose }) => (
+export const ItemPanel: React.FC<{ it: GridItem; onClose: () => void }> = ({ it: card, onClose }) => {
+  const it = { ...card, ...card.detail };
+  return (
   <>
     <Stack direction="row" justify="between" align="center">
       {it.sub ? <Text size="xs" weight="medium" as="span">{it.sub}</Text> : <Box />}
@@ -71,4 +73,5 @@ export const ItemPanel: React.FC<{ it: GridItem; onClose: () => void }> = ({ it,
     {it.meta ? <Text as="span" size="xs" intent="muted" mono>{it.meta}</Text> : null}
     {it.app ? <Button variant="glass" href={it.href ? hrefOf(it.href) : appUrl(it.app)}>Open in {it.app[0].toUpperCase() + it.app.slice(1)}</Button> : null}
   </>
-);
+  );
+};

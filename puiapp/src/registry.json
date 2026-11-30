@@ -366,7 +366,8 @@
         "stroke": "currentColor",
         "sw": 6.5
       }
-    ]
+    ],
+    "config": true
   },
   {
     "key": "phisum",
