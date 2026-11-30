@@ -1,5 +1,5 @@
 /* Muse - the calm, headset-clean theme style, after Meta's Muse and Worlds pages.
-   White ground and near-black ink, one clear blue, pill controls, deep 24px cards, soft grey panels and a lot of air.
+   A soft grey ground (Apple's: white grounds on it read as cards) and near-black ink, one clear blue, pill controls, deep 24px cards, soft grey panels and a lot of air.
    Type is Phifing 4, half as much white again inside each letter: short and open, so every look sets it a size up (tokens.scss).
    Use: <PuiProvider defaultThemeStyle="muse" defaultBrand="muse">. */
 :root[data-theme-style='muse'] {
@@ -7,7 +7,7 @@
   --phi-color-gray-50: #f7f9fa; --phi-color-gray-100: #f1f4f7; --phi-color-gray-200: #e4e8ec; --phi-color-gray-300: #cfd5da;
   --phi-color-gray-400: #a5adb4; --phi-color-gray-500: #7d868e; --phi-color-gray-600: #5a636b; --phi-color-gray-700: #3d454c;
   --phi-color-gray-800: #232a30; --phi-color-gray-900: #0a1317; --phi-color-gray-950: #05090b;
-  --phi-color-background: #ffffff;
+  --phi-color-background: var(--phi-color-gray-100);
   --phi-color-background-secondary: #f1f4f7;
   --phi-color-background-card: #ffffff;
   --phi-color-text-primary: #0a1317;
