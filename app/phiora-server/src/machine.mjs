@@ -115,7 +115,9 @@ export function createMachines({ dataDir, env = process.env }) {
       m.found = (Array.isArray(b.found) ? b.found : []).slice(0, 60).map((f) => ({ path: String(f.path).slice(0, 200), files: Number(f.files) || 0 }));
       // While recording, what the admins asked to see before it syncs, and how soon to beat again while they watch.
       const peek = m.recording ? peeks.due(m) : []; const soon = m.recording ? peeks.soon(m) : 0;
-      save(all); return send(res, 200, { id: m.id, recording: m.recording, folders: m.folders, sync, peek, ...(soon ? { soon } : {}) });
+      // What the admins pulled, named outright: the machine sends these at once, not when its next scan passes them.
+      const pull = m.recording ? (m.pick ?? []).slice(0, MACHINE_DATA.limit.pullBeat) : [];
+      save(all); return send(res, 200, { id: m.id, recording: m.recording, folders: m.folders, sync, peek, pull, ...(soon ? { soon } : {}) });
     }
     if (route === 'POST /machine/recording') throw new MachineError(403, 'admin_only', 'Recording is managed by an administrator.');
     if (route === 'POST /machine/leave') { m.state = 'revoked'; m.recording = false; save(all); log(m.id, m.user?.handle || who, 'left: consent withdrawn'); return send(res, 200, { ok: true }); }

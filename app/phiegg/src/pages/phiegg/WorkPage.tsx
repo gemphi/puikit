@@ -63,8 +63,8 @@ export const WorkPage: React.FC = () => {
   usePoll(loadOne, work.bound.slow, [loadOne]);
   usePoll(() => (admin && id ? readTree(id).then(setTree) : Promise.resolve()), work.bound.slow * 4, [admin, id]);
   const loadPlace = useCallback(() => (admin && id ? browse(id, where.at, where.q, where.s || 'new', where.k, count).then((p) => p && setPlace(p)) : Promise.resolve()), [admin, id, where.at, where.q, where.s, where.k, count]);
-  // While a preview is on its way the place is read often, else seldom.
-  const waiting = Date.now() - hurry < work.bound.hurry || !!place?.files.some((f) => f.thumb === 'asked' || f.thumb === 'coming' || f.file === 'asked' || f.file === 'coming');
+  // While a preview or a pulled file is on its way the place is read often, else seldom.
+  const waiting = Date.now() - hurry < work.bound.hurry || !!place?.files.some((f) => f.thumb === 'asked' || f.thumb === 'coming' || f.file === 'asked' || f.file === 'coming' || (f.picked && !f.auto && !f.synced));
   usePoll(loadPlace, waiting ? work.bound.fast : work.bound.slow, [loadPlace]);
   useEffect(() => { setPlace(undefined); setOne(undefined); setTree([]); }, [id]);
 
