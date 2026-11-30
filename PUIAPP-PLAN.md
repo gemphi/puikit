@@ -56,3 +56,39 @@ flowchart LR
 5. **Rules in CI:** a check fails a PR when an `app/<key>` holds code, or when `puiapp` draws something the kit should.
 
 Other sessions edit these folders; each phase is built on its own branch without switching the shared checkout, and lands when the folders it moves have no uncommitted work.
+
+## Phase 1, step by step
+
+The layer already has its name (`docs/STRUCTURE.md`: "puiapp ... No folder is called puiapp. The layer is
+`app/phi-kit`"); phase 1 gives it its folder. Nothing changes on screen, and nothing changes on the server.
+
+**Where it is built.** A new branch, `puiapp-folder`, from `origin/main` (which now holds ui-core-defaults, PR #14).
+It is built in a copy of the branch outside the shared checkout and committed without switching anyone's working
+folder. The checkout, the dev servers running from `app/phi`, and the live site are untouched until the PR is merged.
+
+**The moves.**
+
+| From | To |
+|---|---|
+| `app/phi/` (index.html, package.json, package-lock.json, tsconfig.json, vite.config.ts, src/main.tsx, src/vite-env.d.ts) | `puiapp/` |
+| `app/phi-kit/src/` (108 files) | `puiapp/src/` (beside `main.tsx`) |
+| `app/phi-kit/dev/mock-phiora.mjs`, `README.md` | `puiapp/dev/`, merged into `puiapp/README.md` |
+
+**The names.** `@phi-kit` becomes `@puiapp` everywhere it is written: about 184 files, almost all one alias line in an
+app's `tsconfig.json` and `vite.config.ts` plus its imports (Phiegg 51, Phiegg v1 20, Phione 10, Phidao 9, Phiogy 8,
+Phiapp 8, the host shells 5 each). Paths inside `puiapp/vite.config.ts` and `tsconfig.json` move one level
+(`../../src` becomes `../src`, `..` for the apps' folders becomes `../app`).
+
+**The scripts and docs.** `app/dev-all.mjs` and `app/build-all.mjs` (they read the registry and start or build the one
+app), `app/fill-content.mjs`, `scripts/check-app-markup.mjs`, `.gitignore` (the mock's state file), `src/tokens/_phi-fonts.scss`
+(a comment), `deploy/caddy/Caddyfile` (comments only: the server's routes name no folder), and the docs that name the
+paths: `docs/STRUCTURE.md`, `app/DEPLOY.md`, `app/DOMAINS.md`, `app/README.md`, `app/RUNNING-LOCALLY.md`.
+
+**Checks before the PR.** In the copy: the one app type-checks; every app that imports it type-checks (Phiegg,
+Phiegg v1, Phione, Phidao, Phiapp and the host shells); the kit's tests pass; the one app builds for two keys
+(Phiogy and Phiegg's world) and each build opens in a browser and looks as it does now, dark and light.
+
+**After the merge.** Dev servers started from `app/phi` are restarted from `puiapp/` (`app/dev-all.mjs` does it).
+Sessions with uncommitted edits in `app/phi-kit` or in an app's imports carry them over to the new paths when they
+commit (git follows the renames; the alias line is the only text to change). The server changes only when the
+deployment pipeline builds from `puiapp/`; nothing is sent by hand.
