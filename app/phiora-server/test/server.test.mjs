@@ -15,9 +15,8 @@ test('health reports catalog and model', async () => {
   assert.equal(r.body.store, 'sqlite'); assert.equal(r.body.mail, 'outbox');
 });
 
-test('serves app content to people who have signed in', async () => {
-  assert.equal((await client().get('/apps/demo')).status, 401);
-  const c = await member();
+test('serves app content: an app not on invitation is anyone\'s', async () => {
+  const c = client();
   assert.equal((await c.get('/apps/demo')).body.app, 'demo');
   assert.equal((await c.get('/apps/nope')).status, 404);
 });

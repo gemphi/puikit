@@ -7,7 +7,7 @@ import { createRecord, deleteRecord, readRecord, updateRecord } from './records.
 /** Answer `route` when it is a records route; otherwise leave the response open for the next routes. */
 export async function recordRoute(route, { createKinds, editors, fail, gate, pathname, readBody, req, res, send, store, u, writeHits }) {
   const rec = pathname.match(/^\/tree\/item\/([A-Za-z][A-Za-z0-9]{0,39})\/([\w.:-]{1,120})$/);
-  // A record is read by people who have signed in; a visitor reads only one of the kinds the gate opens (gate.mjs).
+  // A record about people, members, profiles or rooms is read only by people who have signed in (gate.mjs).
   if (rec && req.method === 'GET' && !gate.kindsFor(u, [rec[1]])) return fail(res, gate.refusal.status, gate.refusal.code, gate.refusal.message);
   if (rec && req.method === 'GET') return send(res, 200, await readRecord(store, u, editors, rec[1], decodeURIComponent(rec[2])));
   if ((rec && (req.method === 'PATCH' || req.method === 'DELETE')) || route === 'POST /tree/item') {

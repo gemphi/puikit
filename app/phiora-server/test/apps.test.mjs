@@ -54,8 +54,6 @@ test('GET /app/<key> is composed from the records, and an edit to a menu shows o
     const t = await r.text(); return { status: r.status, body: t ? JSON.parse(t) : undefined };
   };
   try {
-    assert.equal((await fetch(base + '/app/demo', { headers: { origin: ORIGIN } })).status, 401, 'an app\'s document is for people who have signed in');
-    await call('GET', '/me'); await call('POST', '/auth/demo', { userId: 'u_noor' });
     const tree = await call('GET', '/tree?kind=app,menu,page,block');
     assert.deepEqual(tree.body.sources.map((s) => [s.kind, s.rows.length]), [['app', 2], ['menu', 7], ['page', 3], ['block', 4]]);
     assert.equal((await call('GET', '/app/bundled')).body.nav[0].items[0].items[0].tab, 'welcome');
@@ -63,6 +61,7 @@ test('GET /app/<key> is composed from the records, and an edit to a menu shows o
     assert.deepEqual((await call('GET', '/app')).body.apps.map((a) => a.key), ['bundled', 'demo']);
     assert.equal((await call('GET', '/app/nope')).status, 404);
 
+    await call('GET', '/me'); await call('POST', '/auth/demo', { userId: 'u_noor' });
     const news = tree.body.sources.find((s) => s.kind === 'menu').rows.find((m) => m.key === 'news');
     assert.equal((await call('PATCH', `/tree/item/menu/${news.id}`, { set: { label: 'Stories' } })).status, 200);
     const after = (await call('GET', '/app/demo')).body;

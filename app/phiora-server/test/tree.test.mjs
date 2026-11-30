@@ -78,16 +78,17 @@ test('GET /tree serves every kind from the one database, md5 ids and slugs, filt
   assert.deepEqual(th.rows.map((r) => [r.id, r.slug, r.lookId, r.byId]), [['theme:' + md5('look:lk1'), 'indigo_tier_theme', md5('look:lk1'), md5('person:u_noor')]]);
 });
 
-test('a visitor who has not signed in gets only the kinds the gate opens (the kit\'s gate.json), nothing about anybody', async () => {
+test('a visitor who has not signed in gets every kind but those about people (the kit\'s gate.json `kind`), whatever app asks', async () => {
   const gate = createGate(join(import.meta.dirname, '..', '..', 'phi-kit', 'src', 'gate.json'));
   const NOOR = md5('person:u_noor');
   for (const cookie of ['', (await call('GET', '/me')).cookie]) {   // nobody, and a guest account: both visitors
-    assert.ok((await call('GET', '/tree', undefined, cookie)).body.sources.every((s) => gate.open(s.kind)), 'only open kinds');
-    assert.deepEqual(await Promise.all(['/tree?kind=person', '/tree?kind=person,kindSpec', '/tree/rows?kind=person', '/tree/change', '/tree/item/person/' + NOOR]
-      .map(async (p) => (await call('GET', p, undefined, cookie)).status)), [401, 200, 401, 401, 401]);
-    assert.deepEqual((await call('GET', '/tree?kind=person,kindSpec', undefined, cookie)).body.sources, [], 'a closed kind is left out of a mixed ask');
+    const all = (await call('GET', '/tree', undefined, cookie)).body.sources.map((s) => s.kind);
+    assert.ok(all.includes('look') && !all.some((k) => gate.shut(k)), 'every kind but those about people');
+    assert.deepEqual(await Promise.all(['/tree?kind=person', '/tree?kind=person,look', '/tree/rows?kind=person', '/tree/rows?kind=look', '/tree/change', '/tree/change?kind=look', '/tree/item/person/' + NOOR]
+      .map(async (p) => (await call('GET', p, undefined, cookie)).status)), [401, 200, 401, 200, 401, 200, 401]);
+    assert.deepEqual((await call('GET', '/tree?kind=person,look', undefined, cookie)).body.sources.map((s) => s.kind), ['look'], 'a kind about people is left out of a mixed ask');
     const info = (await call('GET', '/tree/info', undefined, cookie)).body;
-    assert.ok(info.kinds.every((k) => gate.open(k.kind)), 'not even how many');
+    assert.ok(info.kinds.length && !info.kinds.some((k) => gate.shut(k.kind)), 'not even how many');
     assert.equal((await call('GET', '/tree/rows?kind=person', undefined, cookie)).body.error, 'sign_in');
   }
   // signed in, the same asks answer

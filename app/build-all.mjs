@@ -43,13 +43,13 @@ for (const key of keys) {
 const served = registry.map((a) => a.key).filter((k) => existsSync(join(DIST, k, 'index.html')));
 // The site's root is phiapp: the landing and demo of every app on the shared app.
 const first = served.includes('phiapp') ? 'phiapp' : served[0];
-// Every app keeps its data files to people who have signed in (a members' app, `members: true` in its config, to
-// people who are in): nginx asks Phiora (/access/in/<key>, with the visitor's cookie) before it serves one, as Phiora
-// refuses the app's document. Only the files the welcome reads are anyone's: the kit's gate.json `file`, one rule for
-// every app, the same the page draws by and Phiora answers by.
+// An app on invitation (the kit's gate.json `app`) keeps its data files to people who have signed in, and a members'
+// app (`members: true` in its config) to people who are in: nginx asks Phiora (/access/in/<key>, with the visitor's
+// cookie) before it serves one, as Phiora refuses the app's document. Only the files the welcome reads are anyone's
+// (gate.json `file`), the same rule the page draws by and Phiora answers by. Any other app's files are anyone's.
 const gate = JSON.parse(readFileSync(join(here, 'phi-kit', 'src', 'gate.json'), 'utf8'));
 const members = served.filter((k) => { try { return JSON.parse(readFileSync(join(DIST, k, 'data', k + '.json'), 'utf8')).members === true; } catch { return false; } });
-const locked = served.map((k) => [
+const locked = served.filter((k) => gate.app.includes(k) || members.includes(k)).map((k) => [
   ...gate.file.map((f) => `  location = /${k}/data/${f} { add_header Cache-Control "no-cache"; try_files $uri =404; }`),
   `  location ^~ /${k}/data/ { auth_request /_in/${k}; add_header Cache-Control "private, no-store"; try_files $uri =404; }`,
   `  location = /_in/${k} { internal; proxy_pass ${apiUpstream}access/in/${k}; proxy_pass_request_body off; proxy_set_header Content-Length ""; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; }`,

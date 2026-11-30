@@ -32,7 +32,8 @@ for (const backend of BACKENDS) {
     try {
       const guest = client(); await guest('GET', '/me');
       assert.equal((await guest('POST', '/tree/item', { kind: 'club', fields: { name: 'X' } })).status, 401);
-      assert.equal((await guest('GET', `/tree/item/club/${OPAL}`)).status, 401, 'a record is for people who have signed in');
+      assert.equal((await guest('GET', `/tree/item/club/${OPAL}`)).body.editable, false, 'a club is anyone\'s to read, not to change');
+      assert.equal((await guest('GET', `/tree/item/person/${NOOR}`)).status, 401, 'a person is for people who have signed in');
 
       const noor = client(); await noor('GET', '/me'); await noor('POST', '/auth/demo', { userId: 'u_noor' });
       const kai = client(); await kai('GET', '/me'); await kai('POST', '/auth/demo', { userId: 'u_kai' });

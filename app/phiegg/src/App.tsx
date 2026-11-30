@@ -27,7 +27,7 @@ import { MENUS } from './lib/menus';
 import { routeOf } from './lib/route';
 import { RecordView } from './components/Phiegg/RecordSheet';
 import { useIdentity } from './lib/identity';
-import { isVisitor } from '@phi-kit/auth';
+import { isKeptOut } from '@phi-kit/auth';
 import gate from '@phi-kit/gate.json';
 
 
@@ -78,9 +78,9 @@ const page = (tab: string, s: S): React.ReactNode => {
 /** Phiegg on the shared shell: it hands the shell its menus, its brand and its pages, and the shell decides the rest. */
 export const App: React.FC = () => {
   const s = useStore(phieggStore); const who = useIdentity(); useListedLook(); const { compact } = useViewport();
-  // One sign-in for every app (phi-kit gate.json): a visitor sees the welcome and the pages every app shows anyone;
+  // Phiegg is on invitation (phi-kit gate.json `app`): a visitor sees the welcome and the pages such an app shows anyone;
   // any other place (a person, a club, a feed, a record) shows the welcome until they sign in, the address kept.
-  const shut = isVisitor(who) && !gate.page.includes(s.tab);
+  const shut = isKeptOut(who, 'phiegg') && !gate.page.includes(s.tab);
   // Mirror the appearance onto <html> so portalled overlays (drawers, chat, dialogs) share the same gradients and radius.
   const ap = s.appearance;
   // The appearance gradient drives the puikit gradient system (providers/palette.ts) for every surface.

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Spinner, Stack, Text } from '@pui/components';
 import { appMeta, Barred, loadApp, loadWelcome, type AppData } from './data';
-import { isVisitor, useMe } from './auth';
+import { isKeptOut, useMe } from './auth';
 import { openSignIn } from './signin';
 import gate from './gate.json';
 import { Access } from './module/access';
@@ -45,14 +45,15 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const [open, setOpen] = React.useState<GridItem | null>(null);
   const lastTab = React.useRef('');
 
-  // ONE SIGN-IN FOR EVERY APP (gate.json): whoever has not signed in (nobody yet, or a guest account) is a visitor, and
-  // a visitor is given nothing of the app's own, no document, people, rooms or records; Phiora and nginx refuse them
-  // the same. The page paints from the app document at once; the records it pulls from Phiora land after.
+  // ONE SIGN-IN FOR THE APPS ON INVITATION (gate.json `app`): whoever has not signed in (nobody yet, or a guest
+  // account) is a visitor, and a visitor to one of them is given nothing of the app's own, no document, people, rooms
+  // or records; Phiora and nginx refuse them the same. Any other app shows its pages to anyone, though never the
+  // records about people, which Phiora keeps for people who have signed in, whatever app asks. The page paints from the app document at once; the records it pulls from Phiora land after.
   // A members' app (`members: true` in its config) that Phiora refuses this person is barred; it is asked again
   // whenever who is signed in changes, so signing in, or being let in, opens it.
   const [barred, setBarred] = React.useState(false);
   const me = useMe();
-  const visitor = isVisitor(me);
+  const visitor = isKeptOut(me, appKey);
   React.useEffect(() => {
     if (visitor) { setData(null); setPeople(null); setBarred(false); return; }
     loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
