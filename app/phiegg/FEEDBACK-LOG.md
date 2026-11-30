@@ -1286,3 +1286,18 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - Two feed pictures 404 on phiegg.com (`items/gen/sage-tutu-07`, `ivory-tutu-07`); they were already missing before v0.6.0.
   - main does not build alone: it imports phi-kit files never committed (signin, address, drawing and others).
   - One half-sent video (`store/in-*`) is left in Phiora's store from the restart; it was not deleted.
+
+### 2026-11-30 - Config apps, not hand-made home pages
+
+- **Ask** (the user, on the ui-core-defaults PR):
+  - "there's massive issues with that PR: we're not respecting config based apps, and we're custom making home pages when they're already part of the app."
+  - Chose: one app with public pages: phiogy.com opens the Phiogy config app itself, its welcome for visitors and the app for members.
+- **Done**:
+  - phiogy-home retired into Phiogy's own welcome (app/phiogy/public/data/welcome.json), by another session (889be780).
+  - deploy/caddy/Caddyfile: phiogy.com and its welcome pages rewrite to /phiogy/, no longer to the retired /phiogy-home/ (DOMAINS.md the same).
+  - The welcome's 14 hand-drawn screens of the app (`mini` with `abstract`) are the app's real captures (`cdn:phiogy/shot/*`, the Appearance capture for the look).
+  - The kit no longer draws the app by hand: abstractFrame, its shapes and styles, and `abstract` in prefs.ts are gone. The host type-checks.
+- **Open**:
+  - Not seen in a browser yet: every dev-server slot here was taken by other chats.
+  - "On your phone" shows the desktop room capture; a phone capture with the new header belongs in the media store (phiogy/shot).
+  - The Caddyfile and the captures reach the server only through the pipeline.

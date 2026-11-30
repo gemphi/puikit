@@ -106,58 +106,7 @@
        "signin": true
       }
      ],
-     "mini": {
-      "tabs": "side",
-      "feed": "chat",
-      "title": "# lobby",
-      "side": [
-       "# lobby",
-       "# show and tell",
-       "# help",
-       "Lounge",
-       "Stage"
-      ],
-      "field": "Message #lobby",
-      "rows": [
-       {
-        "name": "Nova Gilt",
-        "face": 58,
-        "text": "That jacket has a waiting list.",
-        "at": "08:00"
-       },
-       {
-        "name": "Thea Montague",
-        "face": 59,
-        "text": "Night Pier suits you.",
-        "at": "08:49"
-       },
-       {
-        "name": "Roger Denham",
-        "face": 56,
-        "text": "It moves so well.",
-        "at": "09:38"
-       },
-       {
-        "name": "Carl Sternwood",
-        "face": 24,
-        "text": "Quietly the best look of the week.",
-        "at": "10:28"
-       },
-       {
-        "name": "Ellie Holloway",
-        "face": 1,
-        "text": "Trade you for mine.",
-        "at": "11:17"
-       }
-      ],
-      "sheet": "cdn:phiogy/faces/sheet.webp",
-      "cols": 8,
-      "app": "phiogy",
-      "group": "Phiace",
-      "search": "Search Phiogy",
-      "me": 5,
-      "abstract": true
-     }
+     "image": "cdn:phiogy/shot/room.webp"
     },
     {
      "kind": "carousel",
@@ -170,352 +119,56 @@
        "variant": "card",
        "heading": "A home for every club",
        "body": "Every club gets its own rooms and people. Make yours in a minute.",
-       "mini": {
-        "tabs": "side",
-        "feed": "form",
-        "title": "Create your host",
-        "side": [
-         "Add a host",
-         "Phiace",
-         "Opal Atelier",
-         "The Swan Salon"
-        ],
-        "field": "Name your host",
-        "rows": [
-         {
-          "name": "Create my own",
-          "text": "lobby"
-         },
-         {
-          "name": "Collection",
-          "text": "announcements, holders, gallery, Lounge"
-         },
-         {
-          "name": "Studio",
-          "text": "brief, work, review, Bench"
-         },
-         {
-          "name": "Friends",
-          "text": "lobby, Lounge"
-         },
-         {
-          "name": "Club",
-          "text": "welcome, general, events, Stage"
-         }
-        ],
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/host.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Drop in and talk",
        "body": "Voice rooms are always open. Nothing is kept.",
-       "mini": {
-        "tabs": "side",
-        "feed": "voice",
-        "title": "Lounge",
-        "side": [
-         "# lobby",
-         "# show and tell",
-         "# help",
-         "Lounge",
-         "Stage"
-        ],
-        "field": "Drop in and talk. Nothing is kept.",
-        "rows": [
-         {
-          "name": "Tavi Rune",
-          "face": 27
-         },
-         {
-          "name": "Mina Okoro",
-          "face": 18
-         },
-         {
-          "name": "Lora Vale",
-          "face": 1
-         },
-         {
-          "name": "Zara Okafor",
-          "face": 51
-         },
-         {
-          "name": "Kai Moreau",
-          "face": 33
-         },
-         {
-          "name": "Lora's Spark",
-          "face": 21
-         }
-        ],
-        "sheet": "cdn:phiogy/faces/sheet.webp",
-        "cols": 8,
-        "app": "phiogy",
-        "group": "Phiace",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/voice.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Everyone is one tap away",
        "body": "Tap a face to see who they are and what they make.",
-       "mini": {
-        "tabs": "side",
-        "feed": "profile",
-        "title": "Lora Vale",
-        "side": [
-         "Lora Vale",
-         "Kairo Finch",
-         "Mina Okoro",
-         "Friends"
-        ],
-        "rows": [
-         {
-          "name": "Lora Vale",
-          "face": 1,
-          "text": "Host of Lora Land"
-         },
-         {
-          "name": "",
-          "text": "I run Lora Land and the Spark show. Ask me about looks, sets and who is on next."
-         }
-        ],
-        "tags": [
-         "Host",
-         "Shows",
-         "Looks"
-        ],
-        "sheet": "cdn:phiogy/faces/sheet.webp",
-        "cols": 8,
-        "app": "phiogy",
-        "group": "Direct",
-        "search": "Search Phiogy",
-        "me": 5,
-        "banner": "phiegg:worlds/w_atelier_nine.png",
-        "actions": [
-         "Message",
-         "Friends",
-         "Follow"
-        ],
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/direct.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Find your people",
        "body": "Search by name. Call up to 8 people with camera and screen.",
-       "mini": {
-        "tabs": "side",
-        "feed": "people",
-        "title": "Find or start a conversation",
-        "side": [
-         "Friends",
-         "Lora Vale",
-         "Kairo Finch",
-         "Mina Okoro"
-        ],
-        "field": "Search people",
-        "rows": [
-         {
-          "name": "Lora Vale",
-          "face": 1,
-          "text": "@lora"
-         },
-         {
-          "name": "Kairo Finch",
-          "face": 9,
-          "text": "@kairo"
-         },
-         {
-          "name": "Mina Okoro",
-          "face": 18,
-          "text": "@mina"
-         },
-         {
-          "name": "Tavi Rune",
-          "face": 27,
-          "text": "@tavi"
-         },
-         {
-          "name": "Sol Adeyemi",
-          "face": 36,
-          "text": "@sol"
-         },
-         {
-          "name": "Wren Calloway",
-          "face": 44,
-          "text": "@wren"
-         },
-         {
-          "name": "Inès Valcourt",
-          "face": 62,
-          "text": "@ines.v"
-         }
-        ],
-        "sheet": "cdn:phiogy/faces/sheet.webp",
-        "cols": 8,
-        "app": "phiogy",
-        "group": "Direct",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/people.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Replies and reactions",
        "body": "Answer one message, react to any, pin what matters.",
-       "mini": {
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true,
-        "tabs": "side",
-        "feed": "chat",
-        "title": "# lobby",
-        "side": [
-         "# lobby",
-         "# show and tell",
-         "# help"
-        ],
-        "rows": [
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         }
-        ],
-        "field": "Message"
-       }
+       "image": "cdn:phiogy/shot/room.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Calls for up to 8",
        "body": "Camera, microphone and screen, with your people.",
-       "mini": {
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true,
-        "tabs": "side",
-        "feed": "voice",
-        "title": "Stage",
-        "side": [
-         "Lounge",
-         "Stage"
-        ],
-        "rows": [
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         }
-        ],
-        "field": "Call"
-       }
+       "image": "cdn:phiogy/shot/voice.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "Your own look",
        "body": "Pick a theme once. Every Phi app wears it.",
-       "mini": {
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true,
-        "tabs": "side",
-        "feed": "people",
-        "title": "Appearance",
-        "side": [
-         "Theme",
-         "Grounds",
-         "Type"
-        ],
-        "rows": [
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         }
-        ]
-       }
+       "image": "cdn:phiogy/help/shot/account-look-dark.png"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "On your phone",
        "body": "Rooms, calls and profiles fit the screen in your hand.",
-       "mini": {
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true,
-        "tabs": "top",
-        "feed": "chat",
-        "title": "# lobby",
-        "side": [
-         "# lobby",
-         "# help"
-        ],
-        "rows": [
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         },
-         {
-          "name": "x"
-         }
-        ],
-        "field": "Message"
-       }
+       "image": "cdn:phiogy/shot/room.webp"
       }
      ],
      "pattern": [
@@ -714,59 +367,8 @@
        "signin": true
       }
      ],
-     "mini": {
-      "tabs": "side",
-      "feed": "chat",
-      "title": "# lobby",
-      "side": [
-       "# lobby",
-       "# show and tell",
-       "# help",
-       "Lounge",
-       "Stage"
-      ],
-      "field": "Message #lobby",
-      "rows": [
-       {
-        "name": "Nova Gilt",
-        "face": 58,
-        "text": "That jacket has a waiting list.",
-        "at": "08:00"
-       },
-       {
-        "name": "Thea Montague",
-        "face": 59,
-        "text": "Night Pier suits you.",
-        "at": "08:49"
-       },
-       {
-        "name": "Roger Denham",
-        "face": 56,
-        "text": "It moves so well.",
-        "at": "09:38"
-       },
-       {
-        "name": "Carl Sternwood",
-        "face": 24,
-        "text": "Quietly the best look of the week.",
-        "at": "10:28"
-       },
-       {
-        "name": "Ellie Holloway",
-        "face": 1,
-        "text": "Trade you for mine.",
-        "at": "11:17"
-       }
-      ],
-      "sheet": "cdn:phiogy/faces/sheet.webp",
-      "cols": 8,
-      "app": "phiogy",
-      "group": "Phiace",
-      "search": "Search Phiogy",
-      "me": 5,
-      "abstract": true
-     },
-     "body": "The same hosts, rooms and calls, in a window of its own. For approved Phiegg members."
+     "body": "The same hosts, rooms and calls, in a window of its own. For approved Phiegg members.",
+     "image": "cdn:phiogy/shot/room.webp"
     },
     {
      "kind": "access",
@@ -1024,59 +626,8 @@
        "signin": true
       }
      ],
-     "mini": {
-      "tabs": "side",
-      "feed": "chat",
-      "title": "# lobby",
-      "side": [
-       "# lobby",
-       "# show and tell",
-       "# help",
-       "Lounge",
-       "Stage"
-      ],
-      "field": "Message #lobby",
-      "rows": [
-       {
-        "name": "Nova Gilt",
-        "face": 58,
-        "text": "That jacket has a waiting list.",
-        "at": "08:00"
-       },
-       {
-        "name": "Thea Montague",
-        "face": 59,
-        "text": "Night Pier suits you.",
-        "at": "08:49"
-       },
-       {
-        "name": "Roger Denham",
-        "face": 56,
-        "text": "It moves so well.",
-        "at": "09:38"
-       },
-       {
-        "name": "Carl Sternwood",
-        "face": 24,
-        "text": "Quietly the best look of the week.",
-        "at": "10:28"
-       },
-       {
-        "name": "Ellie Holloway",
-        "face": 1,
-        "text": "Trade you for mine.",
-        "at": "11:17"
-       }
-      ],
-      "sheet": "cdn:phiogy/faces/sheet.webp",
-      "cols": 8,
-      "app": "phiogy",
-      "group": "Phiace",
-      "search": "Search Phiogy",
-      "me": 5,
-      "abstract": true
-     },
-     "body": "Where clubs and their people hang out."
+     "body": "Where clubs and their people hang out.",
+     "image": "cdn:phiogy/shot/room.webp"
     },
     {
      "kind": "carousel",
@@ -1089,45 +640,7 @@
        "variant": "card",
        "heading": "Hosts",
        "body": "A club's home: its rooms, its people, its rules.",
-       "mini": {
-        "tabs": "side",
-        "feed": "form",
-        "title": "Create your host",
-        "side": [
-         "Add a host",
-         "Phiace",
-         "Opal Atelier",
-         "The Swan Salon"
-        ],
-        "field": "Name your host",
-        "rows": [
-         {
-          "name": "Create my own",
-          "text": "lobby"
-         },
-         {
-          "name": "Collection",
-          "text": "announcements, holders, gallery, Lounge"
-         },
-         {
-          "name": "Studio",
-          "text": "brief, work, review, Bench"
-         },
-         {
-          "name": "Friends",
-          "text": "lobby, Lounge"
-         },
-         {
-          "name": "Club",
-          "text": "welcome, general, events, Stage"
-         }
-        ],
-        "app": "phiogy",
-        "group": "Hosts",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/host.webp"
       },
       {
        "kind": "hero",
@@ -1135,98 +648,14 @@
        "heading": "Rooms and calls",
        "body": "Write, talk, or call up to 8 people with camera and screen.",
        "flip": true,
-       "mini": {
-        "tabs": "side",
-        "feed": "voice",
-        "title": "Lounge",
-        "side": [
-         "# lobby",
-         "# show and tell",
-         "# help",
-         "Lounge",
-         "Stage"
-        ],
-        "field": "Drop in and talk. Nothing is kept.",
-        "rows": [
-         {
-          "name": "Tavi Rune",
-          "face": 27
-         },
-         {
-          "name": "Mina Okoro",
-          "face": 18
-         },
-         {
-          "name": "Lora Vale",
-          "face": 1
-         },
-         {
-          "name": "Zara Okafor",
-          "face": 51
-         },
-         {
-          "name": "Kai Moreau",
-          "face": 33
-         },
-         {
-          "name": "Lora's Spark",
-          "face": 21
-         }
-        ],
-        "sheet": "cdn:phiogy/faces/sheet.webp",
-        "cols": 8,
-        "app": "phiogy",
-        "group": "Phiace",
-        "search": "Search Phiogy",
-        "me": 5,
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/voice.webp"
       },
       {
        "kind": "hero",
        "variant": "card",
        "heading": "People",
        "body": "Every face opens a profile. Message, follow, add as a friend.",
-       "mini": {
-        "tabs": "side",
-        "feed": "profile",
-        "title": "Lora Vale",
-        "side": [
-         "Lora Vale",
-         "Kairo Finch",
-         "Mina Okoro",
-         "Friends"
-        ],
-        "rows": [
-         {
-          "name": "Lora Vale",
-          "face": 1,
-          "text": "Host of Lora Land"
-         },
-         {
-          "name": "",
-          "text": "I run Lora Land and the Spark show. Ask me about looks, sets and who is on next."
-         }
-        ],
-        "tags": [
-         "Host",
-         "Shows",
-         "Looks"
-        ],
-        "sheet": "cdn:phiogy/faces/sheet.webp",
-        "cols": 8,
-        "app": "phiogy",
-        "group": "Direct",
-        "search": "Search Phiogy",
-        "me": 5,
-        "banner": "phiegg:worlds/w_atelier_nine.png",
-        "actions": [
-         "Message",
-         "Friends",
-         "Follow"
-        ],
-        "abstract": true
-       }
+       "image": "cdn:phiogy/shot/direct.webp"
       }
      ]
     },

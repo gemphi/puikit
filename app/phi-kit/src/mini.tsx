@@ -101,60 +101,6 @@ const appFrame = (mini: MiniSpec, rows: MiniRow[]) => {
   );
 };
 
-/** A word drawn as a stroke, `w` its share of the line; `soft` for a second line. */
-const word = (w: number, soft?: boolean, key?: React.Key) => span(soft ? css.wordSoft : css.word, null, { width: `${w}%` }, key);
-/** A row drawn abstract: a round, then a name and a line under it, on the row's ground. */
-const shapeRow = (i: number, two = true) => (
-  <Box as="span" key={i} className={css.said}>{span(css.pic)}<Box as="span" className={css.say}>{word(28 + ((i * 17) % 30))}{two ? word(55 + ((i * 23) % 35), true) : null}</Box></Box>
-);
-
-/** A screen's feed drawn abstract, by its kind: rows of talk or people, a voice room's ring of faces, a profile, a form. */
-const shapes = (mini: MiniSpec, n: number) => {
-  const rows = (k: number, two = true) => Array.from({ length: k }, (_, i) => shapeRow(i, two));
-  const field = mini.field ? span(css.fieldText, word(46, true)) : null;
-  switch (mini.feed) {
-    case 'voice': return <>{field}<Box as="span" className={css.crowd}>{Array.from({ length: n }, (_, i) => <Box as="span" key={i} className={css.member}>{span(css.picBig)}{word(60, false)}</Box>)}</Box></>;
-    case 'profile': return (
-      <Box as="span" className={css.profile}>
-        {span(css.banner)}{span(css.portraitPic)}{word(36)}{word(58, true)}{word(70, true)}
-        <Box as="span" className={css.actions}>{[0, 1, 2].map((i) => span(css.action, word(100, true), undefined, i))}</Box>
-      </Box>);
-    case 'chat': return <>{rows(n)}{field}</>;
-    default: return <>{field}{rows(n)}</>;
-  }
-};
-
-/** An app's screen drawn abstract (`abstract`): the same layout as the app (header, the rail's three places, the second
- *  column, the main part), every word a stroke and every face a round, at the drawing's own roomy scale. */
-const abstractFrame = (mini: MiniSpec, n: number) => {
-  const app = mini.app ? appMeta(mini.app) : undefined;
-  return (
-    <Box as="span" className={css.app}>
-      <Box as="span" className={css.head}>
-        {app ? <Box as="span" className={css.mark}><AppGlyph paths={app.icon} size={14} />{word(100)}</Box> : null}
-        <Box as="span" className={css.search}><Search size={10} strokeWidth={2.5} />{word(60, true)}</Box>
-        {span(css.me)}
-      </Box>
-      <Box as="span" className={css.frame}>
-        <Box as="span" className={css.rail}>
-          {span(css.railPlace, [0, 1].map((i) => span(i ? css.railIcon : css.railIcon + ' ' + css.railOn, null, undefined, i)))}
-          {span(css.railPlace, span(css.railIcon))}
-          {span(css.railPlace, span(css.railMe))}
-        </Box>
-        {mini.side?.length ? (
-          <Box as="span" className={css.second}>
-            {word(50)}
-            {mini.side.map((_, i) => span(i ? css.tabText : css.tabText + ' ' + css.tabOn, word(40 + ((i * 19) % 45), i > 0), undefined, i))}
-          </Box>) : null}
-        <Box as="span" className={css.main}>
-          {word(34)}
-          {span(css.feed, shapes(mini, n))}
-        </Box>
-      </Box>
-    </Box>
-  );
-};
-
 /** The plain drawing, no words: a choice's picture (Settings), its parts the theme's ink. */
 const plain = (mini: MiniSpec) => {
   const lines = (n: number) => Array.from({ length: n }, (_, i) => span(css.line, null, undefined, i));
@@ -192,8 +138,8 @@ export const Mini: React.FC<{ mini?: MiniSpec }> = ({ mini = {} }) => {
   const words = lightWords == null ? '' : lightWords ? css.wordsLight : css.wordsDark;
   const rich = !!mini.rows?.length;
   return (
-    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, words, rich ? css.rich : '', rich && mini.abstract ? css.abstract : ''].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
-      {rich ? (mini.abstract ? abstractFrame(mini, mini.rows!.length) : appFrame(mini, mini.rows!)) : <>
+    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, words, rich ? css.rich : ''].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
+      {rich ? appFrame(mini, mini.rows!) : <>
         {span(css.bar)}
         <Box as="span" className={css.body}>
           {span(css.tabs, [0, 1, 2, 3].map((i) => span(css.tab, null, undefined, i)))}

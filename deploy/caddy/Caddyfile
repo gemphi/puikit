@@ -101,13 +101,15 @@ phiecs.com, www.phiecs.com {
 	redir https://phiace.ai/phiace/ 302
 }
 
-# The landing is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/.
+# Phiogy is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/. One app:
+# its welcome (app/phiogy/public/data/welcome.json) for visitors, the app for members. The retired landing,
+# phiogy-home, was rewritten here until 2026-11-30.
 phiogy.com {
-	rewrite / /phiogy-home/
-	# The landing's own pages (its views in phiogy-home.json) are paths of the domain: phiogy.com/help/safety opens it there.
+	rewrite / /phiogy/
+	# The welcome's own pages are paths of the domain: phiogy.com/help/safety opens the app there.
 	# /signin is every app's one sign-in (phi-kit signin.tsx, sign.json): phiegg.com and the others send people here.
 	@page path_regexp ^/(download|help|docs|news|about|terms|privacy|guidelines|signin)(/.*)?$
-	rewrite @page /phiogy-home/
+	rewrite @page /phiogy/
 	import cdn
 	import wrt
 	import app

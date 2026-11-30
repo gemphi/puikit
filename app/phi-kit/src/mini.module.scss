@@ -99,19 +99,3 @@
 /* A narrow window keeps its words: the second column gives way, then the rail and the app's name. */
 @container (max-width: 250px) { .second { display: none; } }
 @container (max-width: 170px) { .rail, .appName { display: none; } .search { width: auto; flex: 1; } }
-/* The abstract screen (mini.tsx abstractFrame): the app's layout with no words and no people, at a roomy scale so its
-   gaps read as the app's do. A word is a stroke of the word colour, a second line a softer one; a face a round. */
-.abstract { font-size: clamp(7px, 3.4cqh, 15px); }
-.abstract .app, .abstract .main, .abstract .rich .feed { gap: 0.55em; }
-.abstract .feed { gap: 0.5em; }
-.abstract .second { gap: 0.45em; padding: 0.6em; }
-.abstract .main { padding: 0.6em; }
-.abstract .said { padding: 0.45em 0.55em; gap: 0.6em; }
-.abstract .say { flex: 1; gap: 0.35em; }
-.abstract .mark { flex: 0 0 18%; }
-.word { display: block; height: 0.5em; border-radius: 999px; background: color-mix(in srgb, var(--mini-text) 62%, transparent); }
-.wordSoft { display: block; height: 0.45em; border-radius: 999px; background: color-mix(in srgb, var(--mini-text) 32%, transparent); }
-.abstract .tabText, .abstract .fieldText, .abstract .action { padding: 0.4em 0.6em; }
-.abstract .search { padding: 0.45em 0.8em; }
-.abstract .action { width: 3.2em; }
-.abstract .banner { background: var(--mini-ink-soft); }

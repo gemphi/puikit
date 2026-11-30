@@ -120,6 +120,9 @@ phiogy.com {
 	# Phiogy is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/. One app:
 	# its welcome for visitors, the app for members (the retired landing, phiogy-home, was rewritten here until 2026-11-30).
 	rewrite / /phiogy/
+	# The welcome's own pages are paths of the domain; /signin is every app's one sign-in.
+	@page path_regexp ^/(download|help|docs|news|about|terms|privacy|guidelines|signin)(/.*)?$
+	rewrite @page /phiogy/
 	import cdn
 	import wrt
 	import app
