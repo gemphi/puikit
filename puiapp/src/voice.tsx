@@ -11,7 +11,7 @@ import { Box, Button, Label, Stack, Stream } from '@pui/components';
 import { Mic, MicOff, PhoneOff, Volume2, VolumeX } from 'lucide-react';
 import { hasApi } from './api';
 import { useLine, type Caller } from './call';
-import { useLevel, useMic } from './mic';
+import { useLevel, useMic } from '@pui/hooks';
 import { usePeers, type Far } from './peer';
 import { JOINED } from './people';
 import words from './words.json';

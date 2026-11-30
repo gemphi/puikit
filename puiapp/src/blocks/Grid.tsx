@@ -3,7 +3,7 @@ import { Box, Button, ItemCard, Stack, Tag, Text } from '@pui/components';
 import { useLayout } from '@pui/providers';
 import { FEED } from '../prefs';
 import { appUrl, type Block } from '../data';
-import { ListView } from '../ListView';
+import { ListView } from '@pui/components';
 import type { Wear } from '../looks';
 import { CardExtra, Facet, LaneRow, Lineup, More, cardPicture, cardTag, inFacet } from './GridExtra';
 import { LIST, countOf, facetsFor, layoutOf, sortsFor, textOf, type GridRow } from './GridList';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Deck, Rows, StageSlider } from '@pui/components';
-import { ListView as SharedListView, type ListViewProps } from '@puiapp/ListView';
+import { ListView as SharedListView, type ListViewProps } from '@pui/components';
 import { useStore } from '@pui/store';
 import { garmentOf, site, t } from '../../lib/data';
 import { phieggStore } from '../../state/phieggStore';
@@ -34,7 +34,7 @@ export const ViewGrid: React.FC<{ children: React.ReactNode; cols?: number; minI
   return <Rows cols={cols} colsSm={Math.min(cols, 2)} minItemWidth={view.mode === 'list' ? undefined : minItemWidth}>{children}</Rows>;
 };
 
-export type { ListFacet, ListSort } from '@puiapp/ListView';
+export type { ListFacet, ListSort } from '@pui/components';
 type Own = 'view' | 'onView' | 'labels' | 'count' | 'tile' | 'openCard' | 'cardClassName' | 'tableOptions' | 'mode' | 'pageSize' | 'noun';
 /**
  * Every list in the app is the shared ListView (puiapp). This only hands it what is Phiegg's own: the one view

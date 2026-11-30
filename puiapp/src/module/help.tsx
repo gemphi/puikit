@@ -5,7 +5,7 @@ import { Search } from 'lucide-react';
 import { assetUrl, type Block } from '../data';
 import { go, onAddress, readAddress } from '../address';
 import { Drawing, Robot } from '../drawing';
-import { Loading } from '../loading';
+import { Loading } from '@pui/components';
 
 /** A part of an article after its steps: a heading over paragraphs, a list, or both (what it does, good to know,
  *  when it does not work). */

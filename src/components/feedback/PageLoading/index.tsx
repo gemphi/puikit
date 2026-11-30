@@ -1,5 +1,7 @@
 import React from 'react';
-import { Box, ProgressBar, Spinner } from '@pui/components';
+import { Box } from '../../layout/Box';
+import { ProgressBar } from '../ProgressBar';
+import { Spinner } from '../Spinner';
 
 /** A page still loading: the kit's spinner in the middle of the page, never at a corner of it. */
 export const Loading: React.FC = () => (

@@ -3,7 +3,7 @@ import { Box, Button, Frame, Label, ProgressBar, Stack, Stream, Text } from '@pu
 import { Mic, MicOff, MonitorUp, Phone, PhoneOff, Video, VideoOff } from 'lucide-react';
 import { useLine, type Caller } from '../call';
 import { usePeers, type Far } from '../peer';
-import { useLevel } from '../mic';
+import { useLevel } from '@pui/hooks';
 import { Face, memberFor, type Member, type People } from '../people';
 import { say } from './RoomStream';
 import words from '../words.json';

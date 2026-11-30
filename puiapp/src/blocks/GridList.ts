@@ -1,5 +1,5 @@
 import type { ViewMode } from '@pui/components';
-import type { ListFacet, ListSort } from '../ListView';
+import type { ListFacet, ListSort } from '@pui/components';
 import words from '../words.json';
 import type { GridItem } from './Grid';
 
