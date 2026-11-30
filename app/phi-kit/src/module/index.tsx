@@ -19,6 +19,7 @@ import { Help } from './help';
 import { Product } from './product';
 import { Query } from './query';
 import { Runway } from './runway';
+import { Tabs } from './tabs';
 import s from '../kit.module.scss';
 
 export type ModuleProps = { b: B; onOpen: (it: GridItem) => void };
@@ -52,6 +53,7 @@ const MODULE: Record<string, ModuleView> = {
   stage: ({ b }) => <Stage b={b} />,
   stats: ({ b }) => <Stats b={b} />,
   swap: ({ b }) => <Swap b={b} />,
+  tabs: ({ b }) => <Tabs b={b} />,
   table: ({ b, onOpen }) => <Table b={b} onRoute={(hash) => onOpen({ title: '', route: hash })} />,
   terminal: ({ b }) => <Terminal b={b} />,
 };

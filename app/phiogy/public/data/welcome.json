@@ -109,10 +109,8 @@
      "image": "cdn:phiogy/shot/room.webp"
     },
     {
-     "kind": "carousel",
+     "kind": "tabs",
      "label": "What Phiogy does",
-     "prev": "Before",
-     "next": "Next",
      "blocks": [
       {
        "kind": "hero",
@@ -170,28 +168,7 @@
        "body": "Rooms, calls and profiles fit the screen in your hand.",
        "image": "cdn:phiogy/shot/room.webp"
       }
-     ],
-     "pattern": [
-      {
-       "share": 0.62
-      },
-      {
-       "share": 0.42,
-       "stack": 2
-      },
-      {
-       "share": 0.62
-      },
-      {
-       "share": 0.42,
-       "stack": 2
-      },
-      {
-       "share": 0.42,
-       "stack": 2
-      }
-     ],
-     "height": "var(--site-hero-h)"
+     ]
     },
     {
      "kind": "hero",
