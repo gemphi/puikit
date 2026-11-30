@@ -89,13 +89,16 @@ test('no unsigned read serves a message: /tree, its rows, a record, the change l
   assert.deepEqual((await anyone.get('/tree?kind=message')).body.sources, []);
   assert.equal((await anyone.get('/tree/rows?kind=message')).status, 404);
   assert.equal((await anyone.get('/tree/item/message/whatever')).status, 404);
-  assert.ok(!(await anyone.get('/tree/change?n=200')).body.changes.some((c) => c.kind === 'message'));
+  // The change log is not a visitor's at all (gate.mjs), so none of its messages either.
+  assert.equal((await anyone.get('/tree/change?n=200')).status, 401);
   assert.deepEqual((await anyone.get('/tree/change?kind=message')).body.changes, []);
   // Nor through the plain record routes, signed in or not, and a guest reads nothing in a room.
   assert.equal((await ana.post('/tree/item', { kind: 'message', fields: { room: 'club/lobby', text: 'sneak' } })).status, 403);
-  // The public kinds the data files seed under like names (a host's card, a voice room) are served as before.
+  // The kinds the data files seed under like names (a host's card, a voice room) are served as before, to people
+  // who have signed in; a host is about people, so a visitor is told to sign in (gate.json `kind`).
   assert.equal((await ana.post('/tree/item', { kind: 'host', fields: { name: 'A public card' } })).status, 201);
-  assert.ok((await anyone.get('/tree?kind=host')).body.sources.some((s) => s.kind === 'host' && s.rows.some((r) => r.name === 'A public card')));
+  assert.ok((await ana.get('/tree?kind=host')).body.sources.some((s) => s.kind === 'host' && s.rows.some((r) => r.name === 'A public card')));
+  assert.equal((await anyone.get('/tree?kind=host')).status, 401);
   const guest = await anyone.get('/room/club/lobby');
   assert.deepEqual(guest.body.message, []); assert.deepEqual(guest.body.can, []);
   assert.equal((await anyone.post('/room/club/lobby', { ref: 'g1', text: 'hi' })).status, 401);

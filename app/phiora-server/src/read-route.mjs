@@ -53,7 +53,10 @@ export async function readRoute(route, { access, appDoc, catalog, fail, gate, kn
   if (route === 'GET /tree') {
     const all = (await store.itemSources()) ?? { sources: [], loadedAt: null };
     const stored = { ...all, sources: all.sources.filter((s) => open(s.kind)) };
-    const asked = (searchParams.get('kind') || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const named = (searchParams.get('kind') || '').split(',').map((x) => x.trim()).filter(Boolean);
+    // A kind of rooms asked for is no kind here, for anybody: only rooms named, and the answer is empty.
+    const asked = named.filter(open);
+    if (named.length && !asked.length) return send(res, 200, treeOf(stored, [], named, narrowOf(searchParams)));
     const kinds = gate.kindsFor(await who(), asked, [...stored.sources.map((x) => x.kind), 'theme']);
     if (!kinds) return turnAway();
     const idmap = (await store.global('items.idmap')) ?? {};
