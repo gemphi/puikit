@@ -22,7 +22,28 @@
           "id": "tracks",
           "label": "Tracks",
           "icon": "layers",
-          "image": "phiegg:worlds/w_kaleido.png"
+          "image": "phiegg:worlds/w_kaleido.png",
+          "pull": {
+            "n": 8,
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "art": [
+              "phiegg:worlds/gen/w_once.webp",
+              "phiegg:worlds/gen/w_halomodels.webp",
+              "phiegg:worlds/gen/w_gx_sorrel_guild.webp",
+              "phiegg:worlds/gen/w_gx_moss_row.webp",
+              "phiegg:worlds/gen/w_gx_juniper_studio.webp",
+              "phiegg:worlds/gen/w_gx_fable_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_salon.webp",
+              "phiegg:worlds/gen/w_gx_calla_works.webp",
+              "phiegg:worlds/gen/w_gx_bramble_house.webp",
+              "phiegg:worlds/gen/w_chatty.webp",
+              "phiegg:worlds/gen/w_gx_vesper_atelier.webp",
+              "phiegg:worlds/gen/w_naimia.webp"
+            ]
+          }
         },
         {
           "id": "demo",
@@ -35,7 +56,34 @@
     {
       "id": "teams",
       "label": "Teams",
-      "icon": "grid"
+      "icon": "grid",
+      "pull": {
+        "n": 5,
+        "kind": "application",
+        "label": "club.name",
+        "sub": "track.name",
+        "image": "club.image",
+        "join": [
+          "clubId",
+          "trackId"
+        ],
+        "fields": [],
+        "art": [
+          "phiegg:worlds/w_ivory_tower.png",
+          "phiegg:worlds/w_midnight_mall.png",
+          "phiegg:worlds/w_cashmere_peaks.png",
+          "phiegg:worlds/w_ember_coast.png",
+          "phiegg:worlds/gen/w_ponte.webp",
+          "phiegg:worlds/w_acro_world.png",
+          "phiegg:worlds/gen/w_gx_thistle_salon.webp",
+          "phiegg:worlds/gen/w_loon.webp",
+          "phiegg:worlds/gen/w_gx_kestrel_row.webp",
+          "phiegg:worlds/gen/w_gx_petal_works.webp",
+          "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+          "phiegg:worlds/w_zephyr.png"
+        ]
+      },
+      "image": "phiegg:worlds/gen/w_gx_dune_row.webp"
     },
     {
       "id": "join",
@@ -43,24 +91,35 @@
       "icon": "clipboard",
       "items": [
         {
+          "id": "news",
+          "label": "News",
+          "icon": "chat",
+          "gen": true,
+          "image": "phiegg:worlds/w_pearl_ridge.png"
+        },
+        {
           "id": "apply",
           "label": "Apply",
-          "icon": "clipboard"
+          "icon": "clipboard",
+          "image": "phiegg:worlds/gen/w_gx_petal_works.webp"
         },
         {
           "id": "near",
-          "label": "NEAR account",
-          "icon": "wallet"
+          "label": "NEAR",
+          "icon": "wallet",
+          "image": "phiegg:worlds/gen/w_gx_fennel_atelier.webp"
         },
         {
           "id": "faq",
           "label": "FAQ",
-          "icon": "vote"
+          "icon": "vote",
+          "image": "phiegg:worlds/w_ember_coast.png"
         },
         {
           "id": "about",
           "label": "About",
-          "icon": "compass"
+          "icon": "compass",
+          "image": "phiegg:worlds/gen/w_gx_amber_parlour.webp"
         }
       ]
     }
@@ -97,7 +156,7 @@
             {
               "label": "Teams a cohort",
               "value": "Up to 32",
-              "sub": "Across four tracks"
+              "sub": "Across eight tracks"
             },
             {
               "label": "Backed by",
@@ -113,7 +172,7 @@
         },
         {
           "kind": "grid",
-          "title": "How it works",
+          "title": "Steps",
           "toolbar": false,
           "more": {
             "label": "The cohorts",
@@ -124,85 +183,306 @@
               "title": "Apply",
               "mark": "1",
               "tone": "accent",
-              "body": "The team, the world you are building, a link to see it and a two-minute video."
+              "body": "The team, the world you are building, a link to see it and a two-minute video.",
+              "route": "apply"
             },
             {
               "title": "Meet",
               "mark": "2",
               "tone": "accent",
-              "body": "Mentors read applications weekly. Shortlisted teams get a call."
+              "body": "Mentors read applications weekly. Shortlisted teams get a call.",
+              "route": "cohorts"
             },
             {
               "title": "Build",
               "mark": "3",
               "tone": "accent",
-              "body": "Twelve weeks with mentors, the Phiace kit and Phiegg players to playtest with."
+              "body": "Twelve weeks with mentors, the Phiace kit and Phiegg players to playtest with.",
+              "route": "cohorts"
             },
             {
               "title": "Demo Day",
               "mark": "4",
               "tone": "accent",
-              "body": "Every world shown live to the community, partners and other funds."
+              "body": "Every world shown live to the community, partners and other funds.",
+              "route": "demo"
             },
             {
               "title": "After",
               "mark": "5",
               "tone": "accent",
-              "body": "Alumni keep their place on the Phiegg map, their mentors and the community."
+              "body": "Alumni keep their place on the Phiegg map, their mentors and the community.",
+              "route": "about"
             }
           ]
         },
         {
           "kind": "grid",
-          "title": "In the cohort now",
+          "title": "Cohort",
           "toolbar": false,
           "ratio": "16/10",
           "more": {
             "label": "Every team",
             "view": "teams"
           },
+          "pull": {
+            "kind": "application",
+            "label": "club.name",
+            "sub": "track.name",
+            "image": "club.image",
+            "join": [
+              "clubId",
+              "trackId"
+            ],
+            "fields": [],
+            "where": {
+              "stage": "incubating"
+            },
+            "n": 4,
+            "art": [
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_cashmere_peaks.png",
+              "phiegg:worlds/w_ember_coast.png",
+              "phiegg:worlds/gen/w_ponte.webp",
+              "phiegg:worlds/w_acro_world.png",
+              "phiegg:worlds/gen/w_gx_thistle_salon.webp",
+              "phiegg:worlds/gen/w_loon.webp",
+              "phiegg:worlds/gen/w_gx_kestrel_row.webp",
+              "phiegg:worlds/gen/w_gx_petal_works.webp",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_zephyr.png"
+            ]
+          }
+        },
+        {
+          "kind": "stats",
+          "title": "Figures",
+          "gen": true,
           "items": [
             {
-              "id": "a3",
-              "title": "Lumen Lynx",
-              "sub": "Agentic worlds",
-              "body": "Agentic cats running a desert fashion city.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_swanlake.png"
+              "label": "Applications",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "application"
+              }
             },
             {
-              "id": "a007",
-              "title": "Sable Foxes",
-              "sub": "AR",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_satin_reef.png"
+              "label": "Tracks",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "track"
+              }
             },
             {
-              "id": "a012",
-              "title": "Cobalt Koi",
-              "sub": "Avatars and identity",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_silk_atlas.png"
+              "label": "Clubs",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "club"
+              }
             },
             {
-              "id": "a017",
-              "title": "Tulle Lynx",
-              "sub": "Avatars and identity",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_chiffon_heights.png"
+              "label": "Worlds",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "world"
+              }
             }
           ]
+        },
+        {
+          "kind": "grid",
+          "title": "Tracks",
+          "sub": "Pick the one closest to what you are building.",
+          "pull": {
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "n": 8,
+            "act": {
+              "label": "Apply",
+              "view": "apply",
+              "param": "trackId"
+            },
+            "art": [
+              "phiegg:worlds/gen/w_once.webp",
+              "phiegg:worlds/gen/w_halomodels.webp",
+              "phiegg:worlds/gen/w_gx_sorrel_guild.webp",
+              "phiegg:worlds/gen/w_gx_moss_row.webp",
+              "phiegg:worlds/gen/w_gx_juniper_studio.webp",
+              "phiegg:worlds/gen/w_gx_fable_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_salon.webp",
+              "phiegg:worlds/gen/w_gx_calla_works.webp",
+              "phiegg:worlds/gen/w_gx_bramble_house.webp",
+              "phiegg:worlds/gen/w_chatty.webp",
+              "phiegg:worlds/gen/w_gx_vesper_atelier.webp",
+              "phiegg:worlds/gen/w_naimia.webp"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Clubs",
+          "sub": "Clubs of the Phiegg world, the first audience for every team.",
+          "pull": {
+            "kind": "club",
+            "sort": "holders",
+            "label": "name",
+            "sub": "ticker",
+            "body": "description",
+            "fields": [
+              "holders"
+            ],
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_veil.png",
+              "phiegg:worlds/gen/w_calder.webp",
+              "phiegg:worlds/w_quartz_quarter.png",
+              "phiegg:worlds/w_sequin_sea.png",
+              "phiegg:worlds/w_naimia.png",
+              "phiegg:worlds/w_orchid_rain.png",
+              "phiegg:worlds/w_glimmer.png",
+              "phiegg:worlds/w_lumen_gardens.png",
+              "phiegg:worlds/w_aurum.png",
+              "phiegg:worlds/w_coral_arcade.png",
+              "phiegg:worlds/gen/w_naimia.webp",
+              "phiegg:worlds/gen/w_gx_vesper_atelier.webp"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Pools",
+          "sub": "The portfolio: every pool in Phiora, by supply.",
+          "pull": {
+            "kind": "pool",
+            "sort": "supply",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "floorUsd",
+              "royaltyPct",
+              "drop"
+            ],
+            "open": "phiegg",
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png",
+              "phiegg:worlds/w_halo.png",
+              "phiegg:worlds/w_marquee.png",
+              "phiegg:worlds/w_neon_atelier.png",
+              "phiegg:worlds/w_paisley.png",
+              "phiegg:worlds/w_rosegold.png",
+              "phiegg:worlds/w_solstice.png",
+              "phiegg:worlds/w_veranda.png",
+              "phiegg:worlds/gen/w_deer.webp",
+              "phiegg:worlds/w_lumen_gardens.png",
+              "phiegg:worlds/w_glimmer.png"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Quests",
+          "sub": "Paying out now, biggest rewards first.",
+          "pull": {
+            "kind": "quest",
+            "sort": "reward",
+            "label": "title",
+            "sub": "kind",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "reward",
+              "rewardCoin",
+              "entrants",
+              "endsAt"
+            ],
+            "open": "phiegg",
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_cashmere_peaks.png",
+              "phiegg:worlds/w_ember_coast.png",
+              "phiegg:worlds/gen/w_ponte.webp",
+              "phiegg:worlds/w_acro_world.png",
+              "phiegg:worlds/gen/w_gx_thistle_salon.webp",
+              "phiegg:worlds/gen/w_loon.webp",
+              "phiegg:worlds/gen/w_gx_kestrel_row.webp",
+              "phiegg:worlds/gen/w_gx_petal_works.webp",
+              "phiegg:worlds/gen/w_gx_petal_works.webp",
+              "phiegg:worlds/gen/w_gx_kestrel_row.webp"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Events",
+          "sub": "Events and drops with the most people going.",
+          "pull": {
+            "kind": "event",
+            "sort": "rsvps",
+            "label": "title",
+            "sub": "kind",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "startsAt",
+              "rsvps"
+            ],
+            "open": "phiegg",
+            "n": 4,
+            "art": [
+              "phiegg:worlds/gen/w_gx_garnet_society.webp",
+              "phiegg:worlds/gen/w_gx_lumen_maison.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_amber_parlour.webp",
+              "phiegg:worlds/gen/w_gx_calla_mill.webp",
+              "phiegg:worlds/gen/w_gx_delphine_atelier.webp",
+              "phiegg:worlds/gen/w_gx_ember_works.webp",
+              "phiegg:worlds/w_plume.png",
+              "phiegg:worlds/w_saffron_sands.png",
+              "phiegg:worlds/w_sequin_sea.png",
+              "phiegg:worlds/w_quartz_quarter.png"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Explore",
+          "from": "menus",
+          "gen": true
+        },
+        {
+          "kind": "news",
+          "title": "Latest",
+          "from": "page",
+          "page": "news",
+          "limit": 4,
+          "gen": true
         }
       ]
     },
@@ -262,41 +542,36 @@
     },
     "tracks": {
       "title": "Tracks",
-      "sub": "Four tracks, each with its own mentors. Pick the one closest to what you are building.",
+      "sub": "Eight tracks, each with its own mentors. Pick the one closest to what you are building.",
       "blocks": [
         {
           "kind": "grid",
-          "toolbar": false,
-          "items": [
-            {
-              "title": "Virtual worlds",
-              "tone": "accent",
-              "body": "Cities, districts and venues people walk into, for a club's members or for everyone.",
-              "action": "Apply to Virtual worlds",
-              "href": "#/apply"
+          "pull": {
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "n": 8,
+            "act": {
+              "label": "Apply",
+              "view": "apply",
+              "param": "trackId"
             },
-            {
-              "title": "Agentic worlds",
-              "tone": "sage",
-              "body": "Worlds lived in by agents: shopkeepers, hosts and citizens that act on their own.",
-              "action": "Apply to Agentic worlds",
-              "href": "#/apply"
-            },
-            {
-              "title": "AR",
-              "tone": "ink",
-              "body": "Layers over the street: wearables, signs and places that show through a phone or glasses.",
-              "action": "Apply to AR",
-              "href": "#/apply"
-            },
-            {
-              "title": "Avatars and identity",
-              "tone": "neutral",
-              "body": "Who you are across worlds: avatars and profiles you own and take with you.",
-              "action": "Apply to Avatars and identity",
-              "href": "#/apply"
-            }
-          ]
+            "art": [
+              "phiegg:worlds/gen/w_once.webp",
+              "phiegg:worlds/gen/w_halomodels.webp",
+              "phiegg:worlds/gen/w_gx_sorrel_guild.webp",
+              "phiegg:worlds/gen/w_gx_moss_row.webp",
+              "phiegg:worlds/gen/w_gx_juniper_studio.webp",
+              "phiegg:worlds/gen/w_gx_fable_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_salon.webp",
+              "phiegg:worlds/gen/w_gx_calla_works.webp",
+              "phiegg:worlds/gen/w_gx_bramble_house.webp",
+              "phiegg:worlds/gen/w_chatty.webp",
+              "phiegg:worlds/gen/w_gx_vesper_atelier.webp",
+              "phiegg:worlds/gen/w_naimia.webp"
+            ]
+          }
         }
       ]
     },
@@ -326,7 +601,7 @@
     },
     "teams": {
       "title": "Teams",
-      "sub": "Clubs on the pad, by stage.",
+      "sub": "Every team, by stage, live from Phiora. Each opens on its own page.",
       "blocks": [
         {
           "kind": "grid",
@@ -341,640 +616,45 @@
               "label": "In review"
             },
             {
-              "id": "cohort",
+              "id": "incubating",
               "label": "In the cohort"
             },
             {
-              "id": "demo",
+              "id": "funded",
               "label": "Demo Day"
             },
             {
-              "id": "alumni",
+              "id": "launched",
               "label": "Alumni"
             }
           ],
-          "items": [
-            {
-              "id": "a1",
-              "title": "Chrome Cherubs",
-              "sub": "Virtual worlds",
-              "body": "Mirror-finish guardians for private salons.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_acro_world.png"
-            },
-            {
-              "id": "a2",
-              "title": "Gilt Gazelles",
-              "sub": "AR",
-              "body": "Gold-leaf runners for AR races.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_nebula.png"
-            },
-            {
-              "id": "a3",
-              "title": "Lumen Lynx",
-              "sub": "Agentic worlds",
-              "body": "Agentic cats running a desert fashion city.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_swanlake.png"
-            },
-            {
-              "id": "a4",
-              "title": "Satin Swans",
-              "sub": "Avatars and identity",
-              "body": "Ballet-core avatars. Phipad class of spring.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_veil.png"
-            },
-            {
-              "id": "a006",
-              "title": "Orchid Stags",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_naimia.png"
-            },
-            {
-              "id": "a007",
-              "title": "Sable Foxes",
-              "sub": "AR",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_satin_reef.png"
-            },
-            {
-              "id": "a008",
-              "title": "Quartz Moths",
-              "sub": "Agentic worlds",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_carousel.png"
-            },
-            {
-              "id": "a009",
-              "title": "Lace Ravens",
-              "sub": "Avatars and identity",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_couture_coast.png"
-            },
-            {
-              "id": "a010",
-              "title": "Neon Muses",
-              "sub": "Agentic worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_velvet_dunes.png"
-            },
-            {
-              "id": "a011",
-              "title": "Saffron Cranes",
-              "sub": "Agentic worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_glasshouse.png"
-            },
-            {
-              "id": "a012",
-              "title": "Cobalt Koi",
-              "sub": "Avatars and identity",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_silk_atlas.png"
-            },
-            {
-              "id": "a013",
-              "title": "Rose Swans",
-              "sub": "Agentic worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_pearl_ridge.png"
-            },
-            {
-              "id": "a014",
-              "title": "Moon Doves",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_runway_isle.png"
-            },
-            {
-              "id": "a015",
-              "title": "Prism Owls",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_aurum.png"
-            },
-            {
-              "id": "a016",
-              "title": "Satin Sirens",
-              "sub": "Agentic worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_sequin_sea.png"
-            },
-            {
-              "id": "a017",
-              "title": "Tulle Lynx",
-              "sub": "Avatars and identity",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_chiffon_heights.png"
-            },
-            {
-              "id": "a018",
-              "title": "Plume Hares",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_neon_atelier.png"
-            },
-            {
-              "id": "a019",
-              "title": "Ivory Peacocks",
-              "sub": "Agentic worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_tulle_valley.png"
-            },
-            {
-              "id": "a020",
-              "title": "Silk Herons",
-              "sub": "Virtual worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_obsidian_bay.png"
-            },
-            {
-              "id": "a021",
-              "title": "Pearl Tigers",
-              "sub": "Avatars and identity",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_cashmere_peaks.png"
-            },
-            {
-              "id": "a022",
-              "title": "Velvet Stags",
-              "sub": "Virtual worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_gilded_grove.png"
-            },
-            {
-              "id": "a023",
-              "title": "Gilt Foxes",
-              "sub": "AR",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_prism_port.png"
-            },
-            {
-              "id": "a024",
-              "title": "Ember Moths",
-              "sub": "AR",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_organza.png"
-            },
-            {
-              "id": "a025",
-              "title": "Frost Ravens",
-              "sub": "Virtual worlds",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_brocade.png"
-            },
-            {
-              "id": "a026",
-              "title": "Orchid Muses",
-              "sub": "Avatars and identity",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_ivory_tower.png"
-            },
-            {
-              "id": "a027",
-              "title": "Sable Cranes",
-              "sub": "Virtual worlds",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_orchid_rain.png"
-            },
-            {
-              "id": "a028",
-              "title": "Quartz Koi",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_solstice.png"
-            },
-            {
-              "id": "a029",
-              "title": "Lace Swans",
-              "sub": "Agentic worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_moonlace.png"
-            },
-            {
-              "id": "a030",
-              "title": "Neon Doves",
-              "sub": "Virtual worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_starling.png"
-            },
-            {
-              "id": "a031",
-              "title": "Saffron Owls",
-              "sub": "Avatars and identity",
-              "body": "Couture avatars for night cities.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_crystalline.png"
-            },
-            {
-              "id": "a032",
-              "title": "Cobalt Sirens",
-              "sub": "Avatars and identity",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_ember_coast.png"
-            },
-            {
-              "id": "a033",
-              "title": "Rose Lynx",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_halo.png"
-            },
-            {
-              "id": "a034",
-              "title": "Moon Hares",
-              "sub": "Agentic worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_mosaic.png"
-            },
-            {
-              "id": "a035",
-              "title": "Prism Peacocks",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_plume.png"
-            },
-            {
-              "id": "a036",
-              "title": "Satin Herons",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_kaleido.png"
-            },
-            {
-              "id": "a037",
-              "title": "Tulle Tigers",
-              "sub": "Agentic worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_rosegold.png"
-            },
-            {
-              "id": "a038",
-              "title": "Plume Stags",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_verdigris.png"
-            },
-            {
-              "id": "a039",
-              "title": "Ivory Foxes",
-              "sub": "Agentic worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_oasis_nine.png"
-            },
-            {
-              "id": "a040",
-              "title": "Silk Moths",
-              "sub": "AR",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_echo_bloom.png"
-            },
-            {
-              "id": "a041",
-              "title": "Pearl Ravens",
-              "sub": "Avatars and identity",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_saffron_sands.png"
-            },
-            {
-              "id": "a042",
-              "title": "Velvet Muses",
-              "sub": "Avatars and identity",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_indigo_drift.png"
-            },
-            {
-              "id": "a043",
-              "title": "Gilt Cranes",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_coral_arcade.png"
-            },
-            {
-              "id": "a044",
-              "title": "Ember Koi",
-              "sub": "Avatars and identity",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_midnight_mall.png"
-            },
-            {
-              "id": "a045",
-              "title": "Frost Swans",
-              "sub": "Agentic worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_glimmer.png"
-            },
-            {
-              "id": "a046",
-              "title": "Orchid Doves",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_marquee.png"
-            },
-            {
-              "id": "a047",
-              "title": "Sable Owls",
-              "sub": "Agentic worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_loom.png"
-            },
-            {
-              "id": "a048",
-              "title": "Quartz Sirens",
-              "sub": "Avatars and identity",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_cobalt_cove.png"
-            },
-            {
-              "id": "a049",
-              "title": "Lace Lynx",
-              "sub": "Avatars and identity",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_petal_park.png"
-            },
-            {
-              "id": "a050",
-              "title": "Neon Hares",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_aria.png"
-            },
-            {
-              "id": "a051",
-              "title": "Saffron Peacocks",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_zephyr.png"
-            },
-            {
-              "id": "a052",
-              "title": "Cobalt Herons",
-              "sub": "Virtual worlds",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_topaz_terrace.png"
-            },
-            {
-              "id": "a053",
-              "title": "Rose Tigers",
-              "sub": "Agentic worlds",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_lustre.png"
-            },
-            {
-              "id": "a054",
-              "title": "Moon Stags",
-              "sub": "Virtual worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_nimbus.png"
-            },
-            {
-              "id": "a055",
-              "title": "Prism Foxes",
-              "sub": "Agentic worlds",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_veranda.png"
-            },
-            {
-              "id": "a056",
-              "title": "Satin Moths",
-              "sub": "AR",
-              "body": "Agentic tailors in a desert market.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_gossamer.png"
-            },
-            {
-              "id": "a057",
-              "title": "Tulle Ravens",
-              "sub": "AR",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_paisley.png"
-            },
-            {
-              "id": "a058",
-              "title": "Plume Muses",
-              "sub": "AR",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_bijou.png"
-            },
-            {
-              "id": "a059",
-              "title": "Ivory Cranes",
-              "sub": "Agentic worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Alumni",
-              "lane": "alumni",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_atelier_nine.png"
-            },
-            {
-              "id": "a060",
-              "title": "Silk Koi",
-              "sub": "Agentic worlds",
-              "body": "AR wearables with provable ownership.",
-              "tag": "Applied",
-              "lane": "applied",
-              "tone": "accent",
-              "image": "phiegg:worlds/w_ribbon_rise.png"
-            },
-            {
-              "id": "a061",
-              "title": "Pearl Swans",
-              "sub": "Virtual worlds",
-              "body": "Couture avatars for night cities.",
-              "tag": "In review",
-              "lane": "review",
-              "tone": "sage",
-              "image": "phiegg:worlds/w_sable.png"
-            },
-            {
-              "id": "a062",
-              "title": "Velvet Doves",
-              "sub": "AR",
-              "body": "Ballet-core PFPs and a shared pavilion.",
-              "tag": "In the cohort",
-              "lane": "cohort",
-              "tone": "neutral",
-              "image": "phiegg:worlds/w_quartz_quarter.png"
-            },
-            {
-              "id": "a063",
-              "title": "Gilt Owls",
-              "sub": "Avatars and identity",
-              "body": "Couture avatars for night cities.",
-              "tag": "Demo Day",
-              "lane": "demo",
-              "tone": "ink",
-              "image": "phiegg:worlds/w_lumen_gardens.png"
-            }
-          ]
+          "pull": {
+            "kind": "application",
+            "label": "club.name",
+            "sub": "track.name",
+            "image": "club.image",
+            "join": [
+              "clubId",
+              "trackId"
+            ],
+            "fields": [],
+            "n": 64,
+            "lane": "stage",
+            "art": [
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_cashmere_peaks.png",
+              "phiegg:worlds/w_ember_coast.png",
+              "phiegg:worlds/gen/w_ponte.webp",
+              "phiegg:worlds/w_acro_world.png",
+              "phiegg:worlds/gen/w_gx_thistle_salon.webp",
+              "phiegg:worlds/gen/w_loon.webp",
+              "phiegg:worlds/gen/w_gx_kestrel_row.webp",
+              "phiegg:worlds/gen/w_gx_petal_works.webp",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_zephyr.png"
+            ]
+          }
         }
       ]
     },
@@ -993,7 +673,10 @@
                 "EGG from the Phisum programme",
                 "Mentors and playtests",
                 "A slot at Demo Day"
-              ]
+              ],
+              "route": "cohorts",
+              "image": "phiegg:worlds/gen/w_gx_fable_works.webp",
+              "genImage": true
             },
             {
               "title": "Straight to Phiegg",
@@ -1002,7 +685,35 @@
                 "Open a host",
                 "List your world",
                 "Join the clubs"
-              ]
+              ],
+              "app": "phiegg",
+              "action": "Open Phiegg",
+              "image": "phiegg:worlds/gen/w_gx_amber_salon.webp",
+              "genImage": true
+            },
+            {
+              "title": "Office hours",
+              "body": "Each week, with the track's mentor.",
+              "gen": true,
+              "image": "phiegg:worlds/w_paisley.png"
+            },
+            {
+              "title": "Midpoint review",
+              "body": "Week six: what works, what to cut.",
+              "gen": true,
+              "image": "phiegg:worlds/gen/w_gx_linden_row.webp"
+            },
+            {
+              "title": "Playtests",
+              "body": "Phiegg's clubs in your world from week two.",
+              "gen": true,
+              "image": "phiegg:worlds/w_verdigris.png"
+            },
+            {
+              "title": "The kit",
+              "body": "Phiora, Phient, Phiber and puikit.",
+              "gen": true,
+              "image": "phiegg:worlds/w_petal_park.png"
             }
           ]
         },
@@ -1036,10 +747,14 @@
                   "label": "Track",
                   "control": "select",
                   "options": [
+                    "AR",
                     "Virtual worlds",
                     "Agentic worlds",
-                    "AR",
-                    "Avatars and identity"
+                    "PFP & authenticity",
+                    "Runway & shows",
+                    "Club commerce",
+                    "Quests & play",
+                    "Creator tools"
                   ],
                   "required": true
                 },
@@ -1132,7 +847,7 @@
       ]
     },
     "near": {
-      "title": "Your NEAR account",
+      "title": "NEAR",
       "sub": "Connect the account EGG should go to once it is a NEAR token. Connecting only reads which account is yours.",
       "blocks": [
         {
@@ -1201,7 +916,7 @@
       ]
     },
     "about": {
-      "title": "About Phipad",
+      "title": "About",
       "blocks": [
         {
           "kind": "prose",
@@ -1209,7 +924,7 @@
           "sections": [
             {
               "title": "What we look for",
-              "body": "Worlds people will come back to: places with something to do, someone to meet and a reason to return. Four tracks: virtual worlds, agentic worlds, AR, and avatars and identity."
+              "body": "Worlds people will come back to: places with something to do, someone to meet and a reason to return. Eight tracks, from virtual and agentic worlds to runway, commerce, play and creator tools."
             },
             {
               "title": "How a cohort runs",
@@ -1218,6 +933,114 @@
             {
               "title": "The direct route",
               "body": "Already built? Open a host on Phiegg and list your world today, with no cohort needed."
+            }
+          ]
+        }
+      ]
+    },
+    "news": {
+      "title": "News",
+      "sub": "Latest from Phipad.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "news",
+          "items": [
+            {
+              "tag": "Cohort",
+              "title": "The first cohort is taking applications",
+              "body": "Apply with the team, the world you are building, a link to see it and a two-minute video. Applications are read every week.",
+              "gen": true,
+              "date": "Oct 12, 2026",
+              "image": "phiegg:worlds/w_ribbon_rise.png"
+            },
+            {
+              "tag": "Tracks",
+              "title": "Eight tracks, each with its own mentors",
+              "body": "Virtual worlds, agentic worlds, AR, avatars and authenticity, runway and shows, club commerce, quests and play, and creator tools.",
+              "gen": true,
+              "date": "Oct 8, 2026",
+              "image": "phiegg:worlds/w_oasis_nine.png"
+            },
+            {
+              "tag": "Demo Day",
+              "title": "Demo Day: worlds shown live, in the worlds",
+              "body": "The twelfth week ends with every team walking its world live. The recordings stay on each team's page.",
+              "gen": true,
+              "date": "Oct 4, 2026",
+              "image": "phiegg:worlds/gen/w_nova.webp"
+            },
+            {
+              "tag": "Teams",
+              "title": "Every team on one board",
+              "body": "Applied, in review, in the cohort, at Demo Day and alumni: the teams page reads the applications live, so it is never out of date.",
+              "gen": true,
+              "date": "Sep 30, 2026",
+              "image": "phiegg:worlds/w_atelier_nine.png"
+            },
+            {
+              "tag": "Mentors",
+              "title": "Office hours every week",
+              "body": "Each track's mentor holds office hours weekly, reviews every team at week six and again before Demo Day.",
+              "gen": true,
+              "date": "Sep 26, 2026",
+              "image": "phiegg:worlds/gen/w_velvetlip.webp"
+            },
+            {
+              "tag": "Players",
+              "title": "Playtests from week two",
+              "body": "Phiegg's clubs play in each team's world from the second week, and talk it over in Phiogy.",
+              "gen": true,
+              "date": "Sep 22, 2026",
+              "image": "phiegg:worlds/w_nebula.png"
+            },
+            {
+              "tag": "NEAR",
+              "title": "Name your NEAR account when you apply",
+              "body": "The application has an optional NEAR account field: it is where EGG from Phisum goes once EGG is a NEAR token.",
+              "gen": true,
+              "date": "Sep 18, 2026",
+              "image": "phiegg:worlds/gen/w_gx_calla_salon.webp"
+            },
+            {
+              "tag": "Kit",
+              "title": "Build with the kit the Phiegg world is made with",
+              "body": "Phiora for records and state, Phient for agents, Phiber for 4D scenes, puikit for the site.",
+              "gen": true,
+              "date": "Sep 14, 2026",
+              "image": "phiegg:worlds/w_tulle_valley.png"
+            },
+            {
+              "tag": "Alumni",
+              "title": "Alumni keep their place",
+              "body": "After Demo Day a team keeps its place on the Phiegg map, its mentors and the community.",
+              "gen": true,
+              "date": "Sep 10, 2026",
+              "image": "phiegg:worlds/gen/w_gx_kestrel_row.webp"
+            },
+            {
+              "tag": "Direct",
+              "title": "Already built? Go straight to Phiegg",
+              "body": "A team with a world that is live can open a host on Phiegg and list it today, with no cohort needed.",
+              "gen": true,
+              "date": "Sep 6, 2026",
+              "image": "phiegg:worlds/w_sable.png"
+            },
+            {
+              "tag": "Video",
+              "title": "What goes in the two-minute video",
+              "body": "The team on camera, saying what they are building and why. A phone recording is fine.",
+              "gen": true,
+              "date": "Sep 2, 2026",
+              "image": "phiegg:worlds/w_zephyr.png"
+            },
+            {
+              "tag": "Phisum",
+              "title": "How Phipad and Phisum fit together",
+              "body": "Phisum is the fund and sets the terms; Phipad runs the cohorts: applications, the twelve weeks and Demo Day.",
+              "gen": true,
+              "date": "Aug 29, 2026",
+              "image": "phiegg:worlds/gen/w_gx_bramble_salon.webp"
             }
           ]
         }

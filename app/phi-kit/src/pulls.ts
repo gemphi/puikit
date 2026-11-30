@@ -14,6 +14,8 @@ export type Pull = {
   where?: Record<string, string>; join?: string[]; image?: string; fields?: string[]; open?: string; art?: string[];
   /** The card's action: a form of this app filled in with the record (`{ label, view, param }` → #/view?param=id). */
   act?: { label: string; view: string; param: string };
+  /** The field that puts each card in a lane of the block's `laneSet` (an application's `stage`). */
+  lane?: string;
 };
 type Row = Record<string, unknown> & { id: string };
 
@@ -52,6 +54,7 @@ export const itemOf = (p: Pull, r: Row): GridItem => {
     image: artRef(dig(r, p.image ?? 'image')) ?? (p.art?.length ? p.art[hash(r.id) % p.art.length] : undefined),
     // Clicking the card opens the record here, routed by kind (#/<kind>/<id>); an action button (if any) acts separately.
     kind: p.kind, route: p.kind + '/' + encodeURIComponent(r.id),
+    lane: text(dig(r, p.lane)) || undefined,
     fields, ...(p.act ? { action: p.act.label, href: p.act.view + '?' + p.act.param + '=' + encodeURIComponent(r.id) }
       : p.open && route ? { app: p.open, href: appUrl(p.open) + route(r.id), action: 'Open' } : {}),
   };
