@@ -70,7 +70,7 @@ export const ClubPage: React.FC = () => {
             title={p.name} meta={(KIND[p.kind] ?? p.kind) + ' · ' + fmt(p.visitors)} />))}</Stack>) },
       { id: 'clubs', title: t('lsChooseClub'), content: <ChoiceRow value={c.id} label={t('lsChooseClub')} onChange={(v) => s.go('club', { clubId: v })} options={D.core.clubs.map((x) => ({ value: x.id, label: x.name }))} /> },
   ];
-  const side = <PageSections id="club-side" size="sm" sections={sections} />;
+  const side = <PageSections id="club-side" size="sm" variant="bare" sections={sections} />;
   // Full screen: the club itself over the whole window, its actions at the foot, its sections in the sheet with their menu.
   const inFull = sections.filter((x) => x.id !== 'clubs' && !('hidden' in x && x.hidden));
   const menuIcon: Record<string, React.ReactNode> = { info: <Eye size={18} />, about: <Info size={18} />, places: <MapPin size={18} /> };

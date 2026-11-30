@@ -9,7 +9,6 @@ import { HeaderEnd } from './components/Shell/HeaderEnd';
 import { appsGlyph, appsItem, currentEntry, inShop, parseEntry, shellApps, shellGroups, shellPhoneRail, shellTabs, sideGroups, sideOn } from './components/Shell/shellData';
 import { Crumbs } from './components/Phiegg/Search';
 import { Icon, Wordmark } from './components/Phiegg/Marks';
-import { SignIn } from './components/Shell/SignIn';
 import { useViewport } from './lib/viewport';
 import { Overlays } from './components/Phiegg/Overlays';
 import { ItemSheet } from './components/Phiegg/ItemSheet';
@@ -133,7 +132,6 @@ export const App: React.FC = () => {
           {page(s.tab, s)}
         </Box>
         <Overlays />
-        <SignIn />
       </AppShell>
     </Stack>
   );

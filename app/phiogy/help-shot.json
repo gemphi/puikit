@@ -1,0 +1,838 @@
+{
+  "_": "What help-shot.mjs captures for each article of public/data/help.json (by `<section>-<article>`): the place of the app to open, what a hand does there (hover, click, type, wait), and what the picture is cut to (`crop`: selectors whose boxes it holds, `page` for the whole window). `file` takes a picture that is already made (the desk's Phiogy, from phikit's doc). Each is taken in the dark look and the light one, at 1440 by 900, into the media store as cdn:phiogy/help/shot/<key>-<look>.png.",
+  "size": [
+    1440,
+    900
+  ],
+  "pad": 20,
+  "shot": {
+    "start-account": {
+      "place": "lobby",
+      "do": [
+        [
+          "clicktext",
+          "Sign in"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Create account"
+        ],
+        [
+          "wait",
+          500
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "start-signin": {
+      "place": "lobby",
+      "do": [
+        [
+          "clicktext",
+          "Sign in"
+        ],
+        [
+          "wait",
+          900
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "start-around": {
+      "place": "lobby",
+      "crop": [
+        "page"
+      ]
+    },
+    "start-write": {
+      "place": "lobby",
+      "do": [
+        [
+          "type",
+          "input[aria-label^=\"Message\"]",
+          "Morning all, the set is up."
+        ]
+      ],
+      "crop": [
+        "div:has(> div > input[aria-label^=\"Message\"])"
+      ],
+      "grow": [
+        320,
+        0,
+        0,
+        0
+      ]
+    },
+    "start-keys": {
+      "place": "lobby",
+      "do": [
+        [
+          "type",
+          "input[aria-label^=\"Message\"]",
+          "Over to @lo"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=listbox]",
+        "div:has(> div > input[aria-label^=\"Message\"])"
+      ]
+    },
+    "message-reply": {
+      "place": "lobby",
+      "do": [
+        [
+          "hover",
+          "[id^=\"room-phiogy-lobby\"]",
+          -1
+        ],
+        [
+          "click",
+          "[id^=\"room-phiogy-lobby\"] [aria-label=\"Reply\"]",
+          -1
+        ],
+        [
+          "wait",
+          500
+        ]
+      ],
+      "crop": [
+        "div:has(> div > input[aria-label^=\"Message\"])"
+      ],
+      "grow": [
+        320,
+        0,
+        0,
+        0
+      ]
+    },
+    "message-mention": {
+      "place": "lobby",
+      "do": [
+        [
+          "type",
+          "input[aria-label^=\"Message\"]",
+          "Thanks @mi"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=listbox]",
+        "div:has(> div > input[aria-label^=\"Message\"])"
+      ]
+    },
+    "message-pin": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Pinned messages\"]"
+        ],
+        [
+          "wait",
+          800
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"])"
+      ]
+    },
+    "message-search": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Search lobby\"]"
+        ],
+        [
+          "type",
+          "input[placeholder^=\"Search lobby\"]",
+          "set"
+        ],
+        [
+          "wait",
+          700
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"])"
+      ]
+    },
+    "message-picture": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/posted.png"
+    },
+    "message-poll": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Make a poll\"]"
+        ],
+        [
+          "wait",
+          800
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"])"
+      ]
+    },
+    "message-save": {
+      "place": "lobby",
+      "do": [
+        [
+          "hover",
+          "[id^=\"room-phiogy-lobby\"]",
+          -1
+        ],
+        [
+          "click",
+          "[id^=\"room-phiogy-lobby\"] [aria-label=\"More\"]",
+          -1
+        ],
+        [
+          "wait",
+          700
+        ]
+      ],
+      "crop": [
+        "[role=menu]",
+        "div:has(> div > input[aria-label^=\"Message\"])"
+      ],
+      "grow": [
+        260,
+        0,
+        0,
+        0
+      ]
+    },
+    "call-start": {
+      "place": "lobby",
+      "do": [
+        [
+          "hover",
+          "[aria-label=\"Call\"]"
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"]) > div:first-child"
+      ],
+      "grow": [
+        0,
+        0,
+        180,
+        0
+      ]
+    },
+    "call-camera": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/call-camera.png"
+    },
+    "call-voice": {
+      "place": "lounge",
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"])"
+      ]
+    },
+    "call-streams": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/call-tile.png"
+    },
+    "call-volume": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/call-joined.png"
+    },
+    "call-devices": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/call.png"
+    },
+    "call-nomic": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/call-no-camera.png"
+    },
+    "friend-add": {
+      "place": "_friends",
+      "crop": [
+        "main"
+      ]
+    },
+    "friend-answer": {
+      "place": "_friends",
+      "do": [
+        [
+          "clicktext",
+          "Pending"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "main"
+      ]
+    },
+    "friend-direct": {
+      "place": "_people",
+      "crop": [
+        "main"
+      ]
+    },
+    "friend-follow": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label^=\"Open \"]",
+          -1
+        ],
+        [
+          "wait",
+          1000
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "host-join": {
+      "place": "_hosts",
+      "crop": [
+        "main"
+      ]
+    },
+    "host-make": {
+      "place": "_hosts",
+      "crop": [
+        "main"
+      ]
+    },
+    "host-people": {
+      "place": "lobby",
+      "crop": [
+        "section[aria-label=\"Members\"]"
+      ]
+    },
+    "host-roles": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Roles"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "host-rights": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "This room"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "host-members": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Members"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "host-owner": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Members"
+        ],
+        [
+          "wait",
+          600
+        ],
+        [
+          "clicktext",
+          "Roles",
+          1
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "invite-make": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Invites"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "invite-code": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Invites"
+        ],
+        [
+          "wait",
+          600
+        ],
+        [
+          "type",
+          "input[placeholder^=\"Your own code\"]",
+          "makers-saturday"
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "invite-pause": {
+      "place": "build",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Makers settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Invites"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "invite-broken": {
+      "place": "invite/not-a-code",
+      "crop": [
+        "main"
+      ]
+    },
+    "notice-mute": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Mute lobby\"]"
+        ],
+        [
+          "wait",
+          700
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"]) > div:first-child"
+      ],
+      "grow": [
+        0,
+        0,
+        180,
+        0
+      ]
+    },
+    "notice-level": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Phiace settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Notifications"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "notice-everyone": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Phiace settings\"]"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Notifications"
+        ],
+        [
+          "wait",
+          600
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "notice-inbox": {
+      "place": "_inbox",
+      "do": [
+        [
+          "clicktext",
+          "Replies"
+        ],
+        [
+          "wait",
+          500
+        ]
+      ],
+      "crop": [
+        "main"
+      ]
+    },
+    "profile-profile": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label^=\"Open \"]",
+          -1
+        ],
+        [
+          "wait",
+          1000
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "profile-status": {
+      "place": "lora",
+      "do": [
+        [
+          "clicktext",
+          "You",
+          1
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Set a status"
+        ],
+        [
+          "wait",
+          900
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "profile-presence": {
+      "place": "lora",
+      "do": [
+        [
+          "clicktext",
+          "You",
+          1
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Set a status"
+        ],
+        [
+          "wait",
+          900
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "profile-note": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label^=\"Open \"]",
+          -1
+        ],
+        [
+          "wait",
+          1000
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "account-email": {
+      "place": "lobby",
+      "do": [
+        [
+          "clicktext",
+          "Sign in"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Demo members"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clickfrom",
+          "Noor Hale"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "clicktext",
+          "Change"
+        ],
+        [
+          "wait",
+          500
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "account-password": {
+      "place": "lobby",
+      "do": [
+        [
+          "clicktext",
+          "Sign in"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clicktext",
+          "Demo members"
+        ],
+        [
+          "wait",
+          900
+        ],
+        [
+          "clickfrom",
+          "Noor Hale"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "clicktext",
+          "Change password"
+        ],
+        [
+          "wait",
+          500
+        ]
+      ],
+      "crop": [
+        "[role=dialog] article"
+      ]
+    },
+    "account-look": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "header [aria-label=\"Open your account\"]"
+        ],
+        [
+          "wait",
+          1000
+        ]
+      ],
+      "crop": [
+        "[role=dialog]"
+      ]
+    },
+    "desk-get": {
+      "place": "download",
+      "crop": [
+        "main"
+      ]
+    },
+    "desk-needs": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/lobby.png"
+    },
+    "desk-same": {
+      "file": "phikit/crates/appkit/app/phiogy/doc/room.png"
+    },
+    "safety-kept": {
+      "place": "lounge",
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"])"
+      ]
+    },
+    "safety-who": {
+      "place": "show",
+      "crop": [
+        "main"
+      ]
+    },
+    "safety-quiet": {
+      "place": "lobby",
+      "do": [
+        [
+          "click",
+          "[aria-label=\"Mute lobby\"]"
+        ],
+        [
+          "wait",
+          700
+        ]
+      ],
+      "crop": [
+        "main section[aria-label]:not([aria-label=\"Members\"]) > div:first-child"
+      ],
+      "grow": [
+        0,
+        0,
+        180,
+        0
+      ]
+    },
+    "shop-open": {
+      "place": "_shops",
+      "crop": [
+        "main"
+      ]
+    },
+    "shop-bag": {
+      "place": "_bag",
+      "crop": [
+        "main"
+      ]
+    }
+  }
+}

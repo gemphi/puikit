@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ItemCard, Stack, TabList, Tag, Text } from '@pui/components';
+import { ItemCard, Stack, TabRail, Tag, Text } from '@pui/components';
 import { useStore } from '@pui/store';
 import { person, t, usd, type SiteCopyKey } from '../../lib/data';
 import { phieggStore } from '../../state/phieggStore';
 import { PersonAvatar } from './PersonAvatar';
+import { iconOf } from './PageSections';
 
 export type ItemPartId = 'info' | 'stats' | 'trail' | 'owner' | 'related';
 export type ItemPart = { id: ItemPartId; content: React.ReactNode; hidden?: boolean };
@@ -12,17 +13,16 @@ const WORD: [ItemPartId, SiteCopyKey][] = [['info', 'isTabInfo'], ['stats', 'isT
 
 /**
  * An item's tabs, the same set wherever an item is shown (a look, an EGG item, a SUM, a ride, a jewel, a profile PFT):
- * Info, Stats, Trail, Owner, Related, and under them the part the tab that is on names. A part with nothing to show
+ * Info, Stats, Trail, Owner, Related, a rail at the left, and beside it the part the tab that is on names. A part with nothing to show
  * (`hidden`) has no tab.
  */
 export const ItemParts: React.FC<{ label: string; parts: ItemPart[] }> = ({ label, parts }) => {
   const shown = WORD.map(([id, key]) => ({ key, part: parts.find((p) => p.id === id && !p.hidden) })).filter((x): x is { key: SiteCopyKey; part: ItemPart } => !!x.part);
   const [on, setOn] = useState<string>('info'); const cur = shown.find((x) => x.part.id === on) ?? shown[0];
   return (
-    <Stack direction="column" gap={3}>
-      <TabList size="sm" variant="pills" aria-label={label} activeId={cur?.part.id ?? ''} onChange={setOn} items={shown.map((x) => ({ id: x.part.id, label: t(x.key) }))} />
+    <TabRail aria-label={label} activeId={cur?.part.id ?? ''} onChange={setOn} items={shown.map((x) => ({ id: x.part.id, label: t(x.key), icon: iconOf(x.part.id) }))}>
       {cur?.part.content}
-    </Stack>
+    </TabRail>
   );
 };
 

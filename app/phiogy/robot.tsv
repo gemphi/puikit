@@ -1,0 +1,24 @@
+# The phiogy robot: what robot.py draws it with. Its body and face are
+# the phiogy mark, every limb a pill on the mark's measures, every colour
+# Phiogy's palette. This file has only what those cannot say: which mark,
+# how wide a picture is, and each pose.
+#
+# kind	name	value
+#
+# Which mark is its body: `phiogy` (the chosen one) or `phiogy-chin`
+# (the same p with a smaller chin), in phikit's asset/icon.
+mark	face	phiogy
+# How wide a picture is, in pixels: small, as an icon on a desk is; it
+# is drawn in lines, so it stays sharp larger.
+size	width	128
+# Each pose: the left and the right arm's angle from hanging straight
+# down, in degrees (more swings out and up); the eyes (open, happy,
+# shut, up, side, down); and a spark by the antenna (none, thought,
+# cheer). A pose is one picture: robot-<pose>.svg.
+pose	stand	12 12 open none
+pose	wave	12 150 happy none
+pose	point	12 92 side none
+pose	think	12 130 up thought
+pose	empty	6 6 down none
+pose	cheer	150 150 happy cheer
+pose	call	12 60 shut none

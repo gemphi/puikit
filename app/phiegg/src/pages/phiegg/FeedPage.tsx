@@ -76,7 +76,7 @@ export const FeedPage: React.FC = () => {
           </Stack>
         </Col>
         <Col span={4} xs={12} lg={4}>
-          <PageSections id="feed-side" size="sm" sections={[
+          <PageSections id="feed-side" size="sm" variant="bare" sections={[
             { id: 'clubs', title: t('fdClubs'), actions: <SeeAll label={t('fdClubs')} onOpen={() => s.openList('clubs')} />, content: (
               <Stack direction="column" gap={2} className={styles.rows}>{D.feed.suggestedClubIds.map((id) => { const c = itemOf('club', id)!; return (
                 <ItemCard key={id} variant="flat" stackBelow="never" onClick={() => s.go('club', { clubId: c.id })} media={<EntityAvatar id={c.id} name={c.name} size="md" />} title={c.name} meta={fmt(c.holders) + ' ' + t('holders')} />); })}</Stack>) },
