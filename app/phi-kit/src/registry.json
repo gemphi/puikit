@@ -14,7 +14,8 @@
         "stroke": "none",
         "tf": "rotate(30 50 50)"
       }
-    ]
+    ],
+    "domain": "phiegg.com"
   },
   {
     "key": "phipad",
@@ -148,7 +149,8 @@
         "sw": 0
       }
     ],
-    "config": true
+    "config": true,
+    "domain": "phiace.ai"
   },
   {
     "key": "phiora",
@@ -283,7 +285,8 @@
         "sw": 3.8
       }
     ],
-    "config": true
+    "config": true,
+    "domain": "phiber.ai"
   },
   {
     "key": "phinux",

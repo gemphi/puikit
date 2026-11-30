@@ -15,6 +15,7 @@ import { ProfileTab } from './ProfileTabs';
 import { postTile } from './ShotCard';
 import { Tile } from './Tile';
 import { ListView } from './Views';
+import { PLACE } from '../../lib/place';
 
 type S = ReturnType<typeof phieggStore.getState>;
 const SITE = site as unknown as { profileTabs: string[]; profileTabsMore: string[]; profileTabIcons: Record<string, string>; profileRail: { min: number } };
@@ -57,7 +58,7 @@ function recordOf(id: string, s: S, page: boolean, own: boolean): ProfileRecord 
   const about: [string, React.ReactNode][] = ag ? [[t('house'), ag.house], [t('home'), ag.home], [t('chats'), ag.stats.conversations], [t('looks'), ag.stats.looks], [t('rating'), ag.stats.rating], [t('since'), ag.since]] : p.user?.wallet ? [[t('wallet'), p.user.wallet]] : [];
   const celeb: [string, React.ReactNode][] = p.user?.celebStats ? Object.entries(p.user.celebStats).filter(([k]) => k !== 'kind').map(([k, v]) => [k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()), typeof v === 'number' ? fmt(v) : String(v)]) : [];
   const ledger: [string, React.ReactNode][] = ([[t('lsColItems'), st.items && fmt(st.items)], [t('colVolume'), st.volumeUsd && usd(st.volumeUsd)], [t('prBought'), st.boughtUsd && usd(st.boughtUsd)], [t('lsColSold'), st.soldUsd && usd(st.soldUsd)]] as [string, React.ReactNode][]).filter(([, v]) => !!v);
-  const link = location.origin + import.meta.env.BASE_URL + 'profile/' + p.id;
+  const link = location.origin + PLACE + 'profile/' + p.id;
 
   return {
     id: p.id, name: p.name, handle: p.handle, role: ag?.role,

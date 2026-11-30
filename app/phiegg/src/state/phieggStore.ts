@@ -10,10 +10,11 @@ import type { Shot } from '../types/phiegg';
 import type { AgentChatMessage, Comment, ID, Nest, NestKind, NestMessage, StoryFrame } from '../types/phiegg';
 import { record } from '../lib/activity';
 import { ONBOARDING } from '../lib/onboarding';
+import { PLACE } from '../lib/place';
 /** Every page param a history step keeps. */
 const PARAM_KEYS = [...Object.values(PARAM_OF), 'feedKind'] as (keyof Params)[];
 /** The address is a plain path (/club/<id>, /feed), never a hash; an old #/club/<id> link still opens its page. */
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const BASE = PLACE;
 const here = () => (typeof location === 'undefined' ? '' : /^#\//.test(location.hash) ? location.hash.slice(2) : location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : '');
 const parseRoute = (path: string): { tab: string; params: Record<string, string> } => {
   const [tab = '', id] = path.replace(/^\/+/, '').split('/');
