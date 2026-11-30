@@ -59,7 +59,7 @@ Optional, once all resolve: a CAA record on each apex, `0 issue "letsencrypt.org
 | phiace.ai | Phiace (`/phiace/`) | `dist-all/phiace` | live |
 | phiber.ai | Phiber (`/phiber/`) | `dist-all/phiber` | live |
 | phipad.com | Phipad (`/phipad/`); phipad.xyz then sends here | `dist-all/phipad` | live |
-| phiogy.com | the landing page at `/` (config app `phiogy-home`, its registry `domain`), the web Phiogy at `/phiogy/`, with `/wrt/` and `/cdn/` so calls, pictures and the download stay on the same site | `dist-all/phiogy-home`, `dist-all/phiogy` | live |
+| phiogy.com | Phiogy itself at `/` (config app `phiogy`, its registry `domain`): one app, its welcome (`data/welcome.json`) for anyone not signed in, the app for members; `/wrt/` and `/cdn/` keep calls, pictures and the download on the same site. Until the next deploy the server still serves the retired landing (`phiogy-home`) at `/` | `dist-all/phiogy` | live (old landing until redeployed) |
 | phiecs.com | no Phiecs page exists yet: sent to phiace.ai until one does (a config app like Bold Pups, one data file) | — | live (redirect) |
 | boldpups.xyz | the Bold Pups site (`/boldpups/`), with `/cdn/` for the pictures | `dist-all/boldpups` | live |
 | epicpods.xyz | the Epic Pods site (`/epicpods/`), with `/cdn/` | `dist-all/epicpods` | live |
@@ -117,8 +117,9 @@ www.phipad.com {
 	redir https://phipad.com{uri} 301
 }
 phiogy.com {
-	# The landing is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/.
-	rewrite / /phiogy-home/
+	# Phiogy is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/. One app:
+	# its welcome for visitors, the app for members (the retired landing, phiogy-home, was rewritten here until 2026-11-30).
+	rewrite / /phiogy/
 	import cdn
 	import wrt
 	import app
@@ -240,9 +241,9 @@ WebRTC through directly; with them, any two people can call.
 
 **Me, on your word, on the server:**
 1. `.env`: add `https://phiogy.com` to `PHI_ORIGINS` (it is set), then `docker compose up -d phiora`.
-2. Build the landing (`app/phiogy-home`) and the web Phiogy as config apps (`DEPLOY.md` section 8; the landing with
-   `PHI_BASE=/phiogy-home/`), send both to `dist-all`, add `location /phiogy-home/` to `dist-all/nginx.conf`,
-   `docker compose restart web`.
+2. Build the web Phiogy as a config app (`DEPLOY.md` section 8); its welcome is part of it (`data/welcome.json`), so
+   there is no landing of its own to build (`app/phiogy-home` was retired on 2026-11-30). Deploys go through the
+   pipeline, never by hand.
 3. Send the landing's pictures (`media/phi-media/phiogy/shot/`) with `scripts/media/sync.sh server`.
 4. The phiogy.com block in section 3 (root to the landing, `/cdn/`, `/wrt/`, the rest to nginx), validated on a copy
    first, then `systemctl restart caddy` at a quiet time.

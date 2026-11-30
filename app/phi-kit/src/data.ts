@@ -108,6 +108,15 @@ export const loadApp = async (key: string): Promise<AppData> => {
   return resolveLinks(await fillSources(await r.json()));
 };
 
+/** An app's welcome (`public/data/welcome.json`): its own menu and pages for anyone not signed in, or not let in yet
+ *  (what the app is, how to get it, its news and its policies), the same blocks as any page. It is public: a members'
+ *  app shows it to the visitors it bars. None, and the one app draws its built-in Welcome. */
+export const loadWelcome = async (key: string): Promise<AppData | null> => {
+  const r = await fetch(appBase() + 'data/welcome.json').catch(() => null);
+  const d = r?.ok ? await r.json().catch(() => null) : null;
+  return d?.views ? resolveLinks(await fillSources({ app: key, nav: [], ...d })) : null;
+};
+
 /** A block whose cards are a file of their own (`source: "data/token.json"`, every token of a collection) gets them
  *  here, so the app document, and the block record Phiora seeds from it, stay small. A file that cannot be read is
  *  no cards. */

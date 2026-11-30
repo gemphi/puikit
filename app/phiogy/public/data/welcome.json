@@ -1,7 +1,6 @@
 {
- "app": "phiogy-home",
+ "_": "Phiogy's welcome (phi-kit data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
  "start": "home",
- "_": "phiogy.com, on the shell every Phi app wears (its rail, header and grounds; `nav` is its menu), so it looks and feels like the rest of the house. The home: a split hero with figures standing round the app, site cards sliding left and right in a row (`carousel`, the kit's Gallery), and the call to come in with the lineup of figures at its foot, every part on the kit's surface; and the pages the menu leads to: download, support (Phiogy's own help file), docs, news, about and the policies. The app's screens are drawn, never the real app or its people's data: `mini` (settings.tsx Mini, as the theme cards are) in the look that is on, so they change with the theme. Faces are Phiogy's robot and Phiegg's mannequins (cdn:phiogy/faces/sheet.webp, made by faces.py from faces.tsv), never a club's portraits; pictures: the mannequins of Phiegg's home page (phiegg:home/dress/).",
  "nav": [
   {
    "id": "home",
@@ -104,7 +103,7 @@
       },
       {
        "label": "Web app",
-       "app": "phiogy"
+       "signin": true
       }
      ],
      "mini": {
@@ -552,7 +551,7 @@
       },
       {
        "label": "Web app",
-       "app": "phiogy"
+       "signin": true
       }
      ]
     },
@@ -712,7 +711,7 @@
       },
       {
        "label": "Web app",
-       "app": "phiogy"
+       "signin": true
       }
      ],
      "mini": {
@@ -873,7 +872,7 @@
    "blocks": [
     {
      "kind": "help",
-     "source": "phiogy:data/help.json"
+     "source": "data/help.json"
     }
    ]
   },
@@ -1022,7 +1021,7 @@
       },
       {
        "label": "Web app",
-       "app": "phiogy"
+       "signin": true
       }
      ],
      "mini": {

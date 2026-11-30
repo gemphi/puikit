@@ -4,19 +4,21 @@ import { appMeta, appUrl, assetUrl, currentAppKey, type Block } from '../data';
 import { AppGlyph } from '../icons';
 import s from '../kit.module.scss';
 import { hrefOf, pathOf } from '../address';
+import { openSignIn } from '../signin';
 
 /** The parts of a product page (a bare app, the way Discord's home is laid): its top bar, a band of words that runs
  *  across, and its footer of link columns. All by data; the styles are kit.module.scss's, every colour the theme's. */
 
 /** A link in a site's data: another app (`app`), a page of this one (`view`) or an address (`href`); `off` shows it
  *  but leads nowhere yet (a download not ready). */
-export type SiteLink = { label: string; href?: string; app?: string; view?: string; off?: boolean };
+/** `signin`: the way into the app itself, for a visitor on its welcome: it opens the one sign-in (signin.tsx). */
+export type SiteLink = { label: string; href?: string; app?: string; view?: string; off?: boolean; signin?: boolean };
 export const linkOf = (l: SiteLink) => (l.app ? appUrl(l.app) : l.view ? pathOf(l.view) : l.href ? hrefOf(l.href) : pathOf(''));
 
 /** A link as words: followed, or, while it is `off`, its words alone and dimmed. */
-const Link: React.FC<{ l: SiteLink }> = ({ l }) => (l.off ? <span className={s.siteLinkOff} aria-disabled="true">{l.label}</span> : <a href={linkOf(l)}>{l.label}</a>);
+const Link: React.FC<{ l: SiteLink }> = ({ l }) => (l.off ? <span className={s.siteLinkOff} aria-disabled="true">{l.label}</span> : l.signin ? <a href={pathOf('')} onClick={(e) => { e.preventDefault(); openSignIn(); }}>{l.label}</a> : <a href={linkOf(l)}>{l.label}</a>);
 /** A link as a button: while it is `off`, a button that cannot be pressed. */
-const Way: React.FC<{ l: SiteLink }> = ({ l }) => (l.off ? <Button variant="glass" disabled>{l.label}</Button> : <Button variant="glass" href={linkOf(l)}>{l.label}</Button>);
+const Way: React.FC<{ l: SiteLink }> = ({ l }) => (l.off ? <Button variant="glass" disabled>{l.label}</Button> : l.signin ? <Button variant="glass" onClick={openSignIn}>{l.label}</Button> : <Button variant="glass" href={linkOf(l)}>{l.label}</Button>);
 /** The ways in a hero or a bar offers, a row of buttons. */
 export const Ways: React.FC<{ items?: SiteLink[]; justify?: 'center' }> = ({ items, justify }) => (items?.length ? (
   <Stack direction="row" gap={2} wrap align="center" justify={justify}>{items.map((l, i) => <Way key={i} l={l} />)}</Stack>
