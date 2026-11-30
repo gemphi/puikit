@@ -96,8 +96,8 @@
           "items": [
             { "value": "34", "label": "Characters" },
             { "value": "162", "label": "Outfits" },
-            { "value": "109", "label": "Environment Items" },
-            { "value": "765", "label": "Preview Renders" }
+            { "value": "123", "label": "Environment Items" },
+            { "value": "779", "label": "Preview Renders" }
           ]
         },
         {
@@ -122,7 +122,7 @@
             {
               "id": "textures",
               "title": "Textures",
-              "sub": "42 surface materials",
+              "sub": "56 surface materials",
               "image": "phigal:collections/textures.webp",
               "href": "#environment"
             },
