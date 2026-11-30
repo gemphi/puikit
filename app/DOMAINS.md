@@ -53,19 +53,25 @@ Optional, once all resolve: a CAA record on each apex, `0 issue "letsencrypt.org
 
 ## 2. Which app each address serves
 
+Every app answers at its own domain's root, the same way (since 2026-11-30, the user: "all apps must behave the same
+and not rely on sub paths"): each of its places is a path of the domain, never under a `/<key>/` of its own. Behind,
+nginx still serves each build at `/<key>/`; Caddy's `(site)` snippet hands every place to it there, keeping the app's
+files, `/api/`, `/cdn/`, `/wrt/` and any file by its ending as they are, and the page reads where it is from the
+domain (registry `domain`, phi-kit `address.ts`; Phiegg's `lib/place.ts`). A domain is one line: `import site <key>`.
+
 | Address | Serves | Build at | State |
 |---|---|---|---|
-| phiegg.com | Phiegg (`/phiegg/`), web Phiogy (`/phiogy/`), `/cdn/`, `/wrt/` | `dist-all/phiegg` | live |
-| phiace.ai | Phiace (`/phiace/`) | `dist-all/phiace` | live |
-| phiber.ai | Phiber (`/phiber/`) | `dist-all/phiber` | live |
-| phipad.com | Phipad (`/phipad/`); phipad.xyz then sends here | `dist-all/phipad` | live |
+| phiegg.com | Phiegg at `/` (phiegg.com/club/<id>), `/cdn/`, `/wrt/` | `dist-all/phiegg` | live |
+| phiace.ai | Phiace at `/` | `dist-all/phiace` | live |
+| phiber.ai | Phiber at `/` | `dist-all/phiber` | live |
+| phipad.com | Phipad at `/`; phipad.xyz then sends here | `dist-all/phipad` | live |
 | phiogy.com | Phiogy itself at `/` (config app `phiogy`, its registry `domain`): one app, its welcome (`data/welcome.json`) for anyone not signed in, the app for members; `/wrt/` and `/cdn/` keep calls, pictures and the download on the same site. Until the next deploy the server still serves the retired landing (`phiogy-home`) at `/` | `dist-all/phiogy` | live (old landing until redeployed) |
-| phiecs.com | no Phiecs page exists yet: sent to phiace.ai until one does (a config app like Bold Pups, one data file) | — | live (redirect) |
-| boldpups.xyz | the Bold Pups site (`/boldpups/`), with `/cdn/` for the pictures | `dist-all/boldpups` | live |
-| epicpods.xyz | the Epic Pods site (`/epicpods/`), with `/cdn/` | `dist-all/epicpods` | live |
+| phiecs.com | no Phiecs page exists yet: sent to phiace.ai's root until one does (a config app like Bold Pups, one data file) | — | live (redirect) |
+| boldpups.xyz | the Bold Pups site at `/`, with `/cdn/` for the pictures | `dist-all/boldpups` | live |
+| epicpods.xyz | the Epic Pods site at `/`, with `/cdn/` | `dist-all/epicpods` | live |
 | cdn.phiegg.com | `/srv/phi-cdn` at the root (the same files as phiegg.com/cdn) | — | live |
 | ora.phiegg.com | Phiora's API at the root (`/app/phiegg` is `phiegg.com/api/app/phiegg`) | — | live |
-| once.city, wand.city, bozo.city | their Bold City in Phiegg (`/phiegg/world/w_<name>_city`) | — | live |
+| once.city, wand.city, bozo.city | their Bold City in Phiegg (`phiegg.com/world/w_<name>_city`) | — | live |
 | acro.city | its Bold City in Phiegg (`w_acro_city`) | — | waits for DNS |
 
 ## 3. Caddy site blocks to add
@@ -106,60 +112,8 @@ first use, so these two replace the `(cdn)` snippet where it is now, at the top:
 }
 ```
 
-Second, these site blocks go after the existing ones:
-
-```caddy
-phipad.com {
-	redir / /phipad/ 302
-	import app
-}
-www.phipad.com {
-	redir https://phipad.com{uri} 301
-}
-phiogy.com {
-	# Phiogy is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/. One app:
-	# its welcome for visitors, the app for members (the retired landing, phiogy-home, was rewritten here until 2026-11-30).
-	rewrite / /phiogy/
-	# The welcome's own pages are paths of the domain; /signin is every app's one sign-in.
-	@page path_regexp ^/(download|help|docs|news|about|terms|privacy|guidelines|signin)(/.*)?$
-	rewrite @page /phiogy/
-	import cdn
-	import wrt
-	import app
-}
-www.phiogy.com {
-	redir https://phiogy.com{uri} 301
-}
-phiecs.com, www.phiecs.com {
-	redir https://phiace.ai/phiace/ 302
-}
-boldpups.xyz {
-	redir / /boldpups/ 302
-	import cdn
-	import app
-}
-www.boldpups.xyz {
-	redir https://boldpups.xyz{uri} 301
-}
-epicpods.xyz {
-	redir / /epicpods/ 302
-	import cdn
-	import app
-}
-www.epicpods.xyz {
-	redir https://epicpods.xyz{uri} 301
-}
-cdn.phiegg.com {
-	import cdn-files
-}
-ora.phiegg.com {
-	encode gzip
-	rewrite * /api{uri}
-	reverse_proxy 127.0.0.1:8080 {
-		flush_interval -1
-	}
-}
-```
+Second, the site blocks: one `import site <key>` a domain (the `(site)` snippet), all in `deploy/caddy/Caddyfile`, the
+one source; no copy is kept here.
 
 Once phipad.com answers, change the `phipad.xyz` block to `redir https://phipad.com{uri} 301` (and the same for
 `www.phipad.xyz`), so the old address keeps its links.
@@ -174,7 +128,7 @@ and answered `Valid configuration`. The live Caddyfile was not changed.
    `sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile`. Stop if it does not say `Valid configuration`.
 3. `sudo systemctl restart caddy` at a quiet time, never `reload` (a reload panicked Caddy on 2026-11-25 while call
    streams were open). A restart drops open calls for a second.
-4. At once: `curl -sI https://phiegg.com/phiegg/ https://phiace.ai/phiace/ https://boldpups.xyz/boldpups/ https://cdn.phiegg.com/manifest.json https://ora.phiegg.com/health`.
+4. At once: `curl -sI https://phiegg.com/ https://phiace.ai/ https://boldpups.xyz/ https://phiogy.com/help https://cdn.phiegg.com/manifest.json https://ora.phiegg.com/health`.
    If any old site fails, copy the backup back and restart.
 
 ### The two world sites on the server
