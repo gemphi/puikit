@@ -13,11 +13,11 @@ import { modelFromEnv } from './model.mjs';
 import { AuthError, checkEmail, checkPassword, checkSignup, hashPassword, publicMe, throttle, verifyPassword } from './auth.mjs';
 import { mailerFromEnv, resetMail, verifyMail } from './mail.mjs';
 import { ItemError, activityOf, addActivity, setTheme, themes } from './items.mjs';
-import { narrowOf, normalizeSources, seedItems, themeRows, treeOf } from './tree.mjs';
+import { normalizeSources, seedItems } from './tree.mjs';
 import { APP_KINDS, appList, composeApp } from './apps.mjs';
-import { rowsOf } from './rows.mjs';
 import { RecordError } from './records.mjs';
 import { recordRoute } from './record-route.mjs';
+import { readRoute } from './read-route.mjs';
 import { DelegationError, delegationSecret, signDelegation, verifyDelegation } from './delegation.mjs';
 import { accountRoute } from './account.mjs';
 import { signRoute } from './sign.mjs';
@@ -25,6 +25,7 @@ import { memberRoute } from './member.mjs';
 import { callRoute, createCalls } from './call.mjs';
 import { MachineError, createMachines } from './machine.mjs';
 import { createAccess } from './access.mjs';
+import { createGate } from './gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APPS = resolve(here, '..', '..');                       // puikit/app
@@ -43,6 +44,8 @@ export function createPhiora({
   shopDataDir = env.PHI_SHOP_DATA || join(APPS, 'phiegg', 'src', 'data'),
   // The one data folder that seeds the database (a tree.json manifest and its files).
   itemsDir = env.PHI_ITEMS_DIR || join(appsDir, 'phiegg', 'src', 'data'),
+  // What a visitor may have before signing in: the kit's rule (gate.mjs), wherever the apps are read from.
+  gateFile = join(APPS, 'phi-kit', 'src', 'gate.json'),
   fetchImpl = fetch,
   mailFetch = fetch,
 } = {}) {
@@ -162,6 +165,8 @@ export function createPhiora({
   const machines = createMachines({ dataDir, env });
   // Who is in (access.mjs): joined by invitation or an approved request; only they download the apps.
   const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
+  // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
+  const gate = createGate(gateFile);
 
   const server = createServer(async (req, res) => {
     const origin = req.headers.origin;
@@ -195,33 +200,10 @@ export function createPhiora({
         const f = join(appsDir, key, 'public', 'data', key + '.json');
         return existsSync(f) ? { doc: JSON.parse(readFileSync(f, 'utf8')), kept: false } : null;
       };
-      // A members' app (`members: true` in its config) is for people who are in (access.mjs): its document is refused
-      // to anyone else, and so are its data files, which nginx serves only after /access/in/<key> says yes.
-      const barred = async (doc) => (doc.members ? access.refusal(await knownOf(req), doc) : null);
-      if (req.method === 'GET' && (m = pathname.match(/^\/app\/([\w-]+)$/))) {
-        const got = await appDoc(m[1]);
-        if (!got) return fail(res, 404, 'no_app', 'No app ' + m[1] + '.');
-        const no = await barred(got.doc); if (no) return fail(res, no.status, no.code, no.message);
-        return send(res, 200, got.doc, { 'cache-control': got.doc.members ? 'private, no-store' : got.kept ? 'no-cache' : 'public, max-age=60' });
-      }
-      if (req.method === 'GET' && (m = pathname.match(/^\/access\/in\/([\w-]+)$/))) {
-        const got = await appDoc(m[1]); const no = got && (await barred(got.doc));
-        return no ? fail(res, no.status, no.code, no.message) : send(res, 204, undefined, { 'cache-control': 'private, no-store' });
-      }
-
-      // Every record of every kind, public: the data files plus live designer themes. Clients index the links.
-      if (route === 'GET /tree/rows') { const r = await rowsOf(store, searchParams); return r ? send(res, 200, r) : fail(res, 400, 'no_kind', 'Name a kind: /tree/rows?kind=pool.'); }
-      if (route === 'GET /tree/info') return send(res, 200, (await store.itemInfo()) ?? { items: 0, kinds: [], loadedAt: null });
-      if (route === 'GET /tree/change') {
-        const n = Math.min(200, Math.max(1, Number(searchParams.get('n')) || 50));
-        return send(res, 200, { changes: await store.itemChanges({ kind: searchParams.get('kind') || undefined, id: searchParams.get('id') || undefined, n }) });
-      }
-      if (route === 'GET /tree') {
-        const stored = (await store.itemSources()) ?? { sources: [], loadedAt: null };
-        const kinds = (searchParams.get('kind') || '').split(',').map((x) => x.trim()).filter(Boolean);
-        const idmap = (await store.global('items.idmap')) ?? {};
-        return send(res, 200, treeOf(stored, [{ kind: 'theme', rows: themeRows(await themes(store), catalog, idmap) }], kinds, narrowOf(searchParams)));
-      }
+      // What is read: an app's document, whether a person may have its files, and the records (read-route.mjs), each
+      // behind the one door (gate.mjs); one that answered has ended the response.
+      await readRoute(route, { access, appDoc, catalog, fail, gate, knownOf, pathname, req, res, searchParams, send, store });
+      if (res.writableEnded) return;
 
       // Designer themes are public: anyone may read what a look is.
       if (route === 'GET /item/theme') return send(res, 200, await themes(store));
@@ -269,10 +251,10 @@ export function createPhiora({
       await access.route(route, { req, res, send, readBody, pathname, u });
       if (res.writableEnded || res.headersSent) return;
       // A room's call (call.mjs); one it took has answered, or is held open as the room's line.
-      await callRoute(route, { calls, fail, pathname, readBody, req, res, searchParams, send, u });
+      await callRoute(route, { calls, fail, gate, pathname, readBody, req, res, searchParams, send, u });
       if (res.headersSent) return;
       // Records in the items database (record-route.mjs); one that answered has ended the response.
-      await recordRoute(route, { createKinds, editors, fail, pathname, readBody, req, res, send, store, u, writeHits });
+      await recordRoute(route, { createKinds, editors, fail, gate, pathname, readBody, req, res, send, store, u, writeHits });
       if (res.writableEnded) return;
       if (route === 'POST /chat') {
         const now = Date.now(); const hits = (chatHits.get(u.id) || []).filter((t) => now - t < 60000);

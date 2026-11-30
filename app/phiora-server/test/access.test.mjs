@@ -78,7 +78,7 @@ test('every account made before the switch-over is in already, and an administra
   } finally { await new Promise((ok) => phiora.server.close(ok)); }
 });
 
-test('an app for members gives itself and its files only to people who are in; any other app is open to all', async () => {
+test('every app gives itself and its files only to people who have signed in; an app for members only to people who are in', async () => {
   const { phiora, client, join: register, admin } = await start(1);
   const app = (key, more) => { const at = join_dir(phiora, key); writeFileSync(join(at, key + '.json'), JSON.stringify({ app: key, ...more, nav: [{ id: 'home', label: 'Home', icon: 'home' }], views: { home: { title: 'Home', blocks: [] } } })); };
   try {
@@ -86,14 +86,17 @@ test('an app for members gives itself and its files only to people who are in; a
     const look = async (c, key) => [(await c('GET', '/app/' + key)).status, (await c('GET', '/access/in/' + key)).status];
     const guest = client(); await guest('GET', '/me');
     assert.deepEqual(await look(guest, 'club'), [401, 401], 'a stranger is asked to sign in');
-    assert.deepEqual(await look(guest, 'open'), [200, 204], 'an app not for members is anyone\'s');
+    assert.deepEqual(await look(guest, 'open'), [401, 401], 'to any app');
+    assert.deepEqual(await look(client(), 'open'), [401, 401], 'with no cookie at all');
+    assert.deepEqual(await look(guest, 'nope'), [404, 401], 'an app that is not there tells a stranger nothing');
     const ana = await register('ana.club');
+    assert.deepEqual(await look(ana, 'open'), [200, 204], 'an app not for members is anyone\'s who has signed in');
     assert.deepEqual(await look(ana, 'club'), [403, 403], 'an account not let in is refused');
     const id = (await ana('GET', '/me')).body.id;
     await admin('POST', '/access/decide', { id, state: 'in' });
     assert.deepEqual(await look(ana, 'club'), [200, 204], 'let in, the app and its files are theirs');
     const doc = await ana('GET', '/app/club');
-    assert.deepEqual([doc.body.members, doc.headers.get('cache-control')], [true, 'private, no-store']);
+    assert.deepEqual([doc.body.members, doc.headers.get('cache-control')], [true, 'private, no-cache']);
     assert.deepEqual(await look(admin, 'club'), [200, 204], 'an administrator is in');
   } finally { await new Promise((ok) => phiora.server.close(ok)); }
 });

@@ -29,14 +29,15 @@ for (const backend of BACKENDS) {
       const r = await fetch(base + path, { method, headers: { origin: ORIGIN, ...(cookie ? { cookie } : {}), ...(body !== undefined ? { 'content-type': 'application/json' } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
       const set = r.headers.get('set-cookie'); if (set) cookie = set.split(';')[0];
       const t = await r.text(); return { status: r.status, body: t ? JSON.parse(t) : undefined }; }; };
-    const clubs = async () => (await fetch(base + '/tree?kind=club').then((r) => r.json())).sources.find((s) => s.kind === 'club')?.rows ?? [];
     try {
       const guest = client(); await guest('GET', '/me');
       assert.equal((await guest('POST', '/tree/item', { kind: 'club', fields: { name: 'X' } })).status, 401);
-      assert.equal((await guest('GET', `/tree/item/club/${OPAL}`)).body.editable, false);
+      assert.equal((await guest('GET', `/tree/item/club/${OPAL}`)).status, 401, 'a record is for people who have signed in');
 
       const noor = client(); await noor('GET', '/me'); await noor('POST', '/auth/demo', { userId: 'u_noor' });
       const kai = client(); await kai('GET', '/me'); await kai('POST', '/auth/demo', { userId: 'u_kai' });
+      const clubs = async () => (await noor('GET', '/tree?kind=club')).body.sources.find((s) => s.kind === 'club')?.rows ?? [];
+      assert.equal((await kai('GET', `/tree/item/club/${OPAL}`)).body.editable, false);
       // Noor founded Opal (ids and refs are md5 now): she may edit it; Kai may not
       assert.equal((await noor('GET', `/tree/item/club/${OPAL}`)).body.item.founderId, NOOR);
       assert.equal((await noor('GET', `/tree/item/club/${OPAL}`)).body.editable, true);
@@ -55,9 +56,9 @@ for (const backend of BACKENDS) {
       // Kai deletes his file club: a tombstone
       assert.equal((await kai('DELETE', `/tree/item/club/${FERN}`)).status, 200);
       assert.deepEqual((await clubs()).map((c) => c.slug).sort(), ['kite_club', 'maison_opal']);
-      assert.equal((await guest('GET', `/tree/item/club/${FERN}`)).status, 404);
+      assert.equal((await kai('GET', `/tree/item/club/${FERN}`)).status, 404);
       // the change log, newest first, with who did it
-      const log = (await guest('GET', '/tree/change')).body.changes;
+      const log = (await kai('GET', '/tree/change')).body.changes;
       assert.deepEqual(log.slice(0, 3).map((c) => [c.action, c.id, c.byHandle]), [['delete', FERN, 'kai.m'], ['create', KITE, 'kai.m'], ['update', OPAL, 'noor.hale']]);
       assert.deepEqual(log[2].fields, ['tagline']);
       // the files change and are seeded again: the edit, the new club and the deletion all stay; new file rows arrive

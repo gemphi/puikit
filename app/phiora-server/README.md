@@ -32,7 +32,7 @@ The API uses singular names: `/app/<key>`, `/item/theme`, `/item/<id>/theme`, `/
 |---|---|
 | `GET /health` | status, priced looks, model provider |
 | `GET /app` | the apps in the database: `{ apps: [{ key, name, slug }] }` |
-| `GET /app/<key>` | an app's menus and pages, composed from its `app`, `menu`, `page` and `block` records (src/apps.mjs); the file `app/<key>/public/data/<key>.json` only seeds them and answers when the database has no such app. Edit a record (`PATCH /tree/item/menu/<id>`) and the app shows it on its next load |
+| `GET /app/<key>` | (signed in; a `members: true` app only to people who are in) an app's menus and pages, composed from its `app`, `menu`, `page` and `block` records (src/apps.mjs); the file `app/<key>/public/data/<key>.json` only seeds them and answers when the database has no such app. Edit a record (`PATCH /tree/item/menu/<id>`) and the app shows it on its next load |
 | `GET /me` | every visitor gets a guest user + `phi_sid` HttpOnly cookie |
 | `POST /auth/register {handle,name,password,email?}` | an email is optional; when given it gets a confirm link |
 | `POST /auth/signin {handle,password}` · `POST /auth/logout` | `handle` may also be the email; 8 wrong tries / 10 min → 429; sign out starts a new guest |
@@ -48,12 +48,12 @@ The API uses singular names: `/app/<key>`, `/item/theme`, `/item/<id>/theme`, `/
 | `POST /shop/buy {lookIds}` | prices come from `app/phiegg/src/data/ls.json` + `stores.json`, never from the client; one USD spend; records `owned`, clears those looks from the cart |
 | `POST /shop/offer {lookId,usd}` | at/above floor → paid and owned now; below → pending |
 | `POST /shop/sell {lookId}` | sell an owned look back at floor |
-| `GET /tree` · `GET /tree?kind=a,b` · `GET /tree/info` | every record of every kind (or only those kinds), public, plus Phiora's live records (designer themes): `{ at, loadedAt, live, sources: [{ kind, rows, live? }] }`; the counts. Clients build the items model and the relations index with phi-kit (`kinds.ts`, `relations.ts`) |
+| `GET /tree` · `GET /tree?kind=a,b` · `GET /tree/info` | every record of every kind (or only those kinds), to people who have signed in (a visitor gets only the kinds the kit's `gate.json` opens, and 401 `sign_in` for the rest), plus Phiora's live records (designer themes): `{ at, loadedAt, live, sources: [{ kind, rows, live? }] }`; the counts. Clients build the items model and the relations index with phi-kit (`kinds.ts`, `relations.ts`) |
 | `GET /tree?kind=a&where=field:value&limit=N` | the same, narrowed: only the rows whose field is that value (give `where` more than once and all must hold), and only the last N rows of each kind (at most 5000). A client asks for one room's messages (`kind=message&where=room:app/lobby&limit=200`), the requests that name a person, or one record by its `ref`, not for every record |
-| `GET /tree/item/<kind>/<id>` | one record with where it came from (files or the API), whether it was edited, its owner, whether **you** may change it, and its last 20 changes |
+| `GET /tree/item/<kind>/<id>` | (signed in, or a kind the gate opens) one record with where it came from (files or the API), whether it was edited, its owner, whether **you** may change it, and its last 20 changes |
 | `POST /tree/item {kind,fields}` | create a record (signed in; you own it). The id is made for you: md5, always; the `slug` comes from the name |
 | `PATCH /tree/item/<kind>/<id> {set?,unset?}` · `DELETE …` | change or delete a record: its owner, the person it is or names (founder, owner, creator, author, user, holder), or an editor (`PHI_EDITORS`). Guests never. The id never changes; 32 KB per record; 30 changes a minute per user |
-| `GET /tree/change?kind=&id=&n=` | the change log, newest first: action, fields, who (id and handle), when |
+| `GET /tree/change?kind=&id=&n=` | (signed in, or a kind the gate opens) the change log, newest first: action, fields, who (id and handle), when |
 | `POST /chat {app,persona,messages}` | persona reply from a model (30/min per user); canned reply when none is configured |
 | `GET /call/<app>/<room>?peer=<id>` · `POST /call/<app>/<room> {peer, join?, send?: [{to, signal}]}` | a room's call line (src/call.mjs): an event stream that says who is in the room's call and brings the WebRTC offers, answers and ICE candidates other callers send this page; the post joins, leaves and sends. Phiora carries no sound or picture, only these introductions; a call holds 8; nothing is stored |
 

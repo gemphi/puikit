@@ -19,6 +19,9 @@ if (hasApi) void loadMe();
 export const currentMe = () => me;
 export const useMe = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => me);
 export const accountsEnabled = hasApi;
+/** Whether this person has not signed in (nobody yet, or a guest account): a visitor, who sees only what the kit's
+ *  gate.json opens, in every app. With no accounts (no Phiora) there is no one to keep out. */
+export const isVisitor = (who: Me | undefined) => accountsEnabled && (!who || who.guest);
 
 const switched = async <T>(r: ApiResult<T>) => { if (r.ok) { await loadMe(); await refreshAll(); } return r; };
 export const register = (handle: string, name: string, password: string) => apiSend<Me>('POST', '/auth/register', { handle, name, password }).then(switched);

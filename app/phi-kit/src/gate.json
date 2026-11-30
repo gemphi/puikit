@@ -1,0 +1,7 @@
+{
+  "_": "What anyone may see before the one sign-in (Phione: sign.json, signin.tsx), for every app alike. Everything else asks for it. One rule in three places: the kit draws only these to a visitor (PhiApp.tsx), Phiora answers only these to one (phiora-server/src/gate.mjs), and nginx serves only these files of an app's data folder without asking Phiora (build-all.mjs). file: an app's files in its data/ folder that its welcome reads; page: the pages any app shows a visitor besides its welcome's own; kind: the kinds of record Phiora gives a visitor; word: what Phiora says to one it turns away.",
+  "file": ["welcome.json", "docs.json", "help.json"],
+  "page": ["_welcome", "_settings", "welcome", "about"],
+  "kind": ["kindSpec"],
+  "word": { "sign_in": "Sign in to see this." }
+}
