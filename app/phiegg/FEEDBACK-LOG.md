@@ -1314,3 +1314,13 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - Not seen in a browser and not run through `caddy validate`: no dev-server slot was free here and Caddy is not on this machine.
   - deploy/caddy/waiting.caddy (acro.city) still sends to /phiegg/world/...: another session has it open.
   - The desktop Phiogy's `server.web` (phikit data/app.tsv) still names phiegg.com/phiogy/.
+
+### 2026-11-30 - The Android test build in the developer docs
+
+- **Ask** (the user): "add the apk file on the developer docs and update the code".
+- **Done** (branch docs-android-apk):
+  - phiogy.com's docs: a Developers section "Phiogy for Android (test build)", its articles Install the test build (steps, the file, what it needs) and What works and what does not yet.
+  - The kit's docs (phi-kit module/help.tsx): a part of an article may carry links, each a button that opens its address; the install article's is Download phiogy.apk.
+  - Seen at phiogy.localhost:3118/docs/android/install; the host type-checks.
+- **Open**:
+  - The APK is on the media store at a link anyone can open; the app itself still asks for a member's sign-in.

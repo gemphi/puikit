@@ -54,7 +54,8 @@
    "section": [
     "server",
     "site",
-    "call"
+    "call",
+    "android"
    ]
   }
  ],
@@ -662,6 +663,77 @@
        "list": [
         "Open the same room in two browsers on different networks, one of them a phone hotspot, and call.",
         "A call that connects on one network but not across two means the relay is missing, or its ports are closed."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "android",
+   "label": "Phiogy for Android (test build)",
+   "icon": "cdn:phiogy/icon/phone.svg",
+   "lead": "The test build of Phiogy for Android phones: where to get it, how to put it on a phone, and what it can do so far.",
+   "article": [
+    {
+     "id": "install",
+     "title": "Install the test build",
+     "lead": "Phiogy for Android is a test build, not in an app store yet. It is one file, phiogy.apk, put on the phone by hand.",
+     "step": [
+      "On the phone, open the download below in its browser.",
+      "Open the downloaded phiogy.apk. Android asks whether the browser may install apps: allow it for this once.",
+      "Press Install. If the phone warns about an app from outside the store, choose to install it anyway.",
+      "Open Phiogy. It shows its blue start screen, then Sign in to Phiogy.",
+      "Sign in with your handle and password, as on phiogy.com."
+     ],
+     "part": [
+      {
+       "head": "The file",
+       "text": [
+        "phiogy.apk, for phones with an ARM processor (nearly every Android phone), Android 8 or later. It is signed with a test key, so installing a later build over it keeps your sign-in."
+       ],
+       "link": [
+        {
+         "label": "Download phiogy.apk",
+         "href": "https://phiegg.com/cdn/phiogy/android/phiogy-e257d6b6868a.apk"
+        }
+       ]
+      },
+      {
+       "head": "What it needs",
+       "list": [
+        "Android 8 or later, with Vulkan graphics (most phones since 2017).",
+        "An internet connection: the phone meets the same server as phiogy.com, over HTTPS.",
+        "An account that is let in, as for the web Phiogy."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "state",
+     "title": "What works and what does not yet",
+     "lead": "The same Phiogy as on the desk and the web, laid out for a phone. Some things a phone does are still to come.",
+     "step": [
+      "Rooms, messages, hosts, shops, the library, your account and friends.",
+      "Typing: the keyboard opens when you press a field, and every letter arrives.",
+      "Scrolling with a flick, a long press, and two fingers to pinch.",
+      "Calls in a room, with the microphone and the camera.",
+      "Saving a file into Download, with a note saying where it went."
+     ],
+     "part": [
+      {
+       "head": "Not yet",
+       "list": [
+        "Copying and pasting text.",
+        "Opening a saved file in its own app.",
+        "Phiogy for iPhone.",
+        "A build in an app store."
+       ]
+      },
+      {
+       "head": "When something goes wrong",
+       "text": [
+        "Close Phiogy from the recent apps and open it again. If it still goes wrong, tell the team in the Lobby what you pressed and what you saw."
        ]
       }
      ]
