@@ -97,8 +97,8 @@ for (const key of KEYS) {
   }
   const leafWalk = (list) => list.forEach((n) => { if (n.items?.length) leafWalk(n.items); else if (c.menu?.[n.id]) n.pull = withArt({ n: 5, ...c.menu[n.id] }); });
   leafWalk(d.nav);
-  if (c.counts) home.blocks.push({ kind: 'stats', title: 'At a glance', gen: true, items: c.counts.map(([label, kind]) => ({ label, value: '', sub: 'Live from Phiora', count: { kind } })) });
-  else home.blocks.push({ kind: 'stats', title: 'At a glance', items: bank.stats, gen: true });
+  if (c.counts) home.blocks.push({ kind: 'stats', title: 'Figures', gen: true, items: c.counts.map(([label, kind]) => ({ label, value: '', sub: 'Live from Phiora', count: { kind } })) });
+  else home.blocks.push({ kind: 'stats', title: 'Figures', items: bank.stats, gen: true });
   for (const h of [...(c.home ?? []), ...SHARED.home]) home.blocks.push({ kind: h.kind ?? 'grid', title: h.title, sub: h.sub, pull: withArt(h.pull), gen: true });
 
   // Explore and Latest link to the menus and the news page instead of copying them (phi-kit/links.ts resolves

@@ -1,0 +1,192 @@
+{
+  "stats": [
+    {
+      "label": "A cohort",
+      "value": "12 weeks",
+      "sub": "Remote, Demo Day online"
+    },
+    {
+      "label": "Tracks",
+      "value": "8",
+      "sub": "Each with its mentors"
+    },
+    {
+      "label": "Backed by",
+      "value": "Phisum",
+      "sub": "EGG from its 100T programme"
+    },
+    {
+      "label": "Applying",
+      "value": "Free",
+      "sub": "Read every week"
+    }
+  ],
+  "news": [
+    [
+      "Cohort",
+      "The first cohort is taking applications",
+      "Apply with the team, the world you are building, a link to see it and a two-minute video. Applications are read every week."
+    ],
+    [
+      "Tracks",
+      "Eight tracks, each with its own mentors",
+      "Virtual worlds, agentic worlds, AR, avatars and authenticity, runway and shows, club commerce, quests and play, and creator tools."
+    ],
+    [
+      "Demo Day",
+      "Demo Day: worlds shown live, in the worlds",
+      "The twelfth week ends with every team walking its world live. The recordings stay on each team's page."
+    ],
+    [
+      "Teams",
+      "Every team on one board",
+      "Applied, in review, in the cohort, at Demo Day and alumni: the teams page reads the applications live, so it is never out of date."
+    ],
+    [
+      "Mentors",
+      "Office hours every week",
+      "Each track's mentor holds office hours weekly, reviews every team at week six and again before Demo Day."
+    ],
+    [
+      "Players",
+      "Playtests from week two",
+      "Phiegg's clubs play in each team's world from the second week, and talk it over in Phiogy."
+    ],
+    [
+      "NEAR",
+      "Name your NEAR account when you apply",
+      "The application has an optional NEAR account field: it is where EGG from Phisum goes once EGG is a NEAR token."
+    ],
+    [
+      "Kit",
+      "Build with the kit the Phiegg world is made with",
+      "Phiora for records and state, Phient for agents, Phiber for 4D scenes, puikit for the site."
+    ],
+    [
+      "Alumni",
+      "Alumni keep their place",
+      "After Demo Day a team keeps its place on the Phiegg map, its mentors and the community."
+    ],
+    [
+      "Direct",
+      "Already built? Go straight to Phiegg",
+      "A team with a world that is live can open a host on Phiegg and list it today, with no cohort needed."
+    ],
+    [
+      "Video",
+      "What goes in the two-minute video",
+      "The team on camera, saying what they are building and why. A phone recording is fine."
+    ],
+    [
+      "Phisum",
+      "How Phipad and Phisum fit together",
+      "Phisum is the fund and sets the terms; Phipad runs the cohorts: applications, the twelve weeks and Demo Day."
+    ]
+  ],
+  "faq": [
+    {
+      "q": "Can a club already on Phiegg apply?",
+      "a": "Yes. Say what the club wants to build next and which track fits it."
+    },
+    {
+      "q": "Can we change the application after sending it?",
+      "a": "Write to Phipad in your Phiegg messages and say what changed; it is read with the application."
+    },
+    {
+      "q": "Do we need a NEAR wallet?",
+      "a": "No. The NEAR account field is optional and can be filled in later."
+    }
+  ],
+  "cards": [
+    {
+      "title": "Office hours",
+      "body": "Each week, with the track's mentor."
+    },
+    {
+      "title": "Midpoint review",
+      "body": "Week six: what works, what to cut."
+    },
+    {
+      "title": "Playtests",
+      "body": "Phiegg's clubs in your world from week two."
+    },
+    {
+      "title": "The kit",
+      "body": "Phiora, Phient, Phiber and puikit."
+    }
+  ],
+  "pulls": {
+    "menu": {
+      "teams": {
+        "kind": "application",
+        "label": "club.name",
+        "sub": "track.name",
+        "image": "club.image",
+        "join": [
+          "clubId",
+          "trackId"
+        ],
+        "fields": [],
+        "n": 5
+      },
+      "tracks": {
+        "kind": "track",
+        "label": "name",
+        "body": "body",
+        "fields": [],
+        "n": 8
+      }
+    },
+    "home": [
+      {
+        "title": "Tracks",
+        "sub": "Pick the one closest to what you are building.",
+        "pull": {
+          "kind": "track",
+          "label": "name",
+          "body": "body",
+          "fields": [],
+          "n": 8,
+          "act": {
+            "label": "Apply",
+            "view": "apply",
+            "param": "trackId"
+          }
+        }
+      },
+      {
+        "title": "Clubs",
+        "sub": "Clubs of the Phiegg world, the first audience for every team.",
+        "pull": {
+          "kind": "club",
+          "sort": "holders",
+          "label": "name",
+          "sub": "ticker",
+          "body": "description",
+          "fields": [
+            "holders"
+          ],
+          "n": 8
+        }
+      }
+    ],
+    "counts": [
+      [
+        "Applications",
+        "application"
+      ],
+      [
+        "Tracks",
+        "track"
+      ],
+      [
+        "Clubs",
+        "club"
+      ],
+      [
+        "Worlds",
+        "world"
+      ]
+    ]
+  }
+}
