@@ -1,0 +1,284 @@
+{
+  "app": "phigal",
+  "start": "home",
+  "bare": true,
+  "width": "90rem",
+  "robot": {
+    "empty": "cdn:phigal/robot/robot-empty.svg",
+    "home": "cdn:phigal/robot/robot-wave.svg"
+  },
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "icon": "home",
+      "place": "top"
+    },
+    {
+      "id": "characters",
+      "label": "Characters",
+      "icon": "user",
+      "place": "top"
+    },
+    {
+      "id": "outfits",
+      "label": "Outfits",
+      "icon": "shirt",
+      "place": "top"
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "icon": "cube",
+      "place": "top"
+    },
+    {
+      "id": "scenes",
+      "label": "Scenes",
+      "icon": "image",
+      "place": "top"
+    },
+    {
+      "id": "configurator",
+      "label": "Configurator",
+      "icon": "sliders",
+      "place": "top"
+    }
+  ],
+  "top": [
+    {
+      "kind": "site-head",
+      "title": "Phigal",
+      "sub": "Fashion Runway Configurator",
+      "logo": "phigal:logo.svg",
+      "links": [
+        { "label": "Characters", "href": "#characters" },
+        { "label": "Outfits", "href": "#outfits" },
+        { "label": "Scenes", "href": "#scenes" },
+        { "label": "Phiogy", "href": "/phiogy/" }
+      ]
+    }
+  ],
+  "foot": [
+    {
+      "kind": "site-foot",
+      "links": [
+        { "label": "Phiogy", "href": "/phiogy/" },
+        { "label": "Phipad", "href": "/phipad/" },
+        { "label": "Phiegg", "href": "/phiegg/" }
+      ],
+      "copy": "Phigal — Fashion Runway Configurator"
+    }
+  ],
+  "views": {
+    "home": {
+      "title": "Phigal",
+      "sub": "Fashion Runway Character Configurator",
+      "blocks": [
+        {
+          "kind": "figure",
+          "title": "Superb Model Faces",
+          "sub": "34 unique characters for your runway",
+          "image": "phigal:hero/hero-models.webp",
+          "ratio": "21:9"
+        },
+        {
+          "kind": "grid",
+          "title": "Featured Characters",
+          "sub": "Our latest couture faces",
+          "source": "data/featured-characters.json",
+          "cols": 4,
+          "variant": "lineup",
+          "shape": "figure"
+        },
+        {
+          "kind": "stats",
+          "items": [
+            { "value": "34", "label": "Characters" },
+            { "value": "162", "label": "Outfits" },
+            { "value": "109", "label": "Environment Items" },
+            { "value": "765", "label": "Preview Renders" }
+          ]
+        },
+        {
+          "kind": "grid",
+          "title": "Collections",
+          "sub": "Browse by category",
+          "items": [
+            {
+              "id": "characters",
+              "title": "Characters",
+              "sub": "34 unique model faces",
+              "image": "phigal:collections/characters.webp",
+              "href": "#characters"
+            },
+            {
+              "id": "outfits",
+              "title": "Outfits",
+              "sub": "162 runway looks",
+              "image": "phigal:collections/outfits.webp",
+              "href": "#outfits"
+            },
+            {
+              "id": "textures",
+              "title": "Textures",
+              "sub": "42 surface materials",
+              "image": "phigal:collections/textures.webp",
+              "href": "#environment"
+            },
+            {
+              "id": "scenes",
+              "title": "Scenes",
+              "sub": "18 environment setups",
+              "image": "phigal:collections/scenes.webp",
+              "href": "#scenes"
+            }
+          ],
+          "cols": 4
+        },
+        {
+          "kind": "content",
+          "title": "Device Mockups",
+          "body": "Preview your characters in phone frames, tablets, and device showcases. Perfect for portfolio presentations and client reviews.",
+          "image": "phigal:mockups/device-showcase.webp",
+          "layout": "aside"
+        }
+      ]
+    },
+    "characters": {
+      "title": "Characters",
+      "sub": "34 unique model faces",
+      "blocks": [
+        {
+          "kind": "grid",
+          "title": "All Characters",
+          "source": "data/shelf-characters.json",
+          "cols": 6,
+          "filter": ["collection", "club"],
+          "sort": ["name", "id"],
+          "mosaic": false
+        }
+      ]
+    },
+    "outfits": {
+      "title": "Outfits",
+      "sub": "162 runway looks and poses",
+      "blocks": [
+        {
+          "kind": "grid",
+          "title": "All Outfits",
+          "source": "data/shelf-outfits.json",
+          "cols": 5,
+          "filter": ["collection", "club"],
+          "sort": ["name", "id"]
+        }
+      ]
+    },
+    "environment": {
+      "title": "Environment",
+      "sub": "Textures, furniture, and props",
+      "blocks": [
+        {
+          "kind": "grid",
+          "title": "Textures & Materials",
+          "source": "data/shelf-environment.json",
+          "cols": 6,
+          "filter": ["collection"],
+          "facet": ["Textures", "Furniture", "Scenes"]
+        }
+      ]
+    },
+    "scenes": {
+      "title": "Scenes",
+      "sub": "Environment setups and device mockups",
+      "blocks": [
+        {
+          "kind": "grid",
+          "title": "Scene Presets",
+          "items": [
+            {
+              "id": "living",
+              "title": "Living Room",
+              "sub": "Warm residential setting",
+              "image": "phigal:scenes/living.webp"
+            },
+            {
+              "id": "studio",
+              "title": "Photo Studio",
+              "sub": "Professional lighting setup",
+              "image": "phigal:scenes/studio.webp"
+            },
+            {
+              "id": "showroom",
+              "title": "Showroom",
+              "sub": "Gallery display space",
+              "image": "phigal:scenes/showroom.webp"
+            },
+            {
+              "id": "runway",
+              "title": "Runway",
+              "sub": "Fashion week catwalk",
+              "image": "phigal:scenes/runway.webp"
+            },
+            {
+              "id": "isometric",
+              "title": "Isometric",
+              "sub": "3D floating islands",
+              "image": "phigal:scenes/isometric.webp"
+            },
+            {
+              "id": "device",
+              "title": "Device Mockups",
+              "sub": "Phone and tablet frames",
+              "image": "phigal:scenes/device.webp"
+            }
+          ],
+          "cols": 3
+        }
+      ]
+    },
+    "configurator": {
+      "title": "Configurator",
+      "sub": "Build your custom character",
+      "blocks": [
+        {
+          "kind": "content",
+          "title": "Character Builder",
+          "body": "Select a base character and customize facial features, hair, skin tone, makeup, outfit, and pose. Export renders for your project.",
+          "image": "phigal:configurator/builder.webp"
+        },
+        {
+          "kind": "grid",
+          "title": "Quick Start Templates",
+          "items": [
+            {
+              "id": "couture-east",
+              "title": "Couture Geisha",
+              "sub": "AE - Dramatic gold eyeshadow",
+              "action": "Configure"
+            },
+            {
+              "id": "floral-european",
+              "title": "Floral Couture",
+              "sub": "AF - Pearl choker, natural makeup",
+              "action": "Configure"
+            },
+            {
+              "id": "runway-classic",
+              "title": "Classic Runway",
+              "sub": "E - Winged liner, crimson lip",
+              "action": "Configure"
+            },
+            {
+              "id": "editorial",
+              "title": "Editorial",
+              "sub": "D - Deep smoky, square jaw",
+              "action": "Configure"
+            }
+          ],
+          "cols": 4
+        }
+      ]
+    }
+  }
+}

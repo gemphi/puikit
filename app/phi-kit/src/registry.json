@@ -14,7 +14,8 @@
         "stroke": "none",
         "tf": "rotate(30 50 50)"
       }
-    ]
+    ],
+    "domain": "phiegg.com"
   },
   {
     "key": "phipad",
@@ -148,7 +149,8 @@
         "sw": 0
       }
     ],
-    "config": true
+    "config": true,
+    "domain": "phiace.ai"
   },
   {
     "key": "phiora",
@@ -283,7 +285,8 @@
         "sw": 3.8
       }
     ],
-    "config": true
+    "config": true,
+    "domain": "phiber.ai"
   },
   {
     "key": "phinux",
@@ -573,5 +576,41 @@
     "heading": "Chatty Whims",
     "logo": "World Logo",
     "domain": "epicpods.xyz"
+  },
+  {
+    "key": "phigal",
+    "name": "Phigal",
+    "tagline": "Fashion runway character configurator",
+    "desc": "Create and customize fashion runway characters with 34 unique faces, 162 outfits, textures, furniture, and scene environments. Device mockups and presentation tools included.",
+    "color": "#8a4a6a",
+    "port": 3125,
+    "built": true,
+    "icon": [
+      {
+        "d": "M50 12 L65 24 L65 50 Q65 75 50 88 Q35 75 35 50 L35 24 Z",
+        "fill": "none",
+        "stroke": "currentColor",
+        "sw": 8
+      },
+      {
+        "d": "M42 36 A4 4 0 1 1 42 44 A4 4 0 1 1 42 36 Z",
+        "fill": "currentColor",
+        "stroke": "none",
+        "sw": 0
+      },
+      {
+        "d": "M58 36 A4 4 0 1 1 58 44 A4 4 0 1 1 58 36 Z",
+        "fill": "currentColor",
+        "stroke": "none",
+        "sw": 0
+      },
+      {
+        "d": "M43 56 Q50 65 57 56",
+        "fill": "none",
+        "stroke": "currentColor",
+        "sw": 4
+      }
+    ],
+    "config": true
   }
 ]

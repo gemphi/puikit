@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ls-face-01-ae",
+    "title": "Couture Geisha",
+    "sub": "AE — Dramatic gold eyeshadow, bold red lip",
+    "image": "phigal:characters/ae-couture-geisha.webp",
+    "swatch": ["#f8e8dc", "#c8a040", "#b02028"]
+  },
+  {
+    "id": "ls-face-01-af",
+    "title": "Floral Couture",
+    "sub": "AF — Pearl choker, natural elegant makeup",
+    "image": "phigal:characters/af-floral-couture.webp",
+    "swatch": ["#f4dcc8", "#8a7a76", "#b86860"]
+  },
+  {
+    "id": "ls-face-01-e",
+    "title": "Runway Classic",
+    "sub": "E — Winged liner, crimson mouth",
+    "image": "phigal:characters/e-runway-classic.webp",
+    "swatch": ["#d6ab90", "#5f565c", "#a8343c"]
+  },
+  {
+    "id": "ls-face-01-g",
+    "title": "Natural Beauty",
+    "sub": "G — Deep brown skin, full lips, bare makeup",
+    "image": "phigal:characters/g-natural-beauty.webp",
+    "swatch": ["#7a5139", "#4a342c", "#a85a4e"]
+  },
+  {
+    "id": "ls-face-01-j",
+    "title": "Stage Presence",
+    "sub": "J — Bold brows, saucer eyes, stage makeup",
+    "image": "phigal:characters/j-stage-presence.webp",
+    "swatch": ["#e8c4a2", "#2e3550", "#8c1c2e"]
+  },
+  {
+    "id": "ls-face-01-r",
+    "title": "Gold Wrap",
+    "sub": "R — Delicate, slim straight brows, almond eyes",
+    "image": "phigal:characters/r-gold-wrap.webp",
+    "swatch": ["#e8d0b8", "#6a5a50", "#c06058"]
+  }
+]
