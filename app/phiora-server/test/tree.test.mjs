@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { createPhiora } from '../src/server.mjs';
 import { enrichSources, md5, normalizeSources, rowsOf, seedItems, slugify } from '../src/tree.mjs';
 import { createStore } from '../src/store.mjs';
+import { createGate } from '../src/gate.mjs';
 
 const ORIGIN = 'http://localhost:3101';
 let root, base, phiora, items;
@@ -30,6 +31,8 @@ const call = async (method, path, body, cookie = '') => {
   const r = await fetch(base + path, { method, headers: { origin: ORIGIN, ...(cookie ? { cookie } : {}), ...(body !== undefined ? { 'content-type': 'application/json' } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await r.text(); return { status: r.status, cookie: (r.headers.get('set-cookie') || '').split(';')[0], body: text ? JSON.parse(text) : undefined };
 };
+/** A session signed in as Noor (a demo member). */
+const signedIn = async () => { const ck = (await call('GET', '/me')).cookie; await call('POST', '/auth/demo', { userId: 'u_noor' }, ck); return ck; };
 
 test('rows come from the manifest: lists, nested lists with their parent, single objects, omitted fields', () => {
   const files = { core: { worlds: [{ id: 'w1', cities: [{ id: 'c1' }, { id: 'c2' }] }] }, ls: { store: { id: 's' } } };
@@ -56,33 +59,51 @@ test('normalize: md5 ids, slugs from the full name, every reference follows (dee
 });
 
 test('GET /tree serves every kind from the one database, md5 ids and slugs, filters by kind, live themes follow the map', async () => {
-  const t = (await call('GET', '/tree')).body;
+  const ck = await signedIn();
+  const t = (await call('GET', '/tree', undefined, ck)).body;
   assert.ok(t.loadedAt);
   assert.deepEqual(t.sources.map((s) => [s.kind, s.rows.length]), [['person', 1], ['world', 1], ['city', 1], ['store', 1], ['look', 1], ['theme', 0]]);
   assert.deepEqual(t.live, ['theme']);
   const city = t.sources.find((s) => s.kind === 'city').rows[0];
   assert.equal(city.id, md5('city:c1')); assert.equal(city.slug, 'pearl_quay'); assert.equal(city.worldId, md5('world:w1'));
-  assert.deepEqual((await call('GET', '/tree?kind=look,theme')).body.sources.map((s) => s.kind), ['look', 'theme']);
-  const info = (await call('GET', '/tree/info')).body;
+  assert.deepEqual((await call('GET', '/tree?kind=look,theme', undefined, ck)).body.sources.map((s) => s.kind), ['look', 'theme']);
+  const info = (await call('GET', '/tree/info', undefined, ck)).body;
   assert.equal(info.items, 5);
 
   // the designer (signed in under her md5 id) sets a theme: it shows in the tree, linked through the map
-  const g = await call('GET', '/me'); const ck = g.cookie;
-  await call('POST', '/auth/demo', { userId: 'u_noor' }, ck);
   assert.equal((await call('GET', '/me', undefined, ck)).body.id, md5('person:u_noor'));
   assert.equal((await call('PUT', '/item/lk1/theme', { kinds: ['Couture'], mood: 'Night out' }, ck)).status, 200);
-  const th = (await call('GET', '/tree?kind=theme')).body.sources[0];
+  const th = (await call('GET', '/tree?kind=theme', undefined, ck)).body.sources[0];
   assert.equal(th.live, true);
   assert.deepEqual(th.rows.map((r) => [r.id, r.slug, r.lookId, r.byId]), [['theme:' + md5('look:lk1'), 'indigo_tier_theme', md5('look:lk1'), md5('person:u_noor')]]);
 });
 
+test('a visitor who has not signed in gets every kind but those about people (the kit\'s gate.json `kind`), whatever app asks', async () => {
+  const gate = createGate(join(import.meta.dirname, '..', '..', 'phi-kit', 'src', 'gate.json'));
+  const NOOR = md5('person:u_noor');
+  for (const cookie of ['', (await call('GET', '/me')).cookie]) {   // nobody, and a guest account: both visitors
+    const all = (await call('GET', '/tree', undefined, cookie)).body.sources.map((s) => s.kind);
+    assert.ok(all.includes('look') && !all.some((k) => gate.shut(k)), 'every kind but those about people');
+    assert.deepEqual(await Promise.all(['/tree?kind=person', '/tree?kind=person,look', '/tree/rows?kind=person', '/tree/rows?kind=look', '/tree/change', '/tree/change?kind=look', '/tree/item/person/' + NOOR]
+      .map(async (p) => (await call('GET', p, undefined, cookie)).status)), [401, 200, 401, 200, 401, 200, 401]);
+    assert.deepEqual((await call('GET', '/tree?kind=person,look', undefined, cookie)).body.sources.map((s) => s.kind), ['look'], 'a kind about people is left out of a mixed ask');
+    const info = (await call('GET', '/tree/info', undefined, cookie)).body;
+    assert.ok(info.kinds.length && !info.kinds.some((k) => gate.shut(k.kind)), 'not even how many');
+    assert.equal((await call('GET', '/tree/rows?kind=person', undefined, cookie)).body.error, 'sign_in');
+  }
+  // signed in, the same asks answer
+  const ck = await signedIn();
+  assert.deepEqual(await Promise.all(['/tree?kind=person', '/tree/rows?kind=person', '/tree/change', '/tree/item/person/' + NOOR]
+    .map(async (p) => (await call('GET', p, undefined, ck)).status)), [200, 200, 200, 200]);
+  assert.equal((await call('GET', '/tree/rows?kind=person', undefined, ck)).body.rows[0].name, 'Noor Hale');
+});
+
 test('GET /tree narrows by field (where=field:value, all of them) and by limit, so a client asks for the rows it shows, not every one', async () => {
-  const ck = (await call('GET', '/me')).cookie;
-  await call('POST', '/auth/demo', { userId: 'u_noor' }, ck);
+  const ck = await signedIn();
   for (const [room, text] of [['a/lobby', 'one'], ['a/lobby', 'two'], ['a/lobby', 'three'], ['a/stage', 'four']]) {
     assert.equal((await call('POST', '/tree/item', { kind: 'note', fields: { room, text, ref: 'm' + text } }, ck)).status, 201);
   }
-  const rows = async (query) => (await call('GET', '/tree?kind=note' + query)).body.sources.find((s) => s.kind === 'note')?.rows ?? [];
+  const rows = async (query) => (await call('GET', '/tree?kind=note' + query, undefined, ck)).body.sources.find((s) => s.kind === 'note')?.rows ?? [];
   assert.equal((await rows('')).length, 4);
   assert.deepEqual((await rows('&where=room:a/lobby')).map((r) => r.text), ['one', 'two', 'three']);
   assert.deepEqual((await rows('&where=room:a/stage')).map((r) => r.text), ['four']);

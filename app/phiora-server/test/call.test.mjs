@@ -18,11 +18,19 @@ before(async () => {
 });
 after(() => { phiora.calls.close(); phiora.server.close(); rmSync(root, { recursive: true, force: true }); });
 
-/** A page: its own session cookie, a peer id, the room's line (events read one at a time) and posts to the room. */
+let made = 0;
+/** A session of a new account, and its handle: a room's line is for people who have signed in. */
+const member = async () => {
+  const r = await fetch(base + '/me', { headers: { origin: ORIGIN } }); const cookie = (r.headers.get('set-cookie') || '').split(';')[0]; await r.text();
+  const handle = 'caller' + ++made;
+  const g = await fetch(base + '/auth/register', { method: 'POST', headers: { origin: ORIGIN, cookie, 'content-type': 'application/json' }, body: JSON.stringify({ handle, name: handle, password: 'a long enough password 42' }) });
+  assert.equal(g.status, 200); await g.text();
+  return { cookie, handle };
+};
+/** A page: its own session cookie (a person signed in), a peer id, the room's line (events read one at a time) and posts to the room. */
 const page = async (peer, room = 'demo/lobby') => {
-  const stop = new AbortController();
-  const r = await fetch(base + '/call/' + room + '?peer=' + peer, { headers: { origin: ORIGIN }, signal: stop.signal });
-  const cookie = (r.headers.get('set-cookie') || '').split(';')[0];
+  const stop = new AbortController(); const { cookie, handle } = await member();
+  const r = await fetch(base + '/call/' + room + '?peer=' + peer, { headers: { origin: ORIGIN, cookie }, signal: stop.signal });
   const reader = r.body?.getReader(); const text = new TextDecoder(); let buf = '';
   const next = async () => {
     for (;;) {
@@ -36,8 +44,16 @@ const page = async (peer, room = 'demo/lobby') => {
     const p = await fetch(base + '/call/' + room, { method: 'POST', headers: { origin: ORIGIN, cookie: as, 'content-type': 'application/json' }, body: JSON.stringify({ peer, ...body }) });
     return { status: p.status, body: await p.json() };
   };
-  return { status: r.status, type: r.headers.get('content-type'), cookie, next, post, close: () => stop.abort() };
+  return { status: r.status, type: r.headers.get('content-type'), cookie, handle, next, post, close: () => stop.abort() };
 };
+
+test('a visitor who has not signed in is told to, before a room\'s line opens', async () => {
+  const guest = ((await fetch(base + '/me', { headers: { origin: ORIGIN } })).headers.get('set-cookie') || '').split(';')[0];
+  for (const cookie of ['', guest]) {
+    const r = await fetch(base + '/call/demo/lobby?peer=peer-zzzzzzzz', { headers: { origin: ORIGIN, ...(cookie ? { cookie } : {}) } });
+    assert.deepEqual([r.status, (await r.json()).error], [401, 'sign_in']);
+  }
+});
 
 test('two pages in a room find each other and trade signals', async () => {
   const a = await page('peer-aaaaaaaa'); const b = await page('peer-bbbbbbbb');
@@ -47,7 +63,7 @@ test('two pages in a room find each other and trade signals', async () => {
 
   // A starts a call: B, who has only the room open, hears of it (the incoming call).
   assert.equal((await a.post({ join: true })).status, 200);
-  const calling = [{ peer: 'peer-aaaaaaaa', name: 'Guest', handle: null }];
+  const calling = [{ peer: 'peer-aaaaaaaa', name: a.handle, handle: a.handle }];
   assert.deepEqual(await a.next(), { roster: calling }); assert.deepEqual(await b.next(), { roster: calling });
 
   // A signal to someone who has not joined goes nowhere; once both are in, it arrives, in the order sent.

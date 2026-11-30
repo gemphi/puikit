@@ -10,3 +10,5 @@
 # the items manifest (tree.json) and every data file it names, plus Phiegg's menus (phiegg.json): production seeds
 # the one database from them when it is empty
 !phiegg/src/data/*.json
+# What a visitor may have before signing in: the kit's rule, the same the page and nginx follow (src/gate.mjs)
+!phi-kit/src/gate.json
