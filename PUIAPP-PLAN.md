@@ -92,3 +92,20 @@ Phiegg v1, Phione, Phidao, Phiapp and the host shells); the kit's tests pass; th
 Sessions with uncommitted edits in `app/phi-kit` or in an app's imports carry them over to the new paths when they
 commit (git follows the renames; the alias line is the only text to change). The server changes only when the
 deployment pipeline builds from `puiapp/`; nothing is sent by hand.
+
+## Phase 3, the list
+
+`puiapp/src` was sorted by what each file imports: 83 of its 95 code files import the app's own code (its data,
+registry, sign-in, rooms, words) and stay; of the 12 that import nothing of the app, these four are general parts
+and move to the kit, every importer following (`puiapp` and Phiegg import them from the kit):
+
+| Part | From | To |
+|---|---|---|
+| `ListView` (a list of any records: layouts, facets, sorts) | `puiapp/src/ListView.tsx` | `src/components/display/ListView` |
+| `Loading`, the page bar (`startMoving`, `stopMoving`) | `puiapp/src/loading.tsx` | `src/components/feedback/PageLoading` |
+| `useMic`, `useLevel` (the microphone and its level) | `puiapp/src/mic.ts` | `src/hooks/useMic.ts` |
+| the reading faces (`FONTS`, `applyFont`, ...) | `puiapp/src/fonts.ts` | `src/providers/fonts.ts` |
+
+The other eight stay as what they are: runtime (`api.ts`, the entry files), app data and rules (`kinds.ts`,
+`pricing.ts`, `presets.ts`, `md5.ts`). Parts that import the app only for an address or a word (a picture key, a label)
+are a later step: they move once the kit takes those as props.
