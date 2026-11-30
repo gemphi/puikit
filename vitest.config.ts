@@ -8,8 +8,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
-    // The kit's tests sit beside each component; the shared app's tests live in app/phiapp/test.
-    include: ['src/**/*.test.{ts,tsx}', 'app/phiapp/test/**/*.test.{ts,tsx}'],
+    // The kit's tests sit beside each component; the one app's tests live in puiapp/test.
+    include: ['src/**/*.test.{ts,tsx}', 'puiapp/test/**/*.test.{ts,tsx}'],
     exclude: ['dist/**', 'node_modules/**'],
     setupFiles: ['src/test/setup.ts'],
     globals: true,

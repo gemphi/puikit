@@ -33,7 +33,7 @@ Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own p
 | [`phiret`](./phiret) | `3111` | **Phiret**: The real estate council. Organic theme, puiapp shell. |
 | [`phidao`](./phidao) | `3112` | **Phidao**: The members platform. Organic theme, puiapp shell. |
 | [`phisum`](./phisum) | host `/phisum/` | **Phisum** (phisum.com): the virtual world fund — 100T EGG for teams, cohort by cohort through Phipad; EGG on NEAR (`NEAR-PLAN.md`). A config app on the host. |
-| [`phiapp`](./phiapp) | `3114` | **Phiapp**: the shared app every Phi app is configured on; the landing and demo (the site's root opens it) and the home of the shared tests (`app/phiapp/test`). |
+| [`phiapp`](./phiapp) | `3114` | **Phiapp**: the shared app every Phi app is configured on; the landing and demo (the site's root opens it); data only, served by `puiapp` (whose tests are in `puiapp/test`). |
 | [`phiogy`](./phiogy) | `3118` | **Phiogy**: talk and community - direct messages, spaces with channels, pictures and reactions, the member profile beside the stream. A config app on the host (`/phiogy/`), the chat block's `room` variant; Gradient look, Phi-Soft face. |
 | [`phione`](./phione) | `3115` | **Phione** (formerly the Phiegg cockpit): console of the Phient platform — core ontology, platform agents and their verbs, workforce, API docs. Reads the Python Phient API (`VITE_PHIADK_API`, gemphi/phient `phiadk.phiapi`, port 8000); sample data without it. |
 | [`phiora-server`](./phiora-server) | `4300` | **Phiora API**: app content, per-user state, server-owned wallet, shop orders priced from data, persona chat via a model. Zero dependencies — `npm start`. |
