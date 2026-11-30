@@ -12,3 +12,5 @@
 !phiora-server/data/machine.json
 # Who is in: the downloads and the words of joining (src/access.mjs)
 !phiora-server/data/access.json
+# What a visitor may have before signing in: the kit's rule, the same the page and nginx follow (src/gate.mjs)
+!phi-kit/src/gate.json

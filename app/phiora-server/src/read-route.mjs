@@ -1,0 +1,57 @@
+// The reading routes, each behind the one door (gate.mjs): an app's document, whether a person may have its data files
+// (nginx asks this before it serves one), and the records of the items database. The request handler (server.mjs)
+// hands them what they read; a route that answered has ended the response.
+import { themes } from './items.mjs';
+import { rowsOf } from './rows.mjs';
+import { narrowOf, themeRows, treeOf } from './tree.mjs';
+
+/** Answer `route` when it is a reading route; otherwise leave the response open for the next routes. */
+export async function readRoute(route, { access, appDoc, catalog, fail, gate, knownOf, pathname, req, res, searchParams, send, store }) {
+  // Who asks, without making anybody (a visitor at the door is not given a guest account each time).
+  const who = () => knownOf(req);
+  const turnAway = () => fail(res, gate.refusal.status, gate.refusal.code, gate.refusal.message);
+  // An app on invitation (gate.json `app`) is for people who have signed in, and a members' app (`members: true` in
+  // its config) only for people who are in besides (access.mjs); any other app is anyone's. Its document is refused to
+  // anyone else, and so are its data files, which nginx serves only after /access/in/<key> says yes (all but the
+  // welcome's, gate.json `file`).
+  const barred = async (key, doc) => { const u = await who(); return gate.appRefusal(u, key) ?? access.refusal(u, doc); };
+  let m;
+  if (req.method === 'GET' && (m = pathname.match(/^\/app\/([\w-]+)$/))) {
+    const got = await appDoc(m[1]);
+    if (!got) return fail(res, 404, 'no_app', 'No app ' + m[1] + '.');
+    const no = await barred(m[1], got.doc); if (no) return fail(res, no.status, no.code, no.message);
+    return send(res, 200, got.doc, { 'cache-control': 'private, no-cache' });
+  }
+  if (req.method === 'GET' && (m = pathname.match(/^\/access\/in\/([\w-]+)$/))) {
+    const got = await appDoc(m[1]); const no = await barred(m[1], got?.doc ?? {});
+    return no ? fail(res, no.status, no.code, no.message) : send(res, 204, undefined, { 'cache-control': 'private, no-store' });
+  }
+
+  // Every record of every kind: the data files plus live designer themes. The kinds about people, members, profiles
+  // and rooms (gate.json `kind`) only to people who have signed in. Clients index the links.
+  if (route === 'GET /tree/rows') {
+    const kind = searchParams.get('kind');
+    if (kind && !gate.kindsFor(await who(), [kind])) return turnAway();
+    const r = await rowsOf(store, searchParams); return r ? send(res, 200, r) : fail(res, 400, 'no_kind', 'Name a kind: /tree/rows?kind=pool.');
+  }
+  if (route === 'GET /tree/info') {
+    const info = (await store.itemInfo()) ?? { items: 0, kinds: [], loadedAt: null };
+    if (!gate.stranger(await who())) return send(res, 200, info);
+    const kinds = info.kinds.filter((k) => !gate.shut(k.kind));
+    return send(res, 200, { ...info, kinds, items: kinds.reduce((n, k) => n + k.count, 0) });
+  }
+  if (route === 'GET /tree/change') {
+    const kind = searchParams.get('kind') || undefined;
+    if (gate.stranger(await who()) && (!kind || gate.shut(kind))) return turnAway();
+    const n = Math.min(200, Math.max(1, Number(searchParams.get('n')) || 50));
+    return send(res, 200, { changes: await store.itemChanges({ kind, id: searchParams.get('id') || undefined, n }) });
+  }
+  if (route === 'GET /tree') {
+    const stored = (await store.itemSources()) ?? { sources: [], loadedAt: null };
+    const asked = (searchParams.get('kind') || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const kinds = gate.kindsFor(await who(), asked, [...stored.sources.map((x) => x.kind), 'theme']);
+    if (!kinds) return turnAway();
+    const idmap = (await store.global('items.idmap')) ?? {};
+    return send(res, 200, treeOf(stored, [{ kind: 'theme', rows: themeRows(await themes(store), catalog, idmap) }], kinds, narrowOf(searchParams)));
+  }
+}

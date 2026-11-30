@@ -61,8 +61,10 @@ const rosterOf = (room) => [...room].filter(([, p]) => p.joined).map(([peer, p])
 const announce = (room) => { const roster = rosterOf(room); room.forEach((p) => tell(p, { roster })); };
 
 /** Answer `route` when it is a room's call; otherwise leave the response open for the next routes. */
-export async function callRoute(route, { calls, fail, pathname, readBody, req, res, searchParams, send, u }) {
+export async function callRoute(route, { calls, fail, gate, pathname, readBody, req, res, searchParams, send, u }) {
   const m = pathname.match(ROOM); if (!m) return;
+  // Who is in a room, and what they write, is for people who have signed in (gate.mjs).
+  if (gate.stranger(u)) return fail(res, gate.refusal.status, gate.refusal.code, gate.refusal.message);
   if (calls.line && (req.method === 'GET' || req.method === 'POST')) return forward(calls, { fail, req, res, u }, req.method === 'POST' ? JSON.stringify((await readBody(req)) || {}) : undefined);
   const key = m[1] + '/' + m[2];
   if (req.method === 'GET') {

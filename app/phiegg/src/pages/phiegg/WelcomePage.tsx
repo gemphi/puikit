@@ -11,6 +11,7 @@ import { pictureId } from '../../lib/picturePost';
 import { stageCards } from '../../components/Phiegg/stageCards';
 import { phieggStore } from '../../state/phieggStore';
 import { AgentChat } from '../../components/Phiegg/AgentChat';
+import { isVisitor, useMe } from '@phi-kit/auth';
 import type { RideKind, World } from '../../types/phiegg';
 import styles from './WelcomePage.module.scss';
 
@@ -41,7 +42,7 @@ const view = (w: World, size: 'sm' | 'lg') => { const g = w.gallery?.find((x) =>
  * cities to step into, a short tour, cascades of worlds, posts and rides, and the closing city. Open to all.
  */
 export const WelcomePage: React.FC = () => {
-  const s = useStore(phieggStore);
+  const s = useStore(phieggStore); const visitor = isVisitor(useMe());
   const cities = D.core.worlds.filter((w) => w.origin === L.stage.origin && w.gallery?.length);
   // The cities' own posts, named by the data (landing.json post), never stand-in art.
   const posts = D.feed.shots.filter((x) => x.origin === L.post.origin && (x.media.src ?? '').includes(L.post.picture));
@@ -135,7 +136,7 @@ export const WelcomePage: React.FC = () => {
 
       {/* Every slider on Home is the same cascade: the middle card the largest, one smaller each side, the next two as thin edges. */}
       <PageSections variant="band" id="welcome-rows" sections={[
-        { id: 'posts', title: L.rows.posts, hint: String(posts.length), hidden: posts.length < L.cascade.min, content: cascade(posts.map((x) => ({ id: x.id, label: itemOf('world', x.worldId)?.name,
+        { id: 'posts', title: L.rows.posts, hint: String(posts.length), hidden: visitor || posts.length < L.cascade.min, content: cascade(posts.map((x) => ({ id: x.id, label: itemOf('world', x.worldId)?.name,
           node: <Tile tone="accent" image={mediaUrl(x.media.src!)} solo ratio="4/5" title={itemOf('world', x.worldId)?.name} sub={x.caption} onClick={() => s.openPost(x.id)}
             owner={<PersonAvatar id={x.authorId} size="md" />} actions={postActs(x.id)} /> }))) },
         { id: 'rides', title: L.rows.rides, hint: String(rides.length), hidden: rides.length < L.cascade.min, content: cascade(rides.map((r) => ({ id: r.id, label: r.name,

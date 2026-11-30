@@ -1,7 +1,9 @@
 import React from 'react';
 import { Box, Spinner, Stack, Text } from '@pui/components';
 import { appMeta, Barred, loadApp, loadWelcome, type AppData } from './data';
-import { useMe } from './auth';
+import { isKeptOut, useMe } from './auth';
+import { openSignIn } from './signin';
+import gate from './gate.json';
 import { Access } from './module/access';
 import { resolvePulls } from './pulls';
 import { loadPeople, type People } from './people';
@@ -43,22 +45,28 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const [open, setOpen] = React.useState<GridItem | null>(null);
   const lastTab = React.useRef('');
 
-  // The page paints from the app document at once; the records it pulls from Phiora (menus, sections, counts) land after.
-  // A members' app (`members: true` in its config) that Phiora refuses this visitor is barred; it is asked again
+  // ONE SIGN-IN FOR THE APPS ON INVITATION (gate.json `app`): whoever has not signed in (nobody yet, or a guest
+  // account) is a visitor, and a visitor to one of them is given nothing of the app's own, no document, people, rooms
+  // or records; Phiora and nginx refuse them the same. Any other app shows its pages to anyone, though never the
+  // records about people, which Phiora keeps for people who have signed in, whatever app asks. The page paints from the app document at once; the records it pulls from Phiora land after.
+  // A members' app (`members: true` in its config) that Phiora refuses this person is barred; it is asked again
   // whenever who is signed in changes, so signing in, or being let in, opens it.
   const [barred, setBarred] = React.useState(false);
   const me = useMe();
+  const visitor = isKeptOut(me, appKey);
   React.useEffect(() => {
+    if (visitor) { setData(null); setPeople(null); setBarred(false); return; }
     loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
-  }, [appKey, me?.id]);
+  }, [appKey, me?.id, visitor]);
   React.useEffect(() => { if (data?.people) void loadPeople(data.people).then(setPeople, () => setPeople(null)); }, [data?.people]);
   // ONE APP, SIGNED IN OR NOT: whoever is not signed in, or not let in yet, sees the app's welcome (its public menu and
-  // pages, data/welcome.json); a member sees the app. The same for every app, decided here and nowhere else.
-  const [welcome, setWelcome] = React.useState<AppData | null>(null);
+  // pages, data/welcome.json); a member sees the app. The same for every app, decided here and nowhere else. An app
+  // with no welcome of its own greets a visitor with the built-in one: its name, its line and the way in.
+  const [welcome, setWelcome] = React.useState<AppData | null | undefined>(undefined);
   React.useEffect(() => { void loadWelcome(appKey).then(setWelcome, () => setWelcome(null)); }, [appKey]);
   // Accounts exist only with Phiora (VITE_PHI_API); with none there is no one to keep out, and the app shows.
-  const guest = barred || (!!import.meta.env.VITE_PHI_API && !me);
-  const site = guest && welcome ? welcome : data;
+  const guest = barred || visitor;
+  const site = guest ? (welcome === undefined ? null : welcome ?? { app: appKey, nav: [], views: {} }) : data;
   // The address is the place (address.ts): a path, followed in the page, walked by back and forward.
   React.useEffect(() => { followLinks(); return onAddress(() => { startMoving(); React.startTransition(() => setRoute(readAddress())); }); }, []);
   React.useEffect(() => { document.title = app ? app.name + ' · ' + app.tagline : appKey; }, [app, appKey]);
@@ -115,15 +123,21 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const section = cur === '_wallet' ? 'wallet' : cur === '_account' ? 'account' : cur.startsWith('_you_') ? cur.slice(5) : undefined;
   const onAccount = ['_you', '_wallet', '_account'].includes(cur) || cur.startsWith('_you_');
 
+  // A visitor reaches the welcome's pages and the few every app shows anyone (gate.json `page`); any other place (a
+  // person, a room, a record, the people, the inbox, an account) asks for the one sign-in first, and opens once they
+  // have signed in, the address kept.
+  const shut = guest && !views[cur] && !gate.page.includes(cur);
+
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
-  if (barred && !welcome) return (
+  if (barred && welcome === null) return (
     <Box as="main" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
       <Box style={{ width: 'min(32rem, 100%)' }}><Access b={{ kind: 'access', words: words.members }} /></Box>
     </Box>);
 
   let page: React.ReactNode;
-  if (invite) page = <InvitePage app={appKey} code={invite} go={go} />;
-  else if (cur === '_welcome') page = site ? <AppLanding data={site} go={go} /> : <Loading />;
+  if (shut) page = <Box style={{ width: 'min(32rem, 100%)', margin: 'clamp(1rem, 6vh, 4rem) auto' }}><Access b={{ kind: 'access', words: visitor ? { ...words.members, ...words.gate } : words.members }} /></Box>;
+  else if (invite) page = <InvitePage app={appKey} code={invite} go={go} />;
+  else if (cur === '_welcome') page = site ? <AppLanding data={site} go={go} signIn={visitor ? openSignIn : undefined} /> : <Loading />;
   else if (onAccount) page = <Profile spec={data?.profile} section={section} mine={mine} onOpen={openItem} />;
   else if (cur === '_settings') page = <SettingsView />;
   else if (cur === '_hosts') page = <Hosts hosts={hosts} go={go} />;
