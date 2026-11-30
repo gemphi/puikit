@@ -259,3 +259,16 @@
 .story { display: flex; flex-direction: column; gap: var(--phi-space-3, 0.75rem); min-width: 0; }
 .storyWide { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: var(--phi-space-4, 1rem); }
 @container (max-width: 640px) { .storyWide { grid-template-columns: 1fr; } }
+
+/* Tabs (module/tabs.tsx): the tabs down the left, a readable column, roomy rows; the one that is on opens to its words.
+   The picture fills the right and comes in softly when the tab changes. A row over the picture on a phone. */
+.tabs { align-items: center; gap: clamp(20px, 4cqi, 56px); padding-block: clamp(12px, 3cqi, 40px); }
+.tabs [role='tablist'] { width: clamp(15rem, 30cqi, 22rem); gap: var(--phi-space-1, 0.25rem); }
+.tabs [role='tab'] { padding: var(--phi-space-3, 0.75rem) var(--phi-space-4, 1rem); }
+.tabWords { display: flex; flex-direction: column; gap: var(--phi-space-1, 0.25rem); }
+.tabHeading { font-size: var(--phi-font-size-lg, 1.125rem); }
+.tabBody { font-size: var(--phi-font-size-sm, 0.875rem); color: var(--phi-color-text-secondary); line-height: 1.45; }
+.tabPicture { animation: tabIn var(--phi-transition-slow, 320ms) ease-out both; }
+@keyframes tabIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tabPicture { animation: none; } }
+@media (max-width: 640px) { .tabs { align-items: stretch; } .tabs [role='tablist'] { width: 100%; } .tabBody { display: none; } }
