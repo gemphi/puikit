@@ -29,7 +29,7 @@ The layer is the folder `puiapp/`, beside the kit's `src/`: its body in `puiapp/
 | Host: the thirteen config apps | `localhost:3100/<key>/` | launch entry `phi` |
 | Phiegg | `localhost:3101` | launch entry `phiegg` |
 | Phipad | `localhost:3102` | launch entry `phipad` |
-| Phidao | `localhost:3112` | launch entry `phidao` |
+| Phidao | `localhost:3100/phidao/` | the host (launch entry `phi`) |
 | Phione | `localhost:3115` | launch entry `phione` |
 | Phiogy | `localhost:3100/phiogy/` | the host (launch entry `phi`), or alone as launch entry `phiogy` on `localhost:3118/phiogy/` |
 
@@ -64,7 +64,7 @@ In the tables, `*every page*` is what the shell mounts on all of a site's pages;
 | phiogy | 8 | 13 | 3 | 0 |
 | phione | 12 | - | - | 1 |
 | phipad | 10 | - | - | 0 |
-| phidao | 9 | - | - | 1 |
+| phidao | 9 | - | - | 0 |
 | phiegg | 40 | 76 | 8 | 103 |
 
 The config apps have no component of their own: every page is puiapp modules on puikit components, chosen by data. Phiogy, added on 2026-11-20, is the fourteenth. After the second round that day Phipad has no component of its own, Phidao one (`Vote`) and Phione one (`Screen`): their pages are lists of blocks built from their data and drawn by the shared `Block`. Phiegg is still the exception. For the four apps reworked in that round the puikit and puiapp columns were not measured again (`-`), and Phiegg's 103 is the first count less the four components removed, not a new measure.
@@ -414,9 +414,9 @@ Every page is a list of blocks from `app/phipad/src/pages.tsx`: home (`hero`, `s
 
 ### phidao
 
-own server, `localhost:3112` · 9 pages
+the host, `localhost:3100/phidao/` · 9 pages
 
-Every page is a list of blocks from `app/phidao/src/pages.tsx`: home (`hero`, `stats`, `grid`), proposals (a `grid` with a facet row and a two-colour meter), treasury (`table`), swap (`swap`), delegates (`grid`), news, about (`prose`, `table`) and docs (`grid`, `faq`). Its one own component is `Vote`, a module it registers.
+A config app since phase 4 of the puiapp plan: every page is a list of blocks in `app/phidao/public/data/phidao.json`: home (`hero`, `stats`, `grid`), proposals (a `grid` with a facet row and a two-colour meter), treasury (`table`), swap (`swap`), delegates (`grid`), news, about (`prose`, `table`) and docs (`grid`, `faq`). An opened proposal or delegate shows its whole text (`detail`) and its own `blocks` in the side panel; the ballot is the shared `choice` module on the state `dao.votes`.
 
 ### phiegg
 

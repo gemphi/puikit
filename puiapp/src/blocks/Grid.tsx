@@ -25,7 +25,11 @@ export type GridItem = { id?: string; kind?: string; route?: string; title: stri
   /** `selected` marks the card as the one picked; `chipList` is a row of small buttons on the card (an agent's verbs),
    *  each handed to the block's `onChip(item, chip)`. A block with `onAct(item)` is handed a press of a card's
    *  `action` too, and says how the card stands by the words it gives it (a shop: add to the bag, in the bag, owned). */
-  selected?: boolean; chipList?: string[] };
+  selected?: boolean; chipList?: string[];
+  /** Once the card is opened, its side panel: `detail` says it in place of the card's own line and text (`sub`, a
+   *  status; `body`, the whole text, not the card's summary), and `blocks` stand under its fields (figures, a ballot), as
+   *  a page's do. */
+  detail?: { sub?: string; body?: string }; blocks?: Block[] };
 
 /** One grid, every app: the shared ItemCard in the shared ListView, so every grid has the one header: its count, Filter,
  *  Sort and the layout (list, deck or grid, from one icon). All of it is read from the block's data (GridList): `layout`,

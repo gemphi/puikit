@@ -14,6 +14,7 @@ import { Table } from '../blocks/Table';
 import { Terminal } from '../blocks/Terminal';
 import { Marquee, SiteBar, SiteFooter } from '../blocks/Site';
 import { Access } from './access';
+import { Choice } from './choice';
 import { Feed } from './feed';
 import { Help } from './help';
 import { Product } from './product';
@@ -35,6 +36,7 @@ const MODULE: Record<string, ModuleView> = {
   bar: ({ b }) => <SiteBar b={b} />,
   carousel: (p) => <Carousel {...p} />,
   chat: ({ b }) => <Chat b={b} />,
+  choice: ({ b }) => <Choice b={b} />,
   faq: ({ b }) => <Faq b={b} />,
   feed: Feed,
   figure: ({ b }) => <Figure b={b} />,
