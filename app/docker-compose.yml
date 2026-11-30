@@ -43,9 +43,12 @@ services:
       # syncs only the files they tick (1) or everything that changed in its folders (0).
       PHI_ADMINS: ${PHI_ADMINS:-}
       PHI_CREATE_KINDS: ${PHI_CREATE_KINDS:-comment,order}
-      # Mail (account verification / password reset) via Resend.
+      # Mail (account verification / password reset): through Phione (the service below), which sends from the
+      # house's mailbox, when PHI_MAIL_WEBHOOK is set; through Resend when RESEND_API_KEY is; else only the outbox file.
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       PHI_MAIL_FROM: ${PHI_MAIL_FROM:-}
+      PHI_MAIL_WEBHOOK: ${PHI_MAIL_WEBHOOK:-}
+      PHI_MAIL_KEY: ${PHI_MAIL_KEY:-}
       # The chat model proxy (optional): provider/key/url for the apps' Talk/chat.
       PHI_MODEL_PROVIDER: ${PHI_MODEL_PROVIDER:-}
       PHI_MODEL: ${PHI_MODEL:-}
@@ -73,6 +76,27 @@ services:
     environment:
       PHI_CALL_KEY: ${PHI_CALL_KEY:-}
       PHI_CALL_ICE: ${PHI_CALL_ICE:-}
+    restart: unless-stopped
+
+  # Phione, Phi One, in Rust (phikit: crates/phione): the one account every app signs in with. Today it sends every
+  # app's letters (codes, resets, invitations) from the house's mailbox (GoDaddy, hello@phiogy.com). It shares
+  # Phiora's network: Phiora hands it each letter at PHI_MAIL_WEBHOOK=http://127.0.0.1:4320/mail with the word
+  # PHI_MAIL_KEY, and nothing of it is opened to the outside. The image is built from phikit:
+  #   docker build -f crates/phione/Dockerfile -t phione .
+  # It is brought up by name, after Phiora:  docker compose up -d phione
+  phione:
+    image: phione
+    network_mode: "service:phiora"
+    depends_on: [phiora]
+    # The mail server is not fixed to GoDaddy: an administrator changes it while Phione runs (PUT /set/mail with
+    # PHIONE_ADMIN_KEY, within phione's data/change.tsv), Phione tries the new one and keeps it in the volume.
+    environment:
+      PHIONE_KEY: ${PHI_MAIL_KEY:-}
+      PHIONE_ADMIN_KEY: ${PHIONE_ADMIN_KEY:-}
+      PHIONE_MAIL_USER: ${PHIONE_MAIL_USER:-}
+      PHIONE_MAIL_PASS: ${PHIONE_MAIL_PASS:-}
+    volumes:
+      - phionedata:/data/phione
     restart: unless-stopped
 
   # phiadk — the platform container (Python). Phiora, its FastAPI data engine, answers
@@ -118,3 +142,4 @@ services:
 volumes:
   pgdata:
   phioradata:
+  phionedata:
