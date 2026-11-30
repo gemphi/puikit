@@ -5,12 +5,13 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readLedger } from './ledger-file.mjs';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const read = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'));
 const core = read('core.json'), hosts = read('hosts.json'), agents = read('agents.json'), shows = read('shows.json'), series = read('series.json');
 const econ = read('economy.json'), events = read('events.json'), stores = read('stores.json'), ls = read('ls.json'), club = read('club.json');
-const roles = read('roles.json'), casts = read('casts.json'), sales = read('sales.json'), places = read('places.json'), feed = read('feed.json');
+const roles = read('roles.json'), casts = read('casts.json'), sales = readLedger(DATA), places = read('places.json'), feed = read('feed.json');
 const messages = read('messages.json'), stories = read('stories.json'), P = read('pools.json');
 import { readdirSync, existsSync } from 'node:fs';
 const RIDE = existsSync(join(DATA, 'ride.json')) ? read('ride.json') : { list: [] }; const JEWEL = existsSync(join(DATA, 'jewel.json')) ? read('jewel.json') : { list: [] };

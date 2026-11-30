@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readLedger, writeLedger } from './ledger-file.mjs';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const read = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'));
@@ -22,7 +23,7 @@ const write = (f, v) => { const prev = readFileSync(join(DATA, f), 'utf8'); cons
 const hash = (s) => [...String(s)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
 
 const colors = read('itemColors.json'); const ls = read('ls.json'); const storesDoc = read('stores.json'); const shows = read('shows.json');
-const sales = read('sales.json'); const pools = read('pools.json'); const core = read('core.json'); const casts = read('casts.json'); const seriesDoc = read('series.json');
+const sales = readLedger(DATA); const pools = read('pools.json'); const core = read('core.json'); const casts = read('casts.json'); const seriesDoc = read('series.json');
 import { readdirSync, existsSync } from 'node:fs';
 const PROD = join(DATA, 'productions'); const productions = existsSync(PROD) ? Object.assign({}, ...readdirSync(PROD).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(PROD, f), 'utf8')))) : {};
 // Where each look appears: casts (shows, plays, films), runway shows, and every production that dresses a role in it or shops it in an episode.
@@ -195,5 +196,5 @@ for (const l of allLooks) { if (has.has(l.id)) continue;
   for (let k = 0; k < Math.min(3, l.minted ?? 0); k++) ev(2 + k, 'sale', { fromId: creator, toId: users[(h + k * 7) % users.length], priceUsd: Math.round(l.floor * (0.95 + ((h >>> k) % 10) / 100)), at: new Date(t0 + (k + 2) * 2 * 864e5).toISOString() });
 }
 
-write('ls.json', ls); write('stores.json', storesDoc); write('shows.json', shows); write('sales.json', sales);
+write('ls.json', ls); write('stores.json', storesDoc); write('shows.json', shows); writeLedger(DATA, sales);
 console.log(`items: ${RENDERS.length} renders (${[...new Set(RENDERS.map((r) => r.family))].join(', ')}) · ${specced} looks with specs · ${givenRenders} looks given the closest render · ${renamed} names recoloured to their render · +${added} ledger events`);

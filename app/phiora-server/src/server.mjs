@@ -14,11 +14,12 @@ import { AuthError, checkEmail, checkPassword, checkSignup, hashPassword, public
 import { mailerFromEnv, resetMail, verifyMail } from './mail.mjs';
 import { ItemError, activityOf, addActivity, setTheme, themes } from './items.mjs';
 import { normalizeSources, seedItems } from './tree.mjs';
-import { APP_KINDS, appList, composeApp } from './apps.mjs';
+import { APP_KINDS, appList } from './apps.mjs';
 import { RecordError } from './records.mjs';
 import { recordRoute } from './record-route.mjs';
 import { readRoute } from './read-route.mjs';
-import { DelegationError, delegationSecret, signDelegation, verifyDelegation } from './delegation.mjs';
+import { delegationSecret } from './delegation.mjs';
+import { createDelegationRoutes } from './delegation-route.mjs';
 import { accountRoute } from './account.mjs';
 import { signRoute } from './sign.mjs';
 import { memberRoute } from './member.mjs';
@@ -61,9 +62,7 @@ export function createPhiora({
   const forgots = throttle({ max: 5, windowMs: 15 * 60 * 1000 });
   const VERIFY_TTL = 24 * 3600 * 1000, RESET_TTL = 30 * 60 * 1000;
   // Delegation to other services (Phient, Phione): a short-lived signed statement of who is signed in.
-  const delegation = delegationSecret(env);
-  const AUDIENCES = new Set((env.PHI_DELEGATION_AUDIENCES || 'phient,phione').split(',').map((x) => x.trim()).filter(Boolean));
-  const DELEGATION_TTL = Math.min(60, Math.max(1, Number(env.PHI_DELEGATION_MINUTES) || 10)) * 60 * 1000;
+  const delegation = delegationSecret(env); const delegations = createDelegationRoutes(env, delegation);
   const IDLE = Number(env.PHI_SESSION_IDLE_DAYS || 30) * 24 * 3600 * 1000; const TOUCH_EVERY = 3600 * 1000;
   const sweep = async () => { try { await store.sweepSessions(Date.now() - IDLE); } catch (e) { console.error('session sweep', e); } };
   void sweep(); const sweeper = setInterval(sweep, 6 * 3600 * 1000); sweeper.unref?.();
@@ -207,26 +206,16 @@ export function createPhiora({
       // An app's menus and pages are records (apps.mjs); the document is composed from them. Before the database has
       // them (or for an app it does not hold) the app's own file answers.
       if (route === 'GET /app') return send(res, 200, { apps: appList(await appRecords()) });
-      // An app's document: its records, else its own file; with whether it came from the records.
-      const appDoc = async (key) => {
-        const doc = composeApp(await appRecords(), key); if (doc) return { doc, kept: true };
-        const f = join(appsDir, key, 'public', 'data', key + '.json');
-        return existsSync(f) ? { doc: JSON.parse(readFileSync(f, 'utf8')), kept: false } : null;
-      };
       // What is read: an app's document, whether a person may have its files, and the records (read-route.mjs), each
       // behind the one door (gate.mjs); one that answered has ended the response.
-      await readRoute(route, { access, appDoc, catalog, fail, gate, knownOf, open, pathname, req, res, searchParams, send, store });
+      await readRoute(route, { access, appRecords, appsDir, catalog, fail, gate, knownOf, open, pathname, req, res, searchParams, send, store });
       if (res.writableEnded) return;
 
       // Designer themes are public: anyone may read what a look is.
       if (route === 'GET /item/theme') return send(res, 200, await themes(store));
 
-      // Services check a delegation here (or verify the JWT themselves with the shared secret).
-      if (route === 'POST /auth/delegation/verify') {
-        const { token, audience } = (await readBody(req)) || {};
-        try { return send(res, 200, { ok: true, claims: verifyDelegation(token, delegation.secret, { audience }) }); }
-        catch (e) { if (e instanceof DelegationError) return fail(res, 401, e.code, e.message); throw e; }
-      }
+      // Services check a delegation (delegation-route.mjs); one that answered has ended the response.
+      await delegations.verifyRoute(route, { fail, readBody, req, res, send }); if (res.writableEnded) return;
 
       // A machine asks with its key and no session; it is not a visitor, so it is not given a guest account.
       if (req.headers['x-machine-key']) { await machines.keyRoute(route, { req, res, send, readBody, searchParams }); if (res.writableEnded) return; }
@@ -235,19 +224,8 @@ export function createPhiora({
 
       const me = (x) => publicMe(x, { canDemo: demoLogin, admin: machines.isAdmin(x) });
       if (route === 'GET /me') return send(res, 200, me(u));
-      // What you made, across kinds: the records whose ownerId is you (a profile's projects, rounds, pledges …).
-      if (route === 'GET /tree/mine') {
-        const kinds = (searchParams.get('kinds') || '').split(',').map((x) => x.trim()).filter((k) => /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(k) && open(k)).slice(0, 20);
-        const got = u.guest ? {} : await store.itemsOf(kinds);
-        return send(res, 200, { me: u.guest ? null : u.id, kinds: Object.fromEntries(kinds.map((k) => [k, (got[k] ?? []).filter((r) => r.ownerId === u.id)])) });
-      }
-      // Issue a delegation for the signed-in user to hand to another service (Authorization: Bearer <token>).
-      if (route === 'POST /auth/delegation') {
-        const { audience = 'phient' } = (await readBody(req)) || {};
-        if (!AUDIENCES.has(audience)) return fail(res, 400, 'audience', 'Unknown service: ' + audience + '.');
-        const issued = signDelegation({ aud: audience, sub: u.id, name: u.name, handle: u.handle ?? null, email: u.email ?? null, email_verified: !!u.emailVerified, guest: !!u.guest, sid: sessionId(sid) }, delegation.secret, { ttlMs: DELEGATION_TTL });
-        return send(res, 200, { ...issued, ephemeral: delegation.ephemeral });
-      }
+      // A delegation for the signed-in person to hand to another service (delegation-route.mjs).
+      await delegations.issueRoute(route, { fail, readBody, req, res, send, sessionId, sid, u }); if (res.writableEnded) return;
 
       // The account routes (account.mjs); one that answered has ended the response.
       await accountRoute(route, { RESET_TTL, accountOf, browserOf, demoLogin, devLinks, fail, forgots, linkFor, loopback, mailer, me, readBody, req, res, seedHandles, seedUsers, send, sendVerify, sessionId, sid, signins, store, token, u });
