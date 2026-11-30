@@ -15,6 +15,12 @@
       "place": "top"
     },
     {
+      "id": "gallery",
+      "label": "Gallery",
+      "icon": "grid",
+      "place": "top"
+    },
+    {
       "id": "characters",
       "label": "Characters",
       "icon": "user",
@@ -94,10 +100,10 @@
         {
           "kind": "stats",
           "items": [
-            { "value": "34", "label": "Characters" },
-            { "value": "162", "label": "Outfits" },
-            { "value": "123", "label": "Environment Items" },
-            { "value": "779", "label": "Preview Renders" }
+            { "value": "56", "label": "Characters" },
+            { "value": "112", "label": "3D Renders" },
+            { "value": "56", "label": "USD Assets" },
+            { "value": "3", "label": "Contact Sheets" }
           ]
         },
         {
@@ -147,7 +153,7 @@
     },
     "characters": {
       "title": "Characters",
-      "sub": "34 unique model faces",
+      "sub": "56 unique model faces — actual 3D renders",
       "blocks": [
         {
           "kind": "grid",
@@ -157,6 +163,91 @@
           "filter": ["collection", "club"],
           "sort": ["name", "id"],
           "mosaic": false
+        }
+      ]
+    },
+    "gallery": {
+      "title": "3D Character Gallery",
+      "sub": "56 unique faces — rendered via Blender + USD pipeline",
+      "blocks": [
+        {
+          "kind": "figure",
+          "title": "Contact Sheets",
+          "sub": "All faces at a glance",
+          "image": "renders/phigal.png",
+          "ratio": "32:9"
+        },
+        {
+          "kind": "grid",
+          "title": "Phigal Faces (32)",
+          "sub": "Generated 8×4 grid of mixed features",
+          "items": [
+            { "id": "phigal-01", "title": "Phigal 01", "image": "renders/phigal-01-front.png", "side": "renders/phigal-01-side.png" },
+            { "id": "phigal-02", "title": "Phigal 02", "image": "renders/phigal-02-front.png", "side": "renders/phigal-02-side.png" },
+            { "id": "phigal-03", "title": "Phigal 03", "image": "renders/phigal-03-front.png", "side": "renders/phigal-03-side.png" },
+            { "id": "phigal-04", "title": "Phigal 04", "image": "renders/phigal-04-front.png", "side": "renders/phigal-04-side.png" },
+            { "id": "phigal-05", "title": "Phigal 05", "image": "renders/phigal-05-front.png", "side": "renders/phigal-05-side.png" },
+            { "id": "phigal-06", "title": "Phigal 06", "image": "renders/phigal-06-front.png", "side": "renders/phigal-06-side.png" },
+            { "id": "phigal-07", "title": "Phigal 07", "image": "renders/phigal-07-front.png", "side": "renders/phigal-07-side.png" },
+            { "id": "phigal-08", "title": "Phigal 08", "image": "renders/phigal-08-front.png", "side": "renders/phigal-08-side.png" },
+            { "id": "phigal-09", "title": "Phigal 09", "image": "renders/phigal-09-front.png", "side": "renders/phigal-09-side.png" },
+            { "id": "phigal-10", "title": "Phigal 10", "image": "renders/phigal-10-front.png", "side": "renders/phigal-10-side.png" },
+            { "id": "phigal-11", "title": "Phigal 11", "image": "renders/phigal-11-front.png", "side": "renders/phigal-11-side.png" },
+            { "id": "phigal-12", "title": "Phigal 12", "image": "renders/phigal-12-front.png", "side": "renders/phigal-12-side.png" },
+            { "id": "phigal-13", "title": "Phigal 13", "image": "renders/phigal-13-front.png", "side": "renders/phigal-13-side.png" },
+            { "id": "phigal-14", "title": "Phigal 14", "image": "renders/phigal-14-front.png", "side": "renders/phigal-14-side.png" },
+            { "id": "phigal-15", "title": "Phigal 15", "image": "renders/phigal-15-front.png", "side": "renders/phigal-15-side.png" },
+            { "id": "phigal-16", "title": "Phigal 16", "image": "renders/phigal-16-front.png", "side": "renders/phigal-16-side.png" },
+            { "id": "phigal-17", "title": "Phigal 17", "image": "renders/phigal-17-front.png", "side": "renders/phigal-17-side.png" },
+            { "id": "phigal-18", "title": "Phigal 18", "image": "renders/phigal-18-front.png", "side": "renders/phigal-18-side.png" },
+            { "id": "phigal-19", "title": "Phigal 19", "image": "renders/phigal-19-front.png", "side": "renders/phigal-19-side.png" },
+            { "id": "phigal-20", "title": "Phigal 20", "image": "renders/phigal-20-front.png", "side": "renders/phigal-20-side.png" },
+            { "id": "phigal-21", "title": "Phigal 21", "image": "renders/phigal-21-front.png", "side": "renders/phigal-21-side.png" },
+            { "id": "phigal-22", "title": "Phigal 22", "image": "renders/phigal-22-front.png", "side": "renders/phigal-22-side.png" },
+            { "id": "phigal-23", "title": "Phigal 23", "image": "renders/phigal-23-front.png", "side": "renders/phigal-23-side.png" },
+            { "id": "phigal-24", "title": "Phigal 24", "image": "renders/phigal-24-front.png", "side": "renders/phigal-24-side.png" },
+            { "id": "phigal-25", "title": "Phigal 25", "image": "renders/phigal-25-front.png", "side": "renders/phigal-25-side.png" },
+            { "id": "phigal-26", "title": "Phigal 26", "image": "renders/phigal-26-front.png", "side": "renders/phigal-26-side.png" },
+            { "id": "phigal-27", "title": "Phigal 27", "image": "renders/phigal-27-front.png", "side": "renders/phigal-27-side.png" },
+            { "id": "phigal-28", "title": "Phigal 28", "image": "renders/phigal-28-front.png", "side": "renders/phigal-28-side.png" },
+            { "id": "phigal-29", "title": "Phigal 29", "image": "renders/phigal-29-front.png", "side": "renders/phigal-29-side.png" },
+            { "id": "phigal-30", "title": "Phigal 30", "image": "renders/phigal-30-front.png", "side": "renders/phigal-30-side.png" },
+            { "id": "phigal-31", "title": "Phigal 31", "image": "renders/phigal-31-front.png", "side": "renders/phigal-31-side.png" },
+            { "id": "phigal-32", "title": "Phigal 32", "image": "renders/phigal-32-front.png", "side": "renders/phigal-32-side.png" }
+          ],
+          "cols": 8
+        },
+        {
+          "kind": "figure",
+          "title": "Base Faces Sheet",
+          "sub": "16 corner-mixed base faces",
+          "image": "renders/bases.png",
+          "ratio": "16:9"
+        },
+        {
+          "kind": "grid",
+          "title": "Variant Faces (8)",
+          "sub": "Hand-crafted original faces from runway sketches",
+          "items": [
+            { "id": "ls-face-01", "title": "Original", "sub": "The model in the hat", "image": "renders/ls-face-01-front.png" },
+            { "id": "ls-face-01-s", "title": "01 S", "sub": "Sketch variant", "image": "renders/ls-face-01-s-front.png" },
+            { "id": "ls-face-01-a", "title": "01 A", "sub": "First model", "image": "renders/ls-face-01-a-front.png" },
+            { "id": "ls-face-01-b", "title": "01 B", "sub": "Third model", "image": "renders/ls-face-01-b-front.png" },
+            { "id": "ls-face-01-c", "title": "01 C", "sub": "Profile model", "image": "renders/ls-face-01-c-front.png" },
+            { "id": "ls-face-01-d", "title": "01 D", "sub": "Tweed dress", "image": "renders/ls-face-01-d-front.png" },
+            { "id": "ls-face-01-e", "title": "01 E", "sub": "Proposed look", "image": "renders/ls-face-01-e-front.png" },
+            { "id": "ls-face-01-f", "title": "01 F", "sub": "Turnaround", "image": "renders/ls-face-01-f-front.png" }
+          ],
+          "cols": 8
+        },
+        {
+          "kind": "stats",
+          "items": [
+            { "value": "56", "label": "Characters" },
+            { "value": "112", "label": "Renders" },
+            { "value": "146K", "label": "Triangles/char" },
+            { "value": "204", "label": "Joints" }
+          ]
         }
       ]
     },
