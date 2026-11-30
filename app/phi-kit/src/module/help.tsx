@@ -8,13 +8,13 @@ import { Drawing, Robot } from '../drawing';
 import { Loading } from '../loading';
 
 /** A part of an article after its steps: a heading over paragraphs, a list, or both (what it does, good to know,
- *  when it does not work). */
-type Part = { head: string; text?: string[]; list?: string[] };
+ *  when it does not work), and the files or pages it points to, each a button that opens its address. */
+type Part = { head: string; text?: string[]; list?: string[]; link?: { label: string; href: string }[] };
 /** An article: its lead, its steps, its parts, the place of the app it is about, whether only the desk's app has it,
  *  and its picture: a capture of the app at that place, dark and light. */
 type Article = { id: string; title: string; lead: string; step: string[]; part?: Part[]; where?: string; desk?: boolean; shot?: { dark: string; light: string } };
 /** Every word of an article, for the search. */
-const wordsOf = (a: Article) => [a.title, a.lead, ...a.step, ...(a.part ?? []).flatMap((p) => [p.head, ...(p.text ?? []), ...(p.list ?? [])])];
+const wordsOf = (a: Article) => [a.title, a.lead, ...a.step, ...(a.part ?? []).flatMap((p) => [p.head, ...(p.text ?? []), ...(p.list ?? []), ...(p.link ?? []).map((l) => l.label)])];
 type Section = { id: string; label: string; icon: string; lead: string; article: Article[] };
 /** A category of the home: the sections under one heading, by their ids. */
 type Category = { id: string; label: string; lead: string; section: string[] };
@@ -130,6 +130,9 @@ export const Help: React.FC<{ b: Block }> = ({ b }) => {
             {(p.text ?? []).map((t, j) => <Text key={j}>{t}</Text>)}
             {p.list && <Stack direction="column" gap={1} as="ul" style={{ margin: 0, paddingInlineStart: '1.2rem' }}>
               {p.list.map((t, j) => <Text key={j} as="li">{t}</Text>)}
+            </Stack>}
+            {p.link && <Stack direction="row" gap={1} wrap>
+              {p.link.map((l, j) => <Button key={j} variant="glass" size="sm" onClick={() => window.open(l.href, '_blank', 'noopener')}>{l.label}</Button>)}
             </Stack>}
           </Stack>
         </Region>))}
