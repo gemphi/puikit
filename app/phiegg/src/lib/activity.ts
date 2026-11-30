@@ -2,7 +2,7 @@
 // quests, coins and stakes, follows, RSVPs, likes, comments and chats. Newest first, capped. With VITE_PHI_API the
 // events go to Phiora in small batches (POST /activity) and the server-owned `/state/activity` document is the record;
 // without it they live in localStorage.
-import { apiPost, hasApi, persisted } from '@phi-kit/api';
+import { apiPost, hasApi, persisted } from '@puiapp/api';
 import type { ID } from '../types/phiegg';
 
 export type ActivityKind =

@@ -6,9 +6,9 @@ Applications and workbenches for Phient UI (`@pui/components`), structured accor
 
 ## One app, many configs
 
-`phi` is the one running app. Every config app is served by it at `/<key>/` (`http://localhost:3100/phiora/`), and the Apps switcher moves between them without changing server. An app is its config: `<key>/public/data/<key>.json`. Set `"config": true` on its entry in `phi-kit/src/registry.json` to run it there.
+`phi` is the one running app. Every config app is served by it at `/<key>/` (`http://localhost:3100/phiora/`), and the Apps switcher moves between them without changing server. An app is its config: `<key>/public/data/<key>.json`. Set `"config": true` on its entry in `puiapp/src/registry.json` to run it there.
 
-A module has a singular name and lives once in `phi-kit/src/module`. An app turns one on by naming it in its config, e.g. `{ "kind": "feed", "pull": { "kind": "shot" } }`, and never keeps its own copy. Code that only one app needs still lands in core, or that app contributes it with `registerModule`.
+A module has a singular name and lives once in `puiapp/src/module`. An app turns one on by naming it in its config, e.g. `{ "kind": "feed", "pull": { "kind": "shot" } }`, and never keeps its own copy. Code that only one app needs still lands in core, or that app contributes it with `registerModule`.
 
 Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own ports until they move onto the host.
 
@@ -22,22 +22,22 @@ Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own p
 | [`phiegg`](./phiegg) | `3101` | **Phiegg**: feed, explore, worlds, SS26 shows, series & films, hosts & nests, agents, quests/coins/pools, League, events, Phipad, Laura's Spark shop. Apple theme by default, puikit-only markup; every card is a three-layer `DepthMedia` (scene → look → photo). Replaces the `phiegg-v2` draft. |
 | [`phiegg-v1`](./phiegg-v1) | `3101` | **Phiegg v1**: the earlier social app (feed, clubs, Laura's Spark shop). Shares port 3101 with `phiegg` — run one at a time. |
 | [`phipad`](./phipad) | host `/phipad/` | **Phipad** (phipad.com): the accelerator for virtual worlds — cohorts, tracks, Demo Day, the teams by stage and the application. A config app on the host. |
-| [`phient`](./phient) | `3103` | **Phient**: Your digital human across Phiace. Organic theme, phi-kit shell. |
-| [`phihub`](./phihub) | `3104` | **Phihub**: The code home of Phiace. Organic theme, phi-kit shell. |
-| [`phiace`](./phiace) | `3105` | **Phiace**: Personal assistants and personas. Organic theme, phi-kit shell. |
-| [`phiora`](./phiora) | `3106` | **Phiora**: The first ECS database. Organic theme, phi-kit shell. |
-| [`phiano`](./phiano) | `3107` | **Phiano**: The phase large language model. Organic theme, phi-kit shell. |
-| [`phinet`](./phinet) | `3108` | **Phinet**: Train and fine-tune. Organic theme, phi-kit shell. |
-| [`phiber`](./phiber) | `3109` | **Phiber**: The 4D spatial platform. Organic theme, phi-kit shell. |
-| [`phinux`](./phinux) | `3110` | **Phinux**: Open-source trading. Organic theme, phi-kit shell. |
-| [`phiret`](./phiret) | `3111` | **Phiret**: The real estate council. Organic theme, phi-kit shell. |
-| [`phidao`](./phidao) | `3112` | **Phidao**: The members platform. Organic theme, phi-kit shell. |
+| [`phient`](./phient) | `3103` | **Phient**: Your digital human across Phiace. Organic theme, puiapp shell. |
+| [`phihub`](./phihub) | `3104` | **Phihub**: The code home of Phiace. Organic theme, puiapp shell. |
+| [`phiace`](./phiace) | `3105` | **Phiace**: Personal assistants and personas. Organic theme, puiapp shell. |
+| [`phiora`](./phiora) | `3106` | **Phiora**: The first ECS database. Organic theme, puiapp shell. |
+| [`phiano`](./phiano) | `3107` | **Phiano**: The phase large language model. Organic theme, puiapp shell. |
+| [`phinet`](./phinet) | `3108` | **Phinet**: Train and fine-tune. Organic theme, puiapp shell. |
+| [`phiber`](./phiber) | `3109` | **Phiber**: The 4D spatial platform. Organic theme, puiapp shell. |
+| [`phinux`](./phinux) | `3110` | **Phinux**: Open-source trading. Organic theme, puiapp shell. |
+| [`phiret`](./phiret) | `3111` | **Phiret**: The real estate council. Organic theme, puiapp shell. |
+| [`phidao`](./phidao) | `3112` | **Phidao**: The members platform. Organic theme, puiapp shell. |
 | [`phisum`](./phisum) | host `/phisum/` | **Phisum** (phisum.com): the virtual world fund — 100T EGG for teams, cohort by cohort through Phipad; EGG on NEAR (`NEAR-PLAN.md`). A config app on the host. |
 | [`phiapp`](./phiapp) | `3114` | **Phiapp**: the shared app every Phi app is configured on; the landing and demo (the site's root opens it) and the home of the shared tests (`app/phiapp/test`). |
 | [`phiogy`](./phiogy) | `3118` | **Phiogy**: talk and community - direct messages, spaces with channels, pictures and reactions, the member profile beside the stream. A config app on the host (`/phiogy/`), the chat block's `room` variant; Gradient look, Phi-Soft face. |
 | [`phione`](./phione) | `3115` | **Phione** (formerly the Phiegg cockpit): console of the Phient platform — core ontology, platform agents and their verbs, workforce, API docs. Reads the Python Phient API (`VITE_PHIADK_API`, gemphi/phient `phiadk.phiapi`, port 8000); sample data without it. |
 | [`phiora-server`](./phiora-server) | `4300` | **Phiora API**: app content, per-user state, server-owned wallet, shop orders priced from data, persona chat via a model. Zero dependencies — `npm start`. |
-| [`phi-kit`](./phi-kit) | — | **Shared Phiace shell** (rail, section menu, right-bar, content blocks, wallet). Imported via `@phi-kit`; not run on its own. |
+| [`puiapp`](./puiapp) | — | **Shared Phiace shell** (rail, section menu, right-bar, content blocks, wallet). Imported via `@puiapp`; not run on its own. |
 
 ---
 
@@ -47,7 +47,7 @@ Apps with their own code (`phiegg`, `phione`, `phidao`) still run on their own p
 
 ```bash
 cd app
-node dev-all.mjs              # Phiora API on :4300 + every built app in phi-kit/src/registry.json
+node dev-all.mjs              # Phiora API on :4300 + every built app in puiapp/src/registry.json
 node dev-all.mjs --install    # npm install first where node_modules is missing
 node dev-all.mjs --phiadk     # + the Python Phient API on :8000 (gemphi/phient; pip install fastapi uvicorn pydantic)
 node dev-all.mjs phiegg phione --phiadk   # only some apps
@@ -99,10 +99,10 @@ npm test
 
 ## Phiace apps (Organic theme)
 
-Every `phi*` app is a full 8-page app: **Home, News, About, FAQ** plus its domain pages, all ending with You + Settings. `phiegg` and `phidao` are bespoke (their own `src/pages`); the rest render from `public/data/<key>.json` (nav + views + blocks) through `phi-kit`'s `PhiApp`. Block kinds: hero, news, prose, faq, chat, grid, table, terminal, swap, stats; the host adds near (NEAR sign-in and the EGG balance).
+Every `phi*` app is a full 8-page app: **Home, News, About, FAQ** plus its domain pages, all ending with You + Settings. `phiegg` and `phidao` are bespoke (their own `src/pages`); the rest render from `public/data/<key>.json` (nav + views + blocks) through `puiapp`'s `PhiApp`. Block kinds: hero, news, prose, faq, chat, grid, table, terminal, swap, stats; the host adds near (NEAR sign-in and the EGG balance).
 
 
-Every `phi*` app is a thin Vite wrapper around `phi-kit` plus one data file:
+Every `phi*` app is a thin Vite wrapper around `puiapp` plus one data file:
 
 ```bash
 cd app/phient && npm install && npm run dev   # http://localhost:3103
@@ -112,16 +112,16 @@ cd app/phient && npm install && npm run dev   # http://localhost:3103
 - Content: `public/data/<key>.json` (nav + views + blocks). Point `VITE_PHI_API` at Phiora to serve it live.
 - Cross-app links: `VITE_PHI_APPS_BASE=https://phiace.com/` in production; localhost ports in dev.
 - `phiegg` is the worlds hub (Phipad is a section inside it); the earlier social app is `app/phiegg-v1`.
-- Backend: `@phi-kit/api` is the Phiora client (`/apps/<key>`, `/state/<name>`, `/chat`). Without `VITE_PHI_API` everything falls back to localStorage. Run the real server with `cd app/phiora-server && npm start` (port 4300) and start any app with `VITE_PHI_API=http://localhost:4300`. `app/phi-kit/dev/mock-phiora.mjs` is the older throwaway mock.
+- Backend: `@puiapp/api` is the Phiora client (`/apps/<key>`, `/state/<name>`, `/chat`). Without `VITE_PHI_API` everything falls back to localStorage. Run the real server with `cd app/phiora-server && npm start` (port 4300) and start any app with `VITE_PHI_API=http://localhost:4300`. `puiapp/dev/mock-phiora.mjs` is the older throwaway mock.
 
 ## Themes
 
-Every app boots with the **Apple** theme (`@phi-kit/mount` → `@phi-kit/looks`). Users switch to **SpaceX** or **Organic** in Settings (data-driven apps) or the Phiegg header.
+Every app boots with the **Apple** theme (`@puiapp/mount` → `@puiapp/looks`). Users switch to **SpaceX** or **Organic** in Settings (data-driven apps) or the Phiegg header.
 A one-time migration (`phi-look-version`) drops stored style/brand choices from before the change so the new default shows.
 
 ## Agents on the Phient platform
 
-Set `VITE_PHIADK_API` (or run `node dev-all.mjs --phiadk`) and these apps get a working Platform view (the `agent` block in `public/data/<key>.json`, `phi-kit/src/blocks/Agent.tsx`):
+Set `VITE_PHIADK_API` (or run `node dev-all.mjs --phiadk`) and these apps get a working Platform view (the `agent` block in `public/data/<key>.json`, `puiapp/src/blocks/Agent.tsx`):
 
 | App | Agent |
 |:---|:---|

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Text } from '@pui/components';
 import { useStore } from '@pui/store';
-import { PhiShell } from '@phi-kit/PhiShell';
-import { appMeta } from '@phi-kit/data';
-import { Block } from '@phi-kit/blocks';
-import { Head, ItemPanel, YouView } from '@phi-kit/views';
-import { SettingsView } from '@phi-kit/settings';
+import { PhiShell } from '@puiapp/PhiShell';
+import { appMeta } from '@puiapp/data';
+import { Block } from '@puiapp/blocks';
+import { Head, ItemPanel, YouView } from '@puiapp/views';
+import { SettingsView } from '@puiapp/settings';
 import { ontologyStore } from './state/ontologyStore';
 import { useAccessView } from './view/access';
 import { useAgentView } from './view/agent';

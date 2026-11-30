@@ -7,7 +7,7 @@ export default defineConfig({
   base: process.env.PHI_BASE || '/',
   resolve: {
     alias: {
-      '@phi-kit': path.resolve(__dirname, '../phi-kit/src'),
+      '@puiapp': path.resolve(__dirname, '../../puiapp/src'),
       '@pui/components': path.resolve(__dirname, '../../src/components'),
       '@pui/providers': path.resolve(__dirname, '../../src/providers'),
       '@pui/styles': path.resolve(__dirname, '../../src/styles'),

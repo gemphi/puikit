@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Box, Button, Card, CardBody, DataTable, Drawer, Page, Pressable, Rows, Stack, TabList, Tag, Text, Title } from '@pui/components';
 import { useStore } from '@pui/store';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { apiSend, hasApi } from '@phi-kit/api';
+import { apiSend, hasApi } from '@puiapp/api';
 import { phieggStore } from '../../state/phieggStore';
 import { KindForm, actionsOf, describe, fieldLabel, kindLabel, optionsOf, relationsOf, siblingsKeyOf, titleOf, type Relation } from '../../lib/fields';
 import { linksOf, undeclared } from '../../lib/record';

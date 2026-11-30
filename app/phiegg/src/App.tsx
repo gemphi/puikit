@@ -17,7 +17,7 @@ import { AssetSheet } from './components/Phiegg/AssetSheet';
 import { WatchSheet } from './components/Phiegg/WatchSheet';
 import { PlacePage } from './components/Phiegg/Commerce';
 import { useListedLook } from './components/Shell/Appearance';
-import { chosenAppearance } from '@phi-kit/appearance';
+import { chosenAppearance } from '@puiapp/appearance';
 import {
   AgentsHubPage, ClubPage, CollectionPage, ListPage, CreatePage, ExplorePage, FeedPage, HostPage, JoinPage,
   MessagesPage, PhipadPage, ProfilePage, ShowPage, WorldPage, ShopPage, PoolPage, SeriesPage, LeaguePage, CityPage, SearchPage, RecentPage, StudioPage, RidesPage, WelcomePage, PostPage, AboutPage, WorkPage,

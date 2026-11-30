@@ -88,10 +88,10 @@ For callers on different networks, a relay: `sudo apt-get install coturn`, then
 let UDP 3478, TCP 3478 and UDP 49152-49407 in through the host's firewall.
 
 ## 8. A config app (Phiogy)
-An app with no package of its own is the one app (`app/phi`) under its key; `build-all.mjs` does not build it yet,
+An app with no package of its own is the one app (`puiapp`) under its key; `build-all.mjs` does not build it yet,
 so it is built where the source is and sent. In Git Bash keep the three paths from being rewritten:
 ```sh
-cd app/phi
+cd puiapp
 MSYS2_ENV_CONV_EXCL='PHI_BASE;VITE_PHI_API;VITE_PHI_APPS_BASE;VITE_PHI_CALL' PHI_BASE=/phiogy/ VITE_PHI_API=/api \
   VITE_PHI_APPS_BASE=/ VITE_PHI_CALL=/wrt npx vite build --outDir <out>/phiogy --emptyOutDir
 cp -r ../phiogy/public/. <out>/phiogy/

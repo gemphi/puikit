@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Card, CardBody, DataTable, Input, ItemCard, Rows, Stack, Swatch, Tag, Text, type DataTableColumn } from '@pui/components';
 import { EntityAvatar } from './EntityAvatar';
-import { hasApi } from '@phi-kit/api';
+import { hasApi } from '@puiapp/api';
 import { canDesign, saveTheme, useTheme } from '../../lib/themes';
 import { useStore } from '@pui/store';
 import { person, salesOfItem, site, t, usd, itemOf } from '../../lib/data';

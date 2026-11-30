@@ -17,14 +17,14 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@phi-kit/*": [
-        "../phi-kit/src/*"
+      "@puiapp/*": [
+        "./src/*"
       ],
       "@pui": [
-        "../../src"
+        "../src"
       ],
       "@pui/*": [
-        "../../src/*"
+        "../src/*"
       ],
       "react": [
         "./node_modules/@types/react"
@@ -50,11 +50,10 @@
     }
   },
   "include": [
-    "src",
-    "../phi-kit/src"
+    "src"
   ],
   "exclude": [
-    "../phi-kit/src/**/*.test.ts",
-    "../phi-kit/src/**/*.test.tsx"
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
   ]
 }

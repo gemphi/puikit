@@ -6,7 +6,7 @@ server (EC2 `13.63.125.132`, where `GET /api/tree/info` answered 34,911 records 
 
 ```mermaid
 flowchart TB
-  subgraph browser[Browsers: every app is app/phi or its own build]
+  subgraph browser[Browsers: every app is puiapp or its own build]
     apps[Phiegg, Phipad, Phiogy, Bold Pups, Epic Pods ...]
   end
   subgraph host[EC2 13.63.125.132]

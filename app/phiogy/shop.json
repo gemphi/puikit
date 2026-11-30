@@ -134,7 +134,7 @@
     ]
   },
   "ground": {
-    "_": "Grounds the house sells: each lays a ground under the whole window when worn (phi-kit tokens/_ground.scss names it). `given`: every person has it, priced, until it goes on sale.",
+    "_": "Grounds the house sells: each lays a ground under the whole window when worn (puiapp tokens/_ground.scss names it). `given`: every person has it, priced, until it goes on sale.",
     "list": [
       {
         "id": "ripple",

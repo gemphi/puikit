@@ -24,7 +24,7 @@ Then open **http://localhost:3101/** (phiegg) and use the **Apps** button in the
 between apps — each link opens that app on its own port, so with `dev-all` running, the whole switcher
 works. Run only some apps: `node dev-all.mjs phisum phipal`.
 
-Ports (from `phi-kit/src/registry.json`):
+Ports (from `puiapp/src/registry.json`):
 
 | app | url | | app | url |
 |---|---|---|---|---|

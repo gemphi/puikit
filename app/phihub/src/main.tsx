@@ -1,3 +1,3 @@
-import { mountPhiApp } from '@phi-kit/mount';
+import { mountPhiApp } from '@puiapp/mount';
 
 mountPhiApp('phihub');

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Tag, Text } from '@pui/components';
-import type { Block } from '@phi-kit/data';
-import type { GridItem } from '@phi-kit/blocks';
+import type { Block } from '@puiapp/data';
+import type { GridItem } from '@puiapp/blocks';
 import { hasPhiadk } from '../state/phiadkClient';
 
 /** A line under the head: an error, or what the last action did. */

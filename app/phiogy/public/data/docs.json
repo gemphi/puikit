@@ -1,5 +1,5 @@
 {
- "_": "phiogy.com's docs centre (phi-kit module/help.tsx, the help centre's shape): how Phiogy is set up and run, and the server underneath.",
+ "_": "phiogy.com's docs centre (puiapp module/help.tsx, the help centre's shape): how Phiogy is set up and run, and the server underneath.",
  "title": "Phiogy docs",
  "lead": "How Phiogy is set up and run: the Windows app, Phiogy in your browser, and the server underneath. Search, or pick an area.",
  "find": "Search the docs",
@@ -374,7 +374,7 @@
       {
        "head": "On your own copy",
        "text": [
-        "app/phi-kit/src/sign.json names the site that keeps the sign-in (home, a registry key with a domain), the place it opens at, and the back and pass parameters.",
+        "puiapp/src/sign.json names the site that keeps the sign-in (home, a registry key with a domain), the place it opens at, and the back and pass parameters.",
         "Set PHI_DELEGATION_SECRET. Without it Phiora makes a new key at every start, and a pass issued before a restart no longer checks."
        ]
       }
@@ -433,7 +433,7 @@
     {
      "id": "file",
      "title": "A site is a data file",
-     "lead": "phiogy.com is one JSON file: its pages, each a list of blocks, with a top bar and a footer round every page. The one app, app/phi, reads the file and draws it with the kit's blocks.",
+     "lead": "phiogy.com is one JSON file: its pages, each a list of blocks, with a top bar and a footer round every page. The one app, puiapp, reads the file and draws it with the kit's blocks.",
      "step": [
       "A site's file is app/<key>/public/data/<key>.json.",
       "On load the app asks Phiora for GET /app/<key>. When Phiora has no such app, or cannot be reached, the app reads its own file.",
@@ -474,14 +474,14 @@
     {
      "id": "registry",
      "title": "Add a site",
-     "lead": "A new site is an entry in the kit's registry and one data file. The one app, app/phi, runs every config site at /<key>/, or at the root of its own domain.",
+     "lead": "A new site is an entry in the kit's registry and one data file. The one app, puiapp, runs every config site at /<key>/, or at the root of its own domain.",
      "step": [
-      "Add an entry to app/phi-kit/src/registry.json with its key, name, tagline, desc, color, port, icon, built and config: true.",
+      "Add an entry to puiapp/src/registry.json with its key, name, tagline, desc, color, port, icon, built and config: true.",
       "Write the site's file at app/<key>/public/data/<key>.json, with its own pictures and files beside it in app/<key>/public.",
       "Give it a domain in the registry, such as phiogy.com, if it has one. There the site is the domain's root, and its places have no /<key>/.",
-      "Run it: in app/phi, npm run dev serves every config site on port 3100 at /<key>/, and the media store at /cdn.",
+      "Run it: in puiapp, npm run dev serves every config site on port 3100 at /<key>/, and the media store at /cdn.",
       "On this machine <key>.localhost also opens a site at its root, the way its domain will.",
-      "Build it: in app/phi, PHI_BASE=/<key>/ VITE_PHI_API=/api VITE_PHI_MEDIA=/cdn npx vite build --outDir <out>/<key>, then copy app/<key>/public into the output."
+      "Build it: in puiapp, PHI_BASE=/<key>/ VITE_PHI_API=/api VITE_PHI_MEDIA=/cdn npx vite build --outDir <out>/<key>, then copy app/<key>/public into the output."
      ],
      "part": [
       {

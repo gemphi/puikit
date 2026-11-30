@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Box, EmptyState, Panes } from '@pui/components';
-import { useMe } from '@phi-kit/auth';
+import { useMe } from '@puiapp/auth';
 import work from '../../data/work.json';
 import { askPeek, browse, isOnline, listMachines, readMachine, readTree, type Machine, type Place, type TreeFolder } from '../../lib/work';
 import { Icon, WorkSide } from './WorkSide';

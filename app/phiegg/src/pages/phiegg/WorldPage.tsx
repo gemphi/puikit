@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import * as L from 'lucide-react';
 import { Avatar, Button, Card, CardBody, Frame, FullScreen, Image, ItemCard, Rows, Showcase, Stack, TabList, Tag, Text, Title, type SectionDef } from '@pui/components';
 import { partStore } from '@pui/components';
-import { StatGrid } from '@phi-kit/blocks/Stats';
+import { StatGrid } from '@puiapp/blocks/Stats';
 import { useStore } from '@pui/store';
 import { Bookmark, Clapperboard, Heart, LogIn, MapPin, Maximize2, Plus, Share2, Shield, type LucideIcon } from 'lucide-react';
 import { phieggStore } from '../../state/phieggStore';

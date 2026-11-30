@@ -1,6 +1,6 @@
 # Phiogy (web) - tested user steps
 
-Each step was done by hand in the running web Phiogy (`app/phi`, the
+Each step was done by hand in the running web Phiogy (`puiapp`, the
 `phiogy` launch entry on :3118 with Phiora on :4300), in the browser
 pane, on 27 November 2026. What it showed is said under **seen**.
 [`FEATURE-MAP.md`](FEATURE-MAP.md) says which Discord feature each step

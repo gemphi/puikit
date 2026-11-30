@@ -65,7 +65,7 @@ records-take-the-sidebar, kind-name-is-every-path, one-app-many-configs, mosaic-
 
 ### Step 1 done (27 November, later): the address is the data, in the kit
 
-`phi-kit/src/address.ts` owns the address for every site. The site comes from the path's first segment when that
+`puiapp/src/address.ts` owns the address for every site. The site comes from the path's first segment when that
 names a config app (`/phiogy/`, and `/phisum/` on localhost), else from the host: the app's `domain` in registry.json,
 or `<key>.localhost` on this machine. Places are paths (`/teams`, `/token/boldpups-17`), followed in the page, walked
 by back and forward, and opened directly. Old `#/` links become paths. Links to another site go to that site's host.

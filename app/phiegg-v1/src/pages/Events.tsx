@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Box, Button, Tag } from '@pui/components';
-import k from '@phi-kit/kit.module.scss';
+import k from '@puiapp/kit.module.scss';
 import s from '../app.module.scss';
 import { byId, num, tone, useStored, type DB } from '../data';
 import type { Open } from '../panels';

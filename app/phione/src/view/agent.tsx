@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '@pui/store';
-import type { GridItem } from '@phi-kit/blocks';
+import type { GridItem } from '@puiapp/blocks';
 import { agentStore } from '../state/agentStore';
 import { phiadkStore } from '../state/phiadk';
 import type { AgentMetric } from '../types/agents';

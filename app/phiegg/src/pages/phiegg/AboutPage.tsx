@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Lucide from 'lucide-react';
 import { Backdrop, Bands, Box, Button, Grid, Icon, Image, ItemCard, Label, Picture, Showcase, Tag, Text, Title } from '@pui/components';
-import { StatGrid } from '@phi-kit/blocks/Stats';
+import { StatGrid } from '@puiapp/blocks/Stats';
 import { useStore } from '@pui/store';
 import about from '../../data/about.json';
 import { D, dataAt, fmt, itemOf, t, usd } from '../../lib/data';

@@ -1,5 +1,5 @@
-import { mountWith } from '@phi-kit/mount';
-import { hasApi } from '@phi-kit/api';
+import { mountWith } from '@puiapp/mount';
+import { hasApi } from '@puiapp/api';
 import './styles/phiegg.scss';
 import { App } from './App';
 import { D } from './lib/data';

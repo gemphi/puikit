@@ -41,7 +41,7 @@ export type AppData = { app: string; start?: string; bare?: boolean;
 export const APPS = registry as AppMeta[];
 export const appMeta = (key: string) => APPS.find((a) => a.key === key) as AppMeta;
 
-/** Under the one host (app/phi) every config app is the same running app at /<key>/. */
+/** Under the one host (puiapp) every config app is the same running app at /<key>/. */
 export const HOSTED = import.meta.env.VITE_PHI_HOST === '1';
 /** The app a page is (address.ts: the path's first segment when it names a config app, else the host's). */
 export const currentAppKey = siteKey;
@@ -50,7 +50,7 @@ export const appBase = () => (HOSTED ? '/' + currentAppKey() + '/' : (import.met
 /** The media store (phiegg.com/cdn on the server; in dev the host serves media/phi-media at /cdn). */
 const MEDIA = ((import.meta.env.VITE_PHI_MEDIA as string | undefined) ?? '/cdn').replace(/\/$/, '');
 
-/** In dev the one host (app/phi) serves every config app at /<key>/ (dev-all starts it on :3100). */
+/** In dev the one host (puiapp) serves every config app at /<key>/ (dev-all starts it on :3100). */
 const DEV_HOST = ((import.meta.env.VITE_PHI_HOST_URL as string | undefined) ?? 'http://localhost:3100').replace(/\/?$/, '/');
 
 /**

@@ -13,7 +13,7 @@
      Lora's Spark  Phi-Soft written with a broad nib, each letter on its own
 
    The faces are in phi-fonts.css, a plain CSS file: a url() inside a Sass @use reaches the browser un-rebased, so the
-   fonts never loaded. Apps import it once (phi-kit/src/mount.tsx). These are not inlined: 64 faces come to ~464 KB, too much to put in
+   fonts never loaded. Apps import it once (puiapp/src/mount.tsx). These are not inlined: 64 faces come to ~464 KB, too much to put in
    every app's CSS. The woff2 files sit in ./fonts/phi/ next to this file, and scripts/copy-styles.mjs carries the files
    into dist/ for the published package. Browsers only download the faces a page actually uses.
 

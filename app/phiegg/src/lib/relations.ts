@@ -4,8 +4,8 @@
 // shots, worlds created, shows hosted; and so on. Built once, lazily, from the same JSON the pages read.
 import type { ID } from '../types/phiegg';
 import { D, STORES, feedPosts, onDataRefresh } from './data';
-import { buildDB } from '@phi-kit/kinds';
-import { indexRelations, type RelationIndex } from '@phi-kit/relations';
+import { buildDB } from '@puiapp/kinds';
+import { indexRelations, type RelationIndex } from '@puiapp/relations';
 
 export type Kind = 'person' | 'club' | 'world' | 'city' | 'host' | 'nest' | 'post' | 'show' | 'event' | 'series' | 'quest' | 'coin' | 'store' | 'look' | 'room' | 'role' | 'cast' | 'piece' | 'ride' | 'jewel' | 'profilePft' | 'egg' | 'sum';
 export type Ref = { kind: Kind; id: ID };
@@ -91,7 +91,7 @@ export const SPECS: Spec[] = [
   { from: 'sum', rows: () => rows(D.assets.sums), field: 'clubId', to: 'club', out: 'Club', in: 'SUMs' },
 ];
 
-/** The same records in the shared items+kinds shape (phi-kit/kinds), what Phidata browses and Phiora serves. */
+/** The same records in the shared items+kinds shape (puiapp/kinds), what Phidata browses and Phiora serves. */
 export function itemsDB() {
   const byKind = new Map<string, Row[]>();
   for (const sp of SPECS) if (!byKind.has(sp.from)) byKind.set(sp.from, sp.rows());
@@ -100,7 +100,7 @@ export function itemsDB() {
 
 let INDEX: RelationIndex | null = null;
 onDataRefresh(() => { INDEX = null; }); // heavy.ts / live.ts landed rows: rebuild on next ask
-/** The two-way link index (phi-kit/relations, built on first use from SPECS). Links to kinds with no rows here
+/** The two-way link index (puiapp/relations, built on first use from SPECS). Links to kinds with no rows here
  *  (roles) are taken on trust, as before. */
 export function relationIndex(): RelationIndex {
   if (INDEX) return INDEX;

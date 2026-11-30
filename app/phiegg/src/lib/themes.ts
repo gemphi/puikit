@@ -2,7 +2,7 @@
 // in the item sheet. With VITE_PHI_API they go to Phiora (PUT /item/<id>/theme, only the look's designer may; everyone
 // reads GET /item/theme); without it they are kept on this device.
 import { useSyncExternalStore } from 'react';
-import { apiGet, apiSend, hasApi, persisted } from '@phi-kit/api';
+import { apiGet, apiSend, hasApi, persisted } from '@puiapp/api';
 import { D, itemOf } from './data';
 import type { ID, ShopLook } from '../types/phiegg';
 

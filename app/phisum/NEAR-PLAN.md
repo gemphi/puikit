@@ -17,10 +17,10 @@ flowchart LR
 
 | Piece | Where | What it does |
 |---|---|---|
-| The `near` block | `app/phi-kit/src/module/near.tsx` | A "Connect a NEAR wallet" button; after sign-in, the account and its EGG balance. Any config app turns it on with `{ "kind": "near" }`. |
-| Chain data | `app/phi-kit/src/near.json` | The network (testnet for now), each network's RPC and explorer, and EGG's contract id on each (empty). |
-| Words | `app/phi-kit/src/words.json`, `near` | Every word the block shows. |
-| The wallet package | `app/phi` (`@hot-labs/near-connect` 0.12.0, no dependencies) | The host registers the block (`app/phi/src/main.tsx`); apps with their own build never load it. |
+| The `near` block | `puiapp/src/module/near.tsx` | A "Connect a NEAR wallet" button; after sign-in, the account and its EGG balance. Any config app turns it on with `{ "kind": "near" }`. |
+| Chain data | `puiapp/src/near.json` | The network (testnet for now), each network's RPC and explorer, and EGG's contract id on each (empty). |
+| Words | `puiapp/src/words.json`, `near` | Every word the block shows. |
+| The wallet package | `puiapp` (`@hot-labs/near-connect` 0.12.0, no dependencies) | The host registers the block (`puiapp/src/main.tsx`); apps with their own build never load it. |
 | Pages | phisum `#/token`, phipad `#/near` | The block, with what connecting does. |
 | Application form | phipad `#/apply` | An optional "NEAR account" field, so a team can say where EGG goes. |
 

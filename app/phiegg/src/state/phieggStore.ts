@@ -3,7 +3,7 @@ import { createStore } from '@pui/store';
 import { D, FLAGSHIP_ID, greetingOf, lookStore, person, postById, site, storySets, t, itemOf } from '../lib/data';
 import { poolStory } from '../lib/market';
 import { reply, type AgentResult } from '../lib/agent';
-import { chat as modelChat, hasApi, persisted } from '@phi-kit/api';
+import { chat as modelChat, hasApi, persisted } from '@puiapp/api';
 import { kindOfId, liveCreate, liveRemove } from '../lib/live';
 import { PARAM_OF, PATH_OF } from '../lib/route';
 import type { Shot } from '../types/phiegg';

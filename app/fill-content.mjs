@@ -80,7 +80,7 @@ for (const key of KEYS) {
   const home = views.home;
   const hero = home.blocks.find((b) => b.kind === 'hero');
   if (hero && !hero.image) { hero.image = art(key + 'hero'); hero.genImage = true; }
-  // Live pulls (phi-kit/pulls.ts): menu entries fold out their top records, home sections and counts read Phiora.
+  // Live pulls (puiapp/pulls.ts): menu entries fold out their top records, home sections and counts read Phiora.
   const c = bank.pulls ?? {};
   const artFor = (seed) => Array.from({ length: 12 }, (_, i) => art(key + seed + i));
   // art for records without their own picture (a pool with no world, a project)
@@ -101,7 +101,7 @@ for (const key of KEYS) {
   else home.blocks.push({ kind: 'stats', title: 'Figures', items: bank.stats, gen: true });
   for (const h of [...(c.home ?? []), ...SHARED.home]) home.blocks.push({ kind: h.kind ?? 'grid', title: h.title, sub: h.sub, pull: withArt(h.pull), gen: true });
 
-  // Explore and Latest link to the menus and the news page instead of copying them (phi-kit/links.ts resolves
+  // Explore and Latest link to the menus and the news page instead of copying them (puiapp/links.ts resolves
   // them), so renaming a menu entry or editing a story in Phiora shows here too. Each menu entry carries its art.
   const walk = (list) => list.forEach((n) => { if (n.items?.length) walk(n.items); else if (n.id !== 'home' && !n.image) n.image = art(key + 'nav' + n.id); });
   walk(d.nav);
@@ -123,7 +123,7 @@ for (const key of KEYS) {
   if (c.poolAct) for (const v of Object.values(views)) for (const b of v.blocks) if (b.pull?.kind === 'pool') b.pull = { ...b.pull, act: c.poolAct };
   const navPools = (list) => list.forEach((n) => { if (n.items) navPools(n.items); else if (c.poolAct && n.pull?.kind === 'pool') n.pull = { ...n.pull, act: c.poolAct }; });
   navPools(d.nav);
-  // Every app's You page: one Phione identity and what you made in this app, live (phi-kit Profile).
+  // Every app's You page: one Phione identity and what you made in this app, live (puiapp Profile).
   if (c.profile) d.profile = c.profile; else if (c.forms === true) d.profile = SHARED.profile;
   // Every pulled grid shows art, for records without a picture of their own.
   for (const [id, v] of Object.entries(views)) for (const b of v.blocks) if (b.pull && b.kind === 'grid' && !b.pull.art) b.pull = withArt(b.pull);

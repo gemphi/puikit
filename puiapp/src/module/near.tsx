@@ -11,7 +11,7 @@ import words from '../words.json';
  * archived) and asks for no key: it reads the account, nothing more. The balance is a view call on the RPC, so it
  * needs no signature. Nothing here sends a transaction, signs a message or creates an account.
  *
- * The wallet package lives in the one host (app/phi), so the host registers this module (src/main.tsx) and an app
+ * The wallet package lives in the one host (puiapp), so the host registers this module (src/main.tsx) and an app
  * with its own build never has to resolve it.
  */
 type Net = 'testnet' | 'mainnet';

@@ -2,7 +2,7 @@
 // panel section a sub-menu, each destination a menu under it, each phone tab a menu in slot `mobile` (phiora-server/src/apps.mjs). data/phiegg.json is the
 // seed and the bundled copy; with Phiora on, bootMenus() swaps in what the database holds, so a renamed or added
 // menu entry shows on the next load. The rail and its panels are rebuilt here from that one tree.
-import { apiSend } from '@phi-kit/api';
+import { apiSend } from '@puiapp/api';
 import file from '../data/phiegg.json';
 import menuJson from '../data/menu.json';
 import { srcId } from './ids';

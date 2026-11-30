@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const registry = JSON.parse(readFileSync(join(here, 'phi-kit', 'src', 'registry.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(join(here, '..', 'puiapp', 'src', 'registry.json'), 'utf8'));
 const DIST = join(here, 'dist-all');
 
 // The apps we can build from source here: a registry key with its own package.json + vite build.

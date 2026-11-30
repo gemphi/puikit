@@ -1,5 +1,5 @@
 {
- "_": "Phiogy's welcome (phi-kit data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
+ "_": "Phiogy's welcome (puiapp data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
  "start": "home",
  "nav": [
   {

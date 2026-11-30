@@ -1,10 +1,10 @@
 
 import React from 'react';
 import { Box, Button, Image, Input, Tag } from '@pui/components';
-import { useWallet, useHistory, earn, fmt, LABEL, USD, type Coin } from '@phi-kit/wallet';
-import { sell as sellLook } from '@phi-kit/shop';
-import { appUrl } from '@phi-kit/data';
-import k from '@phi-kit/kit.module.scss';
+import { useWallet, useHistory, earn, fmt, LABEL, USD, type Coin } from '@puiapp/wallet';
+import { sell as sellLook } from '@puiapp/shop';
+import { appUrl } from '@puiapp/data';
+import k from '@puiapp/kit.module.scss';
 import s from '../app.module.scss';
 import { byId, disown, img, initials, meEdits, num, owned, saveMe, tone, usd, type DB } from '../data';
 import type { Open } from '../panels';

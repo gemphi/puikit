@@ -19,7 +19,7 @@ Thumbs.db
 REFS/
 Claude outputs/
 # mock Phiora dev state
-app/phi-kit/dev/.mock-phiora-state.json
+puiapp/dev/.mock-phiora-state.json
 
 # The local media store at the top of the repository: the bucket's contents, built by scripts/media/build_media.py.
 # Only that folder: scripts/media and deploy/aws/media are code.

@@ -2,7 +2,7 @@
 // log and overlays every record Phiora created, edited or deleted since the seed — small calls, not the whole tree.
 // Updates land in place (Object.assign on the same row objects every page already holds), new records join their
 // list, deletions leave it; then the lookup indexes rebuild.
-import { apiSend } from '@phi-kit/api';
+import { apiSend } from '@puiapp/api';
 import { D, PFTS, RENTALS, STORES, forgetKinds, hasKind, itemOf, itemsOf, kindOfId, listsOf, refreshIndexes, type ItemRow } from './data';
 import { withDefaults } from './kindDefaults';
 import type { ID, ShopLook, Store } from '../types/phiegg';

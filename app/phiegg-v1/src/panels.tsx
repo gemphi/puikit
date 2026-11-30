@@ -1,10 +1,10 @@
 
 import React from 'react';
 import { Box, Button, Image, Input, Tag } from '@pui/components';
-import { useWallet } from '@phi-kit/wallet';
-import { placeOffer, purchase } from '@phi-kit/shop';
-import { persisted } from '@phi-kit/api';
-import k from '@phi-kit/kit.module.scss';
+import { useWallet } from '@puiapp/wallet';
+import { placeOffer, purchase } from '@puiapp/shop';
+import { persisted } from '@puiapp/api';
+import k from '@puiapp/kit.module.scss';
 import s from './app.module.scss';
 import { Comments } from './Comments';
 import { useCart, addToCart, removeFromCart, clearCart, addOffer, withdrawOffer } from './cart';

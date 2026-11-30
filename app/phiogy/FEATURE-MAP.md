@@ -2,7 +2,7 @@
 
 Discord's help centre (its section index, 27 November 2026) set against
 what Phiogy has. **Web** is the config app on the one puikit host
-(`app/phi`, data in `app/phiogy/public/data/`, parts in `app/phi-kit/src/`).
+(`puiapp`, data in `app/phiogy/public/data/`, parts in `puiapp/src/`).
 **Rust** is the window at `phikit/crates/appkit/app/phiogy`.
 
 Status: **built** (it works and was checked), **partial** (some of it),
@@ -17,16 +17,16 @@ kit's, driven by data, so every app with rooms has it:
 
 | Part | File | Data |
 |---|---|---|
-| Roles, members, room rights, owner | `phi-kit/src/role.tsx` | an app's `role.json` (Phiogy: `public/data/role.json`, named in `room.json` as `role`, by `server.py` from `server.json` `rights`) |
-| Host settings window | `phi-kit/src/blocks/RoomHost.tsx` | - |
-| Invites, the invite page | `phi-kit/src/invite.tsx` | `role.json` `invite` names the page |
-| Mutes, what is counted, @everyone, inbox | `phi-kit/src/notice.tsx` | - |
-| Mentions, suggestions | `phi-kit/src/mention.tsx`; the kit's `ChatComposer` (`suggest`, `onDraft`, `tools`) | - |
-| Typing | `phi-kit/src/typing.ts`, `call.ts`; Phiora `call.mjs` | - |
-| Polls | `phi-kit/src/poll.tsx` | a message's `poll` |
-| Saved messages, reminders | `phi-kit/src/keep.tsx` | - |
-| Status | `phi-kit/src/status.tsx` | - |
-| Words, limits, spans of time | `phi-kit/src/talk.json`, `limit.json`, `time.ts` | - |
+| Roles, members, room rights, owner | `puiapp/src/role.tsx` | an app's `role.json` (Phiogy: `public/data/role.json`, named in `room.json` as `role`, by `server.py` from `server.json` `rights`) |
+| Host settings window | `puiapp/src/blocks/RoomHost.tsx` | - |
+| Invites, the invite page | `puiapp/src/invite.tsx` | `role.json` `invite` names the page |
+| Mutes, what is counted, @everyone, inbox | `puiapp/src/notice.tsx` | - |
+| Mentions, suggestions | `puiapp/src/mention.tsx`; the kit's `ChatComposer` (`suggest`, `onDraft`, `tools`) | - |
+| Typing | `puiapp/src/typing.ts`, `call.ts`; Phiora `call.mjs` | - |
+| Polls | `puiapp/src/poll.tsx` | a message's `poll` |
+| Saved messages, reminders | `puiapp/src/keep.tsx` | - |
+| Status | `puiapp/src/status.tsx` | - |
+| Words, limits, spans of time | `puiapp/src/talk.json`, `limit.json`, `time.ts` | - |
 
 Nobody is on the other side yet for most of these: like friends, what
 the viewer does is kept in their own documents (Phiora's `/state`), so
@@ -41,7 +41,7 @@ server.
 | Server features | Spoiler channels | - | missing | read |
 | Server features | Setup guide | - | missing | read |
 | Server features | Member applications | - | missing | read |
-| Server features | Polls | `phi-kit/src/poll.tsx`, words `poll`, limits `limit.json` `poll` | **new** built | FLOW 14 |
+| Server features | Polls | `puiapp/src/poll.tsx`, words `poll`, limits `limit.json` `poll` | **new** built | FLOW 14 |
 | Server features | Member-list recent activity | `Room.tsx` people column: presence sections, each person's state | partial: no recent activity line | FLOW 2 |
 | Roles, permissions, moderation | Ownership transfer | `role.tsx`: Make owner, on a member of a host the viewer owns | **new** built | FLOW 10 |
 | Roles, permissions, moderation | Activity alerts, security actions | - | missing: needs a server that sees raids | read |

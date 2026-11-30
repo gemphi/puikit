@@ -1,5 +1,5 @@
 
-import { persisted } from '@phi-kit/api';
+import { persisted } from '@puiapp/api';
 
 /** Cart + offers — Phiora `/state/cartOffers` when VITE_PHI_API is set, localStorage otherwise. */
 export type Offer = { lookId: string; usd: number; t: number; status: 'pending' | 'accepted' | 'declined' };

@@ -2,7 +2,7 @@
 // A world's site from its spec: node scripts/world-site.mjs <key> [<key>...]
 //
 // app/<key>/site.json holds the whole app as data with placeholders; this fills them and writes
-// app/<key>/public/data/<key>.json, the file the one host (app/phi) runs as /<key>/ (or at its own domain).
+// app/<key>/public/data/<key>.json, the file the one host (puiapp) runs as /<key>/ (or at its own domain).
 //   $tokens   every token of the trait sheet (kind `token`, id `<key>-<n>`, picture `token/<id>.webp`), a card each (picture, number, club, traits as `fields`): written to
 //             public/data/token.json, which the block names as its `source` (so the app document stays small)
 //   $teaser   `teaser` tokens with pictures, spread over the collection
