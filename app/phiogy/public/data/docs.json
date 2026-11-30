@@ -190,7 +190,7 @@
      "lead": "Go to phiogy.com and press Open Phiogy. The web Phiogy opens with your rooms, calls, hosts and friends, and there is nothing to download.",
      "step": [
       "Go to phiogy.com and press Open Phiogy in the top bar, or anywhere else the page offers it.",
-      "The web Phiogy opens at phiogy.com/phiogy/. It is also at phiegg.com/phiogy/: the same app on the same server.",
+      "The web Phiogy opens at phiogy.com, at the domain's root, as every app opens at its own.",
       "You arrive as a guest. You can look around at once, and what you do is kept for this browser.",
       "Press Sign in to use your Phi account, or make one. A guest who makes an account keeps what they did as a guest.",
       "Open a room to write in it, or a voice room to talk.",
@@ -263,7 +263,7 @@
      "step": [
       "Go to phiogy.com and press Open Phiogy.",
       "Sign in with your Phi account, the same one as on Windows and on the web.",
-      "Keep phiogy.com/phiogy/ as a bookmark to open it in one step.",
+      "Keep phiogy.com as a bookmark to open it in one step.",
       "To call, allow the browser to use the microphone and camera when it asks. If macOS has blocked them, turn them on for your browser in System Settings, under Privacy & Security.",
       "To share a screen, macOS has to let your browser record the screen. Allow it in System Settings, under Privacy & Security, then share again."
      ],
