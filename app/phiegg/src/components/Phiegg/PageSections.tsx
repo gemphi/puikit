@@ -9,7 +9,8 @@ import { phieggStore } from '../../state/phieggStore';
 const ICONS = (site as unknown as { sectionIcons: Record<string, string> }).sectionIcons;
 const LAYOUTS = (site as unknown as { layouts: { list: { id: string; label: string; icon: string }[] } }).layouts.list;
 const glyphOf = (name: string) => { const G = (L as unknown as Record<string, L.LucideIcon>)[name]; return G ? <Icon icon={G} size="sm" /> : null; };
-const iconOf = (id: string) => { const name = ICONS[id]; const G = name ? (L as unknown as Record<string, L.LucideIcon>)[name] : undefined; return G ? <Icon icon={G} size="sm" /> : undefined; };
+/** A section's glyph by its id (site.json sectionIcons): a section's header wears it, and so does the tab that goes to it. */
+export const iconOf = (id: string) => { const name = ICONS[id]; const G = name ? (L as unknown as Record<string, L.LucideIcon>)[name] : undefined; return G ? <Icon icon={G} size="sm" /> : undefined; };
 
 /**
  * The sections of a page or a sheet, one way everywhere: every section is a card on the app's gradient (never a bare

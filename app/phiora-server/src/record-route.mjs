@@ -5,8 +5,10 @@ import { ensureWallet, spend, USD, LedgerError } from './ledger.mjs';
 import { createRecord, deleteRecord, readRecord, updateRecord } from './records.mjs';
 
 /** Answer `route` when it is a records route; otherwise leave the response open for the next routes. */
-export async function recordRoute(route, { createKinds, editors, fail, gate, pathname, readBody, req, res, send, store, u, writeHits }) {
+export async function recordRoute(route, { createKinds, editors, fail, gate, open, pathname, readBody, req, res, send, store, u, writeHits }) {
   const rec = pathname.match(/^\/tree\/item\/([A-Za-z][A-Za-z0-9]{0,39})\/([\w.:-]{1,120})$/);
+  // The kinds of rooms are theirs alone: never read or written as plain records.
+  if (rec && !open(rec[1])) return fail(res, 404, 'no_record', 'No ' + rec[1] + ' ' + rec[2] + '.');
   // A record about people, members, profiles or rooms is read only by people who have signed in (gate.mjs).
   if (rec && req.method === 'GET' && !gate.kindsFor(u, [rec[1]])) return fail(res, gate.refusal.status, gate.refusal.code, gate.refusal.message);
   if (rec && req.method === 'GET') return send(res, 200, await readRecord(store, u, editors, rec[1], decodeURIComponent(rec[2])));
@@ -16,6 +18,7 @@ export async function recordRoute(route, { createKinds, editors, fail, gate, pat
     hits.push(now); writeHits.set(u.id, hits);
     if (route === 'POST /tree/item') {
       const bd = (await readBody(req)) || {};
+      if (!open(String(bd.kind))) return fail(res, 403, 'kind_closed', bd.kind + ' records are kept by their room.');
       // Backing a round: creating an order that names a round first moves the pledge from the backer's wallet to
       // the round (Phiora is the one place money moves), so an underfunded back is refused before any order is
       // written, and the round's raised total and backer count go up.

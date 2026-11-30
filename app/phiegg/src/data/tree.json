@@ -189,6 +189,11 @@
   },
   {
    "kind": "sale",
+   "file": "market",
+   "list": "sales"
+  },
+  {
+   "kind": "sale",
    "file": "trail",
    "list": "sales"
   },
@@ -241,6 +246,21 @@
    "kind": "nest",
    "file": "collections",
    "list": "collections"
+  },
+  {
+   "kind": "couch",
+   "file": "couch",
+   "list": "couches",
+   "omit": [
+    "variants"
+   ]
+  },
+  {
+   "kind": "couchVariant",
+   "file": "couch",
+   "list": "couches",
+   "each": "variants",
+   "parent": "couchId"
   },
   {
    "kind": "kindSpec",

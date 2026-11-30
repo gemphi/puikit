@@ -98,19 +98,20 @@ test('a visitor who has not signed in gets every kind but those about people (th
   assert.equal((await call('GET', '/tree/rows?kind=person', undefined, ck)).body.rows[0].name, 'Noor Hale');
 });
 
-test('GET /tree narrows by field (where=field:value, all of them) and by limit, so a client asks for one room, not every one', async () => {
+test('GET /tree narrows by field (where=field:value, all of them) and by limit, so a client asks for the rows it shows, not every one', async () => {
   const ck = await signedIn();
   for (const [room, text] of [['a/lobby', 'one'], ['a/lobby', 'two'], ['a/lobby', 'three'], ['a/stage', 'four']]) {
-    assert.equal((await call('POST', '/tree/item', { kind: 'message', fields: { room, text, ref: 'm' + text } }, ck)).status, 201);
+    assert.equal((await call('POST', '/tree/item', { kind: 'note', fields: { room, text, ref: 'm' + text } }, ck)).status, 201);
   }
-  const rows = async (query) => (await call('GET', '/tree?kind=message' + query, undefined, ck)).body.sources.find((s) => s.kind === 'message')?.rows ?? [];
+  const rows = async (query) => (await call('GET', '/tree?kind=note' + query, undefined, ck)).body.sources.find((s) => s.kind === 'note')?.rows ?? [];
   assert.equal((await rows('')).length, 4);
   assert.deepEqual((await rows('&where=room:a/lobby')).map((r) => r.text), ['one', 'two', 'three']);
   assert.deepEqual((await rows('&where=room:a/stage')).map((r) => r.text), ['four']);
   assert.deepEqual((await rows('&where=room:a/lobby&where=text:two')).map((r) => r.text), ['two']);
   assert.deepEqual((await rows('&where=room:a/lobby&limit=2')).map((r) => r.text), ['two', 'three']);
   assert.deepEqual(await rows('&where=room:nowhere'), []);
-  // a where with no value, and one that is no pair, are no filter at all
+  // a where with no value, and one that is no pair, are no filter at all (a room's messages are not here at all:
+  // they are private, served by /room to its people, test/room.test.mjs)
   assert.equal((await rows('&where=room')).length, 4);
 });
 for (const kind of ['sqlite', 'json']) {

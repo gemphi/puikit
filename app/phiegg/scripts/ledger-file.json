@@ -1,0 +1,6 @@
+{
+  "_": "How the ledger is kept in two files (ledger-file.mjs): `done` holds every event not named in `asked`; `market` holds the asking ones.",
+  "done": "sales.json",
+  "market": "market.json",
+  "asked": ["list", "offer", "bid", "cancel", "price"]
+}

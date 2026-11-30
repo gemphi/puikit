@@ -2229,7 +2229,7 @@
  },
  "hostPeople": 24,
  "_hostPeople": "How many people a host's page lists down its side.",
- "sectionIcons": { "status": "Activity", "items": "Gem", "angles": "Rotate3d", "alike": "Sparkles", "linked": "Link", "views": "Layers",
+ "sectionIcons": { "trail": "Route", "owner": "UserRound", "more": "LayoutGrid", "status": "Activity", "items": "Gem", "angles": "Rotate3d", "alike": "Sparkles", "linked": "Link", "views": "Layers",
   "_": "The glyph before a page section's title, by section id (lucide names); a section with none shows its title alone.",
   "world": "Globe", "worlds": "Globe", "drops": "Flame", "events": "CalendarDays", "agents": "Bot", "swaps": "ArrowLeftRight", "profile": "User", "info": "Info", "ask": "Sparkles", "abilities": "Wand2", "badges": "BadgeCheck", "about": "Info", "zones": "MapPin", "posts": "Image", "pfts": "Gem", "clubs": "Users", "rides": "Car", "jewels": "Diamond", "related": "Link",
   "item": "Shirt", "look": "Sparkles", "looks": "Shirt", "buy": "ShoppingBag", "specs": "ListChecks", "activity": "Activity", "price": "LineChart", "appears": "Clapperboard", "stats": "BarChart3",
