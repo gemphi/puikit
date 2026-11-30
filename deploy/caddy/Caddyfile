@@ -52,12 +52,14 @@
 # registry `domain`; Phiegg's lib/place.ts). Its own files (/<key>/...), the API, the media and the calls keep their
 # paths, and so does any file by its ending (the desktop Phiogy reads phiegg.com/phiogy/data/phiogy.json); a place's
 # id may hold a dot (profile/noor.hale), so only these endings are files. Use: import site <key>
+# The server runs Caddy 2.6, where a snippet's argument is {args.0} ({args[0]} came in 2.7 and is blank on 2.6, which
+# sent every domain to /phiapp/ on the v0.8.0 deploy).
 (site) {
 	@place {
-		not path /{args[0]}/* /api/* /cdn/* /wrt/*
+		not path /{args.0}/* /api/* /cdn/* /wrt/*
 		not path_regexp \.(json|js|mjs|css|map|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|zip|apk|txt|xml|webmanifest)$
 	}
-	rewrite @place /{args[0]}/
+	rewrite @place /{args.0}/
 	import cdn
 	import wrt
 	import app
