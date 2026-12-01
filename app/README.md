@@ -20,7 +20,6 @@ Apps with their own code (`phiegg`, `phione`) still run on their own ports until
 |:---|:---|:---|
 | [`uaia`](./uaia) | `3005` | **UAIA (`uaiagency.org`)**: Unified Artificial Intelligence Agency — 16-page regulatory-body site on the `uaia` brand theme. |
 | [`phiegg`](./phiegg) | `3101` | **Phiegg**: feed, explore, worlds, SS26 shows, series & films, hosts & nests, agents, quests/coins/pools, League, events, Phipad, Laura's Spark shop. Apple theme by default, puikit-only markup; every card is a three-layer `DepthMedia` (scene → look → photo). Replaces the `phiegg-v2` draft. |
-| [`phiegg-v1`](./phiegg-v1) | `3101` | **Phiegg v1**: the earlier social app (feed, clubs, Laura's Spark shop). Shares port 3101 with `phiegg` — run one at a time. |
 | [`phipad`](./phipad) | host `/phipad/` | **Phipad** (phipad.com): the accelerator for virtual worlds — cohorts, tracks, Demo Day, the teams by stage and the application. A config app on the host. |
 | [`phient`](./phient) | `3103` | **Phient**: Your digital human across Phiace. Organic theme, puiapp shell. |
 | [`phihub`](./phihub) | `3104` | **Phihub**: The code home of Phiace. Organic theme, puiapp shell. |
@@ -111,7 +110,7 @@ cd app/phient && npm install && npm run dev   # http://localhost:3103
 - Theme: `themeStyle="organic"`, brand `phiegg` — see `src/tokens/_organic.scss`.
 - Content: `public/data/<key>.json` (nav + views + blocks). Point `VITE_PHI_API` at Phiora to serve it live.
 - Cross-app links: `VITE_PHI_APPS_BASE=https://phiace.com/` in production; localhost ports in dev.
-- `phiegg` is the worlds hub (Phipad is a section inside it); the earlier social app is `app/phiegg-v1`.
+- `phiegg` is the worlds hub (Phipad is a section inside it); the earlier social app (Phiegg v1) is retired.
 - Backend: `@puiapp/api` is the Phiora client (`/apps/<key>`, `/state/<name>`, `/chat`). Without `VITE_PHI_API` everything falls back to localStorage. Run the real server with `cd app/phiora-server && npm start` (port 4300) and start any app with `VITE_PHI_API=http://localhost:4300`. `puiapp/dev/mock-phiora.mjs` is the older throwaway mock.
 
 ## Themes

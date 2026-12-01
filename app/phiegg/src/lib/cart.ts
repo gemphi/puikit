@@ -1,6 +1,6 @@
 // Cart, offers and owned looks for the shop. With VITE_PHI_API, Phiora prices and settles every purchase
 // (/shop/buy, /shop/offer) and owns `owned`; the cart itself is a normal /state/cartOffers document.
-// Without it, everything is local (same documents phiegg-v1 uses, so both apps agree).
+// Without it, everything is local (the same documents every app reads).
 import { persisted } from '@puiapp/api';
 import { OWNED } from '@puiapp/wallet';
 import { placeOffer, purchase } from '@puiapp/shop';
