@@ -44,7 +44,7 @@ async function start(env = {}) {
 
 test('the first code makes the account: the address proven, a handle made from it, a first password set later', async () => {
   const phione = await fakePhione();
-  const { phiora, client } = await start({ PHI_PHIONE: phione.at, PHI_MAIL_KEY: 'shared-word' });
+  const { phiora, client } = await start({ PHI_ONE: phione.at, PHI_MAIL_KEY: 'shared-word' });
   try {
     const c = await client();
     const sent = await c('POST', '/auth/code', { login: 'Noor.Hale@Example.com' });
@@ -64,7 +64,7 @@ test('the first code makes the account: the address proven, a handle made from i
 
 test('a handle gets its code at its own address; a handle with none is answered the same and sent nothing', async () => {
   const phione = await fakePhione();
-  const { phiora, client } = await start({ PHI_PHIONE: phione.at, PHI_MAIL_KEY: 'shared-word' });
+  const { phiora, client } = await start({ PHI_ONE: phione.at, PHI_MAIL_KEY: 'shared-word' });
   try {
     const owner = await client();
     assert.equal((await owner('POST', '/auth/register', { handle: 'kai.m', name: 'Kai M', password: 'a long enough password 42', email: 'kai@example.com' })).status, 200);
@@ -85,7 +85,7 @@ test('without Phione there are no codes; on this machine a code Phione shows is 
   const none = await start();
   try { assert.equal((await (await none.client())('POST', '/auth/code', { login: 'a@example.com' })).status, 503); } finally { none.phiora.server.close(); }
   const phione = await fakePhione({ show: true });
-  const { phiora, client } = await start({ PHI_PHIONE: phione.at });
+  const { phiora, client } = await start({ PHI_ONE: phione.at });
   try {
     const c = await client();
     const sent = await c('POST', '/auth/code', { login: 'dev@example.com' });
