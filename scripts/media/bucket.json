@@ -1,11 +1,14 @@
 {
- "_": "Where scripts/media/bucket.mjs sends the world sites' media: the S3 bucket phiegg (account phient, eu-north-1), reached through its access point. `site` are the apps whose built data (app/<site>/public/data/*.json) name the pictures; `scheme` says where on disk each kind of reference (cdn:<path>, phiegg:<path>) is; `whole` are folders sent whole although no site names their files; `type` is the Content-Type each extension is sent with. The folder each file goes to is in bucket-kind.tsv.",
+ "_": "Where scripts/media/bucket.mjs sends the world sites' media: the S3 bucket phiegg (account phient, eu-north-1), reached through its access point. `site` are the apps whose built data (app/<site>/public/data/*.json) name the pictures; `scheme` says where on disk each kind of reference (cdn:<path>, phiegg:<path>) is; `whole` are folders sent whole although no site names their files; `want` gives, for each kind whose records need a picture, the reference a record with no picture yet should have (from its route), so the list shows it as one to download; `type` is the Content-Type each extension is sent with. The folder each file goes to is in bucket-kind.tsv.",
  "bucket": "arn:aws:s3:eu-north-1:616215280494:accesspoint/phiegg",
  "region": "eu-north-1",
  "site": ["boldpups", "epicpods"],
  "scheme": {
   "cdn": "media/phi-media",
   "phiegg": "app/phiegg/public"
+ },
+ "want": {
+  "token": "cdn:{route}.webp"
  },
  "whole": ["cdn:fonts", "cdn:epicpods/group"],
  "type": {

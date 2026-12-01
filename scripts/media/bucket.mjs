@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The world sites' media into the S3 bucket, one folder per kind:  node scripts/media/bucket.mjs [--stage | --send]
 //
-//   (no flag)  dry run: lists every file, its kind and its key in bucket-upload.tsv and prints what goes where
+//   (no flag)  dry run: lists every file, its kind, its key and its state in bucket-upload.tsv (`on disk`, or `to
+//              download` for a record whose picture is not here yet) and prints what goes where. See BUCKET.md
 //   --stage    also lays the files out under media/bucket as hard links named by their keys (no copies on disk)
 //   --send     also sends that tree with `aws s3 sync`, one run per file type so each has its Content-Type; it only
 //              adds and replaces, never deletes in the bucket. Sign in first in your own terminal (aws configure sso,
@@ -28,8 +29,11 @@ const mode = process.argv[2] ?? '';
 const refs = new Map();
 const name = (ref, site) => refs.set(ref, (refs.get(ref) ?? new Set()).add(site));
 const schemes = new RegExp('^(' + Object.keys(conf.scheme).join('|') + '):');
+// A record of a kind in `want` with no picture yet still names the one it should have (its key, from its route),
+// so the list shows it as one to download.
 const walk = (v, site) => {
   if (typeof v === 'string') return schemes.test(v) && name(v, site);
+  if (v?.kind in conf.want && v.route && !v.image) name(conf.want[v.kind].replace('{route}', v.route), site);
   if (v && typeof v === 'object') Object.values(v).forEach((x) => walk(x, site));
 };
 for (const site of conf.site) {
@@ -49,16 +53,17 @@ for (const ref of conf.whole) {
   }
 }
 
+// Every file the sites name, with its state: `on disk` (sent by --send) or `to download` (named, not here yet).
 const rows = [];
 const unmapped = [];
-const missing = [];
 for (const [ref, sites] of [...refs].sort(([a], [b]) => a.localeCompare(b))) {
   const kind = kinds.find((k) => new RegExp(k.from).test(ref));
   if (!kind) { unmapped.push(ref); continue; }
   const file = disk(ref);
-  if (!fs.existsSync(file)) { missing.push(ref); continue; }
+  const here = fs.existsSync(file);
   const key = kind.folder + '/' + ref.replace(new RegExp(kind.from), kind.to);
-  rows.push({ site: [...sites].sort().join(','), kind: kind.kind, folder: kind.folder, key, source: path.relative(ROOT, file).split(path.sep).join('/'), bytes: fs.statSync(file).size });
+  rows.push({ site: [...sites].sort().join(','), kind: kind.kind, folder: kind.folder, key, state: here ? 'on disk' : 'to download',
+    source: here ? path.relative(ROOT, file).split(path.sep).join('/') : '', bytes: here ? fs.statSync(file).size : 0 });
 }
 if (unmapped.length) {
   console.error(`${unmapped.length} references fit no row of bucket-kind.tsv; add a row for their kind:\n  ` + unmapped.slice(0, 20).join('\n  '));
@@ -68,20 +73,22 @@ const keys = new Set();
 const twice = rows.filter((r) => keys.size === keys.add(r.key).size);
 if (twice.length) { console.error('two files would land on one key: ' + twice.map((r) => r.key).join(', ')); process.exit(1); }
 
-const out = ['site\tkind\tfolder\tkey\tsource\tbytes', ...rows.map((r) => [r.site, r.kind, r.folder, r.key, r.source, r.bytes].join('\t'))].join('\n') + '\n';
+const out = ['site\tkind\tfolder\tkey\tstate\tsource\tbytes', ...rows.map((r) => [r.site, r.kind, r.folder, r.key, r.state, r.source, r.bytes].join('\t'))].join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, conf.list), out);
 
 const mb = (n) => (n / 1e6).toFixed(1) + ' MB';
-const by = Object.groupBy(rows, (r) => r.folder + '/ (' + r.kind + ')');
-console.log(`${rows.length} files, ${mb(rows.reduce((s, r) => s + r.bytes, 0))}, into ${conf.bucket}:`);
+const ready = rows.filter((r) => r.state === 'on disk');
+const by = Object.groupBy(ready, (r) => r.folder + '/ (' + r.kind + ')');
+console.log(`${ready.length} files on disk, ${mb(ready.reduce((s, r) => s + r.bytes, 0))}, into ${conf.bucket}:`);
 for (const [f, rs] of Object.entries(by)) console.log(`  ${f.padEnd(18)} ${String(rs.length).padStart(5)} files  ${mb(rs.reduce((s, r) => s + r.bytes, 0)).padStart(9)}`);
-if (missing.length) console.log(`${missing.length} named but not on disk (left out): ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ', ...' : ''}`);
+const owed = Object.groupBy(rows.filter((r) => r.state === 'to download'), (r) => r.site + ' -> ' + r.folder + '/');
+for (const [f, rs] of Object.entries(owed)) console.log(`  to download: ${f} ${rs.length} (first ${rs[0].key})`);
 console.log(`list: ${conf.list}`);
 
 const stage = path.join(ROOT, conf.stage);
 const target = 's3://' + conf.bucket + '/';
 const sync = (ext) => ['s3', 'sync', stage, target, '--region', conf.region, '--exclude', '*', '--include', '*' + ext, '--content-type', conf.type[ext], '--only-show-errors'];
-const exts = [...new Set(rows.map((r) => path.extname(r.key)))];
+const exts = [...new Set(ready.map((r) => path.extname(r.key)))];
 const untyped = exts.filter((e) => !conf.type[e]);
 if (untyped.length) { console.error('no Content-Type in bucket.json for ' + untyped.join(', ')); process.exit(1); }
 
@@ -92,8 +99,8 @@ if (!mode) {
 }
 
 // The stage: each file at its key, as a hard link (a copy only where the stage is on another drive).
-const want = new Set(rows.map((r) => path.join(stage, r.key)));
-for (const r of rows) {
+const want = new Set(ready.map((r) => path.join(stage, r.key)));
+for (const r of ready) {
   const to = path.join(stage, r.key);
   const from = path.join(ROOT, r.source);
   if (fs.existsSync(to) && fs.statSync(to).ino === fs.statSync(from).ino) continue;
@@ -108,7 +115,7 @@ if (fs.existsSync(stage)) {
     if (fs.statSync(at).isFile() && !want.has(at)) fs.rmSync(at);
   }
 }
-console.log(`staged ${rows.length} files under ${conf.stage}`);
+console.log(`staged ${ready.length} files under ${conf.stage}`);
 if (mode === '--stage') process.exit(0);
 
 const aws = (args) => spawnSync('aws', args, { stdio: 'inherit' }).status;
@@ -120,4 +127,4 @@ for (const e of exts) {
   console.log('sending ' + e);
   if (aws(sync(e)) !== 0) process.exit(1);
 }
-console.log(`sent: ${rows.length} files in ${Object.keys(by).length} folders of ${conf.bucket}`);
+console.log(`sent: ${ready.length} files in ${Object.keys(by).length} folders of ${conf.bucket}`);
