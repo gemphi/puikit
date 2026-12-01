@@ -31,7 +31,7 @@
      "kind": "hero",
      "heading": "A den of 10,000 fox pups with somewhere to be.",
      "body": "BOLDPUPS is a pool of 10,000 utility PFTs: each fox pup is a membership, a walk on the Orbit runway and a share of the den fund. Pups swap, forage on scavenger hunts and throw the loudest pool parties on the moon.",
-     "image": "cdn:token/boldpups-17.webp",
+     "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-00017.webp",
      "ratio": "1/1",
      "actions": [
       {
@@ -78,92 +78,84 @@
      "title": "Meet the den",
      "items": [
       {
+       "id": "2b7d5895dc5d9409a15fbd371f46d11a",
        "kind": "token",
-       "id": "boldpups-17",
-       "route": "token/boldpups-17",
-       "collection": "boldpups",
+       "route": "token/2b7d5895dc5d9409a15fbd371f46d11a",
        "number": 17,
        "title": "BOLDPUPS #17",
        "sub": "HHOC",
        "facet": "HHOC",
-       "image": "cdn:token/boldpups-17.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-00017.webp"
       },
       {
+       "id": "243f95b03e8d3bce210aca42ad72468f",
        "kind": "token",
-       "id": "boldpups-1350",
-       "route": "token/boldpups-1350",
-       "collection": "boldpups",
+       "route": "token/243f95b03e8d3bce210aca42ad72468f",
        "number": 1350,
        "title": "BOLDPUPS #1350",
        "sub": "BPSC",
        "facet": "BPSC",
-       "image": "cdn:token/boldpups-1350.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-01350.webp"
       },
       {
+       "id": "b88503c06c083d8214366f4b383c30ed",
        "kind": "token",
-       "id": "boldpups-1900",
-       "route": "token/boldpups-1900",
-       "collection": "boldpups",
+       "route": "token/b88503c06c083d8214366f4b383c30ed",
        "number": 1900,
        "title": "BOLDPUPS #1900",
        "sub": "HHOC",
        "facet": "HHOC",
-       "image": "cdn:token/boldpups-1900.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-01900.webp"
       },
       {
+       "id": "8d370902855bf921fe26d6c4b563e8aa",
        "kind": "token",
-       "id": "boldpups-4257",
-       "route": "token/boldpups-4257",
-       "collection": "boldpups",
+       "route": "token/8d370902855bf921fe26d6c4b563e8aa",
        "number": 4257,
        "title": "BOLDPUPS #4257",
        "sub": "HHOC",
        "facet": "HHOC",
-       "image": "cdn:token/boldpups-4257.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-04257.webp"
       },
       {
+       "id": "1a5ae9a076c8e74d7c3b6d8b4c3c78b7",
        "kind": "token",
-       "id": "boldpups-6998",
-       "route": "token/boldpups-6998",
-       "collection": "boldpups",
+       "route": "token/1a5ae9a076c8e74d7c3b6d8b4c3c78b7",
        "number": 6998,
        "title": "BOLDPUPS #6998",
        "sub": "HHOC",
        "facet": "HHOC",
-       "image": "cdn:token/boldpups-6998.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-06998.webp"
       },
       {
+       "id": "1b748a9904d125365c778eca6c96aed0",
        "kind": "token",
-       "id": "boldpups-7547",
-       "route": "token/boldpups-7547",
-       "collection": "boldpups",
+       "route": "token/1b748a9904d125365c778eca6c96aed0",
        "number": 7547,
        "title": "BOLDPUPS #7547",
        "sub": "BPSC",
        "facet": "BPSC",
-       "image": "cdn:token/boldpups-7547.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-07547.webp"
       },
       {
+       "id": "cdfc1f188593d329fc8270d544e22e6e",
        "kind": "token",
-       "id": "boldpups-8480",
-       "route": "token/boldpups-8480",
-       "collection": "boldpups",
+       "route": "token/cdfc1f188593d329fc8270d544e22e6e",
        "number": 8480,
        "title": "BOLDPUPS #8480",
        "sub": "HHOC",
        "facet": "HHOC",
-       "image": "cdn:token/boldpups-8480.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-08480.webp"
       },
       {
+       "id": "c1d3032a0a80445b302dcbb77e4aeb33",
        "kind": "token",
-       "id": "boldpups-9445",
-       "route": "token/boldpups-9445",
-       "collection": "boldpups",
+       "route": "token/c1d3032a0a80445b302dcbb77e4aeb33",
        "number": 9445,
        "title": "BOLDPUPS #9445",
        "sub": "BPSC",
        "facet": "BPSC",
-       "image": "cdn:token/boldpups-9445.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-09445.webp"
       }
      ],
      "toolbar": false,
@@ -1107,7 +1099,7 @@
      "variant": "card",
      "heading": "The den",
      "body": "BOLDPUPS is a pool of 10,000 utility PFTs: each fox pup is a membership, a walk on the Orbit runway and a share of the den fund. Pups swap, forage on scavenger hunts and throw the loudest pool parties on the moon.",
-     "image": "cdn:token/boldpups-17.webp"
+     "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-00017.webp"
     },
     {
      "kind": "stats",
@@ -1185,67 +1177,75 @@
      "items": [
       {
        "kind": "token",
-       "id": "boldpups-1075",
+       "id": "44ca8c89a22ed4d505f63eba5699622b",
+       "route": "token/44ca8c89a22ed4d505f63eba5699622b",
        "title": "Rusty Vale",
        "sub": "Creative Director",
        "body": "Sets the look of the den: every fur, coat and colourway goes past Rusty.",
-       "image": "cdn:token/boldpups-1075.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-01075.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-1625",
+       "id": "41322ef5244b1fec438b8e8194f513d2",
+       "route": "token/41322ef5244b1fec438b8e8194f513d2",
        "title": "Juniper Ash",
        "sub": "Art Director",
        "body": "Keeps ten thousand portraits one family, from line weight to light.",
-       "image": "cdn:token/boldpups-1625.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-01625.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-2878",
+       "id": "f46ffc8c70c1ae3a41a27696e53781a9",
+       "route": "token/f46ffc8c70c1ae3a41a27696e53781a9",
        "title": "Kit Marlowe",
        "sub": "Lead Illustrator",
        "body": "Drew the first pup and still inks the hardest hair.",
-       "image": "cdn:token/boldpups-2878.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-02878.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-5619",
+       "id": "13e072c90f7f5c1d95351f5965cbfd3b",
+       "route": "token/13e072c90f7f5c1d95351f5965cbfd3b",
        "title": "Ember Quill",
        "sub": "Lore Writer",
        "body": "Writes the stories of the sixteen cities and who lives where.",
-       "image": "cdn:token/boldpups-5619.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-05619.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-7272",
+       "id": "c750a2d5d3a8ca50c5eb879fdc41a833",
+       "route": "token/c750a2d5d3a8ca50c5eb879fdc41a833",
        "title": "Sable Finch",
        "sub": "Community Lead",
        "body": "Runs the rooms, the calls and the Friday howl.",
-       "image": "cdn:token/boldpups-7272.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-07272.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-7821",
+       "id": "1cd5e9a01b9a7603c827aedf7d8de8b0",
+       "route": "token/1cd5e9a01b9a7603c827aedf7d8de8b0",
        "title": "Tod Hollis",
        "sub": "Head of Clubs",
        "body": "Looks after BPSC, HHOC and every club that joins the den.",
-       "image": "cdn:token/boldpups-7821.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-07821.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-9170",
+       "id": "25988013e5cb6e537fa0a9ee9e5612c0",
+       "route": "token/25988013e5cb6e537fa0a9ee9e5612c0",
        "title": "Vixen Ray",
        "sub": "Producer",
        "body": "Turns ideas into drops, shows and runway nights on the Orbit.",
-       "image": "cdn:token/boldpups-9170.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-09170.webp"
       },
       {
        "kind": "token",
-       "id": "boldpups-9719",
+       "id": "74552c5a62e9b6bcab5e2e858750ecc4",
+       "route": "token/74552c5a62e9b6bcab5e2e858750ecc4",
        "title": "Fennec Rowe",
        "sub": "Den Keeper",
        "body": "Keeps the fund, the books and the lights of the den on.",
-       "image": "cdn:token/boldpups-9719.webp"
+       "image": "cdn:club/0ed278dd95ae0494e29075e82f6daddd/BOLDPUPS-09719.webp"
       }
      ]
     },

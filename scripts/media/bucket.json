@@ -1,5 +1,5 @@
 {
- "_": "Where scripts/media/bucket.mjs sends the world sites' media: the S3 bucket phiegg (account phient, eu-north-1), reached through its access point. `site` are the apps whose built data (app/<site>/public/data/*.json) name the pictures; `scheme` says where on disk each kind of reference (cdn:<path>, phiegg:<path>) is; `whole` are folders sent whole although no site names their files; `type` is the Content-Type each extension is sent with. The folder each file goes to is in bucket-kind.tsv.",
+ "_": "The S3 bucket phiegg (account phient, eu-north-1), reached through its access point, and what scripts/media/bucket.mjs sends there of the world sites' own media. `site` are the apps whose built data (app/<site>/public/data/*.json) name the pictures; `scheme` says where on disk each kind of reference (cdn:<path>, phiegg:<path>) is; `skip` are references another script sends (the club collections' pictures: scripts/collection-import.mjs); `whole` are folders sent whole although no site names their files; `type` is the Content-Type each extension is sent with (scripts/media/s3.mjs, for every sender). The folder each file goes to is in bucket-kind.tsv.",
  "bucket": "arn:aws:s3:eu-north-1:616215280494:accesspoint/phiegg",
  "region": "eu-north-1",
  "site": ["boldpups", "epicpods"],
@@ -7,11 +7,12 @@
   "cdn": "media/phi-media",
   "phiegg": "app/phiegg/public"
  },
+ "skip": ["^cdn:club/"],
  "whole": ["cdn:fonts", "cdn:epicpods/group"],
  "type": {
   ".webp": "image/webp",
   ".woff2": "font/woff2"
  },
  "stage": "media/bucket",
- "list": "scripts/media/bucket-upload.tsv"
+ "list": "media/import/site-media.tsv"
 }

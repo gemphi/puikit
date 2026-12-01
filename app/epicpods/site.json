@@ -1,33 +1,8 @@
 {
-  "_": "The Epic Pods site (epicpods.xyz) as data. scripts/world-site.mjs fills the placeholders ($tokens, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the trait sheet, Phiegg's club and world records and the media store, and writes public/data/epicpods.json. Edit here, then run: node scripts/world-site.mjs epicpods",
+  "_": "The Epic Pods site (epicpods.xyz) as data. scripts/world-site.mjs fills the placeholders ($tokens, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the records of its club collection (scripts/collection.json, the same records collection-import.mjs puts in Phiora), Phiegg's club and world records and the media store, and writes public/data/epicpods.json. Edit here, then run: node scripts/world-site.mjs epicpods",
   "key": "epicpods",
-  "club": "c_epac",
-  "sheet": "media/incoming/epac/non-pixel.tsv",
-  "token": {
-    "number": "NUMBER",
-    "title": "EPICPODS #{n}",
-    "sub": "Rarity",
-    "facet": "Rarity",
-    "lead": "picture"
-  },
-  "field": {
-    "BACKGROUND / RARTIRY": "Rarity",
-    "CHAR": "Character",
-    "HAIR": "Hair style",
-    "HAT": "Hat",
-    "ACCESSORY": "Accessory",
-    "HAIR COLOUR": "Hair colour"
-  },
-  "drop": [
-    "NUMBER"
-  ],
-  "correct": {
-    "Monacle": "Monocle"
-  },
-  "picture": {
-    "by": null,
-    "all": "collections/bold-ape-epic-club/images/{n5}.webp"
-  },
+  "collection": "epicpods",
+  "lead": "picture",
   "teaser": 8,
   "stat": {
     "total": "Pods",

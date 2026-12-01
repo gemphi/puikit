@@ -3,8 +3,9 @@
 //
 // app/<key>/site.json holds the whole app as data with placeholders; this fills them and writes
 // app/<key>/public/data/<key>.json, the file the one host (app/phi) runs as /<key>/ (or at its own domain).
-//   $tokens   every token of the trait sheet (kind `token`, id `<key>-<n>`, picture `token/<id>.webp`), a card each (picture, number, club, traits as `fields`): written to
-//             public/data/token.json, which the block names as its `source` (so the app document stays small)
+//   $tokens   every record of the site's club collection (scripts/collection.json): the same records, ids and picture
+//             keys (club/<club id>/<file>) that collection-import.mjs writes into Phiora's database and the bucket, a
+//             card each; written to public/data/token.json, which the block names as its `source`
 //   $teaser   `teaser` tokens with pictures, spread over the collection
 //   $hero     the first teaser's picture
 //   $stats    the total, the count of each facet value, the traits and how many have a picture online
@@ -12,68 +13,27 @@
 //   $traits   the trait names, for the grid's filters
 //   $cities   the world's cities (Phiegg's world record) as lore sections
 //   {n} {club.x} {world.x} in any string: the total and the fields of Phiegg's club and world records
-// The trait sheet is a TSV file or a folder of them (one header, the first file's names); pictures are keys of the
-// media store (media/phi-media, phiegg.com/cdn on the server), counted only where the file is there.
+// A picture counts as online where the media store (media/phi-media, the bucket's local twin) has it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { ROOT, recordsOf } from './collection.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MEDIA = path.join(ROOT, 'media/phi-media');
 const core = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/phiegg/src/data/core.json'), 'utf8'));
 // The Bold Cities: each a land type and a world of the club, with its renders in Phiegg's public folder.
 const boldCities = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/media/bold-cities.json'), 'utf8')).cities;
 const PHIEGG_PUBLIC = path.join(ROOT, 'app/phiegg/public');
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fmt = (n) => n.toLocaleString('en-US');
-/** The kind every collection's tokens are, in Phiora and in every path. */
-const KIND = 'token';
-/** A picture the importer made (media/phi-media/collections/...) at the token's own key, as a hard link: no copy on
- *  disk, and sync.sh sends it like any file. */
-const publish = (from, to) => {
-  const dest = path.join(MEDIA, to);
-  if (!fs.existsSync(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.linkSync(path.join(MEDIA, from), dest); }
-  return to;
-};
-
-const readSheet = (where) => {
-  const at = path.join(ROOT, where);
-  const files = fs.statSync(at).isDirectory() ? fs.readdirSync(at).filter((f) => f.endsWith('.tsv')).sort().map((f) => path.join(at, f)) : [at];
-  let head;
-  const rows = [];
-  for (const file of files) {
-    const [first, ...lines] = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim());
-    head ??= first.split('\t').map((h) => h.trim());
-    for (const l of lines) rows.push(Object.fromEntries(l.split('\t').map((v, i) => [head[i], v.trim()])));
-  }
-  return { head, rows, files: files.map((f) => path.relative(ROOT, f)) };
-};
-
 const build = (key) => {
   const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', key, 'site.json'), 'utf8'));
-  const club = core.clubs.find((c) => c.id === spec.club);
-  const world = core.worlds.find((w) => w.clubId === spec.club);
-  const { head, rows, files } = readSheet(spec.sheet);
-  const name = (h) => spec.field?.[h] ?? h;
-  const traits = head.filter((h) => !spec.drop.includes(h)).map(name);
-  const t = spec.token;
-
-  const tokens = rows.filter((r) => /^\d+$/.test(r[t.number])).map((r) => {
-    const n = String(Number(r[t.number]));
-    // `correct` mends the sheet's typos by value (Mohca: Mocha), so the Drive's own file stays as it is.
-    const fields = head.filter((h) => !spec.drop.includes(h) && r[h]).map((h) => [name(h), spec.correct?.[r[h]] ?? r[h]]);
-    const fact = (f) => fields.find(([k]) => k === name(f) || k === f)?.[1];
-    const rule = spec.picture.by ? spec.picture[r[spec.picture.by]] : spec.picture.all;
-    const pic = rule?.replace('{n5}', n.padStart(5, '0'));
-    // One name everywhere: the kind is the file (data/<kind>.json), the address (#/<kind>/<id>), Phiora's
-    // /tree/item/<kind>/<id> and the picture's key (<kind>/<id>.webp); the id carries the app, so ids stay one of a
-    // kind across collections.
-    const id = key + '-' + n;
-    const item = { kind: KIND, id, route: KIND + '/' + id, collection: key, number: Number(n), title: t.title.replace('{n}', n), sub: fact(t.sub), facet: fact(t.facet), fields };
-    if (pic && fs.existsSync(path.join(MEDIA, pic))) item.image = 'cdn:' + publish(pic, KIND + '/' + id + '.webp');
-    return item;
-  // By number; `token.lead: "picture"` puts the tokens whose picture is online first (until every picture is there).
-  }).sort((a, b) => (t.lead === 'picture' ? Number(!a.image) - Number(!b.image) : 0) || a.number - b.number);
+  // The club and the records come from the site's collection (collection.json), the one place a sheet is described.
+  const { spec: set, files, traits, records } = recordsOf(spec.collection);
+  const club = core.clubs.find((c) => c.id === set.club);
+  const world = core.worlds.find((w) => w.clubId === set.club);
+  // By number; `lead: "picture"` puts the tokens whose picture is online first (until every picture is there).
+  // A card carries only what the site shows; the record itself (srcId, slug, clubId, file) is the database's.
+  const tokens = records.map(({ record: { id, kind, route, number, title, sub, facet, fields, image } }) => ({ id, kind, route, number, title, sub, facet, fields, image }))
+    .sort((a, b) => (spec.lead === 'picture' ? Number(!a.image) - Number(!b.image) : 0) || a.number - b.number);
 
   const pictured = tokens.filter((x) => x.image);
   const step = Math.max(1, Math.floor(pictured.length / spec.teaser));
@@ -89,7 +49,7 @@ const build = (key) => {
     { label: spec.stat.pictured, value: fmt(pictured.length), progress: pictured.length / tokens.length },
   ];
   // The club's other worlds (its cities): a card each, kind `world`, its renders as the gallery its sheet steps through.
-  const worlds = core.worlds.filter((w) => w.clubId === spec.club && w.id !== world?.id).map((w) => {
+  const worlds = core.worlds.filter((w) => w.clubId === set.club && w.id !== world?.id).map((w) => {
     const bc = boldCities.find((c) => c.name === w.name);
     const dir = 'world/' + slug(w.name) + '/view';
     const views = fs.existsSync(path.join(PHIEGG_PUBLIC, dir)) ? fs.readdirSync(path.join(PHIEGG_PUBLIC, dir)).filter((f) => f.endsWith('-1280.webp')).sort((a, b) => (a.startsWith('three') ? -1 : b.startsWith('three') ? 1 : a.localeCompare(b))) : [];
@@ -105,7 +65,10 @@ const build = (key) => {
     $worlds: worlds, $featured: (spec.featured ?? []).map((id) => worlds.find((w) => w.id === id)).filter(Boolean),
   };
   const words = (s) => s.replace(/\{n\}/g, fmt(tokens.length)).replace(/\{(club|world)\.(\w+)\}/g, (_, o, f) => String((o === 'club' ? club : world)?.[f] ?? ''));
-  const walk = (v) => (typeof v === 'string' ? (v in fill ? fill[v] : words(v)) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
+  // A card that names a token by its own name (`"$token": "boldpups-1075"`) gets that record's id, address and picture.
+  const bySrc = new Map(records.map(({ record }) => [record.srcId, record]));
+  const named = ({ $token, ...rest }) => { const r = bySrc.get($token); if (!r) throw new Error(`${key}: no token ${$token}`); return { kind: r.kind, id: r.id, route: r.route, ...rest, ...(r.image ? { image: r.image } : {}) }; };
+  const walk = (v) => (typeof v === 'string' ? (v in fill ? fill[v] : words(v)) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v.$token ? named(v) : v).map(([k, x]) => [k, walk(x)])) : v);
   const app = walk(spec.app);
 
   const out = path.join(ROOT, 'app', key, 'public/data', key + '.json');
