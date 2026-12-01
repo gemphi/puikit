@@ -10,10 +10,12 @@ import type { Shot } from '../types/phiegg';
 import type { AgentChatMessage, Comment, ID, Nest, NestKind, NestMessage, StoryFrame } from '../types/phiegg';
 import { record } from '../lib/activity';
 import { ONBOARDING } from '../lib/onboarding';
+import { PLACE } from '../lib/place';
+import { openSignIn as signIn } from '@phi-kit/signin';
 /** Every page param a history step keeps. */
 const PARAM_KEYS = [...Object.values(PARAM_OF), 'feedKind'] as (keyof Params)[];
 /** The address is a plain path (/club/<id>, /feed), never a hash; an old #/club/<id> link still opens its page. */
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const BASE = PLACE;
 const here = () => (typeof location === 'undefined' ? '' : /^#\//.test(location.hash) ? location.hash.slice(2) : location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : '');
 const parseRoute = (path: string): { tab: string; params: Record<string, string> } => {
   const [tab = '', id] = path.replace(/^\/+/, '').split('/');
@@ -47,7 +49,6 @@ export type Overlay =
   /** Any record of any declared kind: its fields as declared, links resolved, edit and remove. */
   | { kind: 'record'; recordKind: string; id: ID }
   | { kind: 'editClub'; id: ID }
-  | { kind: 'signin' }
   | { kind: 'cart' }
   /** Fungible swap: give an item you hold (`giveId`), pick what to take. */
   | { kind: 'swap'; giveId: ID; getId?: ID }
@@ -121,7 +122,8 @@ export const phieggStore = createStore<PhieggState>((set, get) => ({
   openStat: (poolId, metricId) => set({ overlay: { kind: 'stat', poolId, metricId } }),
   openList: (list) => set({ overlay: { kind: 'list', list } }),
   openCart: () => set({ overlay: { kind: 'cart' } }),
-  openSignIn: () => set({ overlay: { kind: 'signin' } }),
+  // Every sign-in is the kit's one (phi-kit signin.tsx): here, or at the sign-in site and back.
+  openSignIn: () => signIn(),
   openEditProfile: () => set({ overlay: { kind: 'editProfile' } }),
   openCreate: (createKind, initial, back) => set({ overlay: { kind: 'create', createKind, initial, back } }),
   openRecord: (recordKind, id) => set({ overlay: { kind: 'record', recordKind, id } }),
@@ -141,7 +143,7 @@ export const phieggStore = createStore<PhieggState>((set, get) => ({
     if (!hasApi) { const i = D.feed.shots.findIndex((x) => x.id === id); if (i >= 0) D.feed.shots.splice(i, 1); done(); return; }
     void liveRemove('shot', id).then((r) => {
       if (r.ok) done();
-      else if (r.status === 401) set({ overlay: { kind: 'signin' } });
+      else if (r.status === 401) signIn();
       else get().flash(r.message);
     });
   },
@@ -154,7 +156,7 @@ export const phieggStore = createStore<PhieggState>((set, get) => ({
     if (hasApi) {
       void liveCreate('shot', fields).then((r) => {
         if (r.ok) { lead(r.item as unknown as Shot); set({ dataRev: Date.now() }); get().flash(t('shared')); }
-        else if (r.status === 401) set({ overlay: { kind: 'signin' } });
+        else if (r.status === 401) signIn();
         else get().flash(r.message);
       }); return; }
     const shot = { id: 's_' + Date.now(), ...fields } as unknown as Shot;
@@ -234,7 +236,7 @@ export const phieggStore = createStore<PhieggState>((set, get) => ({
     if (hasApi) { // the one database makes the record (md5 id, slug, owner); the row lands locally via lib/live
       void liveCreate('nest', fields).then((r) => {
         if (r.ok) { set({ nests: [...get().nests, r.item as unknown as Nest], overlay: { kind: 'none' }, dataRev: Date.now() }); get().flash(t('nested', { kind: nestKind, name })); }
-        else if (r.status === 401) set({ overlay: { kind: 'signin' } });
+        else if (r.status === 401) signIn();
         else get().flash(r.message);
       }); return; }
     const n: Nest = { id: 'n_' + Date.now(), ...fields } as Nest;

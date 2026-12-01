@@ -8,8 +8,9 @@ finished single renders: their pictures, and their records in ls.json (and their
 to public/look/<look-id>/<view>.webp (<view>-opaque.webp), a square on a clear background; a view listed under
 `replace` is made from its finished render instead (cropped to the figure, centred). Every old path in src/data
 (ls.json, stores.json, itemColors.json) is rewritten to the new one, so other stores that reuse the flagship's renders
-follow. The old files are left where they are for the caller to move aside. Idempotent: a second run finds the new
-paths and changes nothing.
+follow. A look under `assign` was drawn only on the barefoot mannequin: it takes the finished, shod render named for
+it, keeps the views that render has and loses its other views and its opaque layers. The old files are left where they
+are for the caller to move aside. Idempotent: a second run finds the new paths and changes nothing.
 """
 import colorsys, json, re
 from copy import deepcopy
@@ -70,6 +71,8 @@ ls_path = DATA / 'ls.json'; ls_text = ls_path.read_text(encoding='utf8'); ls = j
 
 # ── Products made from finished single renders (scripts/media/ls-looks.json) ──
 NEW = json.loads((APP.parents[1] / 'scripts' / 'media' / 'ls-looks.json').read_text(encoding='utf8'))
+# Looks that were drawn only barefoot (`assign`): the finished render named for each, and no other view.
+GIVEN = SPEC.get('assign') or {'look': {}}
 
 
 def add_looks(ls):
@@ -80,8 +83,12 @@ def add_looks(ls):
             pools[p['id']] = {'id': p['id'], 'storeId': ls['store']['id'], 'name': p['name'], 'season': p['season'], 'desc': p['desc'], 'lookIds': []}
             ls['pools'].append(pools[p['id']])
     for e in NEW['looks']:
-        views = {}
+        views = {}; given = GIVEN['look'].get(e['id'])
         for view, word in WORD.items():
+            if given is not None:  # its own renders are barefoot: only the views its finished render has, drawn further down
+                if view in GIVEN['render'][given]:
+                    views[view] = f"look/{e['id']}/{word}.webp"
+                continue
             token = e.get('views', {}).get(view, view)
             src = real(NEW['root'] + '/' + e['files'].replace('{VIEW}', token)) if token else None
             if src is None or not src.exists():
@@ -124,7 +131,20 @@ def add_looks(ls):
 
 
 add_looks(ls)
-swap = {(r['look'], r['view']): real(r['source']) for r in SPEC['replace']}
+swap = {(r['look'], r['view']): (real(r['source']), SIDE) for r in SPEC['replace']}
+shod = 0
+for look in ls['looks']:
+    name = GIVEN['look'].get(look['id'])
+    if name is None:
+        continue
+    files = GIVEN['render'][name]
+    look['views'] = {view: look['views'].get(view) or f"look/{look['id']}/{WORD[view]}.webp" for view in WORD if view in files}
+    look.pop('opaque', None); shod += 1
+    for view, file in files.items():
+        swap[(look['id'], view)] = (real(GIVEN['root'] + '/' + file), GIVEN['side'])
+    renders = (look.get('specs') or {}).get('renders')
+    if renders:
+        renders.update({'angles': list(look['views']), 'opaque': False})  # as items.mjs writes them
 moves, made, replaced = {}, 0, 0
 for look in ls['looks']:
     for layer, suffix in (('views', ''), ('opaque', '-opaque')):
@@ -133,9 +153,9 @@ for look in ls['looks']:
             dst = PUBLIC / new
             if path != new:
                 moves[path] = new
-            src = swap.get((look['id'], view)) if layer == 'views' else None
+            src, side = swap.get((look['id'], view), (None, SIDE)) if layer == 'views' else (None, SIDE)
             if src is not None:
-                dst.parent.mkdir(parents=True, exist_ok=True); square(src).save(dst, 'WEBP', quality=82, method=4); replaced += 1
+                dst.parent.mkdir(parents=True, exist_ok=True); square(src, side).save(dst, 'WEBP', quality=82 if side == SIDE else 90, method=4); replaced += 1
             elif not dst.exists() and (PUBLIC / path).exists():
                 dst.parent.mkdir(parents=True, exist_ok=True); Image.open(PUBLIC / path).save(dst, 'WEBP', quality=82, method=4); made += 1
             look[layer][view] = new
@@ -159,4 +179,4 @@ for name in ('ls.json', 'stores.json', 'itemColors.json'):
         new_text = pattern.sub(lambda m: moves[m.group(0)], text)
         if new_text != text:
             p.write_text(new_text, encoding='utf8'); changed.append(name)
-print(f'{made} pictures moved to look/<id>/, {replaced} replaced with finished renders, {len(moves)} paths rewritten in ls.json {" ".join(changed)}')
+print(f'{made} pictures moved to look/<id>/, {replaced} replaced with finished renders ({shod} looks no longer barefoot), {len(moves)} paths rewritten in ls.json {" ".join(changed)}')

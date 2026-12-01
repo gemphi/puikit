@@ -13,11 +13,12 @@ export const Wordmark: React.FC<{ lead?: boolean }> = ({ lead }) => (
   <Image className="ph-wordmark" src={mediaUrl('logo/phiegg-3d.svg')} alt={M.name.toLowerCase()} fit={lead ? 'cover' : 'contain'}
     style={{ height: '1.9em', width: lead ? `calc(1.9em * ${M.wordmarkAspect * M.wordmarkLead})` : 'auto', objectPosition: 'left center', display: 'block' }} />
 );
-/** Phiegg icon: the chick on its own (site.brand.iconPath, written with the file site.brand.iconFile by
- *  scripts/logo-trace.py --bird), drawn in the text's colour (currentColor) like the wordmark it stands in for. */
+/** Phiegg icon: the mark (site.brand.pillMark, written by scripts/logo-mark.py from scripts/logo-mark.tsv): a Phi-Pill stem
+ *  with its pill cut out and two wings, leant. One flat shape in the text's colour (currentColor), its cut-outs open
+ *  (even-odd): the picture it is drawn from is one colour, so it has no layers. */
 export const Icon: React.FC<{ size?: string }> = ({ size = 'calc(var(--pui-shell-control, 2.25rem) * 0.72)' }) => (
   <svg className="ph-icon" viewBox="0 0 100 100" role="img" aria-label={M.name.toLowerCase()} style={{ height: size, width: size, display: 'block' }}>
-    <path d={M.iconPath} fill="currentColor" fillRule="evenodd" />
+    <path d={M.pillMark.path} fillRule="evenodd" fill="currentColor" />
   </svg>
 );
 /** The original Phiegg egg (site.brand.egg.shape): egg and cone in one filled shape, its wall thinner up and to the

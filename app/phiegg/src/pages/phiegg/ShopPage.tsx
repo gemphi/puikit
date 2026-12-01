@@ -9,6 +9,7 @@ import { poolNumbers, useNow } from '../../lib/market';
 import { useCart } from '../../lib/cart';
 import { KindList } from '../../components/Phiegg/KindList';
 import { EntityPage } from '../../components/Phiegg/EntityPage';
+import { iconOf } from '../../components/Phiegg/PageSections';
 import { Mention } from '../../components/Phiegg/Mention';
 import { Tile } from '../../components/Phiegg/Tile';
 import { inPlace, placeLabel } from '../../lib/shopMenu';
@@ -73,7 +74,7 @@ export const ShopPage: React.FC = () => {
       title={store.name} sub={store.tagline}
       hero={{ card, onCard: () => setFull(true), cardLabel: t('isFull'),
         tabs: tabs.length > 1 ? <TabList size="sm" variant="pills" aria-label={store.name} activeId={at?.tab.id} onChange={(id) => s.setShopView({ tab: id, cat: '' })}
-          items={tabs.map(({ tab, rows: r }) => ({ id: tab.id, label: tab.label, count: fmt(r.length) }))} /> : undefined }}
+          items={tabs.map(({ tab, rows: r }) => ({ id: tab.id, label: tab.label, icon: iconOf(tab.id), count: fmt(r.length) }))} /> : undefined }}
       columns={[{ id: 'shop', title: store.name, label: store.name, content: rows, minWidth: '20rem' }]} />
   </>);
 };

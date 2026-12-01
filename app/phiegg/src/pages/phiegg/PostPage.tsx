@@ -105,7 +105,7 @@ export const PostPage: React.FC = () => {
       prevLabel={t('prev')} nextLabel={t('next')}
       actions={acts}>
       <Box className={styles.cols}>
-        <Box className={styles.side}><PageSections id="post-info" size="sm" sections={info} /></Box>
+        <Box className={styles.side}><PageSections id="post-info" size="sm" variant="bare" sections={info} /></Box>
         <Box className={styles.mid}><PageSections id="post-city" size="sm" sections={bottom} /></Box>
       </Box>
     </FullScreen>

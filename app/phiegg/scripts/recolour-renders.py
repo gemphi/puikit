@@ -4,10 +4,10 @@
   python3 scripts/recolour-renders.py          # then node scripts/items.mjs
   python3 scripts/recolour-renders.py --force
 
-Store looks whose colour has no render near it (plum, sage, ink, moss, pearl, silver, graphite, chocolate, ivory,
-onyx) used to show a swatch. This recolours two flagship dresses into each of those colours, every angle, by moving
-only the garment pixels (the mannequin is grey and stays): hue to the target, saturation and value scaled so the
-folds and shadows keep their shape. Writes public/items/gen/<colour>-<base>/<VIEW>.webp and src/data/recolours.json
+Store looks whose colour has no render near it (plum, sage, ink, moss and the rest) used to show a swatch. This
+recolours two flagship looks into each of those colours, every view they have, by moving only the coloured pixels
+(what is grey stays): hue to the target, saturation and value scaled so the folds and shadows keep their shape. The
+colours and the two looks are data: `recolour` in ../../scripts/media/look-pictures.json. Writes public/items/gen/<colour>-<base>/<VIEW>.webp and src/data/recolours.json
 ({ looks: [{ id, name, hex, base, views }] }), which items.mjs adds to the renders it deals to looks by colour.
 """
 import colorsys, json, os, sys
@@ -17,9 +17,8 @@ from PIL import Image, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PUB = os.path.join(ROOT, 'public'); DATA = os.path.join(ROOT, 'src', 'data')
 FORCE = '--force' in sys.argv
-TARGETS = {'Plum': '#6e2a5e', 'Sage': '#7a8a5e', 'Ink': '#1f2a44', 'Moss': '#5b6b3a', 'Pearl': '#e6e0d4', 'Silver': '#a8a9ad',
-           'Graphite': '#4a4a4f', 'Chocolate': '#5a3a26', 'Ivory': '#efe9df', 'Onyx': '#24211f'}
-BASES = ['ls-tutu-07', 'ls-tutu-04']  # Crimson Plunge, Lagoon Petal: saturated, one colour, clean folds
+SPEC = json.load(open(os.path.join(ROOT, '..', '..', 'scripts', 'media', 'look-pictures.json'), encoding='utf8'))['recolour']
+TARGETS, BASES = SPEC['colour'], SPEC['base']
 
 def hsv_arrays(rgb):
   r, g, b = [rgb[..., i] for i in range(3)]; mx = np.max(rgb, -1); mn = np.min(rgb, -1); d = mx - mn

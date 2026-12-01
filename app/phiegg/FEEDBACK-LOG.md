@@ -1301,3 +1301,26 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - Not seen in a browser yet: every dev-server slot here was taken by other chats.
   - "On your phone" shows the desktop room capture; a phone capture with the new header belongs in the media store (phiogy/shot).
   - The Caddyfile and the captures reach the server only through the pipeline.
+
+### 2026-11-30 - Every app at its own domain's root
+
+- **Ask** (the user): "all apps must behave the same and not rely on sub paths".
+- **Done** (branch apps-at-domain-root):
+  - deploy/caddy/Caddyfile: one `(site)` snippet, `import site <key>` for every domain (phiegg.com, phiber.ai, phiace.ai, phipad.com, phisum.com, phiogy.com, boldpups.xyz, epicpods.xyz). Every place is a path of the domain; the app's files, /api, /cdn, /wrt and files by their ending keep their paths. No more redirects to /<key>/; the city domains open phiegg.com/world/<id>.
+  - Registry: phiegg.com, phiber.ai and phiace.ai named as their apps' domains; the kit links any app with a domain at that domain's root.
+  - Phiegg: its places start at the domain's root when opened there (lib/place.ts), its files stay under /phiegg/.
+  - Phiogy's docs and DOMAINS.md say the same; DOMAINS.md keeps no copy of the Caddy blocks.
+- **Open**:
+  - Not seen in a browser and not run through `caddy validate`: no dev-server slot was free here and Caddy is not on this machine.
+  - deploy/caddy/waiting.caddy (acro.city) still sends to /phiegg/world/...: another session has it open.
+  - The desktop Phiogy's `server.web` (phikit data/app.tsv) still names phiegg.com/phiogy/.
+
+### 2026-11-30 - The Android test build in the developer docs
+
+- **Ask** (the user): "add the apk file on the developer docs and update the code".
+- **Done** (branch docs-android-apk):
+  - phiogy.com's docs: a Developers section "Phiogy for Android (test build)", its articles Install the test build (steps, the file, what it needs) and What works and what does not yet.
+  - The kit's docs (phi-kit module/help.tsx): a part of an article may carry links, each a button that opens its address; the install article's is Download phiogy.apk.
+  - Seen at phiogy.localhost:3118/docs/android/install; the host type-checks.
+- **Open**:
+  - The APK is on the media store at a link anyone can open; the app itself still asks for a member's sign-in.
