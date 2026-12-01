@@ -31,6 +31,8 @@ import { createNews, newsRoute } from './news.mjs';
 import { MachineError, createMachines } from './machine.mjs';
 import { createAccess } from './access.mjs';
 import { createGate } from './gate.mjs';
+import { createCrash } from './crash.mjs';
+import { createCode } from './code.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APPS = resolve(here, '..', '..');                       // puikit/app
@@ -179,6 +181,8 @@ export function createPhiora({
   const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
   // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
   const gate = createGate(gateFile);
+  // What broke in an app (crash.mjs) and a sign-in by a code Phione mails (code.mjs), both handed on to Phione.
+  const crash = createCrash({ dataDir, env, isAdmin: machines.isAdmin }), code = createCode({ env });
 
   const server = createServer(async (req, res) => {
     const origin = req.headers.origin;
@@ -231,8 +235,9 @@ export function createPhiora({
       await accountRoute(route, { RESET_TTL, accountOf, browserOf, demoLogin, devLinks, fail, forgots, linkFor, loopback, mailer, me, readBody, req, res, seedHandles, seedUsers, send, sendVerify, sessionId, sid, signins, store, token, u });
       if (res.writableEnded) return;
       // One sign-in for every app's domain (sign.mjs).
-      await signRoute(route, { delegation, fail, me, readBody, req, res, send, sid, store, u });
+      await signRoute(route, { delegation, fail, me, originOk, readBody, req, res, send, sid, store, u });
       if (res.writableEnded) return;
+      await code.route(route, { accountOf, me, readBody, req, res, seedHandles, send, sid, store, u }); if (res.writableEnded) return;
       // A member's own routes (member.mjs); one that answered has ended the response.
       await memberRoute(route, { SERVER_DOCS, catalog, designers, docRead, fail, money, pathname, readBody, req, res, searchParams, send, store, u });
       if (res.writableEnded) return;
@@ -241,6 +246,7 @@ export function createPhiora({
       if (res.writableEnded || res.headersSent) return;
       await access.route(route, { req, res, send, readBody, pathname, u });
       if (res.writableEnded || res.headersSent) return;
+      await crash.route(route, { req, res, send, readBody, searchParams, u }); if (res.writableEnded || res.headersSent) return;
       // Rooms, hosts, invites and friends shared by their people; one that answered has ended the response.
       await roomRoute(route, { rooms, pathname, readBody, req, res, searchParams, send, u });
       if (res.writableEnded) return;
