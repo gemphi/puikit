@@ -123,11 +123,11 @@
 .railGroup { width: 100%; }
 .railBtn { position: relative; display: inline-flex; align-items: center; justify-content: center; inline-size: var(--pui-shell-control); block-size: var(--pui-shell-control);
   border-radius: var(--phi-radius-sm); border: 1px solid transparent; color: var(--phi-color-text-secondary); cursor: pointer;
-  /* Every rail icon stands on its own light, running against the sidebar's: soft at rest, fuller under the pointer,
+  /* Every rail icon stands on its own light, running against the sidebar's: seen at rest, fuller under the pointer,
      fullest for the one that is on. */
-  background-color: transparent; background-image: var(--pui-nav-item-soft, var(--phi-label-soft));
+  background-color: transparent; background-image: var(--pui-nav-item, var(--phi-label));
   transition: background var(--phi-transition-fast), color var(--phi-transition-fast), border-color var(--phi-transition-fast); }
-.railBtn:hover { background-image: var(--pui-nav-item, var(--phi-label)); color: var(--phi-color-text-primary); }
+.railBtn:hover { background-image: var(--pui-nav-item-strong, var(--phi-label-strong)); color: var(--phi-color-text-primary); }
 .railOn, .railOn:hover { background-image: var(--pui-nav-item-strong, var(--phi-label-strong)); border-color: transparent; color: var(--phi-color-text-primary); }
 .railGlyph { font-weight: var(--phi-font-weight-medium); font-size: var(--phi-font-size-sm); }
 

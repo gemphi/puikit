@@ -28,6 +28,8 @@ export type ListViewProps<T> = {
   rows: T[]; keyOf: (r: T) => string;
   /** The text the search matches. */
   text?: (r: T) => string;
+  /** Shows the search in the header's middle (off for now: lists are found by their filters and sort). */
+  searchable?: boolean;
   facets?: ListFacet<T>[]; sorts?: ListSort<T>[];
   /** One card, told the layout it stands in (a row card in list mode, a tall one elsewhere). */
   render?: (r: T, mode: ViewMode) => React.ReactNode;
@@ -81,7 +83,7 @@ const CONTROL = 'button, a, input, select, textarea, label, [role="button"], [ro
  * the sorts and their order). Then the cards or a sortable table. The same as Phiegg's lists, without a store, so any
  * app can use it.
  */
-export function ListView<T>({ rows, keyOf, text, facets = [], sorts = [], render, table, onRow, mode: start, modes, title, toolbar = true, mosaic, lead, tabs, cols = 4, minItemWidth = '15rem', pageSize, empty = 'Nothing matches.', noun = 'items',
+export function ListView<T>({ rows, keyOf, text, searchable = false, facets = [], sorts = [], render, table, onRow, mode: start, modes, title, toolbar = true, mosaic, lead, tabs, cols = 4, minItemWidth = '15rem', pageSize, empty = 'Nothing matches.', noun = 'items',
   count, view, onView, labels = {}, tile = 'row', slider, openCard = false, cardClassName, tableOptions }: ListViewProps<T>) {
   // Phones start on cards: a table of many columns reads badly at 390px (it still scrolls sideways if chosen).
   const narrow = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 640px)').matches;
@@ -136,7 +138,7 @@ export function ListView<T>({ rows, keyOf, text, facets = [], sorts = [], render
   return (
     <Stack direction="column" gap={3}>
       {toolbar ? <ViewToolbar mode={mode} onMode={setMode} modes={offered} title={title} perView={slider ? undefined : perView} onPerView={slider ? undefined : setPerView}
-        count={total ?? line} noun={word || undefined} center={tabs} search={text ? q : undefined} onSearch={text ? setQ : undefined}
+        count={total ?? line} noun={word || undefined} center={tabs} search={text && searchable ? q : undefined} onSearch={text && searchable ? setQ : undefined}
         onFilters={facets.length ? () => setOpen(open === 'filter' ? null : 'filter') : undefined} filtersOpen={open === 'filter'} activeFilters={active}
         onSort={sorts.length ? () => setOpen(open === 'sort' ? null : 'sort') : undefined} sortOpen={open === 'sort'} sortLabel={sorts.find((x) => x.id === sort)?.label}
         labels={{ tile: labels.tile, list: labels.list, deck: labels.deck, grid: labels.grid, slide: labels.slide, layout: labels.layout, search: words.search, filters: words.filters, sort: words.sort }} /> : tabs}
