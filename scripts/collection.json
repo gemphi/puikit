@@ -1,0 +1,57 @@
+{
+ "_": "The club collections scripts/collection-import.mjs brings in. Each entry is one club's collection. `sheet` is its trait sheet: a CSV or TSV file, or a folder of them sharing the first file's header, exported from Drive into the git-ignored media/incoming. Every row with a number becomes one record of `kind` in Phiora's database. Its picture goes to S3 at club/<the club's Phiora id>/<file>, the same name the record carries in `file`. `field` renames sheet columns, `drop` leaves columns out of the traits, and `correct` mends sheet typos by value. `sub` and `facet` name the columns a card shows under its title and groups by. `picture` says where a finished 768px picture already sits in the media store: one rule for every row (`all`), or one per value of the `by` column. `drive` names the Drive folders (keys of scripts/media/drive-map.json) holding the renders that are not on disk yet. A new collection is a new entry here.",
+ "collection": [
+  {
+   "key": "boldpups",
+   "club": "c_bp",
+   "kind": "token",
+   "sheet": "media/incoming/bpwc",
+   "number": "Number",
+   "title": "BOLDPUPS #{n}",
+   "file": "BOLDPUPS-{n5}.webp",
+   "sub": "Club",
+   "facet": "Club",
+   "field": {
+    "g": "Glasses",
+    "Hair Colour": "Hair colour",
+    "Char": "Character",
+    "Hair": "Hair style"
+   },
+   "drop": ["Number"],
+   "correct": { "Mohca": "Mocha" },
+   "picture": {
+    "by": "Club",
+    "BPSC": "collections/bold-pups/images/{n5}.webp",
+    "HHOC": "collections/hhoc/images/{n5}.webp"
+   },
+   "drive": {
+    "by": "Club",
+    "BPSC": "bold-pups.clubs.BPSC",
+    "HHOC": "bold-pups.clubs.HHOC"
+   }
+  },
+  {
+   "key": "epicpods",
+   "club": "c_epac",
+   "kind": "token",
+   "sheet": "media/incoming/epac/non-pixel.tsv",
+   "number": "NUMBER",
+   "title": "EPICPODS #{n}",
+   "file": "EPICPODS-{n5}.webp",
+   "sub": "Rarity",
+   "facet": "Rarity",
+   "field": {
+    "BACKGROUND / RARTIRY": "Rarity",
+    "CHAR": "Character",
+    "HAIR": "Hair style",
+    "HAT": "Hat",
+    "ACCESSORY": "Accessory",
+    "HAIR COLOUR": "Hair colour"
+   },
+   "drop": ["NUMBER"],
+   "correct": { "Monacle": "Monocle" },
+   "picture": { "all": "collections/bold-ape-epic-club/images/{n5}.webp" },
+   "drive": { "all": "epac.images" }
+  }
+ ]
+}

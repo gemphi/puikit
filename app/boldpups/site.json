@@ -1,32 +1,7 @@
 {
-  "_": "The Bold Pups site (boldpups.xyz) as data. scripts/world-site.mjs fills the placeholders ($tokens, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the trait sheet, Phiegg's club and world records and the media store, and writes public/data/boldpups.json. Edit here, then run: node scripts/world-site.mjs boldpups",
+  "_": "The Bold Pups site (boldpups.xyz) as data. scripts/world-site.mjs fills the placeholders ($collection, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the records of its club collection (scripts/collection.json, the same records collection-import.mjs puts in Phiora), Phiegg's club and world records and the media store, and writes public/data/boldpups.json. Edit here, then run: node scripts/world-site.mjs boldpups",
   "key": "boldpups",
-  "club": "c_bp",
-  "sheet": "media/incoming/bpwc",
-  "token": {
-    "number": "Number",
-    "title": "BOLDPUPS #{n}",
-    "sub": "Club",
-    "facet": "Club",
-    "lead": "picture"
-  },
-  "field": {
-    "g": "Glasses",
-    "Hair Colour": "Hair colour",
-    "Char": "Character",
-    "Hair": "Hair style"
-  },
-  "drop": [
-    "Number"
-  ],
-  "correct": {
-    "Mohca": "Mocha"
-  },
-  "picture": {
-    "by": "Club",
-    "BPSC": "collections/bold-pups/images/{n5}.webp",
-    "HHOC": "collections/hhoc/images/{n5}.webp"
-  },
+  "collection": "boldpups",
   "teaser": 8,
   "stat": {
     "total": "Pups",
@@ -124,7 +99,16 @@
         "blocks": [
           {
             "kind": "grid",
-            "source": "$tokens",
+            "pull": {
+              "kind": "token",
+              "where": {
+                "collection": "$collection"
+              },
+              "all": true,
+              "sub": "sub",
+              "facet": "facet",
+              "lead": "image"
+            },
             "filter": "$traits",
             "sort": [
               "title"
@@ -230,68 +214,52 @@
             "minItemWidth": "13rem",
             "items": [
               {
-                "kind": "token",
-                "id": "boldpups-1075",
+                "$token": "boldpups-1075",
                 "title": "Rusty Vale",
                 "sub": "Creative Director",
-                "body": "Sets the look of the den: every fur, coat and colourway goes past Rusty.",
-                "image": "cdn:token/boldpups-1075.webp"
+                "body": "Sets the look of the den: every fur, coat and colourway goes past Rusty."
               },
               {
-                "kind": "token",
-                "id": "boldpups-1625",
+                "$token": "boldpups-1625",
                 "title": "Juniper Ash",
                 "sub": "Art Director",
-                "body": "Keeps ten thousand portraits one family, from line weight to light.",
-                "image": "cdn:token/boldpups-1625.webp"
+                "body": "Keeps ten thousand portraits one family, from line weight to light."
               },
               {
-                "kind": "token",
-                "id": "boldpups-2878",
+                "$token": "boldpups-2878",
                 "title": "Kit Marlowe",
                 "sub": "Lead Illustrator",
-                "body": "Drew the first pup and still inks the hardest hair.",
-                "image": "cdn:token/boldpups-2878.webp"
+                "body": "Drew the first pup and still inks the hardest hair."
               },
               {
-                "kind": "token",
-                "id": "boldpups-5619",
+                "$token": "boldpups-5619",
                 "title": "Ember Quill",
                 "sub": "Lore Writer",
-                "body": "Writes the stories of the sixteen cities and who lives where.",
-                "image": "cdn:token/boldpups-5619.webp"
+                "body": "Writes the stories of the sixteen cities and who lives where."
               },
               {
-                "kind": "token",
-                "id": "boldpups-7272",
+                "$token": "boldpups-7272",
                 "title": "Sable Finch",
                 "sub": "Community Lead",
-                "body": "Runs the rooms, the calls and the Friday howl.",
-                "image": "cdn:token/boldpups-7272.webp"
+                "body": "Runs the rooms, the calls and the Friday howl."
               },
               {
-                "kind": "token",
-                "id": "boldpups-7821",
+                "$token": "boldpups-7821",
                 "title": "Tod Hollis",
                 "sub": "Head of Clubs",
-                "body": "Looks after BPSC, HHOC and every club that joins the den.",
-                "image": "cdn:token/boldpups-7821.webp"
+                "body": "Looks after BPSC, HHOC and every club that joins the den."
               },
               {
-                "kind": "token",
-                "id": "boldpups-9170",
+                "$token": "boldpups-9170",
                 "title": "Vixen Ray",
                 "sub": "Producer",
-                "body": "Turns ideas into drops, shows and runway nights on the Orbit.",
-                "image": "cdn:token/boldpups-9170.webp"
+                "body": "Turns ideas into drops, shows and runway nights on the Orbit."
               },
               {
-                "kind": "token",
-                "id": "boldpups-9719",
+                "$token": "boldpups-9719",
                 "title": "Fennec Rowe",
                 "sub": "Den Keeper",
-                "body": "Keeps the fund, the books and the lights of the den on.",
-                "image": "cdn:token/boldpups-9719.webp"
+                "body": "Keeps the fund, the books and the lights of the den on."
               }
             ]
           },

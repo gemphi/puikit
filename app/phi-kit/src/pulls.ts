@@ -16,6 +16,12 @@ export type Pull = {
   act?: { label: string; view: string; param: string };
   /** The field that puts each card in a lane of the block's `laneSet` (an application's `stage`). */
   lane?: string;
+  /** Every record, page by page, not only the first `n` (a collection's 10,000 tokens in one grid). */
+  all?: boolean;
+  /** The field that puts each card under one of the block's `facet` tabs. */
+  facet?: string;
+  /** Records with this field come first, in their order (a collection's pictured tokens while some are missing). */
+  lead?: string;
 };
 type Row = Record<string, unknown> & { id: string };
 
@@ -33,8 +39,9 @@ const SKIP = new Set(['id', 'slug', 'srcId', 'name', 'title', 'label', 'desc', '
 const PHIEGG: Record<string, (id: string) => string> = { pool: (id) => 'pool/' + id, world: (id) => 'world/' + id, club: (id) => 'club/' + id, quest: () => 'quests', event: () => 'events', look: () => 'shop', host: () => 'hosts' };
 
 const cache = new Map<string, Promise<{ total: number; rows: Row[] } | null>>();
-export const fetchRows = (p: Pull, n = p.n ?? 6) => {
+export const fetchRows = (p: Pull, n = p.n ?? 6, at = 0) => {
   const q = new URLSearchParams({ kind: p.kind, n: String(n) });
+  if (at) q.set('at', String(at));
   if (p.sort) q.set('sort', p.sort); if (p.dir) q.set('dir', p.dir);
   if (p.where) q.set('where', Object.entries(p.where).map(([k, v]) => k + ':' + v).join(','));
   if (p.join?.length) q.set('join', p.join.join(','));
@@ -46,7 +53,9 @@ export const fetchRows = (p: Pull, n = p.n ?? 6) => {
 /** A pulled record as a card: title, tag, body, art, its plain fields, and where it opens. */
 export const itemOf = (p: Pull, r: Row): GridItem => {
   const title = text(dig(r, p.label)) || text(r.name) || text(r.title) || text(r.label) || p.kind;
-  const fields = (p.fields ?? Object.keys(r).filter((k) => !SKIP.has(k) && !/Ids?$/.test(k) && typeof r[k] !== 'object').slice(0, 6))
+  // A record that keeps its traits as pairs (a token's `fields`: [["Hat", "Cap"], ...]) shows them as they are.
+  const pairs = !p.fields && Array.isArray(r.fields) ? (r.fields as unknown[]).filter((x): x is [string, string] => Array.isArray(x) && x.length === 2).map(([k, v]) => [text(k), text(v)] as [string, string]) : null;
+  const fields = pairs ?? (p.fields ?? Object.keys(r).filter((k) => !SKIP.has(k) && !/Ids?$/.test(k) && typeof r[k] !== 'object').slice(0, 6))
     .map((k) => [human(k), fieldText(k, dig(r, k))] as [string, string]).filter(([, v]) => v);
   const route = PHIEGG[p.kind];
   return {
@@ -55,12 +64,28 @@ export const itemOf = (p: Pull, r: Row): GridItem => {
     // Clicking the card opens the record here, routed by kind (#/<kind>/<id>); an action button (if any) acts separately.
     kind: p.kind, route: p.kind + '/' + encodeURIComponent(r.id),
     lane: text(dig(r, p.lane)) || undefined,
+    facet: text(dig(r, p.facet)) || undefined,
     fields, ...(p.act ? { action: p.act.label, href: p.act.view + '?' + p.act.param + '=' + encodeURIComponent(r.id) }
       : p.open && route ? { app: p.open, href: appUrl(p.open) + route(r.id), action: 'Open' } : {}),
   };
 };
 
-export async function pullItems(p: Pull): Promise<GridItem[]> { const r = await fetchRows(p); return r ? r.rows.map((x) => itemOf(p, x)) : []; }
+/** The largest page Phiora gives (GET /tree/rows caps `n` there). */
+const PAGE = 500;
+/** Every record of a pull, page by page, the pages fetched side by side once the first says how many there are. */
+const fetchAll = async (p: Pull): Promise<Row[] | null> => {
+  const first = await fetchRows(p, PAGE);
+  if (!first) return null;
+  const rest = await Promise.all(Array.from({ length: Math.ceil(first.total / PAGE) - 1 }, (_, i) => fetchRows(p, PAGE, (i + 1) * PAGE)));
+  return [...first.rows, ...rest.flatMap((r) => r?.rows ?? [])];
+};
+export async function pullItems(p: Pull): Promise<GridItem[]> {
+  const rows = p.all ? await fetchAll(p) : (await fetchRows(p))?.rows ?? null;
+  if (!rows) return [];
+  // `lead`: the records that have the field first, each side keeping its order.
+  const led = p.lead ? [...rows.filter((x) => dig(x, p.lead)), ...rows.filter((x) => !dig(x, p.lead))] : rows;
+  return led.map((x) => itemOf(p, x));
+}
 export async function pullCount(p: Pull): Promise<number | null> { const r = await fetchRows({ ...p, sort: undefined }, 1); return r ? r.total : null; }
 
 /** Fill every pull in an app document: block items, stat counts and the records under menu entries. */

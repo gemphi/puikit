@@ -19,9 +19,19 @@ const loadSqlite = () => { try { return process.getBuiltinModule?.('node:sqlite'
 /**
  * Items: every record of every kind, once, in the one database. The data files seed them (`putItems` replaces the
  * rows that came from files and were never edited); the API creates, edits and deletes single records (`saveItem`,
- * `removeItem`), each change written to the change log. A file record that is deleted stays as a tombstone so the
- * next seed does not bring it back. Rows need a string id; the first row with an id in its kind wins.
+ * `removeItem`), each change written to the change log. A record from a source (a seeded file or an import) that is
+ * deleted stays as a tombstone, so the next seed or import does not bring it back. Rows need a string id; the first
+ * row with an id in its kind wins.
+ * An import (`importItems(kind, rows, m, change)`, a club collection's sheet) writes many records of one kind in one
+ * transaction: new ones added, changed ones replaced, the same and the deleted ones left alone, the counts made once
+ * and one entry in the change log for the whole import (id `change.id`, else `*`). → { written, same, gone }.
  */
+/** The origins whose records a source writes again (seed files, imports): deleting one leaves a tombstone. */
+export const SOURCED = new Set(['file', 'import']);
+/** One JSON text for a document whatever its key order (Postgres JSONB keeps its own), to tell an unchanged record. */
+export const canon = (v) => (Array.isArray(v) ? '[' + v.map(canon).join(',') + ']'
+  : v && typeof v === 'object' ? '{' + Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}'
+    : JSON.stringify(v ?? null));
 export const cleanSources = (sources) => {
   const kinds = [], seen = new Map(); let skipped = 0; const rows = [];
   for (const { kind, rows: rs } of sources) {
@@ -161,6 +171,7 @@ function sqliteStore(dir, { DatabaseSync }) {
     counts: db.prepare('SELECT kind, COUNT(*) AS n FROM items WHERE deleted = 0 GROUP BY kind'),
     one: db.prepare('SELECT doc, origin, edited, owner, updated_at AS updatedAt, updated_by AS updatedBy FROM items WHERE kind = ? AND id = ? AND deleted = 0'),
     any: db.prepare('SELECT origin FROM items WHERE kind = ? AND id = ?'),
+    stored: db.prepare('SELECT doc, deleted FROM items WHERE kind = ? AND id = ?'),
     maxOrd: db.prepare('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items'),
     insert: db.prepare('INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)'),
     update: db.prepare('UPDATE items SET doc = ?, slug = ?, edited = 1, deleted = 0, updated_at = ?, updated_by = ? WHERE kind = ? AND id = ?'),
@@ -216,9 +227,30 @@ function sqliteStore(dir, { DatabaseSync }) {
       saveMeta(order);
       itemCache = null;
     }),
+    importItems: (kind, rows, m, change) => {
+      let written = 0, same = 0, gone = 0;
+      tx(() => {
+        let ord = iq.maxOrd.get().n; const now = Date.now();
+        for (const doc of rows) {
+          const had = iq.stored.get(kind, doc.id);
+          // A record someone deleted stays deleted; an import does not bring it back.
+          if (had?.deleted) { gone++; continue; }
+          if (had && canon(JSON.parse(had.doc)) === canon(doc)) { same++; continue; }
+          if (had) iq.update.run(JSON.stringify(doc), doc.slug ?? null, now, m.by ?? null, kind, doc.id);
+          else iq.insert.run(kind, doc.id, doc.slug ?? null, ord++, JSON.stringify(doc), m.origin ?? 'import', m.owner ?? null, now, m.by ?? null);
+          written++;
+        }
+        if (!written) return;
+        logChange(kind, change.id ?? '*', change);
+        const order = orderNow(); if (!order.includes(kind)) order.push(kind);
+        saveMeta(order);
+        itemCache = null;
+      });
+      return { written, same, gone };
+    },
     removeItem: (kind, id, m, change) => tx(() => {
       const r = iq.any.get(kind, id); if (!r) return;
-      if (r.origin === 'file') iq.tomb.run(Date.now(), m.by ?? null, kind, id); else iq.drop.run(kind, id);
+      if (SOURCED.has(r.origin)) iq.tomb.run(Date.now(), m.by ?? null, kind, id); else iq.drop.run(kind, id);
       logChange(kind, id, change);
       saveMeta(orderNow());
       itemCache = null;

@@ -3,7 +3,7 @@
 // them all, so the sync backends keep working unchanged. Needs the `pg` package (npm install).
 import { createRequire } from 'node:module';
 import { randomBytes } from 'node:crypto';
-import { sha, cleanSources, groupRows, countKinds, MAX_CHANGES } from './store.mjs';
+import { sha, cleanSources, groupRows, countKinds, canon, SOURCED, MAX_CHANGES } from './store.mjs';
 
 const doc = (d) => (typeof d === 'string' ? JSON.parse(d) : d);
 
@@ -134,9 +134,31 @@ export function postgresStore(url) {
       const order = await orderOf(run); if (!order.includes(kind)) order.push(kind);
       await saveMeta(run, order);
     }); },
+    importItems: async (kind, rows, m, change) => { await ready; return tx(async (run) => {
+      // What is stored already, in one query; then only the new and the changed rows are written.
+      const had = new Map((await run('SELECT id, doc, deleted FROM items WHERE kind=$1 AND id = ANY($2)', [kind, rows.map((r) => r.id)])).rows.map((r) => [r.id, r]));
+      let ord = Number((await run('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items')).rows[0].n);
+      let written = 0, same = 0, gone = 0; const now = Date.now();
+      for (const d of rows) {
+        const h = had.get(d.id);
+        // A record someone deleted stays deleted; an import does not bring it back.
+        if (h?.deleted) { gone++; continue; }
+        if (h && canon(doc(h.doc)) === canon(d)) { same++; continue; }
+        await run(`INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8,$9)
+          ON CONFLICT (kind, id) DO UPDATE SET doc=$5, slug=$3, edited=TRUE, updated_at=$8, updated_by=$9`,
+          [kind, d.id, d.slug ?? null, ord++, JSON.stringify(d), m.origin ?? 'import', m.owner ?? null, now, m.by ?? null]);
+        written++;
+      }
+      if (written) {
+        await logChange(run, kind, change.id ?? '*', change);
+        const order = await orderOf(run); if (!order.includes(kind)) order.push(kind);
+        await saveMeta(run, order);
+      }
+      return { written, same, gone };
+    }); },
     removeItem: async (kind, id, m, change) => { await ready; await tx(async (run) => {
       const r = (await run('SELECT origin FROM items WHERE kind=$1 AND id=$2', [kind, id])).rows[0]; if (!r) return;
-      if (r.origin === 'file') await run('UPDATE items SET deleted=TRUE, edited=TRUE, updated_at=$1, updated_by=$2 WHERE kind=$3 AND id=$4', [Date.now(), m.by ?? null, kind, id]);
+      if (SOURCED.has(r.origin)) await run('UPDATE items SET deleted=TRUE, edited=TRUE, updated_at=$1, updated_by=$2 WHERE kind=$3 AND id=$4', [Date.now(), m.by ?? null, kind, id]);
       else await run('DELETE FROM items WHERE kind=$1 AND id=$2', [kind, id]);
       await logChange(run, kind, id, change);
       await saveMeta(run, await orderOf(run));

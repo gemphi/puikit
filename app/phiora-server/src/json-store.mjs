@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { sha, cleanSources, groupRows, countKinds, MAX_CHANGES } from './store.mjs';
+import { sha, cleanSources, groupRows, countKinds, canon, SOURCED, MAX_CHANGES } from './store.mjs';
 
 export function jsonStore(dir) {
   mkdirSync(join(dir, 'users'), { recursive: true });
@@ -60,9 +60,27 @@ export function jsonStore(dir) {
       if (!d.order.includes(kind)) d.order.push(kind);
       writeSet(d); logChange({ kind, id, at: e.updatedAt, ...change });
     },
+    importItems: (kind, rows, m, change) => {
+      const d = entriesOf(); const at = new Map(d.entries.map((e, i) => [e.kind + ' ' + e.id, i]));
+      let written = 0, same = 0, gone = 0; const now = Date.now();
+      for (const doc of rows) {
+        const i = at.get(kind + ' ' + doc.id); const prev = i == null ? null : d.entries[i];
+        // A record someone deleted stays deleted; an import does not bring it back.
+        if (prev?.deleted) { gone++; continue; }
+        if (prev && canon(prev.doc) === canon(doc)) { same++; continue; }
+        const e = { kind, id: doc.id, doc, origin: prev?.origin ?? m.origin ?? 'import', edited: true, deleted: false, owner: prev?.owner ?? m.owner ?? null, updatedAt: now, updatedBy: m.by ?? null };
+        if (prev) d.entries[i] = e; else { at.set(kind + ' ' + doc.id, d.entries.length); d.entries.push(e); }
+        written++;
+      }
+      if (written) {
+        if (!d.order.includes(kind)) d.order.push(kind);
+        writeSet(d); logChange({ kind, id: change.id ?? '*', at: now, ...change });
+      }
+      return { written, same, gone };
+    },
     removeItem: (kind, id, m, change) => {
       const d = entriesOf(); const i = d.entries.findIndex((x) => x.kind === kind && x.id === id); if (i < 0) return;
-      if (d.entries[i].origin === 'file') d.entries[i] = { ...d.entries[i], deleted: true, edited: true, updatedAt: Date.now(), updatedBy: m.by ?? null };
+      if (SOURCED.has(d.entries[i].origin)) d.entries[i] = { ...d.entries[i], deleted: true, edited: true, updatedAt: Date.now(), updatedBy: m.by ?? null };
       else d.entries.splice(i, 1);
       writeSet(d); logChange({ kind, id, at: Date.now(), ...change });
     },
