@@ -39,8 +39,9 @@ export const AccountDrawer: React.FC<{ onProfile?: () => void }> = ({ onProfile 
     <>
       {/* Not signed in: Sign in stands in the header itself, one press from anywhere. */}
       {accountsEnabled && !signedIn && <Button variant="glass" size="sm" iconLeft={LogIn} onClick={openSignIn}>{W.signIn}</Button>}
+      {/* A face is its own picture; the plain icon of a visitor stands on the label's chip, as every icon does. */}
       <Pressable rounded="full" aria-label={W.open} aria-expanded={open} onClick={() => setOpen(true)}
-        style={{ width: 'var(--pui-shell-control, 2.25rem)', height: 'var(--pui-shell-control, 2.25rem)', padding: 0, display: 'grid', placeItems: 'center', flex: 'none', minWidth: 'var(--pui-shell-control, 2.25rem)' }}>
+        style={{ ...(signedIn ? {} : { backgroundImage: 'var(--phi-control-ground)', borderRadius: 'var(--phi-radius-md)' }), width: 'var(--pui-shell-control, 2.25rem)', height: 'var(--pui-shell-control, 2.25rem)', padding: 0, display: 'grid', placeItems: 'center', flex: 'none', minWidth: 'var(--pui-shell-control, 2.25rem)' }}>
         {face('md')}</Pressable>
       <Drawer isOpen={open} onClose={() => setOpen(false)} position="right" size="md" title={W.title}>
         <Stack direction="column" gap={3}>

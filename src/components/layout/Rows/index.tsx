@@ -122,7 +122,8 @@ export const Rows = ({ children, cols = 4, colsSm = 2, rowHeight, feature, mosai
   if (kind === 'mosaic' && !slider && width) {
     const n = fitCols(width, Math.max(toPx('17rem'), minItemWidth ? toPx(minItemWidth) : 0), toPx('0.75rem'), cols);
     if (n >= 2) cols = colsSm = n;
-    else { kind = 'thumbs'; cols = colsSm = fitCols(width, toPx('6rem'), toPx('0.75rem'), Math.max(cols, 3)); }
+    // Thumbnails, never narrower than the page asked a card to be: words are not squeezed into a phone's thirds.
+    else { kind = 'thumbs'; cols = colsSm = fitCols(width, Math.max(toPx('6rem'), minItemWidth ? toPx(minItemWidth) : 0), toPx('0.75rem'), Math.max(cols, 3)); }
   }
   else if (width) { if (narrow) cols = colsSm; else colsSm = cols; }
   if (perView) itemWidth = `calc((100% - var(--pui-rows-g) * ${perView - 1}) / ${perView})`;
@@ -150,15 +151,23 @@ export const Rows = ({ children, cols = 4, colsSm = 2, rowHeight, feature, mosai
   // thin strip: when a one-cell card's picture frame gets less than about half its cell, the cells become two bank
   // cards high (a portrait cell) for this list, and every template is built on that.
   const [tallCells, setTallCells] = useState(false);
-  const cellW = width ? (width - gapPx * (cols - 1)) / cols : 0, cellH = tallCells ? (cellW / BANK) * 2 + gapPx : cellW / BANK;
+  // Cards of words alone never cut: when one needs more than its cell, every cell grows to the tallest such card.
+  const [need, setNeed] = useState(0);
+  useEffect(() => setNeed(0), [cols, Math.round(width / 32)]);
+  const cellW = width ? (width - gapPx * (cols - 1)) / cols : 0, cellH = Math.max(tallCells ? (cellW / BANK) * 2 + gapPx : cellW / BANK, need);
   const screen = (typeof window !== 'undefined' ? window.innerHeight : 800) - toPx('8rem');
   useEffect(() => {
     if (tallCells || !ref.current) return;
-    const frame = ref.current.querySelector<HTMLElement>('[data-one] .pui-frame');
+    const frame = ref.current.querySelector<HTMLElement>('[data-one] .pui-frame:not([data-fixed])');
     const box = frame?.closest<HTMLElement>('[data-one]');
     if (frame && box && box.clientHeight > 0 && frame.clientHeight < box.clientHeight * 0.55) setTallCells(true);
   });
-  const kinds = React.useMemo(() => MOSAIC(cols, BANK, cellH, screen, gapPx), [cols, Math.round(cellH / 8), Math.round(screen / 8), gapPx]), plan = mixed ? kinds.map((m) => holds(cols, m)) : [];
+  useEffect(() => {
+    if (!ref.current) return;
+    const over = Array.from(ref.current.querySelectorAll<HTMLElement>('[data-one] > *')).reduce((m, el) => (el.scrollHeight > el.clientHeight + 1 ? Math.max(m, el.scrollHeight) : m), 0);
+    if (over > need + 1) setNeed(over);
+  });
+  const kinds = React.useMemo(() => MOSAIC(cols, need && cellH ? cellW / cellH : BANK, cellH, screen, gapPx), [cols, Math.round(cellH / 8), Math.round(screen / 8), gapPx, need > 0]), plan = mixed ? kinds.map((m) => holds(cols, m)) : [];
   const unit = cols;
   // While more are coming, keep the shown cards to whole cycles so no half row (or leftover slider) appears mid-list.
   const items = hasMore ? all.slice(0, Math.max(unit, Math.floor(shown / unit) * unit)) : all;

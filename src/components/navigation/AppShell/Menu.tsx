@@ -39,7 +39,7 @@ const Entry: React.FC<MenuProps & { it: AppShellLeaf; folded: Record<string, boo
         {kids ? <Caret open={open} label={foldLabel(it.label, open)} onClick={() => fold(it.id, !open)} /> : <span className={styles.caretRoom} />}
         <Pressable row gap={3} fill hover minHeight="var(--pui-shell-control)" paddingX={2} className={styles.navRow}
           aria-current={on ? 'page' : undefined} onClick={() => { if (it.panel || it.head) { fold(it.id, !open); return; } if (subs.length) fold(it.id, true); go(it.id); }}>
-          {it.icon ?? null}
+          {it.icon ? <Box as="span" className="pui-label-icon" aria-hidden="true">{it.icon}</Box> : null}
           <Text as="span" size={it.head ? 'xs' : undefined} intent={it.head ? 'muted' : 'inherit'} weight={on ? 'bold' : 'medium'} truncate>{it.label}</Text>
           {it.count ? <Box as="span" className={styles.rowCount}><Badge variant="count">{it.count}</Badge></Box> : null}
         </Pressable>

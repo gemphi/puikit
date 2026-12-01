@@ -22,5 +22,5 @@ export const stopMoving = () => set(false);
  *  drawn, so every press answers at once. */
 export const Moving: React.FC = () => {
   const on = React.useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => moving);
-  return on ? <Box role="progressbar" aria-busy="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 3000, pointerEvents: 'none' }}><ProgressBar /></Box> : null;
+  return on ? <Box role="progressbar" aria-busy="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 3000, pointerEvents: 'none' }}><ProgressBar bare /></Box> : null;
 };
