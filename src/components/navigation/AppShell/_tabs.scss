@@ -1,0 +1,37 @@
+// The second column's folding entries as a stack of tabs (the user, 2026-12-01: a calendar's month tabs, "a spring of
+// light", with the disappearing gradients throughout). Included by styles.module.scss after the grounds.
+/* EVERY ENTRY THAT FOLDS IS A TAB in its region's stack: a band of the theme's own colours, lit with the panel's light
+   (from the right) and gone by 64%, its corner folded at the right like a page's. The bands overlap the one above by a
+   step, so the stack reads as pages; each takes the next of four colours (the primary, the second and third accents,
+   and the second accent turned back round the wheel), as a calendar's months do, so no two neighbours are alike. The open one is lit the most, and the rows it holds sit in an inner
+   light that runs against it (from the left), the row you are on the brightest. Words keep the text colour: only light
+   changes. */
+.panelGroup > .navEntry:has(> :first-child > .caret) {
+  --pui-tab-hue: var(--phi-color-primary);
+  --pui-tab-light: 34%;
+  position: relative; border-radius: 0 var(--phi-radius-md) var(--phi-radius-md) 0;
+  background-image:
+    linear-gradient(270deg, color-mix(in srgb, var(--pui-tab-hue) var(--pui-tab-light), transparent) var(--phi-light-from),
+      color-mix(in srgb, var(--pui-tab-hue) calc(var(--pui-tab-light) / 3), transparent) var(--phi-light-mid), transparent var(--phi-light-to)),
+    var(--pui-nav-with-soft, var(--phi-label-back-soft));
+  box-shadow: 0 0.45rem 0.8rem -0.7rem color-mix(in srgb, var(--phi-color-text-primary) 45%, transparent);
+}
+/* A theme without accents of its own (no palette picked) has a grey secondary: its tabs take the primary turned round
+   the colour wheel instead, so the stack stays coloured in every look. */
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 2) { --pui-tab-hue: var(--phi-color-accent-2, oklch(from var(--phi-color-primary) l c calc(h + 70))); }
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 3) { --pui-tab-hue: var(--phi-color-accent-3, oklch(from var(--phi-color-primary) l c calc(h + 140))); }
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 4) { --pui-tab-hue: oklch(from var(--phi-color-accent-2, var(--phi-color-primary)) l c calc(h - 70)); }
+/* One tab on the next: it rises over the one above by a step, and keeps that step as room at its own top. */
+.panelGroup > .navEntry:has(> :first-child > .caret) + .navEntry:has(> :first-child > .caret) {
+  margin-top: calc(var(--phi-space-2) * -1); padding-top: var(--phi-space-2); }
+/* The folded corner: the tab's colour turned over at its top right. */
+.panelGroup > .navEntry:has(> :first-child > .caret)::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 0.85rem; height: 0.85rem; pointer-events: none;
+  border-radius: 0 var(--phi-radius-md) 0 0;
+  background: linear-gradient(225deg, color-mix(in srgb, var(--pui-tab-hue) 55%, var(--phi-color-background)) 50%, transparent 50%); }
+/* The open tab: lit the most; what it holds in an inner light from the left (against it), gone by 64%. */
+.panelGroup > .navEntry:has(> :first-child > .caret[aria-expanded='true']) { --pui-tab-light: 52%; }
+.panelGroup > .navEntry:has(> :first-child > .caret[aria-expanded='true']) > :not(:first-child) {
+  border-radius: 0 var(--phi-radius-sm) var(--phi-radius-sm) 0;
+  background-image: linear-gradient(90deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --pui-nav-item-soft: var(--phi-label-soft); --pui-nav-item: var(--phi-label-strong); }
