@@ -24,7 +24,7 @@ before(async () => {
   put(data, 'role.json', { everyone: 'everyone', invite: 'invite',
     default: [{ id: 'everyone', label: 'Everyone', can: ['see', 'write', 'call', 'pin'] }, { id: 'mod', label: 'Moderators', can: ['see', 'write', 'call', 'pin', 'invite', 'manage'] }],
     space: { Home: { owner: 'lora', role: [{ id: 'everyone', label: 'Everyone', can: ['see', 'write', 'call'] }, { id: 'host', label: 'Hosts', can: ['see', 'write', 'call', 'pin', 'invite', 'manage'] }], give: { lora: ['host'] }, room: { stage: { write: ['host'] } } } } });
-  phiora = createPhiora({ env: { PHI_QUIET: '1', PHI_SEED: '0' }, dataDir: join(root, 'data'), appsDir: join(root, 'apps'), shopDataDir: shop, itemsDir: join(root, 'none') });
+  phiora = createPhiora({ env: { PHI_QUIET: '1', PHI_SEED: '0', PHI_STORE: 'json' }, dataDir: join(root, 'data'), appsDir: join(root, 'apps'), shopDataDir: shop, itemsDir: join(root, 'none') });
   await new Promise((ok) => phiora.server.listen(0, ok));
   base = 'http://localhost:' + phiora.server.address().port;
   await people();

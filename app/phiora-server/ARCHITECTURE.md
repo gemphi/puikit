@@ -34,7 +34,7 @@ flowchart TB
 | Piece | Where | What it does | State |
 |---|---|---|---|
 | Server | `src/server.mjs` | one HTTP server, singular routes (`/app`, `/item`, `/tree`), a guest session for every visitor | built, live |
-| Items table | `items` (+ `item_meta`) in `src/store.mjs`, `src/pgstore.mjs` | every record of every kind once: `kind`, md5 `id`, `slug`, `ord`, the record as JSON. 47 kinds come from Phiegg's data files through `tree.json`; four more (`app`, `menu`, `page`, `block`) come from every app's data file | built, live (Postgres on the server, SQLite locally, JSON files as the last fallback) |
+| Items table | `items` (+ `item_meta`) in `src/store.mjs`, `src/pgstore.mjs` | every record of every kind once: `kind`, md5 `id`, `slug`, `ord`, the record as JSON. 47 kinds come from Phiegg's data files through `tree.json`; four more (`app`, `menu`, `page`, `block`) come from every app's data file | built, live (Postgres on the server and locally, JSON files for tests) |
 | Records | `src/records.mjs` | create, edit and delete one record: owners, the person a record names, editors (`PHI_EDITORS`); 32 KB and 80 fields a record; 30 changes a minute | built; `PHI_EDITORS` is empty on the server, so only owners edit |
 | Change log | `item_changes` | every create, edit and delete: kind, id, action, fields, who, when. `GET /tree/change` reads it, and `GET /tree/item/<kind>/<id>` shows a record's last 20 | built |
 | Seeding | `src/tree.mjs`, `src/apps.mjs`, `src/seed.mjs` | data files to records. A record edited through the API is kept, and a deleted one stays a tombstone so the next seed does not bring it back | built |
@@ -65,8 +65,9 @@ flowchart TB
 ## Tests
 
 `npm test` runs 87 tests (`test/room.test.mjs`: two accounts in one room, a direct room, invites, roles, friends, and
-no message to an unsigned `/tree` read). On this Windows machine 84 pass. The other three fail only when they try to delete their
-temporary folder while SQLite still holds it open (`EPERM` in `rmSync`); what they check passes before that point.
+no message to an unsigned `/tree` read). They run on the JSON store, and with `PHI_TEST_PG_URL` the store, import,
+records and seed tests also run on Postgres, each on a schema of its own (`test/pg.mjs`). SQLite was removed on
+1 December 2026: Phiora runs on Postgres everywhere.
 
 ## Kinds and their paths (audited 27 November 2026)
 

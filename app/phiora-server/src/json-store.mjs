@@ -1,5 +1,5 @@
 // The JSON-files backend of Phiora's store (store.mjs): one JSON document per user and small index files, written
-// atomically through a temporary file; the fallback where node:sqlite is missing, or PHI_STORE=json.
+// atomically through a temporary file; PHI_STORE=json, for the tests and a run with no database at hand.
 import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';

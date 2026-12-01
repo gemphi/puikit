@@ -1,5 +1,5 @@
 // Postgres backend for the Phiora store: the single production database (PHI_STORE=postgres, or DATABASE_URL /
-// PHI_PG_URL set). Same interface as the sqlite and json backends, but every method is async — the server awaits
+// PHI_PG_URL set). Same interface as the json backend, but every method is async — the server awaits
 // them all, so the sync backends keep working unchanged. Needs the `pg` package (npm install).
 import { createRequire } from 'node:module';
 import { randomBytes } from 'node:crypto';

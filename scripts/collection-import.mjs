@@ -54,7 +54,7 @@ const pull = (key, records) => {
   if (pairs.length) run('python', [path.join(ROOT, 'scripts/media/webp.py')], { input: pairs.join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'] });
 };
 
-/** The records into Phiora's database, through its own store (so Postgres, SQLite and the JSON store all work). */
+/** The records into Phiora's database, through its own store (Postgres; the JSON store in tests). */
 const intoDb = async (spec, records) => {
   const { createPhiora } = await import('../app/phiora-server/src/server.mjs');
   const { server, store } = createPhiora({ env: { ...process.env, PHI_SEED: '0', PHI_QUIET: '1' } });

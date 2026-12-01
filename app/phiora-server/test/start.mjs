@@ -1,4 +1,4 @@
-// The Phiora the server and account tests run against (server.test.mjs, account.test.mjs): a sqlite store in a temp
+// The Phiora the server and account tests run against (server.test.mjs, account.test.mjs): a JSON store in a temp
 // folder, Noor as a seeded member, one app (demo), three priced looks and a model that answers.
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,7 @@ export async function startPhiora() {
   writeFileSync(join(shop, 'stores.json'), JSON.stringify({ stores: [{ looks: [{ id: 'lk3', name: 'Ink', usd: 5000, floor: 4500 }] }] }));
   writeFileSync(join(shop, 'core.json'), JSON.stringify({ users: [{ id: 'u_noor', name: 'Noor Hale', handle: 'noor.hale' }] }));
   const fakeFetch = async (url, init) => { modelCalls.push({ url, body: JSON.parse(init.body) }); return new Response(JSON.stringify({ choices: [{ message: { content: 'Wear the sash.' } }] }), { status: 200 }); };
-  const phiora = createPhiora({ env: { PHI_MODEL_URL: 'http://model.test/v1', PHI_MODEL: 'm', PHI_QUIET: '1' }, dataDir: join(root, 'data'), appsDir: apps, shopDataDir: shop, fetchImpl: fakeFetch });
+  const phiora = createPhiora({ env: { PHI_MODEL_URL: 'http://model.test/v1', PHI_MODEL: 'm', PHI_QUIET: '1', PHI_STORE: 'json' }, dataDir: join(root, 'data'), appsDir: apps, shopDataDir: shop, fetchImpl: fakeFetch });
   await new Promise((ok) => phiora.server.listen(0, ok));
   const base = 'http://localhost:' + phiora.server.address().port;
 

@@ -46,3 +46,11 @@ app/*/public/**/*.jpg
 app/*/public/**/*.jpeg
 app/*/public/**/*.gif
 app/*/public/**/*.avif
+
+# Local secrets (database passwords, keys): never in git; only the .example files are
+.env
+.env.*
+!.env.example
+
+# Python bytecode
+__pycache__/

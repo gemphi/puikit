@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPhiora } from '../src/server.mjs';
 import { md5, seedItems } from '../src/tree.mjs';
+import { STORES, scratchPg } from './pg.mjs';
 
 const ORIGIN = 'http://localhost:3101';
-// PHI_TEST_PG_URL runs the same tests against a real Postgres (each run on its own schema would be nicer; tests
-// clean up by dropping their tables through a fresh seed, so point it at a scratch database only).
-const BACKENDS = ['sqlite', 'json', ...(process.env.PHI_TEST_PG_URL ? ['postgres'] : [])];
+// PHI_TEST_PG_URL runs the same tests against a real Postgres, each on a schema of its own (test/pg.mjs).
+const BACKENDS = STORES;
 
 for (const backend of BACKENDS) {
   test(`records on ${backend}: owners and editors change them, guests cannot, changes are logged, seeding keeps edits`, async () => {
@@ -20,9 +20,10 @@ for (const backend of BACKENDS) {
     const files = (clubs) => writeFileSync(join(items, 'core.json'), JSON.stringify({ users: [{ id: 'u_noor', name: 'Noor Hale' }, { id: 'u_kai', name: 'Kai M' }], clubs }));
     writeFileSync(join(items, 'tree.json'), JSON.stringify({ sources: [{ kind: 'person', file: 'core', list: 'users' }, { kind: 'club', file: 'core', list: 'clubs' }] }));
     files([{ id: 'c_opal', name: 'Maison Opal', founderId: 'u_noor' }, { id: 'c_fern', name: 'Fern', founderId: 'u_kai' }]);
-    const env = backend === 'postgres' ? { PHI_QUIET: '1', DATABASE_URL: process.env.PHI_TEST_PG_URL } : { PHI_QUIET: '1', PHI_STORE: backend };
+    const pg = backend === 'postgres' ? await scratchPg() : null;
+    const env = pg ? { PHI_QUIET: '1', DATABASE_URL: pg.url } : { PHI_QUIET: '1', PHI_STORE: backend };
     const phiora = createPhiora({ env, dataDir: join(root, 'data'), shopDataDir: shop, appsDir: root, itemsDir: items });
-    if (backend === 'postgres') { await phiora.init; await phiora.store.putItems([], null); await seedItems(phiora.store, items, { force: true }); } // a clean slate in the scratch database
+    if (pg) await phiora.init; // the seed on start, done before the first request
     await new Promise((ok) => phiora.server.listen(0, ok)); const base = 'http://localhost:' + phiora.server.address().port;
     const OPAL = md5('club:c_opal'), FERN = md5('club:c_fern'), NOOR = md5('person:u_noor');
     const client = () => { let cookie = ''; return async (method, path, body) => {
@@ -69,7 +70,7 @@ for (const backend of BACKENDS) {
       const after = await clubs();
       assert.deepEqual(after.map((c) => c.slug).sort(), ['kite_club', 'maison_opal', 'new']);
       assert.equal(after.find((c) => c.id === OPAL).name, 'Maison Opal'); // the edit wins over the file
-    } finally { phiora.server.close(); rmSync(root, { recursive: true, force: true }); }
+    } finally { await new Promise((ok) => phiora.server.close(ok)); await pg?.drop(); rmSync(root, { recursive: true, force: true }); }
   });
 }
 
@@ -79,7 +80,7 @@ test('in production a start seeds only an empty database; seed brings file chang
     const items = join(root, 'items'); mkdirSync(items);
     writeFileSync(join(items, 'tree.json'), JSON.stringify({ sources: [{ kind: 'club', file: 'core', list: 'clubs' }] }));
     writeFileSync(join(items, 'core.json'), JSON.stringify({ clubs: [{ id: 'c1', name: 'One' }] }));
-    const start = async () => { const p = createPhiora({ env: { PHI_QUIET: '1', PHI_ENV: 'production' }, dataDir: join(root, 'data'), shopDataDir: join(root, 'shop'), appsDir: root, itemsDir: items }); await p.init; return p; };
+    const start = async () => { const p = createPhiora({ env: { PHI_QUIET: '1', PHI_STORE: 'json', PHI_ENV: 'production' }, dataDir: join(root, 'data'), shopDataDir: join(root, 'shop'), appsDir: root, itemsDir: items }); await p.init; return p; };
     let p = await start(); assert.equal((await p.store.itemInfo()).items, 1); p.server.close();
     writeFileSync(join(items, 'core.json'), JSON.stringify({ clubs: [{ id: 'c1', name: 'One' }, { id: 'c2', name: 'Two' }] }));
     p = await start(); assert.equal((await p.store.itemInfo()).items, 1);

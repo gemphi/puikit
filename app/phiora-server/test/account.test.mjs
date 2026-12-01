@@ -175,7 +175,7 @@ test('delete the account: confirm with handle + password; the handle is free aga
 });
 
 test('sessions expire after the idle window', async () => {
-  const idle = createPhiora({ env: { PHI_SESSION_IDLE_DAYS: String(0.6 / 86400), PHI_QUIET: '1' }, dataDir: join(ph.root, 'idle'), appsDir: join(ph.root, 'apps'), shopDataDir: join(ph.root, 'shop') });
+  const idle = createPhiora({ env: { PHI_SESSION_IDLE_DAYS: String(0.6 / 86400), PHI_QUIET: '1', PHI_STORE: 'json' }, dataDir: join(ph.root, 'idle'), appsDir: join(ph.root, 'apps'), shopDataDir: join(ph.root, 'shop') });
   await new Promise((ok) => idle.server.listen(0, ok));
   const at = () => 'http://localhost:' + idle.server.address().port;
   try {

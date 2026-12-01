@@ -12,7 +12,7 @@ const member = () => ph.member();
 test('health reports catalog and model', async () => {
   const r = await client().get('/health');
   assert.equal(r.status, 200); assert.equal(r.body.looks, 3); assert.equal(r.body.model.configured, true);
-  assert.equal(r.body.store, 'sqlite'); assert.equal(r.body.mail, 'outbox');
+  assert.equal(r.body.store, 'json'); assert.equal(r.body.mail, 'outbox');
 });
 
 test('serves app content: an app not on invitation is anyone\'s', async () => {
@@ -106,7 +106,7 @@ test('state persists across restarts (disk)', async () => {
   await c.put('/state/votes', { p1: 'for' });
   ph.phiora.store.user; // same process; reload a fresh store from disk
   const { createStore } = await import('../src/store.mjs');
-  const fresh = createStore(join(ph.root, 'data'));
+  const fresh = createStore(join(ph.root, 'data'), 'json');
   const me = await c.get('/me');
   assert.deepEqual(fresh.user(me.body.id).docs.votes, { p1: 'for' });
 });

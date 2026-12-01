@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phiora \u2014 the one API and database behind the Phiace apps: every record (md5 ids, slugs, a change log), app content, per-user state, accounts, a server-owned wallet, shop orders and persona chat. Postgres in production, SQLite or JSON files locally.",
+  "description": "Phiora \u2014 the one API and database behind the Phiace apps: every record (md5 ids, slugs, a change log), app content, per-user state, accounts, a server-owned wallet, shop orders and persona chat. Postgres in production and locally (JSON files for tests).",
   "engines": {
     "node": ">=20.11"
   },

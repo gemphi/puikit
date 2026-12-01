@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPhiora } from '../src/server.mjs';
 import { enrichSources, md5, normalizeSources, rowsOf, seedItems, slugify } from '../src/tree.mjs';
-import { createStore } from '../src/store.mjs';
+import { STORES, placeFor } from './pg.mjs';
 import { createGate } from '../src/gate.mjs';
 
 const ORIGIN = 'http://localhost:3101';
@@ -114,15 +114,15 @@ test('GET /tree narrows by field (where=field:value, all of them) and by limit, 
   // they are private, served by /room to its people, test/room.test.mjs)
   assert.equal((await rows('&where=room')).length, 4);
 });
-for (const kind of ['sqlite', 'json']) {
+for (const kind of STORES) {
   test(`seeding the ${kind} store: once, again only when the files change, force always`, async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'phiora-seed-'));
+    const dir = mkdtempSync(join(tmpdir(), 'phiora-seed-')); const place = await placeFor(kind);
     try {
       const data = join(dir, 'files'); mkdirSync(data);
       writeFileSync(join(data, 'tree.json'), JSON.stringify({ sources: [{ kind: 'user', file: 'core', list: 'users' }, { kind: 'user', file: 'more', list: 'users' }] }));
       writeFileSync(join(data, 'core.json'), JSON.stringify({ users: [{ id: 'u1', name: 'A' }, { name: 'no id' }] }));
       writeFileSync(join(data, 'more.json'), JSON.stringify({ users: [{ id: 'u2', name: 'B' }, { id: 'u1', name: 'again' }] }));
-      const store = createStore(join(dir, 'db'), kind);
+      const store = place.open();
       const first = await seedItems(store, data);
       assert.deepEqual([first.loaded, first.items, first.skipped], [true, 2, 2]);
       assert.equal((await seedItems(store, data)).loaded, false);
@@ -132,7 +132,7 @@ for (const kind of ['sqlite', 'json']) {
       assert.equal((await seedItems(store, data, { force: true })).loaded, true);
       assert.equal((await seedItems(store, data, { onlyMissing: true })).loaded, false);
       await store.close?.();
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    } finally { rmSync(dir, { recursive: true, force: true }); await place.done(); }
   });
 }
 

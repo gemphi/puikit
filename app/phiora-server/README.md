@@ -3,14 +3,18 @@
 The one API and the one database behind every Phiace product system — the contract the client side already speaks
 (`app/phi-kit/src/api.ts`). All records live in Phiora's `items` table (md5 ids, slugs, a change log) and every
 system reads and writes them through this API; the data files only seed the database.
-Storage: **Postgres in production** (set `DATABASE_URL`, or `PHI_PG_URL`; needs `npm install` for the `pg` driver),
-SQLite through the built-in `node:sqlite` locally, or JSON files as the last fallback.
+Storage: **Postgres, in production and on every developer's machine** (set `DATABASE_URL`, or `PHI_PG_URL`; needs
+`npm install` for the `pg` driver). Locally `app/docker-compose.dev.yml` runs the production image on `127.0.0.1:5432`,
+its password in the git-ignored `app/.env.dev`. JSON files (`PHI_STORE=json`) are for the tests and a run with no
+database at hand. Without `DATABASE_URL` and without `PHI_STORE=json`, Phiora stops and says how to start Postgres.
 
 ```bash
 cd app/phiora-server
-npm start                      # http://localhost:4300
-npm run seed                   # load the data files into the database (dev starts do this when files changed)
-npm test                       # 57 tests; PHI_TEST_PG_URL=postgres://… runs them against a real Postgres too
+docker compose -f ../docker-compose.dev.yml --env-file ../.env.dev up -d   # local Postgres, once
+node --env-file=../.env.dev src/server.mjs                                    # http://localhost:4300
+node --env-file=../.env.dev src/seed.mjs                                      # load the data files into the database
+npm test                       # on the JSON store; PHI_TEST_PG_URL=postgres://… also runs the store, import, records
+                               # and seed tests on Postgres, each on a schema of its own (test/pg.mjs)
 ```
 
 Then run any app against it:
@@ -73,13 +77,13 @@ Every money route answers with `{ wallet, history, owned, cartOffers? }`; the cl
 | Env | Default | |
 |---|---|---|
 | `PORT` | `4300` | |
-| `PHI_DATA_DIR` | `app/phiora-server/.data` | `phiora.db` (or the JSON files) + dev `outbox.jsonl` (git-ignored) |
-| `PHI_STORE` | auto | `postgres` (default when `DATABASE_URL` is set), `sqlite` (default otherwise) or `json`. Starting on sqlite with an old JSON data dir imports it once |
+| `PHI_DATA_DIR` | `app/phiora-server/.data` | the JSON store's files (`PHI_STORE=json`) + dev `outbox.jsonl` (git-ignored) |
+| `PHI_STORE` | `postgres` | `postgres` (needs `DATABASE_URL`) or `json` (tests, no database at hand) |
 | `PHI_PUBLIC_URL` | `http://localhost:3101` | where email links land when the request has no allowed Origin (links go to `/?phi_verify=…` / `/?phi_reset=…`) |
 | `RESEND_API_KEY` · `PHI_MAIL_FROM` | — | send account email through Resend |
 | `PHI_MAIL_WEBHOOK` · `PHI_MAIL_KEY` | — | or POST `{from,to,subject,text}` to your own relay (bearer key) |
 | `PHI_ENV` | — | `production` turns off dev links (see below) and warns at start about a missing mail transport, `PHI_ORIGINS` or `PHI_SECURE_COOKIES` |
-| `PHI_SESSION_IDLE_DAYS` | `30` | a session unused this long is signed out; unreachable guest data is swept (SQLite) every 6 h |
+| `PHI_SESSION_IDLE_DAYS` | `30` | a session unused this long is signed out; unreachable guest data is swept (Postgres) every 6 h |
 | `PHI_ORIGINS` | any `http://localhost:*` | comma list of allowed browser origins in production, e.g. `https://phiace.com` |
 | `PHI_SECURE_COOKIES` | off | `1` → `SameSite=None; Secure` (HTTPS, API on another site) |
 | `PHI_DEMO_LOGIN` | on | `0` disables `/auth/login` |
@@ -104,9 +108,10 @@ Set `RESEND_API_KEY` or `PHI_MAIL_WEBHOOK` (and `PHI_ENV=production`) before rea
 
 ## Storage
 
-`src/store.mjs` has one interface with two backends. SQLite keeps users as JSON documents plus indexed tables for sessions,
-handles, emails and one-time tokens (stored as SHA-256 hashes, expiring on their own); WAL mode, transactions for token use and email moves.
-Back up by copying `phiora.db` while the server is stopped (or `sqlite3 phiora.db ".backup b.db"` while it runs).
+`src/store.mjs` has one interface with two backends. Postgres (`src/pgstore.mjs`) keeps users as JSON documents plus
+indexed tables for sessions, handles, emails and one-time tokens (stored as SHA-256 hashes, expiring on their own), and
+every record in `items` (JSONB); transactions for token use, email moves, seeds and imports. Back up with
+`docker compose exec db pg_dump -U phi phiora > backup.sql`. The JSON store (`src/json-store.mjs`) is for tests.
 
 ## Deploy
 

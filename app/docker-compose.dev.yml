@@ -1,0 +1,24 @@
+# Postgres for Phiora on this machine: the image production runs (docker-compose.yml), published on localhost only,
+# so local Phiora, the seed and collection-import.mjs all use the same database kind as the server.
+#   docker compose -f docker-compose.dev.yml --env-file .env.dev up -d
+# .env.dev (git-ignored) holds PHI_PG_PASSWORD and DATABASE_URL=postgres://phi:<password>@127.0.0.1:5432/phiora;
+# Phiora reads it with `node --env-file=../.env.dev` (see phiora-server/README.md).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: phi
+      POSTGRES_DB: phiora
+      POSTGRES_PASSWORD: ${PHI_PG_PASSWORD:?set PHI_PG_PASSWORD in .env.dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phi -d phiora"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  pgdev:
