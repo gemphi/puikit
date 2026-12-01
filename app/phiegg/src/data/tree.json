@@ -189,6 +189,11 @@
   },
   {
    "kind": "sale",
+   "file": "market",
+   "list": "sales"
+  },
+  {
+   "kind": "sale",
    "file": "trail",
    "list": "sales"
   },

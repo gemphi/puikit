@@ -31,10 +31,19 @@ before(async () => {
 });
 after(() => { if (skip) return; phiora.calls.close(); phiora.server.close(); line.kill(); rmSync(root, { recursive: true, force: true }); });
 
+let made = 0;
+/** A session of a new account, and its handle: a room's line is for people who have signed in. */
+const member = async () => {
+  const r = await fetch(base + '/me', { headers: { origin: ORIGIN } }); const cookie = (r.headers.get('set-cookie') || '').split(';')[0]; await r.text();
+  const handle = 'caller' + ++made;
+  const g = await fetch(base + '/auth/register', { method: 'POST', headers: { origin: ORIGIN, cookie, 'content-type': 'application/json' }, body: JSON.stringify({ handle, name: handle, password: 'a long enough password 42' }) });
+  assert.equal(g.status, 200); await g.text();
+  return { cookie, handle };
+};
 /** A page: its own Phiora session, a peer id, the room's line (events read one at a time) and posts to the room. */
 const page = async (peer, room, cookie) => {
-  // A visitor is known to Phiora by its cookie before it opens a line, as a page that has loaded is.
-  const mine = cookie ?? ((await fetch(base + '/me', { headers: { origin: ORIGIN } })).headers.get('set-cookie') || '').split(';')[0];
+  // A person signed in, known to Phiora by its cookie before it opens a line, as a page that has loaded is.
+  const mine = cookie ?? (await member()).cookie;
   const stop = new AbortController();
   const r = await fetch(base + '/call/' + room + '?peer=' + peer, { headers: { origin: ORIGIN, cookie: mine }, signal: stop.signal });
   const reader = r.body?.getReader(); const text = new TextDecoder(); let buf = '';
@@ -87,6 +96,6 @@ test('through Phiora, a peer belongs to whoever Phiora says opened its line', { 
 
 test('with the line gone, Phiora says so', { skip }, async () => {
   line.kill(); await new Promise((ok) => line.on('exit', ok));
-  const r = await fetch(base + '/call/demo/gone?peer=peer-ffffffff', { headers: { origin: ORIGIN } });
+  const r = await fetch(base + '/call/demo/gone?peer=peer-ffffffff', { headers: { origin: ORIGIN, cookie: (await member()).cookie } });
   assert.equal(r.status, 502); assert.equal((await r.json()).error, 'no_line');
 });

@@ -26,6 +26,8 @@ import { MENUS } from './lib/menus';
 import { routeOf } from './lib/route';
 import { RecordView } from './components/Phiegg/RecordSheet';
 import { useIdentity } from './lib/identity';
+import { isKeptOut } from '@phi-kit/auth';
+import gate from '@phi-kit/gate.json';
 
 
 type S = ReturnType<typeof phieggStore.getState>;
@@ -74,7 +76,10 @@ const page = (tab: string, s: S): React.ReactNode => {
 
 /** Phiegg on the shared shell: it hands the shell its menus, its brand and its pages, and the shell decides the rest. */
 export const App: React.FC = () => {
-  const s = useStore(phieggStore); useIdentity(); useListedLook(); const { compact } = useViewport();
+  const s = useStore(phieggStore); const who = useIdentity(); useListedLook(); const { compact } = useViewport();
+  // Phiegg is on invitation (phi-kit gate.json `app`): a visitor sees the welcome and the pages such an app shows anyone;
+  // any other place (a person, a club, a feed, a record) shows the welcome until they sign in, the address kept.
+  const shut = isKeptOut(who, 'phiegg') && !gate.page.includes(s.tab);
   // Mirror the appearance onto <html> so portalled overlays (drawers, chat, dialogs) share the same gradients and radius.
   const ap = s.appearance;
   // The appearance gradient drives the puikit gradient system (providers/palette.ts) for every surface.
@@ -129,7 +134,7 @@ export const App: React.FC = () => {
         labels={{ openMenu: t('hdMenu'), closeMenu: t('hdCloseMenu'), menu: t('hdMenu'), moreApps: apps?.addLabel ?? t('hdAddApps'), fold: (l, o) => (o ? t('collapse') : t('expand')) + ' ' + l }}
       >
         <Box key={[s.tab, s.worldId, s.showId, s.clubId, s.profileId, s.cityId, s.storeId, s.poolId, s.hostId, s.lookId, s.assetId, s.titleId, s.placeId].join('|')}>
-          {page(s.tab, s)}
+          {shut ? <WelcomePage /> : page(s.tab, s)}
         </Box>
         <Overlays />
       </AppShell>

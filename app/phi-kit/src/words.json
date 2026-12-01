@@ -2,7 +2,8 @@
   "landing": {
     "enter": "Enter {app}",
     "open": "Open {page}",
-    "close": "Make your move in {app}"
+    "close": "Make your move in {app}",
+    "signIn": "Sign in to {app}"
   },
   "profile": {
     "note": "Note, only you see it",
@@ -113,6 +114,10 @@
     "in": "You are in.",
     "download": "Download {label}",
     "after": ""
+  },
+  "gate": {
+    "title": "Sign in",
+    "guest": "Sign in with your Phi One account to see this. One account opens every app."
   },
   "host": {
     "add": "Add a host",

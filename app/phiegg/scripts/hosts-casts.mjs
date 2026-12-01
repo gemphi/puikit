@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeLedger } from './ledger-file.mjs';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const read = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'));
@@ -102,5 +103,5 @@ for (const it of some(items, 520)) {
 }
 sales.sort((a, b) => b.at.localeCompare(a.at));
 
-write('roles.json', roles); write('casts.json', { casts }); write('sales.json', { sales }); write('hosts.json', hosts);
+write('roles.json', roles); write('casts.json', { casts }); writeLedger(DATA, { sales }); write('hosts.json', hosts);
 console.log(`roles: ${roles.categories.length} categories, ${roles.types.length} types · hosts with roles: ${hosts.hosts.length} · casts: ${casts.length} · sales events: ${sales.length}`);

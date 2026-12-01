@@ -67,6 +67,8 @@ export const appUrl = (key: string) => {
     if (a.domain) return 'https://' + a.domain + '/';
   }
   if (HOSTED && a?.config) return '/' + key + '/';
+  // Published, an app with a domain of its own is at that domain's root, never at a sub-path of another's.
+  if (base && a?.domain) return 'https://' + a.domain + '/';
   if (base) return base.replace(/\/?$/, '/') + key + '/';
   if (a?.config) return DEV_HOST + key + '/';
   return 'http://localhost:' + (a ? a.port : 3101) + '/';

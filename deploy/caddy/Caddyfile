@@ -1,6 +1,6 @@
-# /etc/caddy/Caddyfile on the server (EC2 13.63.125.132): HTTPS for every domain, then nginx on :8080 (app/dist-all)
+# /etc/caddy/Caddyfile on the server (EC2, Elastic IP 16.170.136.144): HTTPS for every domain, then nginx on :8080 (app/dist-all)
 # and Phiora behind it. This file is the source; app/DOMAINS.md says how it goes up (back up, validate, restart at a
-# quiet time, never reload). A site is listed only once its name answers 13.63.125.132, so Caddy never asks for a
+# quiet time, never reload). A site is listed only once its name answers 16.170.136.144, so Caddy never asks for a
 # certificate it cannot get. A site still waiting for its DNS (acro.city) stands ready in
 # waiting.caddy, checked together with this file by `caddy validate`.
 
@@ -46,14 +46,27 @@
 	encode gzip
 	reverse_proxy 127.0.0.1:8080
 }
-
-phiegg.com {
-	redir / /phiegg/ 302
-	# Work sync's admin page at its short address (phiegg.com/work), for the team.
-	redir /work /phiegg/work 302
+# An app at its own domain's root, the same for every app: each of its places is a path of the domain
+# (phipad.com/club/<id>, phiogy.com/help/safety), never under a /<key>/ of its own. Behind, nginx still serves the app
+# at /<key>/: every place is handed to it there, and the page reads where it is from the domain (phi-kit address.ts,
+# registry `domain`; Phiegg's lib/place.ts). Its own files (/<key>/...), the API, the media and the calls keep their
+# paths, and so does any file by its ending (the desktop Phiogy reads phiegg.com/phiogy/data/phiogy.json); a place's
+# id may hold a dot (profile/noor.hale), so only these endings are files. Use: import site <key>
+# The server runs Caddy 2.6, where a snippet's argument is {args.0} ({args[0]} came in 2.7 and is blank on 2.6, which
+# sent every domain to /phiapp/ on the v0.8.0 deploy).
+(site) {
+	@place {
+		not path /{args.0}/* /api/* /cdn/* /wrt/*
+		not path_regexp \.(json|js|mjs|css|map|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|zip|apk|txt|xml|webmanifest)$
+	}
+	rewrite @place /{args.0}/
 	import cdn
 	import wrt
 	import app
+}
+
+phiegg.com {
+	import site phiegg
 }
 www.phiegg.com {
 	redir https://phiegg.com{uri} 301
@@ -63,34 +76,28 @@ cdn.phiegg.com {
 }
 
 phiber.ai {
-	redir / /phiber/ 302
-	import app
+	import site phiber
 }
 www.phiber.ai {
 	redir https://phiber.ai{uri} 301
 }
 
 phiace.ai {
-	redir / /phiace/ 302
-	import app
+	import site phiace
 }
 www.phiace.ai {
 	redir https://phiace.ai{uri} 301
 }
 
 phipad.com {
-	redir / /phipad/ 302
-	import cdn
-	import app
+	import site phipad
 }
 www.phipad.com, phipad.xyz, www.phipad.xyz {
 	redir https://phipad.com{uri} 301
 }
 
 phisum.com {
-	redir / /phisum/ 302
-	import cdn
-	import app
+	import site phisum
 }
 www.phisum.com {
 	redir https://phisum.com{uri} 301
@@ -98,21 +105,13 @@ www.phisum.com {
 
 # No Phiecs page yet: Phiace until there is one.
 phiecs.com, www.phiecs.com {
-	redir https://phiace.ai/phiace/ 302
+	redir https://phiace.ai/ 302
 }
 
-# Phiogy is the root itself: the page finds its app by the domain (registry `domain`), not by a /<key>/. One app:
-# its welcome (app/phiogy/public/data/welcome.json) for visitors, the app for members. The retired landing,
-# phiogy-home, was rewritten here until 2026-11-30.
+# One app: Phiogy's welcome (app/phiogy/public/data/welcome.json) for visitors, the app for members. /signin is every
+# app's one sign-in (phi-kit signin.tsx, sign.json): phiegg.com and the others send people here.
 phiogy.com {
-	rewrite / /phiogy/
-	# The welcome's own pages are paths of the domain: phiogy.com/help/safety opens the app there.
-	# /signin is every app's one sign-in (phi-kit signin.tsx, sign.json): phiegg.com and the others send people here.
-	@page path_regexp ^/(download|help|docs|news|about|terms|privacy|guidelines|signin)(/.*)?$
-	rewrite @page /phiogy/
-	import cdn
-	import wrt
-	import app
+	import site phiogy
 }
 www.phiogy.com {
 	redir https://phiogy.com{uri} 301
@@ -123,33 +122,28 @@ cdn.phiogy.com {
 }
 
 epicpods.xyz {
-	redir / /epicpods/ 302
-	import cdn
-	import app
+	import site epicpods
 }
 www.epicpods.xyz {
 	redir https://epicpods.xyz{uri} 301
 }
 # Bold Pups' own domain, as Epic Pods has.
 boldpups.xyz {
-	redir / /boldpups/ 302
-	import cdn
-	import app
+	import site boldpups
 }
 www.boldpups.xyz {
 	redir https://boldpups.xyz{uri} 301
 }
 
-
 # A city's domain opens its world in Phiegg (the Bold City of that name).
 bozo.city, www.bozo.city {
-	redir https://phiegg.com/phiegg/world/w_bozo_city 302
+	redir https://phiegg.com/world/w_bozo_city 302
 }
 once.city, www.once.city {
-	redir https://phiegg.com/phiegg/world/w_once_city 302
+	redir https://phiegg.com/world/w_once_city 302
 }
 wand.city, www.wand.city {
-	redir https://phiegg.com/phiegg/world/w_wand_city 302
+	redir https://phiegg.com/world/w_wand_city 302
 }
 # Phiora's API at its own address, for tools and scripts (the apps call /api on their own domain, so cookies stick).
 ora.phiegg.com {

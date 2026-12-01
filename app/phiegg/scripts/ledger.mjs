@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readLedger, writeLedger } from './ledger-file.mjs';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const read = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'));
@@ -47,7 +48,7 @@ function around(ev, count, rnd, pick, hands, price, from, to) {
   };
   for (let n = count; n < MIN_EVENTS; n++) KIND[AROUND[n % AROUND.length]]();
 }
-const doc = read('sales.json'); const ls = read('ls.json'); const stores = read('stores.json');
+const doc = readLedger(DATA); const ls = read('ls.json'); const stores = read('stores.json');
 const kept = doc.sales.filter((x) => !String(x.id).startsWith('lg_'));
 // The people a ledger draws from are the ones the first looks' events name: looks added later by shop-depth.mjs (depth)
 // do not add to them, so the stories already written do not move when a shop gets more looks.
@@ -95,8 +96,8 @@ for (const it of items) {
 }
 
 doc.sales = [...kept, ...added].sort((a, b) => b.at.localeCompare(a.at));
-// Written compact, as the file is kept.
-writeFileSync(join(DATA, 'sales.json'), JSON.stringify(doc));
+// Written compact, in its two files (ledger-file.mjs).
+writeLedger(DATA, doc);
 
 // ── trail.json: the assets' ledger ──
 // An asset its record says someone holds ends its story with that holder; one nobody holds is listed and bid on, and

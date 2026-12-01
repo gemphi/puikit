@@ -46,6 +46,10 @@
   --phi-tint-from-down: linear-gradient(90deg, var(--phi-tint), transparent);
 }
 
+/* The light mode lays its light whole: white at a share of itself on a pale page is no edge at all, so a ground, a
+   button and the tab that is on are white where they are lit, fading to the page by the far mark. */
+[data-theme='light'] { --phi-glass-pct: 100%; }
+
 [data-theme='dark'] {
   --phi-glass-pct: 6%;
   --phi-tint-pct: 34%;

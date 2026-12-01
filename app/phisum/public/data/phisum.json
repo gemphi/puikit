@@ -2,20 +2,311 @@
   "app": "phisum",
   "start": "home",
   "nav": [
-    { "id": "home", "label": "Home", "icon": "home" },
-    { "id": "fund", "label": "Fund", "icon": "layers", "items": [
-      { "id": "programme", "label": "Programme", "icon": "rocket", "image": "phiegg:worlds/w_prism_port.png" },
-      { "id": "support", "label": "What a team gets", "icon": "grid", "image": "phiegg:worlds/w_lumen_gardens.png" },
-      { "id": "timeline", "label": "Timeline", "icon": "chart", "image": "phiegg:worlds/w_nebula.png" },
-      { "id": "terms", "label": "Terms", "icon": "file" }
-    ] },
-    { "id": "egg", "label": "EGG", "icon": "coin", "items": [
-      { "id": "token", "label": "EGG on NEAR", "icon": "coin", "image": "phiegg:worlds/w_crystalline.png" }
-    ] },
-    { "id": "join", "label": "Join", "icon": "clipboard", "items": [
-      { "id": "apply", "label": "Apply", "icon": "clipboard" },
-      { "id": "faq", "label": "FAQ", "icon": "vote" }
-    ] }
+    {
+      "id": "home",
+      "label": "Home",
+      "icon": "home"
+    },
+    {
+      "id": "fund",
+      "label": "Fund",
+      "icon": "layers",
+      "items": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "icon": "layers",
+          "gen": true,
+          "pull": {
+            "n": 5,
+            "kind": "pool",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "sort": "supply",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "season"
+            ],
+            "art": [
+              "phiegg:worlds/w_oasis_nine.png",
+              "phiegg:worlds/w_petal_park.png",
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp"
+            ],
+            "act": {
+              "label": "Back this pool",
+              "view": "stake-pool",
+              "param": "poolId"
+            }
+          },
+          "image": "phiegg:worlds/gen/w_gx_xanthe_mill.webp"
+        },
+        {
+          "id": "programme",
+          "label": "Programme",
+          "icon": "rocket",
+          "image": "phiegg:worlds/w_prism_port.png"
+        },
+        {
+          "id": "support",
+          "label": "Support",
+          "icon": "grid",
+          "image": "phiegg:worlds/w_lumen_gardens.png"
+        },
+        {
+          "id": "teams",
+          "label": "Teams",
+          "icon": "users",
+          "pull": {
+            "n": 5,
+            "kind": "application",
+            "label": "club.name",
+            "sub": "track.name",
+            "image": "club.image",
+            "join": [
+              "clubId",
+              "trackId"
+            ],
+            "fields": [],
+            "art": [
+              "phiegg:worlds/w_neon_atelier.png",
+              "phiegg:worlds/w_paisley.png",
+              "phiegg:worlds/w_rosegold.png",
+              "phiegg:worlds/w_solstice.png",
+              "phiegg:worlds/w_veranda.png",
+              "phiegg:worlds/gen/w_deer.webp",
+              "phiegg:worlds/gen/w_gx_bramble_salon.webp",
+              "phiegg:worlds/gen/w_gx_cobalt_studio.webp",
+              "phiegg:worlds/gen/w_gx_dune_mill.webp",
+              "phiegg:worlds/gen/w_gx_fennel_atelier.webp",
+              "phiegg:worlds/gen/w_gx_amber_salon.webp",
+              "phiegg:worlds/gen/w_bp.webp"
+            ]
+          },
+          "image": "phiegg:worlds/gen/w_calder.webp"
+        },
+        {
+          "id": "tracks",
+          "label": "Tracks",
+          "icon": "map",
+          "pull": {
+            "n": 8,
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "art": [
+              "phiegg:worlds/gen/w_gx_calla_mill.webp",
+              "phiegg:worlds/gen/w_gx_amber_parlour.webp",
+              "phiegg:worlds/gen/w_gx_ember_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_atelier.webp",
+              "phiegg:worlds/gen/w_gx_lumen_maison.webp",
+              "phiegg:worlds/gen/w_gx_garnet_society.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp",
+              "phiegg:worlds/w_kaleido.png",
+              "phiegg:worlds/w_gilded_grove.png",
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png"
+            ]
+          },
+          "image": "phiegg:worlds/w_verdigris.png"
+        },
+        {
+          "id": "pools",
+          "label": "Pools",
+          "icon": "cube",
+          "pull": {
+            "n": 5,
+            "kind": "pool",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "sort": "supply",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "season"
+            ],
+            "art": [
+              "phiegg:worlds/w_oasis_nine.png",
+              "phiegg:worlds/w_petal_park.png",
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp"
+            ],
+            "act": {
+              "label": "Back this pool",
+              "view": "stake-pool",
+              "param": "poolId"
+            }
+          },
+          "image": "phiegg:worlds/w_quartz_quarter.png"
+        },
+        {
+          "id": "nests",
+          "label": "Nests",
+          "icon": "pin",
+          "pull": {
+            "n": 5,
+            "kind": "nest",
+            "label": "name",
+            "sub": "kind",
+            "body": "topic",
+            "fields": [
+              "kind"
+            ],
+            "art": [
+              "phiegg:worlds/gen/w_gx_delphine_house.webp",
+              "phiegg:worlds/gen/w_gx_fable_row.webp",
+              "phiegg:worlds/gen/w_gx_azalea_row.webp",
+              "phiegg:worlds/gen/w_gx_calla_society.webp",
+              "phiegg:worlds/gen/w_gx_saffron_mill.webp",
+              "phiegg:worlds/gen/w_gx_xanthe_mill.webp",
+              "phiegg:worlds/gen/w_gx_juniper_maison.webp",
+              "phiegg:worlds/gen/w_gx_marigold_society.webp",
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png",
+              "phiegg:worlds/gen/w_loon.webp",
+              "phiegg:worlds/gen/w_gx_thistle_salon.webp"
+            ]
+          },
+          "image": "phiegg:worlds/w_lustre.png"
+        },
+        {
+          "id": "timeline",
+          "label": "Timeline",
+          "icon": "chart",
+          "image": "phiegg:worlds/w_nebula.png"
+        },
+        {
+          "id": "terms",
+          "label": "Terms",
+          "icon": "file",
+          "image": "phiegg:worlds/gen/w_gx_amber_parlour.webp"
+        }
+      ]
+    },
+    {
+      "id": "egg",
+      "label": "EGG",
+      "icon": "coin",
+      "items": [
+        {
+          "id": "token",
+          "label": "Token",
+          "icon": "coin",
+          "image": "phiegg:worlds/w_crystalline.png"
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "label": "Make",
+      "icon": "rocket",
+      "gen": true,
+      "items": [
+        {
+          "id": "create-pool",
+          "label": "Create a pool",
+          "icon": "cube",
+          "gen": true
+        },
+        {
+          "id": "open-round",
+          "label": "Open a round",
+          "icon": "chart",
+          "gen": true
+        },
+        {
+          "id": "open-nest",
+          "label": "Open a nest",
+          "icon": "grid",
+          "gen": true
+        },
+        {
+          "id": "add-zone",
+          "label": "Add a zone",
+          "icon": "map",
+          "gen": true
+        },
+        {
+          "id": "add-area",
+          "label": "Add an area",
+          "icon": "pin",
+          "gen": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "icon": "coin",
+      "gen": true,
+      "items": [
+        {
+          "id": "back-round",
+          "label": "Back a round",
+          "icon": "coin",
+          "gen": true
+        },
+        {
+          "id": "stake-pool",
+          "label": "Stake a pool",
+          "icon": "layers",
+          "gen": true
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "label": "Join",
+      "icon": "clipboard",
+      "items": [
+        {
+          "id": "news",
+          "label": "News",
+          "icon": "chat",
+          "gen": true,
+          "image": "phiegg:worlds/gen/w_gx_linden_row.webp"
+        },
+        {
+          "id": "apply",
+          "label": "Apply",
+          "icon": "clipboard",
+          "image": "phiegg:worlds/gen/w_gx_delphine_salon.webp"
+        },
+        {
+          "id": "faq",
+          "label": "FAQ",
+          "icon": "vote",
+          "image": "phiegg:worlds/w_paisley.png"
+        }
+      ]
+    }
   ],
   "views": {
     "home": {
@@ -28,78 +319,460 @@
           "body": "Phisum puts EGG, the Phiegg world's token, into small teams that build worlds people can walk into: cities, venues, games and the agents that live in them. Teams build together in twelve-week cohorts on Phipad and show their worlds at Demo Day.",
           "image": "phiegg:worlds/w_prism_port.png",
           "actions": [
-            { "label": "Apply on Phipad", "app": "phipad" },
-            { "label": "How it works", "view": "programme" }
+            {
+              "label": "Apply on Phipad",
+              "app": "phipad"
+            },
+            {
+              "label": "How it works",
+              "view": "programme"
+            }
           ]
         },
         {
           "kind": "stats",
           "items": [
-            { "label": "Programme supply", "value": "100T EGG", "sub": "Set aside for teams, cohort by cohort" },
-            { "label": "A cohort", "value": "12 weeks", "sub": "Remote, run on Phipad" },
-            { "label": "Cohorts a year", "value": "2", "sub": "Each ends at Demo Day" },
-            { "label": "The token", "value": "EGG", "sub": "Planned as a NEAR token (NEP-141)" }
+            {
+              "label": "Programme supply",
+              "value": "100T EGG",
+              "sub": "Set aside for teams, cohort by cohort"
+            },
+            {
+              "label": "A cohort",
+              "value": "12 weeks",
+              "sub": "Remote, run on Phipad"
+            },
+            {
+              "label": "Cohorts a year",
+              "value": "2",
+              "sub": "Each ends at Demo Day"
+            },
+            {
+              "label": "The token",
+              "value": "EGG",
+              "sub": "Planned as a NEAR token (NEP-141)"
+            }
           ]
         },
         {
           "kind": "grid",
-          "title": "What a team gets",
+          "title": "Support",
           "toolbar": false,
-          "more": { "label": "All of it", "view": "support" },
+          "more": {
+            "label": "All of it",
+            "view": "support"
+          },
           "items": [
-            { "title": "EGG", "mark": "1", "tone": "accent", "body": "A share of the programme supply, sized per cohort and released in stages." },
-            { "title": "A world to build in", "mark": "2", "tone": "sage", "body": "A place on the Phiegg map, with hosts, drops and the shared wallet already there." },
-            { "title": "Mentors and players", "mark": "3", "tone": "ink", "body": "Builders of live worlds each week, and Phiegg's clubs to playtest with." }
+            {
+              "title": "EGG",
+              "mark": "1",
+              "tone": "accent",
+              "body": "A share of the programme supply, sized per cohort and released in stages.",
+              "route": "support"
+            },
+            {
+              "title": "A world to build in",
+              "mark": "2",
+              "tone": "sage",
+              "body": "A place on the Phiegg map, with hosts, drops and the shared wallet already there.",
+              "route": "support"
+            },
+            {
+              "title": "Mentors and players",
+              "mark": "3",
+              "tone": "ink",
+              "body": "Builders of live worlds each week, and Phiegg's clubs to playtest with.",
+              "route": "support"
+            }
           ]
         },
         {
           "kind": "grid",
-          "title": "How it works",
+          "title": "Steps",
           "toolbar": false,
-          "more": { "label": "The timeline", "view": "timeline" },
+          "more": {
+            "label": "The timeline",
+            "view": "timeline"
+          },
           "items": [
-            { "title": "Apply", "mark": "1", "tone": "accent", "body": "Tell Phipad about the team and the world. Applying is free and reviewed on a rolling basis." },
-            { "title": "Meet", "mark": "2", "tone": "accent", "body": "A short video from the team, then a call with the fund." },
-            { "title": "Build", "mark": "3", "tone": "accent", "body": "Twelve weeks in a cohort, with weekly office hours and playtests." },
-            { "title": "Show", "mark": "4", "tone": "accent", "body": "Demo Day: every world shown live to the Phiegg community and partners." }
+            {
+              "title": "Apply",
+              "mark": "1",
+              "tone": "accent",
+              "body": "Tell Phipad about the team and the world. Applying is free and reviewed on a rolling basis.",
+              "route": "apply"
+            },
+            {
+              "title": "Meet",
+              "mark": "2",
+              "tone": "accent",
+              "body": "A short video from the team, then a call with the fund.",
+              "route": "timeline"
+            },
+            {
+              "title": "Build",
+              "mark": "3",
+              "tone": "accent",
+              "body": "Twelve weeks in a cohort, with weekly office hours and playtests.",
+              "route": "timeline"
+            },
+            {
+              "title": "Show",
+              "mark": "4",
+              "tone": "accent",
+              "body": "Demo Day: every world shown live to the Phiegg community and partners.",
+              "route": "timeline"
+            }
           ]
         },
         {
           "kind": "prose",
           "lead": "EGG is the token of the Phiegg world, made for use inside it. Nothing on this site is an offer of securities or investment advice, and no return is promised. The terms of each cohort are set by the fund and published before it opens."
+        },
+        {
+          "kind": "stats",
+          "title": "Figures",
+          "gen": true,
+          "items": [
+            {
+              "label": "Teams",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "application"
+              }
+            },
+            {
+              "label": "Clubs",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "club"
+              }
+            },
+            {
+              "label": "Worlds",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "world"
+              }
+            },
+            {
+              "label": "Pools",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "pool"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "grid",
+          "title": "Teams",
+          "sub": "In the current cohort, run on Phipad.",
+          "pull": {
+            "kind": "application",
+            "where": {
+              "stage": "incubating"
+            },
+            "label": "club.name",
+            "sub": "track.name",
+            "image": "club.image",
+            "join": [
+              "clubId",
+              "trackId"
+            ],
+            "fields": [],
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_neon_atelier.png",
+              "phiegg:worlds/w_paisley.png",
+              "phiegg:worlds/w_rosegold.png",
+              "phiegg:worlds/w_solstice.png",
+              "phiegg:worlds/w_veranda.png",
+              "phiegg:worlds/gen/w_deer.webp",
+              "phiegg:worlds/gen/w_gx_bramble_salon.webp",
+              "phiegg:worlds/gen/w_gx_cobalt_studio.webp",
+              "phiegg:worlds/gen/w_gx_dune_mill.webp",
+              "phiegg:worlds/gen/w_gx_fennel_atelier.webp",
+              "phiegg:worlds/gen/w_gx_amber_salon.webp",
+              "phiegg:worlds/gen/w_bp.webp"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Tracks",
+          "sub": "Where teams build, each with its mentors.",
+          "pull": {
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "n": 8,
+            "art": [
+              "phiegg:worlds/gen/w_gx_calla_mill.webp",
+              "phiegg:worlds/gen/w_gx_amber_parlour.webp",
+              "phiegg:worlds/gen/w_gx_ember_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_atelier.webp",
+              "phiegg:worlds/gen/w_gx_lumen_maison.webp",
+              "phiegg:worlds/gen/w_gx_garnet_society.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp",
+              "phiegg:worlds/w_kaleido.png",
+              "phiegg:worlds/w_gilded_grove.png",
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Pools",
+          "sub": "The portfolio: every pool in Phiora, by supply.",
+          "pull": {
+            "kind": "pool",
+            "sort": "supply",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "floorUsd",
+              "royaltyPct",
+              "drop"
+            ],
+            "open": "phiegg",
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_oasis_nine.png",
+              "phiegg:worlds/w_petal_park.png",
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp"
+            ],
+            "act": {
+              "label": "Back this pool",
+              "view": "stake-pool",
+              "param": "poolId"
+            }
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Quests",
+          "sub": "Paying out now, biggest rewards first.",
+          "pull": {
+            "kind": "quest",
+            "sort": "reward",
+            "label": "title",
+            "sub": "kind",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "reward",
+              "rewardCoin",
+              "entrants",
+              "endsAt"
+            ],
+            "open": "phiegg",
+            "n": 8,
+            "art": [
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/gen/w_gx_calla_atelier.webp",
+              "phiegg:worlds/gen/w_gx_cordelia_row.webp",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_linden_row.webp",
+              "phiegg:worlds/gen/w_gx_quill_house.webp",
+              "phiegg:worlds/gen/w_gx_delphine_house.webp",
+              "phiegg:worlds/gen/w_gx_fable_row.webp",
+              "phiegg:worlds/w_mosaic.png",
+              "phiegg:worlds/w_loom.png"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Events",
+          "sub": "Events and drops with the most people going.",
+          "pull": {
+            "kind": "event",
+            "sort": "rsvps",
+            "label": "title",
+            "sub": "kind",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "startsAt",
+              "rsvps"
+            ],
+            "open": "phiegg",
+            "n": 4,
+            "art": [
+              "phiegg:worlds/gen/w_gx_bramble_salon.webp",
+              "phiegg:worlds/gen/w_gx_cobalt_studio.webp",
+              "phiegg:worlds/w_veranda.png",
+              "phiegg:worlds/gen/w_deer.webp",
+              "phiegg:worlds/gen/w_gx_kestrel_row.webp",
+              "phiegg:worlds/gen/w_gx_petal_works.webp",
+              "phiegg:worlds/gen/w_gx_dune_mill.webp",
+              "phiegg:worlds/gen/w_gx_fennel_atelier.webp",
+              "phiegg:worlds/w_halo.png",
+              "phiegg:worlds/w_marquee.png",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp"
+            ]
+          },
+          "gen": true
+        },
+        {
+          "kind": "grid",
+          "title": "Explore",
+          "from": "menus",
+          "gen": true
+        },
+        {
+          "kind": "news",
+          "title": "Latest",
+          "from": "page",
+          "page": "news",
+          "limit": 4,
+          "gen": true
         }
       ]
     },
     "programme": {
-      "title": "The programme",
+      "title": "Programme",
       "sub": "A fund for the people who build virtual worlds, paid in the token of the world they build in.",
       "blocks": [
         {
           "kind": "prose",
           "lead": "Phisum sets aside 100 trillion EGG for teams. It is spent cohort by cohort: each cohort gets its share, and each team in it an allocation released in stages as it builds.",
           "sections": [
-            { "title": "Who it is for", "body": "Small teams, from one founder up, building a world people can enter: a city, a venue, a game, a shop, a show, or the agents that live in any of them. An idea with a prototype is enough; a world already live is welcome too." },
-            { "title": "Phisum and Phipad", "body": "Phisum is the fund: it holds the EGG and sets the terms. Phipad is the accelerator: it takes the applications, runs the cohorts and holds Demo Day. A team applies once, on Phipad." },
-            { "title": "Four tracks", "body": "Virtual worlds, agentic worlds, AR, and avatars and identity. Each track has its own mentors; Phipad sets them out." },
-            { "title": "EGG on NEAR", "body": "EGG is planned as a fungible token on NEAR. Until its contract is live, an allocation is a record kept by the fund; once it is live, EGG goes to the team's NEAR account." }
+            {
+              "title": "Who it is for",
+              "body": "Small teams, from one founder up, building a world people can enter: a city, a venue, a game, a shop, a show, or the agents that live in any of them. An idea with a prototype is enough; a world already live is welcome too."
+            },
+            {
+              "title": "Phisum and Phipad",
+              "body": "Phisum is the fund: it holds the EGG and sets the terms. Phipad is the accelerator: it takes the applications, runs the cohorts and holds Demo Day. A team applies once, on Phipad."
+            },
+            {
+              "title": "Eight tracks",
+              "body": "Virtual worlds, agentic worlds, AR, avatars and authenticity, runway and shows, club commerce, quests and play, and creator tools. Each has its own mentors."
+            },
+            {
+              "title": "EGG on NEAR",
+              "body": "EGG is planned as a fungible token on NEAR. Until its contract is live, an allocation is a record kept by the fund; once it is live, EGG goes to the team's NEAR account."
+            }
           ]
         }
       ]
     },
     "support": {
-      "title": "What a team gets",
+      "title": "Support",
       "sub": "Everything a cohort has, for every team in it.",
       "blocks": [
         {
           "kind": "grid",
           "toolbar": false,
           "items": [
-            { "title": "EGG", "tone": "accent", "body": "A share of the 100T programme supply. Its size is set per cohort and published before applications open.", "pointList": ["Sized per cohort", "Released in stages through the cohort", "Sent to a NEAR account once EGG is live"] },
-            { "title": "A world to build in", "tone": "sage", "body": "Space on the Phiegg map, with the parts every world shares already built.", "pointList": ["A place on the map", "Hosts, drops and events", "The shared wallet and shop"] },
-            { "title": "The Phiace kit", "tone": "ink", "body": "The tools the Phiegg world is made with, open to every team in the cohort.", "pointList": ["Phiora for records and state", "Phient for agents", "Phiber for 4D scenes", "puikit for the site"] },
-            { "title": "Mentors", "tone": "neutral", "body": "People who have built and run worlds, in weekly office hours and at each review.", "pointList": ["Weekly office hours", "A mentor per track", "Reviews at the midpoint and before Demo Day"] },
-            { "title": "Players", "tone": "sage", "body": "A first audience: Phiegg's clubs and Phiogy's community, for playtests while the world is still changing.", "pointList": ["Playtests from week two", "Feedback in Phiogy", "A launch in front of the clubs"] },
-            { "title": "Demo Day", "tone": "accent", "body": "The cohort's last day: each world shown live, online, to the community, partners and other funds.", "pointList": ["A live slot for every team", "Recorded and kept on Phipad", "Introductions afterwards"] }
+            {
+              "title": "EGG",
+              "tone": "accent",
+              "body": "A share of the 100T programme supply. Its size is set per cohort and published before applications open.",
+              "pointList": [
+                "Sized per cohort",
+                "Released in stages through the cohort",
+                "Sent to a NEAR account once EGG is live"
+              ],
+              "image": "phiegg:worlds/gen/w_gx_foxglove_mill.webp",
+              "genImage": true
+            },
+            {
+              "title": "A world to build in",
+              "tone": "sage",
+              "body": "Space on the Phiegg map, with the parts every world shares already built.",
+              "pointList": [
+                "A place on the map",
+                "Hosts, drops and events",
+                "The shared wallet and shop"
+              ],
+              "image": "phiegg:worlds/gen/w_wondrous.webp",
+              "genImage": true
+            },
+            {
+              "title": "The Phiace kit",
+              "tone": "ink",
+              "body": "The tools the Phiegg world is made with, open to every team in the cohort.",
+              "pointList": [
+                "Phiora for records and state",
+                "Phient for agents",
+                "Phiber for 4D scenes",
+                "puikit for the site"
+              ],
+              "image": "phiegg:worlds/w_starling.png",
+              "genImage": true
+            },
+            {
+              "title": "Mentors",
+              "tone": "neutral",
+              "body": "People who have built and run worlds, in weekly office hours and at each review.",
+              "pointList": [
+                "Weekly office hours",
+                "A mentor per track",
+                "Reviews at the midpoint and before Demo Day"
+              ],
+              "image": "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "genImage": true
+            },
+            {
+              "title": "Players",
+              "tone": "sage",
+              "body": "A first audience: Phiegg's clubs and Phiogy's community, for playtests while the world is still changing.",
+              "pointList": [
+                "Playtests from week two",
+                "Feedback in Phiogy",
+                "A launch in front of the clubs"
+              ],
+              "image": "phiegg:worlds/gen/w_gx_linden_maison.webp",
+              "genImage": true
+            },
+            {
+              "title": "Demo Day",
+              "tone": "accent",
+              "body": "The cohort's last day: each world shown live, online, to the community, partners and other funds.",
+              "pointList": [
+                "A live slot for every team",
+                "Recorded and kept on Phipad",
+                "Introductions afterwards"
+              ],
+              "image": "phiegg:worlds/gen/w_gx_lumen_works.webp",
+              "genImage": true
+            }
           ]
         }
       ]
@@ -110,15 +783,47 @@
       "blocks": [
         {
           "kind": "table",
-          "cols": ["Stage", "When", "What happens"],
+          "cols": [
+            "Stage",
+            "When",
+            "What happens"
+          ],
           "rows": [
-            ["Applications", "Rolling", "Apply on Phipad. Applications are read every week."],
-            ["Video and call", "Within four weeks", "A two-minute video from the team, then a call with the fund."],
-            ["Decision", "About two weeks after the call", "The terms in writing. The team accepts or declines."],
-            ["Kick-off", "Week 1", "The cohort meets. Each team sets its milestones and the stages of its EGG release."],
-            ["Build", "Weeks 2 to 11", "Office hours, playtests with Phiegg players, a review at week six."],
-            ["Demo Day", "Week 12", "Every world shown live."],
-            ["After", "From week 13", "Teams keep their place on the map, their mentors and the community."]
+            [
+              "Applications",
+              "Rolling",
+              "Apply on Phipad. Applications are read every week."
+            ],
+            [
+              "Video and call",
+              "Within four weeks",
+              "A two-minute video from the team, then a call with the fund."
+            ],
+            [
+              "Decision",
+              "About two weeks after the call",
+              "The terms in writing. The team accepts or declines."
+            ],
+            [
+              "Kick-off",
+              "Week 1",
+              "The cohort meets. Each team sets its milestones and the stages of its EGG release."
+            ],
+            [
+              "Build",
+              "Weeks 2 to 11",
+              "Office hours, playtests with Phiegg players, a review at week six."
+            ],
+            [
+              "Demo Day",
+              "Week 12",
+              "Every world shown live."
+            ],
+            [
+              "After",
+              "From week 13",
+              "Teams keep their place on the map, their mentors and the community."
+            ]
           ]
         }
       ]
@@ -130,33 +835,70 @@
         {
           "kind": "prose",
           "sections": [
-            { "title": "What each cohort's terms set out", "body": "The size of a team's EGG allocation, the stages it is released in and what unlocks each one, what the fund asks of a team in return if anything, and the dates. They are the same for every team in a cohort." },
-            { "title": "Where they stand", "body": "The terms for the first cohort are being written. They will be published on Phipad before applications for it close." },
-            { "title": "What EGG is", "body": "EGG is the token of the Phiegg world, used inside it: to enter, to make, to host and to vote. It is not offered as an investment, carries no promise of a return, and may have no value outside the world." },
-            { "title": "No advice", "body": "Nothing on this site is legal, tax or investment advice. Teams should take their own advice before accepting any terms." }
+            {
+              "title": "What each cohort's terms set out",
+              "body": "The size of a team's EGG allocation, the stages it is released in and what unlocks each one, what the fund asks of a team in return if anything, and the dates. They are the same for every team in a cohort."
+            },
+            {
+              "title": "Where they stand",
+              "body": "The terms for the first cohort are being written. They will be published on Phipad before applications for it close."
+            },
+            {
+              "title": "What EGG is",
+              "body": "EGG is the token of the Phiegg world, used inside it: to enter, to make, to host and to vote. It is not offered as an investment, carries no promise of a return, and may have no value outside the world."
+            },
+            {
+              "title": "No advice",
+              "body": "Nothing on this site is legal, tax or investment advice. Teams should take their own advice before accepting any terms."
+            }
           ]
         }
       ]
     },
     "token": {
-      "title": "EGG on NEAR",
+      "title": "Token",
       "sub": "EGG is planned as a fungible token on NEAR. Connect a NEAR wallet here; the balance shows once the contract is live.",
       "blocks": [
         {
           "kind": "stats",
           "items": [
-            { "label": "Programme supply", "value": "100T", "sub": "EGG for teams" },
-            { "label": "Standard", "value": "NEP-141", "sub": "NEAR's fungible token standard" },
-            { "label": "Decimals", "value": "18", "sub": "As planned" },
-            { "label": "Contract", "value": "Not live", "sub": "Planned, not deployed" }
+            {
+              "label": "Programme supply",
+              "value": "100T",
+              "sub": "EGG for teams"
+            },
+            {
+              "label": "Standard",
+              "value": "NEP-141",
+              "sub": "NEAR's fungible token standard"
+            },
+            {
+              "label": "Decimals",
+              "value": "18",
+              "sub": "As planned"
+            },
+            {
+              "label": "Contract",
+              "value": "Not live",
+              "sub": "Planned, not deployed"
+            }
           ]
         },
-        { "kind": "near", "title": "Your NEAR account" },
+        {
+          "kind": "near",
+          "title": "Your NEAR account"
+        },
         {
           "kind": "prose",
           "sections": [
-            { "title": "Why NEAR", "body": "Readable account names (yourname.near), wallets that work in the browser, and transfers that settle in a few seconds for a small fee." },
-            { "title": "What connecting does", "body": "It reads which account is yours. It sends nothing, signs nothing and adds no key. Teams give the same account on their Phipad application, so EGG has somewhere to go once it is live." }
+            {
+              "title": "Why NEAR",
+              "body": "Readable account names (yourname.near), wallets that work in the browser, and transfers that settle in a few seconds for a small fee."
+            },
+            {
+              "title": "What connecting does",
+              "body": "It reads which account is yours. It sends nothing, signs nothing and adds no key. Teams give the same account on their Phipad application, so EGG has somewhere to go once it is live."
+            }
           ]
         }
       ]
@@ -170,7 +912,16 @@
           "subtitle": "One application, read every week.",
           "body": "Phipad runs Phisum's cohorts, so applications go there: the team, the world, a link to see it and a short video. It is free.",
           "image": "phiegg:worlds/w_lumen_gardens.png",
-          "actions": [{ "label": "Go to Phipad", "app": "phipad" }, { "label": "Read the FAQ", "view": "faq" }]
+          "actions": [
+            {
+              "label": "Go to Phipad",
+              "app": "phipad"
+            },
+            {
+              "label": "Read the FAQ",
+              "view": "faq"
+            }
+          ]
         }
       ]
     },
@@ -181,19 +932,1198 @@
         {
           "kind": "faq",
           "items": [
-            { "q": "What is Phisum?", "a": "A fund for teams building virtual worlds. It sets aside 100 trillion EGG, the Phiegg world's token, and puts it into teams cohort by cohort." },
-            { "q": "How much EGG does a team get?", "a": "It is set per cohort and published with that cohort's terms, before applications close. Every team in a cohort gets the same terms." },
-            { "q": "What does the fund take in return?", "a": "That is set in each cohort's published terms. Read them, and take your own advice, before accepting." },
-            { "q": "Is EGG an investment?", "a": "No. EGG is the token of the Phiegg world, made for use inside it. It is not offered as an investment, no return is promised, and it may have no value outside the world." },
-            { "q": "Why NEAR?", "a": "Readable account names, wallets that work in a browser, and quick, cheap transfers. EGG is planned as a NEAR token under the NEP-141 standard." },
-            { "q": "Is EGG on NEAR yet?", "a": "Not yet. Until the contract is live, a team's allocation is a record kept by the fund." },
-            { "q": "Do I need a NEAR wallet to apply?", "a": "No. You can add a NEAR account to your application later; it is where EGG goes once the token is live." },
-            { "q": "Who can apply?", "a": "Any team, from one founder up, building a world people can enter. Apply on Phipad." },
-            { "q": "Does applying cost anything?", "a": "No." },
-            { "q": "How do Phisum and Phipad fit together?", "a": "Phisum is the fund and sets the terms. Phipad is the accelerator: applications, cohorts and Demo Day." }
+            {
+              "q": "What is Phisum?",
+              "a": "A fund for teams building virtual worlds. It sets aside 100 trillion EGG, the Phiegg world's token, and puts it into teams cohort by cohort."
+            },
+            {
+              "q": "How much EGG does a team get?",
+              "a": "It is set per cohort and published with that cohort's terms, before applications close. Every team in a cohort gets the same terms."
+            },
+            {
+              "q": "What does the fund take in return?",
+              "a": "That is set in each cohort's published terms. Read them, and take your own advice, before accepting."
+            },
+            {
+              "q": "Is EGG an investment?",
+              "a": "No. EGG is the token of the Phiegg world, made for use inside it. It is not offered as an investment, no return is promised, and it may have no value outside the world."
+            },
+            {
+              "q": "Why NEAR?",
+              "a": "Readable account names, wallets that work in a browser, and quick, cheap transfers. EGG is planned as a NEAR token under the NEP-141 standard."
+            },
+            {
+              "q": "Is EGG on NEAR yet?",
+              "a": "Not yet. Until the contract is live, a team's allocation is a record kept by the fund."
+            },
+            {
+              "q": "Do I need a NEAR wallet to apply?",
+              "a": "No. You can add a NEAR account to your application later; it is where EGG goes once the token is live."
+            },
+            {
+              "q": "Who can apply?",
+              "a": "Any team, from one founder up, building a world people can enter. Apply on Phipad."
+            },
+            {
+              "q": "Does applying cost anything?",
+              "a": "No."
+            },
+            {
+              "q": "How do Phisum and Phipad fit together?",
+              "a": "Phisum is the fund and sets the terms. Phipad is the accelerator: applications, cohorts and Demo Day."
+            }
+          ]
+        }
+      ]
+    },
+    "teams": {
+      "title": "Teams",
+      "sub": "Every team on Phipad, by stage, live from Phiora. Each opens on its own page.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "ratio": "16/10",
+          "laneSet": [
+            {
+              "id": "applied",
+              "label": "Applied"
+            },
+            {
+              "id": "review",
+              "label": "In review"
+            },
+            {
+              "id": "incubating",
+              "label": "In the cohort"
+            },
+            {
+              "id": "funded",
+              "label": "Demo Day"
+            },
+            {
+              "id": "launched",
+              "label": "Alumni"
+            }
+          ],
+          "pull": {
+            "kind": "application",
+            "label": "club.name",
+            "sub": "track.name",
+            "image": "club.image",
+            "join": [
+              "clubId",
+              "trackId"
+            ],
+            "fields": [],
+            "n": 64,
+            "lane": "stage",
+            "art": [
+              "phiegg:worlds/w_neon_atelier.png",
+              "phiegg:worlds/w_paisley.png",
+              "phiegg:worlds/w_rosegold.png",
+              "phiegg:worlds/w_solstice.png",
+              "phiegg:worlds/w_veranda.png",
+              "phiegg:worlds/gen/w_deer.webp",
+              "phiegg:worlds/gen/w_gx_bramble_salon.webp",
+              "phiegg:worlds/gen/w_gx_cobalt_studio.webp",
+              "phiegg:worlds/gen/w_gx_dune_mill.webp",
+              "phiegg:worlds/gen/w_gx_fennel_atelier.webp",
+              "phiegg:worlds/gen/w_gx_amber_salon.webp",
+              "phiegg:worlds/gen/w_bp.webp"
+            ]
+          }
+        }
+      ]
+    },
+    "tracks": {
+      "title": "Tracks",
+      "sub": "Where teams build. Each track has its own mentors.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "pull": {
+            "kind": "track",
+            "label": "name",
+            "body": "body",
+            "fields": [],
+            "n": 8,
+            "art": [
+              "phiegg:worlds/gen/w_gx_calla_mill.webp",
+              "phiegg:worlds/gen/w_gx_amber_parlour.webp",
+              "phiegg:worlds/gen/w_gx_ember_works.webp",
+              "phiegg:worlds/gen/w_gx_delphine_atelier.webp",
+              "phiegg:worlds/gen/w_gx_lumen_maison.webp",
+              "phiegg:worlds/gen/w_gx_garnet_society.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp",
+              "phiegg:worlds/w_kaleido.png",
+              "phiegg:worlds/w_gilded_grove.png",
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png"
+            ]
+          }
+        }
+      ]
+    },
+    "pools": {
+      "title": "Pools",
+      "sub": "The pools of the Phiegg world, biggest first, live from Phiora.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "pull": {
+            "kind": "pool",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "sort": "supply",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "season"
+            ],
+            "n": 24,
+            "act": {
+              "label": "Back this pool",
+              "view": "stake-pool",
+              "param": "poolId"
+            },
+            "art": [
+              "phiegg:worlds/w_oasis_nine.png",
+              "phiegg:worlds/w_petal_park.png",
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp"
+            ]
+          }
+        }
+      ]
+    },
+    "nests": {
+      "title": "Nests",
+      "sub": "Where teams and their players meet: the nests of every club and city.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "pull": {
+            "kind": "nest",
+            "label": "name",
+            "sub": "kind",
+            "body": "topic",
+            "fields": [
+              "kind"
+            ],
+            "n": 24,
+            "art": [
+              "phiegg:worlds/gen/w_gx_delphine_house.webp",
+              "phiegg:worlds/gen/w_gx_fable_row.webp",
+              "phiegg:worlds/gen/w_gx_azalea_row.webp",
+              "phiegg:worlds/gen/w_gx_calla_society.webp",
+              "phiegg:worlds/gen/w_gx_saffron_mill.webp",
+              "phiegg:worlds/gen/w_gx_xanthe_mill.webp",
+              "phiegg:worlds/gen/w_gx_juniper_maison.webp",
+              "phiegg:worlds/gen/w_gx_marigold_society.webp",
+              "phiegg:worlds/w_brocade.png",
+              "phiegg:worlds/w_crystalline.png",
+              "phiegg:worlds/gen/w_loon.webp",
+              "phiegg:worlds/gen/w_gx_thistle_salon.webp"
+            ]
+          }
+        }
+      ]
+    },
+    "news": {
+      "title": "News",
+      "sub": "Latest from Phisum.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "news",
+          "items": [
+            {
+              "tag": "Cohorts",
+              "title": "Applications for the first cohort are open",
+              "body": "Teams building worlds apply on Phipad. Applications are read every week, and a short video and a call follow for the shortlist.",
+              "gen": true,
+              "date": "Oct 12, 2026",
+              "image": "phiegg:worlds/w_veranda.png"
+            },
+            {
+              "tag": "Programme",
+              "title": "100T EGG set aside for teams building worlds",
+              "body": "The programme supply is fixed. Each cohort's share, and the terms that come with it, are published before that cohort opens.",
+              "gen": true,
+              "date": "Oct 8, 2026",
+              "image": "phiegg:worlds/gen/w_gx_thistle_salon.webp"
+            },
+            {
+              "tag": "Token",
+              "title": "EGG on NEAR: where it stands",
+              "body": "EGG is planned as a NEP-141 token on NEAR. Phisum and Phipad already sign people in with a NEAR wallet, so a team can name the account EGG will go to.",
+              "gen": true,
+              "date": "Oct 4, 2026",
+              "image": "phiegg:worlds/gen/w_bozo.webp"
+            },
+            {
+              "tag": "Tracks",
+              "title": "Eight tracks for the first cohort",
+              "body": "Virtual worlds, agentic worlds, AR, avatars and authenticity, runway and shows, club commerce, quests and play, and creator tools. Each track has its own mentors.",
+              "gen": true,
+              "date": "Sep 30, 2026",
+              "image": "phiegg:worlds/gen/w_chatty.webp"
+            },
+            {
+              "tag": "Demo Day",
+              "title": "Demo Day is online, in the worlds themselves",
+              "body": "Each team walks its world live in front of the Phiegg community, partners and other funds. Every demo is kept on its team's page.",
+              "gen": true,
+              "date": "Sep 26, 2026",
+              "image": "phiegg:worlds/w_gossamer.png"
+            },
+            {
+              "tag": "Portfolio",
+              "title": "The portfolio is live from Phiora",
+              "body": "The pools, clubs and worlds the programme works with are read straight from the Phiegg world's one database, so what you see here is what is there.",
+              "gen": true,
+              "date": "Sep 22, 2026",
+              "image": "phiegg:worlds/w_couture_coast.png"
+            },
+            {
+              "tag": "Mentors",
+              "title": "A mentor for every track",
+              "body": "Builders of live worlds hold office hours each week and review each team at week six and before Demo Day.",
+              "gen": true,
+              "date": "Sep 18, 2026",
+              "image": "phiegg:worlds/gen/w_gx_garnet_guild.webp"
+            },
+            {
+              "tag": "Players",
+              "title": "Playtests with Phiegg's clubs",
+              "body": "From week two of a cohort, teams put their worlds in front of Phiegg's clubs and hear back in Phiogy.",
+              "gen": true,
+              "date": "Sep 14, 2026",
+              "image": "phiegg:worlds/gen/w_velvetlip.webp"
+            },
+            {
+              "tag": "Kit",
+              "title": "The Phiace kit, open to every team",
+              "body": "Phiora for records, Phient for agents, Phiber for 4D scenes and puikit for the site: the tools the Phiegg world is made with.",
+              "gen": true,
+              "date": "Sep 10, 2026",
+              "image": "phiegg:worlds/gen/w_gx_garnet_society.webp"
+            },
+            {
+              "tag": "Terms",
+              "title": "How a cohort's terms are set",
+              "body": "Allocation size, the stages it is released in, and what the fund asks in return, if anything. The same for every team in a cohort, and published first.",
+              "gen": true,
+              "date": "Sep 6, 2026",
+              "image": "phiegg:worlds/gen/w_gx_briar_row.webp"
+            },
+            {
+              "tag": "Nests",
+              "title": "Nests: where teams and their players meet",
+              "body": "Every club and city has its nests. Teams use them for playtests, feedback and the first gatherings in their worlds.",
+              "gen": true,
+              "date": "Sep 2, 2026",
+              "image": "phiegg:worlds/gen/w_gx_vesper_atelier.webp"
+            },
+            {
+              "tag": "Backers",
+              "title": "Backing a pool or a round",
+              "body": "Backers can record their support for a pool or a team's round. It shows on their profile; nothing is charged and nothing is promised in return.",
+              "gen": true,
+              "date": "Aug 29, 2026",
+              "image": "phiegg:worlds/gen/w_gx_amber_parlour.webp"
+            }
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "sub": "Every pool we back and the clubs they fund, live from Phiora.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "stats",
+          "title": "",
+          "items": [
+            {
+              "label": "Pools",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "pool"
+              }
+            },
+            {
+              "label": "Clubs",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "club"
+              }
+            },
+            {
+              "label": "Worlds",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "world"
+              }
+            },
+            {
+              "label": "Quests",
+              "value": "",
+              "sub": "Live from Phiora",
+              "count": {
+                "kind": "quest"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "grid",
+          "title": "Pools",
+          "pull": {
+            "kind": "pool",
+            "sort": "supply",
+            "label": "name",
+            "sub": "category",
+            "body": "desc",
+            "join": [
+              "worldId"
+            ],
+            "image": "world.image",
+            "fields": [
+              "supply",
+              "floorUsd",
+              "royaltyPct",
+              "drop"
+            ],
+            "open": "phiegg",
+            "n": 24,
+            "art": [
+              "phiegg:worlds/w_oasis_nine.png",
+              "phiegg:worlds/w_petal_park.png",
+              "phiegg:worlds/w_ivory_tower.png",
+              "phiegg:worlds/w_midnight_mall.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_gx_willow_parlour.webp",
+              "phiegg:worlds/gen/w_gx_quill_works.webp"
+            ],
+            "act": {
+              "label": "Back this pool",
+              "view": "stake-pool",
+              "param": "poolId"
+            }
+          }
+        },
+        {
+          "kind": "grid",
+          "title": "Clubs they fund",
+          "pull": {
+            "kind": "club",
+            "sort": "holders",
+            "label": "name",
+            "sub": "ticker",
+            "body": "description",
+            "fields": [
+              "supply",
+              "holders",
+              "floor",
+              "chain"
+            ],
+            "open": "phiegg",
+            "n": 12,
+            "art": [
+              "phiegg:worlds/w_sable.png",
+              "phiegg:worlds/w_swanlake.png",
+              "phiegg:worlds/w_zephyr.png",
+              "phiegg:worlds/gen/w_gx_amber_atelier.webp",
+              "phiegg:worlds/gen/w_gx_calla_atelier.webp",
+              "phiegg:worlds/gen/w_gx_cordelia_row.webp",
+              "phiegg:worlds/gen/w_gx_dune_salon.webp",
+              "phiegg:worlds/gen/w_gx_garnet_guild.webp",
+              "phiegg:worlds/gen/w_ponte.webp",
+              "phiegg:worlds/w_acro_world.png",
+              "phiegg:worlds/w_saffron_sands.png",
+              "phiegg:worlds/w_plume.png"
+            ]
+          }
+        }
+      ]
+    },
+    "create-pool": {
+      "title": "Create a pool",
+      "sub": "Mint a collection of PFTs. It joins the portfolio and clubs can raise rounds on it.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "pool",
+          "set": {
+            "drop": "allowlist"
+          },
+          "submitLabel": "Create pool",
+          "doneTitle": "Pool created",
+          "done": "Your pool is in the portfolio. Open a round on it to raise.",
+          "againLabel": "Create another pool",
+          "steps": [
+            {
+              "id": "c",
+              "label": "Collection",
+              "icon": "cube",
+              "lede": "What it is.",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Pool name",
+                  "control": "text",
+                  "required": true,
+                  "placeholder": "Night Ferry",
+                  "full": true
+                },
+                {
+                  "id": "category",
+                  "label": "Category",
+                  "control": "radio",
+                  "options": [
+                    "fashion",
+                    "art",
+                    "game",
+                    "film",
+                    "music"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "chain",
+                  "label": "Chain",
+                  "control": "radio",
+                  "options": [
+                    "EGG",
+                    "ETH"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "desc",
+                  "label": "Story",
+                  "control": "textarea",
+                  "placeholder": "Ten thousand lanterns, one per crossing."
+                }
+              ]
+            },
+            {
+              "id": "s",
+              "label": "Supply",
+              "icon": "coin",
+              "lede": "Mint and price.",
+              "fields": [
+                {
+                  "id": "supply",
+                  "label": "Supply of PFTs",
+                  "control": "number",
+                  "min": 1,
+                  "required": true,
+                  "placeholder": "10000"
+                },
+                {
+                  "id": "floorUsd",
+                  "label": "Floor (USD)",
+                  "control": "number",
+                  "min": 0,
+                  "placeholder": "48"
+                },
+                {
+                  "id": "royaltyPct",
+                  "label": "Royalty %",
+                  "control": "number",
+                  "min": 0,
+                  "placeholder": "5"
+                },
+                {
+                  "id": "worldId",
+                  "label": "Home world",
+                  "control": "link",
+                  "required": false,
+                  "pull": {
+                    "kind": "world",
+                    "label": "name"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "open-round": {
+      "title": "Open a funding round",
+      "sub": "Raise for a pool. Backers place orders that settle through Phidao when the round closes.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "round",
+          "set": {
+            "status": "active"
+          },
+          "submitLabel": "Open round",
+          "doneTitle": "Round open",
+          "done": "Your round is live on the Rounds page and on your profile, with what it has raised.",
+          "againLabel": "Open another round",
+          "steps": [
+            {
+              "id": "r",
+              "label": "Round",
+              "icon": "chart",
+              "lede": "Which pool raises and how.",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Round name",
+                  "control": "text",
+                  "required": true,
+                  "placeholder": "Night Ferry community round",
+                  "full": true
+                },
+                {
+                  "id": "poolId",
+                  "label": "Pool",
+                  "control": "link",
+                  "required": true,
+                  "pull": {
+                    "kind": "pool",
+                    "label": "name",
+                    "sub": "category",
+                    "sort": "supply"
+                  }
+                },
+                {
+                  "id": "roundType",
+                  "label": "Type",
+                  "control": "radio",
+                  "options": [
+                    "Community",
+                    "Lead",
+                    "Grant match"
+                  ],
+                  "required": true
+                }
+              ]
+            },
+            {
+              "id": "t",
+              "label": "Terms",
+              "icon": "coin",
+              "lede": "Target and window.",
+              "fields": [
+                {
+                  "id": "target",
+                  "label": "Target",
+                  "control": "number",
+                  "min": 1,
+                  "required": true,
+                  "placeholder": "1200000"
+                },
+                {
+                  "id": "coin",
+                  "label": "Coin",
+                  "control": "radio",
+                  "options": [
+                    "EGG",
+                    "SUM",
+                    "USD"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "minTicket",
+                  "label": "Smallest pledge",
+                  "control": "number",
+                  "min": 1,
+                  "placeholder": "10"
+                },
+                {
+                  "id": "closesAt",
+                  "label": "Closes on",
+                  "control": "date",
+                  "required": true
+                },
+                {
+                  "id": "pitch",
+                  "label": "What backers get",
+                  "control": "textarea",
+                  "placeholder": "Rewards, rights and how the money is used."
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "open-nest": {
+      "title": "Open a nest",
+      "sub": "A collection that breaks into clubs. Pools and clubs can belong to it.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "nest",
+          "set": {
+            "kind": "collection"
+          },
+          "submitLabel": "Open nest",
+          "doneTitle": "Nest open",
+          "done": "Your nest is open. Add pools and clubs to it.",
+          "againLabel": "Open another nest",
+          "steps": [
+            {
+              "id": "n",
+              "label": "Nest",
+              "icon": "grid",
+              "lede": "Name the collection.",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Nest name",
+                  "control": "text",
+                  "required": true,
+                  "placeholder": "The Opal Family",
+                  "full": true
+                },
+                {
+                  "id": "topic",
+                  "label": "Topic",
+                  "control": "text",
+                  "placeholder": "Couture houses cut from one mark."
+                },
+                {
+                  "id": "parentId",
+                  "label": "Parent nest",
+                  "control": "link",
+                  "required": false,
+                  "pull": {
+                    "kind": "nest",
+                    "label": "name"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "add-zone": {
+      "title": "Add a zone",
+      "sub": "A district of a world. Areas sit inside it.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "zone",
+          "submitLabel": "Add zone",
+          "doneTitle": "Zone added",
+          "done": "Your zone is on the world. Add areas inside it.",
+          "againLabel": "Add another zone",
+          "steps": [
+            {
+              "id": "z",
+              "label": "Zone",
+              "icon": "map",
+              "lede": "Where and what.",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Zone name",
+                  "control": "text",
+                  "required": true,
+                  "placeholder": "Marquee Row",
+                  "full": true
+                },
+                {
+                  "id": "worldId",
+                  "label": "World",
+                  "control": "link",
+                  "required": true,
+                  "pull": {
+                    "kind": "world",
+                    "label": "name"
+                  }
+                },
+                {
+                  "id": "kind",
+                  "label": "Kind",
+                  "control": "radio",
+                  "options": [
+                    "district",
+                    "market",
+                    "harbour",
+                    "park",
+                    "quarter"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "desc",
+                  "label": "About",
+                  "control": "textarea",
+                  "placeholder": "The runway strip, lit after dark."
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "add-area": {
+      "title": "Add an area",
+      "sub": "A place inside a zone: a plaza, a hall, a stall.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "area",
+          "submitLabel": "Add area",
+          "doneTitle": "Area added",
+          "done": "Your area is on the zone.",
+          "againLabel": "Add another area",
+          "steps": [
+            {
+              "id": "a",
+              "label": "Area",
+              "icon": "pin",
+              "lede": "Where and what.",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Area name",
+                  "control": "text",
+                  "required": true,
+                  "placeholder": "The Lantern Stall",
+                  "full": true
+                },
+                {
+                  "id": "zoneId",
+                  "label": "Zone",
+                  "control": "link",
+                  "required": true,
+                  "pull": {
+                    "kind": "zone",
+                    "label": "name"
+                  }
+                },
+                {
+                  "id": "worldId",
+                  "label": "World",
+                  "control": "link",
+                  "required": false,
+                  "pull": {
+                    "kind": "world",
+                    "label": "name"
+                  }
+                },
+                {
+                  "id": "kind",
+                  "label": "Kind",
+                  "control": "radio",
+                  "options": [
+                    "plaza",
+                    "hall",
+                    "stall",
+                    "gallery",
+                    "stage"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "desc",
+                  "label": "About",
+                  "control": "textarea"
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "back-round": {
+      "title": "Back a round",
+      "sub": "Place an order against a round that is raising. It settles from your wallet when the round closes.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "order",
+          "set": {
+            "title": "Round backing",
+            "shipping": "none"
+          },
+          "nameFrom": "roundId",
+          "namePrefix": "Backing",
+          "submitLabel": "Place order",
+          "doneTitle": "Order placed",
+          "done": "Your order is recorded against the round and shows on your profile under Orders. It settles when the round closes.",
+          "againLabel": "Back another round",
+          "steps": [
+            {
+              "id": "r",
+              "label": "Round",
+              "icon": "chart",
+              "lede": "Pick a round that is open.",
+              "fields": [
+                {
+                  "id": "roundId",
+                  "label": "Round",
+                  "control": "link",
+                  "required": true,
+                  "pull": {
+                    "kind": "round",
+                    "label": "name",
+                    "sub": "roundType",
+                    "sort": "target",
+                    "where": {
+                      "status": "active"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "a",
+              "label": "Amount",
+              "icon": "coin",
+              "lede": "How much.",
+              "fields": [
+                {
+                  "id": "totalUsd",
+                  "label": "Amount (USD)",
+                  "control": "number",
+                  "min": 1,
+                  "required": true,
+                  "placeholder": "250"
+                },
+                {
+                  "id": "note",
+                  "label": "Note to the team",
+                  "control": "textarea",
+                  "placeholder": "Why you back them."
+                },
+                {
+                  "id": "terms",
+                  "label": "Rules",
+                  "control": "consent",
+                  "required": true,
+                  "placeholder": "I understand an order settles through Phidao when the round closes."
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "stake-pool": {
+      "title": "Stake a pool",
+      "sub": "Put coins behind a pool from the portfolio. Stakers share its fees; the stake locks.",
+      "gen": true,
+      "blocks": [
+        {
+          "kind": "form",
+          "createKind": "offer",
+          "set": {
+            "status": "staked"
+          },
+          "nameFrom": "poolId",
+          "namePrefix": "Stake",
+          "submitLabel": "Stake",
+          "doneTitle": "Staked",
+          "done": "Your stake is an offer on the pool and shows on your profile. It unlocks when the lock ends.",
+          "againLabel": "Stake another pool",
+          "steps": [
+            {
+              "id": "p",
+              "label": "Pool",
+              "icon": "layers",
+              "lede": "Pick a pool.",
+              "fields": [
+                {
+                  "id": "poolId",
+                  "label": "Pool",
+                  "control": "link",
+                  "required": true,
+                  "pull": {
+                    "kind": "pool",
+                    "label": "name",
+                    "sub": "category",
+                    "sort": "supply"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "s",
+              "label": "Stake",
+              "icon": "coin",
+              "lede": "Amount and lock.",
+              "fields": [
+                {
+                  "id": "amount",
+                  "label": "Amount",
+                  "control": "number",
+                  "min": 1,
+                  "required": true,
+                  "placeholder": "500"
+                },
+                {
+                  "id": "coin",
+                  "label": "Coin",
+                  "control": "radio",
+                  "options": [
+                    "EGG",
+                    "SUM",
+                    "USD"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "lock",
+                  "label": "Lock",
+                  "control": "radio",
+                  "options": [
+                    "30 days",
+                    "90 days",
+                    "180 days"
+                  ],
+                  "required": true
+                },
+                {
+                  "id": "terms",
+                  "label": "Rules",
+                  "control": "consent",
+                  "required": true,
+                  "placeholder": "I understand a stake is locked until the lock ends."
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "label": "Review",
+              "icon": "check",
+              "title": "Review and submit",
+              "lede": "Check it once. You can change any step before you submit.",
+              "review": true
+            }
           ]
         }
       ]
     }
+  },
+  "profile": {
+    "sections": [
+      {
+        "title": "Your pools",
+        "kind": "pool",
+        "fields": [
+          "name",
+          "category",
+          "supply",
+          "floorUsd"
+        ],
+        "empty": "No pools yet.",
+        "action": {
+          "label": "Create a pool",
+          "view": "create-pool",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your rounds",
+        "kind": "round",
+        "fields": [
+          "name",
+          "target",
+          "coin",
+          "closesAt",
+          "status"
+        ],
+        "empty": "No rounds yet.",
+        "action": {
+          "label": "Open a round",
+          "view": "open-round",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your orders",
+        "kind": "order",
+        "fields": [
+          "name",
+          "totalUsd",
+          "at"
+        ],
+        "empty": "No orders yet.",
+        "action": {
+          "label": "Back a round",
+          "view": "back-round",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your stakes",
+        "kind": "offer",
+        "fields": [
+          "name",
+          "amount",
+          "coin",
+          "lock",
+          "status"
+        ],
+        "empty": "No stakes yet.",
+        "action": {
+          "label": "Stake a pool",
+          "view": "stake-pool",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your nests",
+        "kind": "nest",
+        "fields": [
+          "name",
+          "kind",
+          "topic"
+        ],
+        "empty": "No nests yet.",
+        "action": {
+          "label": "Open a nest",
+          "view": "open-nest",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your zones",
+        "kind": "zone",
+        "fields": [
+          "name",
+          "kind"
+        ],
+        "empty": "No zones yet.",
+        "action": {
+          "label": "Add a zone",
+          "view": "add-zone",
+          "app": "phisum"
+        }
+      },
+      {
+        "title": "Your areas",
+        "kind": "area",
+        "fields": [
+          "name",
+          "kind"
+        ],
+        "empty": "No areas yet.",
+        "action": {
+          "label": "Add an area",
+          "view": "add-area",
+          "app": "phisum"
+        }
+      }
+    ],
+    "totals": [
+      {
+        "label": "Backed",
+        "kind": "order",
+        "sum": "totalUsd",
+        "sub": "Your orders, USD"
+      },
+      {
+        "label": "Staked",
+        "kind": "offer",
+        "sum": "amount",
+        "sub": "Across your pools"
+      },
+      {
+        "label": "Raised for your rounds",
+        "kind": "order",
+        "sum": "totalUsd",
+        "via": {
+          "kind": "round",
+          "field": "roundId"
+        },
+        "sub": "Backed by others"
+      },
+      {
+        "label": "Round targets",
+        "kind": "round",
+        "sum": "target",
+        "sub": "USD you are raising"
+      }
+    ]
   }
 }
