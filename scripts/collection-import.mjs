@@ -58,14 +58,11 @@ const pull = (key, records) => {
 const intoDb = async (spec, records) => {
   const { createPhiora } = await import('../app/phiora-server/src/server.mjs');
   const { server, store } = createPhiora({ env: { ...process.env, PHI_SEED: '0', PHI_QUIET: '1' } });
-  let wrote = 0;
-  for (const { record } of records) {
-    const had = await store.getItem(spec.kind, record.id);
-    if (had && JSON.stringify(had.doc) === JSON.stringify(record)) continue;
-    await store.saveItem(spec.kind, record.id, record, { origin: 'import', by: 'import' }, { action: had ? 'update' : 'create', fields: ['import'], byHandle: 'import' });
-    wrote++;
-  }
-  console.log(`${spec.key}: ${wrote} of ${records.length} records written to Phiora (${store.kind}); the rest were already the same`);
+  // One transaction for the whole collection, one change-log entry (id: the collection's key).
+  const r = await store.importItems(spec.kind, records.map(({ record }) => record), { origin: 'import', by: 'import' },
+    { id: spec.key, action: 'import', fields: [spec.sheet], byHandle: 'import' });
+  console.log(`${spec.key}: ${r.written} of ${records.length} records written to Phiora (${store.kind}), ${r.same} already the same`
+    + (r.gone ? `, ${r.gone} deleted there and left out` : ''));
   server.close();
 };
 

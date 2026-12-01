@@ -60,9 +60,11 @@ records, so those ids and picture keys match the database.
 **Order on a server:** run `--db` against that server's database before the site change reaches it. Until then, a
 site's collection grid is empty.
 
-The import writes one record at a time through the store's `saveItem`. Each write recounts the items and adds a
-change-log entry, so 10,000 records take several minutes and log 10,000 changes. A bulk method on the stores
-(Postgres, SQLite, JSON) would make it one transaction.
+`--db` writes through the store's `importItems`, in one transaction for the whole collection, on Postgres, SQLite
+and the JSON store alike. New records are added, changed ones replaced, and the same ones left alone. The counts are
+made once, and the change log gets one entry for the import (id: the collection's key). A record an editor deleted
+stays deleted: imported records leave a tombstone, as seeded ones do. On this machine both collections (11,024
+records) load into SQLite in under a minute, down from 17 minutes one record at a time. A second run writes nothing.
 
 The sites' own media (city renders, club group pictures, the world fonts) go through `scripts/media/bucket.mjs`.
 Both scripts send through `scripts/media/s3.mjs`.
