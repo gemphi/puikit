@@ -2,8 +2,9 @@
  * One sign-in for every app. The sign-in site (sign.json: phiogy.com) keeps it: on it, and on this machine, where
  * every app shares one Phiora and one cookie, Sign in opens the kit's one account window (AccountDialog). Anywhere
  * else Sign in goes to the sign-in site, `<home>/<place>?back=<where the person was>`; once signed in there, the site
- * asks Phiora for a pass (sign.mjs) and sends the person back with it, and the app trades the pass with its own /api for
- * a session of the same person. Every app's Sign in, Sign out and "you must sign in" come here (`openSignIn`); the
+ * asks Phiora for a pass for that way back (sign.mjs) and sends the person back with it, and the app trades the pass
+ * with its own /api for a session of the same person. Phiora makes a pass only for one of the house's own addresses,
+ * and the site goes back only to an app of the registry or this machine: a link naming another place gets nothing. Every app's Sign in, Sign out and "you must sign in" come here (`openSignIn`); the
  * window is held once, by the kit's mount (`SignInHost`).
  */
 import React from 'react';
@@ -21,6 +22,15 @@ const useOpen = () => React.useSyncExternalStore((f) => { subs.add(f); return ()
 
 /** The sign-in site's address; none when the registry gives it no domain. */
 const homeUrl = () => { const d = (registry as { key: string; domain?: string }[]).find((a) => a.key === sign.home)?.domain; return d ? 'https://' + d : undefined; };
+/** Whether a way back is one of the house's apps (a registry domain or one under it) or this machine. */
+const ours = (back: string) => {
+  try {
+    const host = new URL(back).hostname;
+    const domain = (registry as { domain?: string }[]).map((a) => a.domain).filter((d): d is string => !!d);
+    return /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(host) || domain.some((d) => host === d || host.endsWith('.' + d));
+  } catch { return false; }
+};
+
 /** Whether this page signs in by itself: it is the sign-in site, or this machine, or there is no sign-in site. */
 const local = () => !homeUrl() || hostSite() === sign.home || /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(window.location.hostname);
 
@@ -48,11 +58,11 @@ export const SignInHost: React.FC = () => {
     if (pass) void apiSend('POST', '/auth/sign/take', { token: pass }).then(() => Promise.all([loadMe(), refreshAll()]));
     // Sent here to sign in for another site: the window opens, and once signed in the person goes back.
     const from = new URL(window.location.href).searchParams.get(sign.back);
-    if (from && local()) { setBack(from); set(true); }
+    if (from && local() && ours(from)) { setBack(from); set(true); }
   }, []);
   React.useEffect(() => {
     if (!back || !me || me.guest) return;
-    void apiSend<{ token: string }>('POST', '/auth/sign/pass').then((r) => {
+    void apiSend<{ token: string }>('POST', '/auth/sign/pass', { back }).then((r) => {
       if (!r.ok) return;
       const to = new URL(back); to.searchParams.set(sign.pass, r.body.token);
       window.location.href = to.toString();

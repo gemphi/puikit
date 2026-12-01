@@ -11,7 +11,7 @@ import { loadCatalog, buy, offer, sell } from './shop.mjs';
 import { loadMenus, menuOf } from './menu.mjs';
 import { modelFromEnv } from './model.mjs';
 import { AuthError, checkEmail, checkPassword, checkSignup, hashPassword, publicMe, throttle, verifyPassword } from './auth.mjs';
-import { mailerFromEnv, resetMail, verifyMail } from './mail.mjs';
+import { mailerFromEnv, resetMail } from './mail.mjs';
 import { ItemError, activityOf, addActivity, setTheme, themes } from './items.mjs';
 import { normalizeSources, seedItems } from './tree.mjs';
 import { APP_KINDS, appList } from './apps.mjs';
@@ -21,6 +21,7 @@ import { readRoute } from './read-route.mjs';
 import { delegationSecret } from './delegation.mjs';
 import { createDelegationRoutes } from './delegation-route.mjs';
 import { accountRoute } from './account.mjs';
+import { createAccountHelp } from './account-help.mjs';
 import { signRoute } from './sign.mjs';
 import { memberRoute } from './member.mjs';
 import { callRoute, createCalls } from './call.mjs';
@@ -30,6 +31,8 @@ import { createBonds, bondRoute } from './bond.mjs';
 import { createNews, newsRoute } from './news.mjs';
 import { MachineError, createMachines } from './machine.mjs';
 import { createAccess } from './access.mjs';
+import { createCrash } from './crash.mjs';
+import { createCode } from './code.mjs';
 import { createGate } from './gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -140,22 +143,8 @@ export function createPhiora({
     const sid = cookies(req).phi_sid; const s = sid ? await store.session(sid) : undefined;
     return s && Date.now() - s.at <= IDLE ? ((await store.user(s.userId)) ?? null) : null;
   }
-  const loopback = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
-  /** Links in account emails land on the app that asked (when its origin is allowed), else PHI_PUBLIC_URL. */
-  const linkFor = (req, param, token) => (originOk(req.headers.origin) ? req.headers.origin : publicUrl) + '/?' + param + '=' + token;
-  const token = () => randomBytes(24).toString('base64url');
-  async function sendVerify(req, u) {
-    const t = token(); await store.dropTokens('verify', u.id); await store.putToken('verify', t, u.id, { email: u.email }, VERIFY_TTL);
-    // A six-digit code too, to type where a link cannot be opened (the desktop app): kept for this person only.
-    const code = String(randomBytes(4).readUInt32BE() % 1000000).padStart(6, '0');
-    await store.dropTokens('verifycode', u.id); await store.putToken('verifycode', u.id + ':' + code, u.id, { email: u.email }, VERIFY_TTL);
-    const link = linkFor(req, 'phi_verify', t); await mailer.send(verifyMail(u.email, u.name, link, code));
-    return devLinks && loopback(req) ? { devLink: link, devCode: code } : {};
-  }
-  const accountOf = async (login) => {
-    const l = String(login || '').trim().toLowerCase(); if (!l) return null;
-    const id = l.includes('@') ? await store.emailOwner(l) : await store.handleOwner(l); return id ? await store.user(id) : null;
-  };
+  // The account's links, tokens, confirming letter and lookups (account-help.mjs).
+  const { loopback, linkFor, token, sendVerify, accountOf } = createAccountHelp({ store, mailer, originOk, publicUrl, devLinks, VERIFY_TTL });
   const money = (u) => ({ wallet: u.wallet, history: u.history, owned: u.owned });
   const docRead = (u, name) => (name === 'activity' ? u.docs.activity : SERVER_DOCS.has(name) ? money(ensureWallet(u))[name] : u.docs[name]);
   const designers = new Set((env.PHI_DESIGNERS || '').split(',').map((x) => x.trim()).filter(Boolean));
@@ -177,6 +166,8 @@ export function createPhiora({
   const machines = createMachines({ dataDir, env });
   // Who is in (access.mjs): joined by invitation or an approved request; only they download the apps.
   const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
+  const crash = createCrash({ dataDir, env, isAdmin: machines.isAdmin });
+  const code = createCode({ env });
   // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
   const gate = createGate(gateFile);
 
@@ -231,7 +222,10 @@ export function createPhiora({
       await accountRoute(route, { RESET_TTL, accountOf, browserOf, demoLogin, devLinks, fail, forgots, linkFor, loopback, mailer, me, readBody, req, res, seedHandles, seedUsers, send, sendVerify, sessionId, sid, signins, store, token, u });
       if (res.writableEnded) return;
       // One sign-in for every app's domain (sign.mjs).
-      await signRoute(route, { delegation, fail, me, readBody, req, res, send, sid, store, u });
+      await signRoute(route, { delegation, fail, me, originOk, readBody, req, res, send, sid, store, u });
+      if (res.writableEnded) return;
+      // Signing in, or making an account, by a code Phione mails (code.mjs).
+      await code.route(route, { accountOf, me, readBody, req, res, seedHandles, send, sid, store, u });
       if (res.writableEnded) return;
       // A member's own routes (member.mjs); one that answered has ended the response.
       await memberRoute(route, { SERVER_DOCS, catalog, designers, docRead, fail, money, pathname, readBody, req, res, searchParams, send, store, u });
@@ -240,6 +234,9 @@ export function createPhiora({
       await machines.userRoute(route, { req, res, send, readBody, pathname, searchParams, u });
       if (res.writableEnded || res.headersSent) return;
       await access.route(route, { req, res, send, readBody, pathname, u });
+      if (res.writableEnded || res.headersSent) return;
+      // What broke in an app (crash.mjs), handed on to Phione with who sent it.
+      await crash.route(route, { req, res, send, readBody, searchParams, u });
       if (res.writableEnded || res.headersSent) return;
       // Rooms, hosts, invites and friends shared by their people; one that answered has ended the response.
       await roomRoute(route, { rooms, pathname, readBody, req, res, searchParams, send, u });

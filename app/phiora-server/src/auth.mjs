@@ -56,4 +56,4 @@ export function throttle({ max = 8, windowMs = 10 * 60 * 1000 } = {}) {
 }
 
 /** What a client may see about a user. */
-export const publicMe = (u, extra = {}) => ({ id: u.id, name: u.name, handle: u.handle ?? null, guest: !!u.guest, email: u.email ?? null, emailVerified: !!u.emailVerified, ...extra });
+export const publicMe = (u, extra = {}) => ({ id: u.id, name: u.name, handle: u.handle ?? null, guest: !!u.guest, email: u.email ?? null, emailVerified: !!u.emailVerified, hasPassword: !!u.passwordHash, ...extra });

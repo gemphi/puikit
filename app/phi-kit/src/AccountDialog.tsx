@@ -1,12 +1,15 @@
 import React from 'react';
 import { Avatar, Button, Divider, FormGroup, Input, Modal, Stack, TabList, Tag, Text, Title } from '@pui/components';
 import { demoSignIn, demoUsers, signIn, signOut, useMe, accountsEnabled, type DemoUser } from './auth';
-import { changePassword, deleteAccount, exportUrl, forgotPassword, listSessions, readAccountLink, registerAccount, resetPassword, revokeOtherSessions, revokeSession, setEmail, verifyEmail, type Account, type AccountLink, type SessionInfo } from './account';
+import { changePassword, deleteAccount, exportUrl, forgotPassword, listSessions, readAccountLink, registerAccount, resetPassword, revokeOtherSessions, revokeSession, sendCode, setEmail, takeCode, verifyEmail, type Account, type AccountLink, type SessionInfo } from './account';
 
-type Mode = 'signin' | 'register' | 'demo' | 'forgot' | 'reset';
+type Mode = 'code' | 'signin' | 'register' | 'demo' | 'forgot' | 'reset';
 type Result = { ok: boolean; message?: string; body?: unknown };
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const devLinkOf = (r: Result) => (r.ok && r.body && typeof r.body === 'object' && 'devLink' in r.body ? String((r.body as { devLink?: string }).devLink ?? '') : '');
+const devCodeOf = (r: Result) => (r.ok && r.body && typeof r.body === 'object' && 'devCode' in r.body ? String((r.body as { devCode?: string }).devCode ?? '') : '');
+/** How many digits a typed code has, spaces aside. */
+const digits = (code: string) => code.replace(/\s/g, '').length;
 
 /** Dev only: Phiora returns the emailed link when no mail transport is set up. */
 const DevLink: React.FC<{ href: string }> = ({ href }) => (href ? (
@@ -15,10 +18,11 @@ const DevLink: React.FC<{ href: string }> = ({ href }) => (href ? (
     <Button variant="glass" href={href}>Open the emailed link</Button>
   </Stack>) : null);
 
-/** Sign in, create an account (email optional), forgot / reset password, demo members, or, signed in, email + password + sign out. */
+/** Sign in by a code mailed (the first one makes the account) or with a password, create an account (email optional), forgot / reset password, demo members, or, signed in, email + password + sign out. */
 export const AccountPanel: React.FC<{ onDone?: () => void; link?: AccountLink | null }> = ({ onDone, link }) => {
   const me = useMe() as Account | undefined;
-  const [mode, setMode] = React.useState<Mode>(link?.kind === 'reset' ? 'reset' : 'signin');
+  const [mode, setMode] = React.useState<Mode>(link?.kind === 'reset' ? 'reset' : 'code');
+  const [sent, setSent] = React.useState(false); const [code, setCode] = React.useState('');
   const [handle, setHandle] = React.useState(''); const [name, setName] = React.useState(''); const [password, setPassword] = React.useState('');
   const [email, setEmailField] = React.useState(''); const [current, setCurrent] = React.useState('');
   const [busy, setBusy] = React.useState(false); const [error, setError] = React.useState(''); const [note, setNote] = React.useState('');
@@ -33,7 +37,12 @@ export const AccountPanel: React.FC<{ onDone?: () => void; link?: AccountLink | 
     const r = await p; setBusy(false);
     if (r.ok) { setPassword(''); setCurrent(''); setDev(devLinkOf(r)); then ? then(r) : onDone?.(); } else setError(r.message ?? 'Something went wrong.');
   };
-  const go = (m: Mode) => { setMode(m); setError(''); setNote(''); setDev(''); };
+  const go = (m: Mode) => { setMode(m); setError(''); setNote(''); setDev(''); setSent(false); setCode(''); };
+  const send = () => void run(sendCode(handle.trim()), (r) => {
+    setSent(true); setCode(devCodeOf(r));
+    setNote(handle.includes('@') ? 'A code is on its way to ' + handle.trim() + '.' : 'If that account has an address, a code is on its way.');
+  });
+  const take = () => void run(takeCode(handle.trim(), code));
 
   if (!me) return <Text intent="muted">Connecting to Phiora…</Text>;
 
@@ -41,7 +50,23 @@ export const AccountPanel: React.FC<{ onDone?: () => void; link?: AccountLink | 
     <Stack direction="column" gap={3}>
       <Text size="sm" intent="muted">Sign in, or create an account, to keep what you buy and save in every Phiace app.</Text>
       {mode !== 'reset' && <TabList size="sm" variant="pills" aria-label="Account" activeId={mode} onChange={(id) => go(id as typeof mode)}
-        items={[{ id: 'signin', label: 'Sign in' }, { id: 'register', label: 'Create account' }, ...(me.canDemo ? [{ id: 'demo', label: 'Demo members' }] : [])]} />}
+        items={[{ id: 'code', label: 'Sign in' }, { id: 'signin', label: 'Password' }, { id: 'register', label: 'Create account' }, ...(me.canDemo ? [{ id: 'demo', label: 'Demo members' }] : [])]} />}
+
+      {mode === 'code' && <Stack direction="column" gap={2}>
+        <FormGroup label="Email or handle" helperText="We mail you a code. New here? The same code makes your account.">
+          <Input value={handle} inputMode="email" autoComplete="username" autoCapitalize="none" onChange={(e) => { setHandle(e.target.value); setSent(false); }} placeholder="you@example.com"
+            onKeyDown={(e) => { if (e.key === 'Enter' && handle.trim() && !sent) send(); }} /></FormGroup>
+        {!sent && <Button variant="glass" disabled={busy || !handle.trim()} onClick={send}>Send me a code</Button>}
+        {sent && <>
+          <FormGroup label="Code" helperText="The 6 digits in the letter. It works once.">
+            <Input value={code} inputMode="numeric" autoComplete="one-time-code" onChange={(e) => setCode(e.target.value)} placeholder="123456"
+              onKeyDown={(e) => { if (e.key === 'Enter' && digits(code) >= 6) take(); }} /></FormGroup>
+          <Stack direction="row" gap={2} align="center" justify="between" wrap>
+            <Button variant="glass" disabled={busy || digits(code) < 6} onClick={take}>Sign in</Button>
+            <Button variant="glass" onClick={() => { setSent(false); setCode(''); setNote(''); }}>Send another</Button>
+          </Stack>
+        </>}
+      </Stack>}
 
       {(mode === 'signin' || mode === 'register') && <Stack direction="column" gap={2}>
         <FormGroup label={mode === 'signin' ? 'Handle or email' : 'Handle'}><Input value={handle} autoComplete="username" onChange={(e) => setHandle(e.target.value)} placeholder={mode === 'signin' ? 'noor.hale or you@example.com' : 'e.g. noor.hale'} /></FormGroup>
@@ -118,11 +143,11 @@ export const AccountPanel: React.FC<{ onDone?: () => void; link?: AccountLink | 
 
       <Stack direction="column" gap={2}>
         <Stack direction="row" justify="between" align="center"><Text size="xs" intent="muted" weight="bold">Password</Text>
-          <Button variant="glass" onClick={() => setEditPassword(!editPassword)}>{editPassword ? 'Cancel' : 'Change password'}</Button></Stack>
+          <Button variant="glass" onClick={() => setEditPassword(!editPassword)}>{editPassword ? 'Cancel' : me.hasPassword === false ? 'Set a password' : 'Change password'}</Button></Stack>
         {editPassword && <Stack direction="column" gap={2}>
-          <FormGroup label="Current password"><Input type="password" value={current} autoComplete="current-password" onChange={(e) => setCurrent(e.target.value)} /></FormGroup>
+          {me.hasPassword !== false && <FormGroup label="Current password"><Input type="password" value={current} autoComplete="current-password" onChange={(e) => setCurrent(e.target.value)} /></FormGroup>}
           <FormGroup label="New password" helperText="At least 8 characters. Other browsers are signed out."><Input type="password" value={password} autoComplete="new-password" onChange={(e) => setPassword(e.target.value)} /></FormGroup>
-          <Button variant="glass" disabled={busy || !current || password.length < 8} onClick={() => void run(changePassword(current, password), () => { setEditPassword(false); setNote('Password changed.'); })}>Save password</Button>
+          <Button variant="glass" disabled={busy || (me.hasPassword !== false && !current) || password.length < 8} onClick={() => void run(changePassword(current, password), () => { setEditPassword(false); setNote('Password changed.'); })}>Save password</Button>
         </Stack>}
       </Stack>
 
