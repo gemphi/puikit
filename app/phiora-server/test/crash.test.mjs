@@ -66,7 +66,7 @@ test('with Phione set, a report is handed to it with its word', async () => {
     });
   });
   await new Promise((ok) => fake.listen(0, ok));
-  const { phiora, as } = await start({ PHI_ONE: 'http://127.0.0.1:' + fake.address().port + '/', PHI_MAIL_KEY: 'shared-word' });
+  const { phiora, as } = await start({ PHI_AUTH: 'http://127.0.0.1:' + fake.address().port + '/', PHI_MAIL_KEY: 'shared-word' });
   try {
     const kai = await as('u_kai'); const noor = await as('u_noor');
     assert.equal((await kai('POST', '/crash', REPORT)).status, 200);
