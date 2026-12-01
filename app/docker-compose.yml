@@ -50,7 +50,7 @@ services:
       PHI_MAIL_WEBHOOK: ${PHI_MAIL_WEBHOOK:-}
       PHI_MAIL_KEY: ${PHI_MAIL_KEY:-}
       # Phione itself (crash reports from the apps are handed to it, with PHI_MAIL_KEY); unset, Phiora keeps them.
-      PHI_PHIONE: ${PHI_PHIONE:-}
+      PHI_AUTH: ${PHI_AUTH:-}
       # The chat model proxy (optional): provider/key/url for the apps' Talk/chat.
       PHI_MODEL_PROVIDER: ${PHI_MODEL_PROVIDER:-}
       PHI_MODEL: ${PHI_MODEL:-}
@@ -91,12 +91,12 @@ services:
     network_mode: "service:phiora"
     depends_on: [phiora]
     # The mail server is not fixed to GoDaddy: an administrator changes it while Phione runs (PUT /set/mail with
-    # PHIONE_ADMIN_KEY, within phione's data/change.tsv), Phione tries the new one and keeps it in the volume.
+    # PHI_MAIL_ADMIN_KEY, within phione's data/change.tsv), Phione tries the new one and keeps it in the volume.
     environment:
-      PHIONE_KEY: ${PHI_MAIL_KEY:-}
-      PHIONE_ADMIN_KEY: ${PHIONE_ADMIN_KEY:-}
-      PHIONE_MAIL_USER: ${PHIONE_MAIL_USER:-}
-      PHIONE_MAIL_PASS: ${PHIONE_MAIL_PASS:-}
+      PHI_MAIL_KEY: ${PHI_MAIL_KEY:-}
+      PHI_MAIL_ADMIN_KEY: ${PHI_MAIL_ADMIN_KEY:-}
+      PHI_MAIL_USER: ${PHI_MAIL_USER:-}
+      PHI_MAIL_PASS: ${PHI_MAIL_PASS:-}
     volumes:
       - phionedata:/data/phione
     restart: unless-stopped
