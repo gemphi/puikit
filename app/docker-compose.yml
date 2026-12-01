@@ -49,6 +49,8 @@ services:
       PHI_MAIL_FROM: ${PHI_MAIL_FROM:-}
       PHI_MAIL_WEBHOOK: ${PHI_MAIL_WEBHOOK:-}
       PHI_MAIL_KEY: ${PHI_MAIL_KEY:-}
+      # Phione itself (crash reports from the apps are handed to it, with PHI_MAIL_KEY); unset, Phiora keeps them.
+      PHI_PHIONE: ${PHI_PHIONE:-}
       # The chat model proxy (optional): provider/key/url for the apps' Talk/chat.
       PHI_MODEL_PROVIDER: ${PHI_MODEL_PROVIDER:-}
       PHI_MODEL: ${PHI_MODEL:-}

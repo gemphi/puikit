@@ -1,0 +1,11 @@
+{
+  "_": "Crash reports from the apps (src/crash.mjs). An app sends one the next time it opens after it broke; Phiora adds who was signed in and from where and hands it to Phione (PHI_PHIONE, with PHI_MAIL_KEY, the word Phione's door takes), which keeps it by day. With no Phione set, reports are kept here in <data>/crash/<day>.jsonl. Limits and words; read once at start.",
+  "limit": { "max": 20, "windowMinutes": 60, "read": 500 },
+  "refuse": {
+    "throttled": "Too many crash reports from here - they are taken again in a while.",
+    "report": "A crash report is a JSON object.",
+    "admin_only": "Administrators only.",
+    "day": "A day is written YYYY-MM-DD.",
+    "phione": "Phione did not take the report."
+  }
+}

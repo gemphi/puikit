@@ -30,6 +30,7 @@ import { createBonds, bondRoute } from './bond.mjs';
 import { createNews, newsRoute } from './news.mjs';
 import { MachineError, createMachines } from './machine.mjs';
 import { createAccess } from './access.mjs';
+import { createCrash } from './crash.mjs';
 import { createGate } from './gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -177,6 +178,7 @@ export function createPhiora({
   const machines = createMachines({ dataDir, env });
   // Who is in (access.mjs): joined by invitation or an approved request; only they download the apps.
   const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
+  const crash = createCrash({ dataDir, env, isAdmin: machines.isAdmin });
   // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
   const gate = createGate(gateFile);
 
@@ -240,6 +242,9 @@ export function createPhiora({
       await machines.userRoute(route, { req, res, send, readBody, pathname, searchParams, u });
       if (res.writableEnded || res.headersSent) return;
       await access.route(route, { req, res, send, readBody, pathname, u });
+      if (res.writableEnded || res.headersSent) return;
+      // What broke in an app (crash.mjs), handed on to Phione with who sent it.
+      await crash.route(route, { req, res, send, readBody, searchParams, u });
       if (res.writableEnded || res.headersSent) return;
       // Rooms, hosts, invites and friends shared by their people; one that answered has ended the response.
       await roomRoute(route, { rooms, pathname, readBody, req, res, searchParams, send, u });
