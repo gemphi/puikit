@@ -25,6 +25,7 @@
     "peekCacheGb": 10,
     "peekQueue": 300,
     "peekBeat": 24,
+    "pullBeat": 24,
     "soonSeconds": 2,
     "watchedSeconds": 120,
     "browseFiles": 4000,

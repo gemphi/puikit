@@ -1234,7 +1234,7 @@
         "action": {
           "label": "Submit a project",
           "view": "apply",
-          "app": "phisum"
+          "app": "phipad"
         }
       },
       {
@@ -1284,7 +1284,7 @@
         "empty": "No stakes yet.",
         "action": {
           "label": "Back a pool",
-          "view": "back-pool",
+          "view": "stake-pool",
           "app": "phisum"
         }
       },
@@ -1297,12 +1297,7 @@
           "status",
           "deadline"
         ],
-        "empty": "No grant requests yet.",
-        "action": {
-          "label": "Request a grant",
-          "view": "grant",
-          "app": "phisum"
-        }
+        "empty": "No grant requests yet."
       },
       {
         "title": "Milestones you reported",
@@ -1313,12 +1308,7 @@
           "proof",
           "submittedAt"
         ],
-        "empty": "No milestone reports yet.",
-        "action": {
-          "label": "Report a milestone",
-          "view": "milestone",
-          "app": "phisum"
-        }
+        "empty": "No milestone reports yet."
       },
       {
         "title": "Backer profile",
@@ -1329,12 +1319,7 @@
           "ticket",
           "focus"
         ],
-        "empty": "Not a backer yet.",
-        "action": {
-          "label": "Become a backer",
-          "view": "backer",
-          "app": "phisum"
-        }
+        "empty": "Not a backer yet."
       }
     ],
     "totals": [

@@ -6,3 +6,16 @@
 acro.city, www.acro.city {
 	redir https://phiegg.com/phiegg/world/w_acro_city 302
 }
+
+# Phipal has no domain of its own yet. On 29 November 2026 phipal.com was not ours - it answers from
+# HugeDomains, so it is for sale - and phipal.xyz was unregistered. Until one is bought and pointed here,
+# Phipal is reachable only as a path under another site: phiegg.com/phipal/ and phipad.com/phipal/.
+# When a name is bought, change it in these two blocks and move them into Caddyfile.
+phipal.com {
+	redir / /phipal/ 302
+	import cdn
+	import app
+}
+www.phipal.com {
+	redir https://phipal.com{uri} 301
+}

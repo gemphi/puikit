@@ -47,9 +47,12 @@ test('nothing is pulled unless asked: a tick, or a folder whose auto sync an adm
     assert.equal((await m('PUT', '/machine/file?path=Videos%2Fcut.mp4&mtime=1', 'hello')).status, 409);
     // Pull asks for just that file, once: when it has come it is asked for no more.
     assert.deepEqual((await noor('POST', `/machine/${id}/pull`, { paths: ['Downloads/setup.exe'] })).body.pick, ['Downloads/setup.exe']);
+    // The beat names it outright, so the machine sends it at once rather than when a scan passes it.
+    assert.deepEqual((await m('POST', '/machine/beat', {})).body.pull, ['Downloads/setup.exe']);
     assert.deepEqual((await m('POST', '/machine/index', { files })).body.want, ['Downloads/setup.exe']);
     assert.equal((await m('PUT', '/machine/file?path=Downloads%2Fsetup.exe&mtime=1', 'abcde')).status, 200);
     assert.deepEqual((await noor('GET', `/machine/${id}`)).body.pick, []);
+    assert.deepEqual((await m('POST', '/machine/beat', {})).body.pull, [], 'once it has come the beat names it no more');
     // Auto sync turned on for Documents by an admin: every changed file in it comes by itself, and nothing else.
     const set = await noor('POST', `/machine/${id}/folders`, { folders: [{ path: 'Documents', auto: true }, { path: 'Downloads' }, { path: 'Videos' }] });
     assert.deepEqual(set.body.folders.map((f) => [f.path, f.auto]), [['Documents', true], ['Downloads', false], ['Videos', false]]);

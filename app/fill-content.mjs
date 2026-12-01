@@ -4,8 +4,10 @@
 // stripped and rebuilt on each run. Usage: cd puikit/app && node fill-content.mjs [keys...]
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+// fileURLToPath, not the url's pathname: on Windows the pathname is /C:/... and joining it gives C:\C:\...
+const here = path.dirname(fileURLToPath(import.meta.url));
 const W = path.join(here, 'phiegg/public/worlds');
 const ART = [
   ...fs.readdirSync(W).filter((f) => f.endsWith('.png')).sort().map((f) => 'phiegg:worlds/' + f),
@@ -97,8 +99,8 @@ for (const key of KEYS) {
   }
   const leafWalk = (list) => list.forEach((n) => { if (n.items?.length) leafWalk(n.items); else if (c.menu?.[n.id]) n.pull = withArt({ n: 5, ...c.menu[n.id] }); });
   leafWalk(d.nav);
-  if (c.counts) home.blocks.push({ kind: 'stats', title: 'At a glance', gen: true, items: c.counts.map(([label, kind]) => ({ label, value: '', sub: 'Live from Phiora', count: { kind } })) });
-  else home.blocks.push({ kind: 'stats', title: 'At a glance', items: bank.stats, gen: true });
+  if (c.counts) home.blocks.push({ kind: 'stats', title: 'Figures', gen: true, items: c.counts.map(([label, kind]) => ({ label, value: '', sub: 'Live from Phiora', count: { kind } })) });
+  else home.blocks.push({ kind: 'stats', title: 'Figures', items: bank.stats, gen: true });
   for (const h of [...(c.home ?? []), ...SHARED.home]) home.blocks.push({ kind: h.kind ?? 'grid', title: h.title, sub: h.sub, pull: withArt(h.pull), gen: true });
 
   // Explore and Latest link to the menus and the news page instead of copying them (phi-kit/links.ts resolves
