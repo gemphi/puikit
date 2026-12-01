@@ -3,9 +3,8 @@
 //
 // app/<key>/site.json holds the whole app as data with placeholders; this fills them and writes
 // app/<key>/public/data/<key>.json, the file the one host (app/phi) runs as /<key>/ (or at its own domain).
-//   $tokens   every record of the site's club collection (scripts/collection.json): the same records, ids and picture
-//             keys (club/<club id>/<file>) that collection-import.mjs writes into Phiora's database and the bucket, a
-//             card each; written to public/data/token.json, which the block names as its `source`
+//   $collection  the site's collection key, for the grid's pull of its tokens from Phiora (kind `token`, where
+//                `collection` is it): the records collection-import.mjs puts in the database, never a file in git
 //   $teaser   `teaser` tokens with pictures, spread over the collection
 //   $hero     the first teaser's picture
 //   $stats    the total, the count of each facet value, the traits and how many have a picture online
@@ -30,14 +29,12 @@ const build = (key) => {
   const { spec: set, files, traits, records } = recordsOf(spec.collection);
   const club = core.clubs.find((c) => c.id === set.club);
   const world = core.worlds.find((w) => w.clubId === set.club);
-  // By number; `lead: "picture"` puts the tokens whose picture is online first (until every picture is there).
-  // A card carries only what the site shows; the record itself (srcId, slug, clubId, file) is the database's.
-  const tokens = records.map(({ record: { id, kind, route, number, title, sub, facet, fields, image } }) => ({ id, kind, route, number, title, sub, facet, fields, image }))
-    .sort((a, b) => (spec.lead === 'picture' ? Number(!a.image) - Number(!b.image) : 0) || a.number - b.number);
+  // The records give the page its counts and teaser; the cards themselves come from Phiora when the page opens.
+  const tokens = records.map(({ record: { id, kind, route, number, title, sub, facet, image } }) => ({ id, kind, route, number, title, sub, facet, image }));
 
   const pictured = tokens.filter((x) => x.image);
   const step = Math.max(1, Math.floor(pictured.length / spec.teaser));
-  const teaser = pictured.filter((_, i) => i % step === 0).slice(0, spec.teaser).map(({ fields, ...x }) => x);
+  const teaser = pictured.filter((_, i) => i % step === 0).slice(0, spec.teaser);
   const facetValues = [...new Set(tokens.map((x) => x.facet).filter(Boolean))];
   const count = (v) => tokens.filter((x) => x.facet === v).length;
   // The commonest first: the order a collection's own counts give, with no ladder written by hand.
@@ -60,7 +57,7 @@ const build = (key) => {
         ...(w.cities ?? []).map((c, i) => [(spec.world?.district ?? 'District') + ' ' + (i + 1), c.name + ' · ' + c.vibe])] };
   }).filter((w) => w.image);
   const fill = {
-    $tokens: 'data/token.json', $teaser: teaser, $hero: teaser[0]?.image, $stats: stats, $facets: [spec.all, ...facetValues], $traits: traits,
+    $collection: spec.collection, $teaser: teaser, $hero: teaser[0]?.image, $stats: stats, $facets: [spec.all, ...facetValues], $traits: traits,
     $cities: (world?.cities ?? []).map((c) => ({ title: c.name, body: c.vibe + '.' })),
     $worlds: worlds, $featured: (spec.featured ?? []).map((id) => worlds.find((w) => w.id === id)).filter(Boolean),
   };
@@ -73,10 +70,8 @@ const build = (key) => {
 
   const out = path.join(ROOT, 'app', key, 'public/data', key + '.json');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const tokenFile = path.join(path.dirname(out), 'token.json');
   fs.writeFileSync(out, JSON.stringify(app, null, 1) + '\n');
-  fs.writeFileSync(tokenFile, JSON.stringify(tokens) + '\n');
-  console.log(`${key}: ${fmt(tokens.length)} tokens from ${files.join(', ')}; ${fmt(pictured.length)} with pictures; facets ${facetValues.map((v) => v + ' ' + count(v)).join(', ')}; app ${(fs.statSync(out).size / 1e3).toFixed(0)} KB, tokens ${(fs.statSync(tokenFile).size / 1e6).toFixed(2)} MB`);
+  console.log(`${key}: ${fmt(tokens.length)} tokens from ${files.join(', ')}; ${fmt(pictured.length)} with pictures; facets ${facetValues.map((v) => v + ' ' + count(v)).join(', ')}; app ${(fs.statSync(out).size / 1e3).toFixed(0)} KB`);
 };
 
 const keys = process.argv.slice(2);

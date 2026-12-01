@@ -1,8 +1,7 @@
 {
-  "_": "The Bold Pups site (boldpups.xyz) as data. scripts/world-site.mjs fills the placeholders ($tokens, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the records of its club collection (scripts/collection.json, the same records collection-import.mjs puts in Phiora), Phiegg's club and world records and the media store, and writes public/data/boldpups.json. Edit here, then run: node scripts/world-site.mjs boldpups",
+  "_": "The Bold Pups site (boldpups.xyz) as data. scripts/world-site.mjs fills the placeholders ($collection, $teaser, $stats, $cities, {club.x}, {world.x}, {n}) from the records of its club collection (scripts/collection.json, the same records collection-import.mjs puts in Phiora), Phiegg's club and world records and the media store, and writes public/data/boldpups.json. Edit here, then run: node scripts/world-site.mjs boldpups",
   "key": "boldpups",
   "collection": "boldpups",
-  "lead": "picture",
   "teaser": 8,
   "stat": {
     "total": "Pups",
@@ -100,7 +99,16 @@
         "blocks": [
           {
             "kind": "grid",
-            "source": "$tokens",
+            "pull": {
+              "kind": "token",
+              "where": {
+                "collection": "$collection"
+              },
+              "all": true,
+              "sub": "sub",
+              "facet": "facet",
+              "lead": "image"
+            },
             "filter": "$traits",
             "sort": [
               "title"

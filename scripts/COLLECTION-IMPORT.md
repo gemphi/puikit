@@ -48,14 +48,21 @@ The flags combine: `node scripts/collection-import.mjs boldpups --pull --db --se
 So yes, the Bold Pups pictures need downloading: 5,601 BPSC renders are only on Drive. `--pull` fetches them once
 rclone is set up.
 
-## The sites until they read Phiora
+## The sites read their tokens from Phiora
 
-`scripts/world-site.mjs` builds the Bold Pups and Epic Pods sites from the same records (`collection.mjs`), so card
-ids and picture keys match the database. It still writes `app/<site>/public/data/token.json`, a copy of the cards for
-the site's grid. That copy should go once the sites read tokens from Phiora, which needs two things:
+The Bold Pups and Epic Pods collection grids pull their tokens live from Phiora. The pull in `site.json` is
+`{ kind: "token", where: { collection }, all: true, lead: "image" }`. It pages through `GET /tree/rows` 500 rows at a
+time, with the pictured tokens first. No token file is in git any more.
 
-- the grid has to read them live, with paging past Phiora's 500-row page;
-- the production database has to hold the records first, which means running `--db` there.
+`scripts/world-site.mjs` still builds each site's page document (counts, teaser and team cards) from the same
+records, so those ids and picture keys match the database.
+
+**Order on a server:** run `--db` against that server's database before the site change reaches it. Until then, a
+site's collection grid is empty.
+
+The import writes one record at a time through the store's `saveItem`. Each write recounts the items and adds a
+change-log entry, so 10,000 records take several minutes and log 10,000 changes. A bulk method on the stores
+(Postgres, SQLite, JSON) would make it one transaction.
 
 The sites' own media (city renders, club group pictures, the world fonts) go through `scripts/media/bucket.mjs`.
 Both scripts send through `scripts/media/s3.mjs`.

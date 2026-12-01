@@ -222,7 +222,16 @@
    "blocks": [
     {
      "kind": "grid",
-     "source": "data/token.json",
+     "pull": {
+      "kind": "token",
+      "where": {
+       "collection": "epicpods"
+      },
+      "all": true,
+      "sub": "sub",
+      "facet": "facet",
+      "lead": "image"
+     },
      "filter": [
       "Rarity",
       "Character",

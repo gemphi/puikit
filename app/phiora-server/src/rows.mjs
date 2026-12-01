@@ -1,5 +1,5 @@
 // A page of one kind's records, for the pulls the apps show (a menu's top five pools, a home grid of quests):
-//   GET /tree/rows?kind=pool&n=8&sort=supply&dir=desc&where=status:live,category:art&join=worldId
+//   GET /tree/rows?kind=pool&n=8&sort=supply&dir=desc&where=status:live,category:art&join=worldId&at=0
 // → { kind, total, rows }. `where` keeps rows whose field equals the value (as text); `sort` orders by a field
 // (numbers compare as numbers, "$4.2M" and "76/100" by their leading number); `join` adds, for each named reference
 // field, the record it points at as { id, name, image } under the field's name without Id (worldId → world).
@@ -19,7 +19,9 @@ export async function rowsOf(store, params) {
   const total = rows.length;
   const sort = params.get('sort');
   if (sort) { const dir = params.get('dir') === 'asc' ? 1 : -1; rows = [...rows].sort((a, b) => dir * cmp(a[sort], b[sort])); }
-  rows = rows.slice(0, n);
+  // `at` pages through a kind larger than one page (a collection's 10,000 tokens): rows at..at+n.
+  const at = Math.max(0, Number(params.get('at')) || 0);
+  rows = rows.slice(at, at + n);
   if (joins.length) {
     const index = new Map(); for (const k of new Set(joins.map(refKind))) for (const r of got[k] ?? []) index.set(k + ':' + r.id, r);
     rows = rows.map((r) => { const o = { ...r }; for (const f of joins) { const t = index.get(refKind(f) + ':' + r[f]); if (t) o[f.replace(/Id$/, '')] = { id: t.id, name: t.name ?? t.title, image: t.image ?? null }; } return o; });
