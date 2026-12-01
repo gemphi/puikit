@@ -4,6 +4,10 @@
   "start": "lora",
   "people": "data/room.json",
   "direct": "direct",
+  "robot": {
+    "empty": "cdn:phiogy/robot/robot-empty.svg",
+    "home": "cdn:phiogy/robot/robot-wave.svg"
+  },
   "nav": [
     {
       "id": "direct",
@@ -362,6 +366,18 @@
           "icon": "box"
         }
       ]
+    },
+    {
+      "id": "help-group",
+      "label": "Help",
+      "icon": "help",
+      "items": [
+        {
+          "id": "help-centre",
+          "label": "Phiogy help",
+          "icon": "help"
+        }
+      ]
     }
   ],
   "views": {
@@ -702,6 +718,15 @@
           "app": "phiogy",
           "source": "data/room.json",
           "room": "v_moonbirds-2"
+        }
+      ]
+    },
+    "help-centre": {
+      "title": "",
+      "blocks": [
+        {
+          "kind": "help",
+          "source": "data/help.json"
         }
       ]
     },
