@@ -70,7 +70,8 @@ export async function accountRoute(route, { RESET_TTL, accountOf, browserOf, dem
       if (u.guest) return fail(res, 401, 'sign_in', 'Sign in first.');
       const { current, password } = (await readBody(req)) || {}; const key = (req.socket.remoteAddress || '') + '|' + u.handle;
       if (signins.blocked(key)) return fail(res, 429, 'throttled', 'Too many tries — wait a few minutes.');
-      if (!verifyPassword(current, u.passwordHash)) { signins.fail(key); return fail(res, 401, 'bad_credentials', 'Current password is wrong.'); }
+      // An account made by a code has no password yet: its first one needs none before it.
+      if (u.passwordHash && !verifyPassword(current, u.passwordHash)) { signins.fail(key); return fail(res, 401, 'bad_credentials', 'Current password is wrong.'); }
       u.passwordHash = hashPassword(checkPassword(password)); await store.saveUser(u); await store.dropUserSessions(u.id, sid);
       return send(res, 200, me(u));
     }
@@ -92,7 +93,7 @@ export async function accountRoute(route, { RESET_TTL, accountOf, browserOf, dem
       const { password, confirm } = (await readBody(req)) || {};
       if (!u.guest) {
         if (String(confirm || '').toLowerCase() !== u.handle) return fail(res, 400, 'confirm', 'Type your handle to confirm.');
-        if (!verifyPassword(password, u.passwordHash)) return fail(res, 401, 'bad_credentials', 'Password is wrong.');
+        if (u.passwordHash && !verifyPassword(password, u.passwordHash)) return fail(res, 401, 'bad_credentials', 'Password is wrong.');
       }
       await store.deleteUser(u.id); res.setHeader('set-cookie', 'phi_sid=; Path=/; Max-Age=0');
       return send(res, 200, { ok: true });

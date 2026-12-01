@@ -1,0 +1,12 @@
+{
+  "_": "Signing in, or making an account, by a code mailed (src/code.mjs). Phione makes, mails and checks the codes (its data/code.tsv: digits, how long a code works, tries, the letter); Phiora decides who the code signs in, and makes the account the first time. How many asks one place may make, the app a code is for, and every word said. Read once at start.",
+  "app": "Phiogy",
+  "limit": { "max": 12, "windowMinutes": 15 },
+  "refuse": {
+    "throttled": "Too many tries - wait a few minutes.",
+    "login": "Give your email, or your handle.",
+    "code": "That code is wrong or has run out.",
+    "phione": "Codes cannot be sent just now. Sign in with your password, or try again soon.",
+    "signed_in": "Sign out first to make another account."
+  }
+}

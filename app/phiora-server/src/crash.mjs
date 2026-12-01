@@ -9,6 +9,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { throttle } from './auth.mjs';
+import { phioneFromEnv } from './phione.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const CRASH_DATA = JSON.parse(readFileSync(join(here, '..', 'data', 'crash.json'), 'utf8'));
@@ -16,8 +17,7 @@ const WORD = CRASH_DATA.refuse;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export function createCrash({ dataDir, env = process.env, isAdmin, fetchImpl = fetch }) {
-  const phione = String(env.PHI_PHIONE || '').replace(/\/+$/, '');
-  const headers = { 'content-type': 'application/json', ...(env.PHI_MAIL_KEY ? { authorization: 'Bearer ' + env.PHI_MAIL_KEY } : {}) };
+  const phione = phioneFromEnv(env, fetchImpl);
   const folder = join(dataDir, 'crash');
   const reports = throttle({ max: CRASH_DATA.limit.max, windowMs: CRASH_DATA.limit.windowMinutes * 60 * 1000 });
   const refuse = (send, res, status, code) => send(res, status, { error: code, message: WORD[code] });
@@ -42,17 +42,16 @@ export function createCrash({ dataDir, env = process.env, isAdmin, fetchImpl = f
       if (!body || typeof body !== 'object' || Array.isArray(body)) return refuse(send, res, 400, 'report');
       // Who sent it is Phiora's to say: what the app wrote under `who` is not believed.
       const report = { ...body, who: u ? { id: u.id, handle: u.handle ?? '', name: u.name ?? '', guest: !!u.guest } : undefined, address, agent: String(req.headers['user-agent'] || '') };
-      if (!phione) { keep(report); return send(res, 200, { ok: true }); }
-      const r = await fetchImpl(phione + '/crash', { method: 'POST', headers, body: JSON.stringify(report) }).catch(() => null);
-      return r?.ok ? send(res, 200, { ok: true }) : refuse(send, res, 502, 'phione');
+      if (!phione.at) { keep(report); return send(res, 200, { ok: true }); }
+      return (await phione.ask('POST', '/crash', report)).ok ? send(res, 200, { ok: true }) : refuse(send, res, 502, 'phione');
     }
     if (route === 'GET /crash') {
       if (!u || u.guest || !isAdmin(u)) return refuse(send, res, 403, 'admin_only');
       const day = searchParams.get('day') || today();
       if (!DAY.test(day)) return refuse(send, res, 400, 'day');
-      if (!phione) return send(res, 200, kept(day));
-      const r = await fetchImpl(phione + '/crash?day=' + day, { headers }).catch(() => null);
-      return r?.ok ? send(res, 200, await r.json()) : refuse(send, res, 502, 'phione');
+      if (!phione.at) return send(res, 200, kept(day));
+      const r = await phione.ask('GET', '/crash?day=' + day);
+      return r.ok ? send(res, 200, r.body) : refuse(send, res, 502, 'phione');
     }
   }
   return { route };

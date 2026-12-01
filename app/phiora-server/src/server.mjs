@@ -31,6 +31,7 @@ import { createNews, newsRoute } from './news.mjs';
 import { MachineError, createMachines } from './machine.mjs';
 import { createAccess } from './access.mjs';
 import { createCrash } from './crash.mjs';
+import { createCode } from './code.mjs';
 import { createGate } from './gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -179,6 +180,7 @@ export function createPhiora({
   // Who is in (access.mjs): joined by invitation or an approved request; only they download the apps.
   const access = createAccess({ dataDir, env, store, mailer, isAdmin: machines.isAdmin });
   const crash = createCrash({ dataDir, env, isAdmin: machines.isAdmin });
+  const code = createCode({ env });
   // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
   const gate = createGate(gateFile);
 
@@ -234,6 +236,9 @@ export function createPhiora({
       if (res.writableEnded) return;
       // One sign-in for every app's domain (sign.mjs).
       await signRoute(route, { delegation, fail, me, readBody, req, res, send, sid, store, u });
+      if (res.writableEnded) return;
+      // Signing in, or making an account, by a code Phione mails (code.mjs).
+      await code.route(route, { accountOf, me, readBody, req, res, seedHandles, send, sid, store, u });
       if (res.writableEnded) return;
       // A member's own routes (member.mjs); one that answered has ended the response.
       await memberRoute(route, { SERVER_DOCS, catalog, designers, docRead, fail, money, pathname, readBody, req, res, searchParams, send, store, u });
