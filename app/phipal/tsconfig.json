@@ -52,6 +52,8 @@
   ],
   "exclude": [
     "../../puiapp/src/**/*.test.ts",
-    "../../puiapp/src/**/*.test.tsx"
+    "../../puiapp/src/**/*.test.tsx",
+    "../../puiapp/src/main.tsx",
+    "../../puiapp/src/module/near.tsx"
   ]
 }
