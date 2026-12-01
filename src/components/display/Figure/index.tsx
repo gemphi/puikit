@@ -29,7 +29,7 @@ export const Figure = ({ label, value, intent, share }: FigureProps) => {
   return (
     <Stack direction="column" gap={1} flex="1 1 4rem" minWidth="0">
       {words}
-      <Box className="phi-holder" style={{ padding: 'var(--phi-space-2) var(--phi-space-3)' }}><ProgressBar value={share} size="sm" animate={false} /></Box>
+      <ProgressBar value={share} size="sm" animate={false} />
     </Stack>
   );
 };

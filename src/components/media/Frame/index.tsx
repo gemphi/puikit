@@ -30,10 +30,12 @@ export type FrameProps = Omit<React.HTMLAttributes<HTMLElement>, 'color'> & {
  * not a full card. Images inside fill it and keep their proportions (`Image fit="contain"`).
  */
 export const Frame = ({ ratio: own = '3/4', rounded = 'lg', place = 'center', tint, tintStrength = 24, ink, width, flex, maxWidth, className, children, ...props }: FrameProps) => {
-  // Inside a Fit (an expanded picture) the frame takes the Fit's shape, so it fills the stage.
-  const ratio = useFitRatio() ?? own;
+  // Inside a Fit (an expanded picture) the frame takes the Fit's shape, so it fills the stage. A frame of a set width
+  // (a round mark, a thumbnail) keeps its own size and shape: a card's mosaic cell never stretches it.
+  const fit = useFitRatio(); const fixed = !!width && width !== '100%';
+  const ratio = fixed ? own : fit ?? own;
   return (
-  <Box className={cn('pui-frame', styles.frame, styles[`r-${rounded}`], place === 'end-start' && styles.endStart, maxWidth && styles.centered, className)}
+  <Box data-fixed={fixed ? '' : undefined} className={cn('pui-frame', styles.frame, styles[`r-${rounded}`], place === 'end-start' && styles.endStart, maxWidth && styles.centered, className)}
     style={{ aspectRatio: ratio, width, flex, maxWidth, color: ink, ['--pui-frame-tint' as string]: tint, ['--pui-frame-strength' as string]: tint ? `${tintStrength}%` : undefined }}
     data-tint={tint ? '' : undefined} {...props}>
     {children}

@@ -76,9 +76,9 @@ export const Grid: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
   return (
     <ListView<GridRow> key={mode} rows={rows} keyOf={(r) => String(r.i)} text={textOf} sorts={sortsFor(all, b.sort)} facets={facetsFor(all, b.filter, b.facet ? ['facet'] : [])}
       mode={mode} modes={modes} toolbar={b.toolbar !== false} count={countOf} empty={LIST.empty} cols={b.cols ?? 4} minItemWidth={b.minItemWidth ?? GRID_MIN}
-      // Cards with pictures take the mosaic's sizes; cards of words alone keep their own height, so none stands half empty.
-      // `mosaic: false` keeps every picture card one size (a collection of portraits); `pageSize` pages a long one.
-      mosaic={b.mosaic ?? rows.some((r) => r.it.image)} pageSize={b.pageSize} tabs={tabs ?? undefined} lead={more ?? undefined}
+      // Every grid is a mosaic, big cards among small ones (Phiegg's), words alone or pictures; `mosaic: false` keeps
+      // every card one size (a collection of portraits); `pageSize` pages a long one.
+      mosaic={b.mosaic ?? true} pageSize={b.pageSize} tabs={tabs ?? undefined} lead={more ?? undefined}
       render={(r, m) => (m === 'slide' && r.it.image ? <SlideTile it={r.it} figure={b.shape === 'figure'} onOpen={() => onOpen(r.it)} /> : card(r.it, r.i, m === 'list'))}
       // Tile: one sideways row of cards a fixed width.
       slider={(list) => <Box scroll="x" paddingBottom={2}><Stack direction="row" gap={3} align="stretch">{list.map((r) => <Box key={r.i} width={TILE_W} flex="none">{card(r.it, r.i, false)}</Box>)}</Stack></Box>}

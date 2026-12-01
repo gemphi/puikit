@@ -7,10 +7,9 @@ import { Stack } from '../../layout/Stack';
 import { Text } from '../../primitives/Text';
 import { Pressable } from '../../primitives/Pressable';
 import { Drawer } from '../../overlays/Drawer';
-import { Menu as MenuIcon } from 'lucide-react';
 import { ShellProvider } from './context';
 import { useLayoutRoot, usePuiTheme } from '../../../providers';
-import { ShellBrand } from './Brand';
+import { ShellBrand, ShellMenu } from './Brand';
 import { APPS, Rail } from './Rail';
 import { AppsList, GroupMenu, PageMenu, PhoneRail, PhoneTabs } from './Panel';
 import { entriesOf, leafOf, type AppShellApp, type AppShellGroup, type AppShellLabels, type AppShellLeaf, type AppShellPreview, type AppShellTab } from './types';
@@ -87,7 +86,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   // middle or at the foot become that one menu: its icon opens them in the second column, each its own run there.
   const folded = given.filter((g) => g.place === 'center' || g.place === 'bottom');
   const groups: AppShellGroup[] = folded.length > 1
-    ? [...given.filter((g) => !folded.includes(g)), { id: '__menu', label: L.menu, icon: <MenuIcon size={20} />, place: 'center', items: folded.flatMap((g) => entriesOf(g)), sections: folded.map((g) => ({ id: g.id, items: entriesOf(g), place: g.place === 'bottom' ? 'bottom' : 'top' })) }]
+    ? [...given.filter((g) => !folded.includes(g)), { id: '__menu', label: L.menu, icon: <ShellMenu />, place: 'center', items: folded.flatMap((g) => entriesOf(g)), sections: folded.map((g) => ({ id: g.id, items: entriesOf(g), place: g.place === 'bottom' ? 'bottom' : 'top' })) }]
     : given;
   const footGroups = foot.filter((f): f is AppShellGroup => Array.isArray(f.items) && f.items.length > 0);
   const footLeaves = foot.filter((f) => !f.items?.length);
@@ -145,7 +144,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const menu = { view, go, onPreview: pulled, foldLabel: L.fold };
   const footRows = footLeaves.map((f) => (
     <Pressable key={f.id} row gap={3} fill hover minHeight="40px" paddingX={3} className={styles.navRow} aria-current={view === f.id ? 'page' : undefined} onClick={() => go(f.id)}>
-      {f.icon ?? null}<Text as="span" intent="inherit" weight={view === f.id ? 'bold' : 'medium'}>{f.label}</Text>
+      {f.icon ? <Box as="span" className="pui-label-icon" aria-hidden="true">{f.icon}</Box> : null}<Text as="span" intent="inherit" weight={view === f.id ? 'bold' : 'medium'}>{f.label}</Text>
     </Pressable>
   ));
   const panelBody = railId === APPS ? <Box className={styles.panelGroup}><AppsList apps={apps ?? []} moreLabel={L.moreApps} /></Box>
@@ -169,7 +168,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       <Box className={cn(styles.root, open ? styles.open : styles.closed, bar && styles.withTabs, className)}>
         <Box ref={setStage} className={styles.stage} aria-hidden />
         <Box as="header" className={styles.head}>
-          {!bar && <Pressable className={cn(styles.railBtn, styles.menuBtn)} aria-label={L.menu} onClick={() => setDrawer(true)}><MenuIcon size={20} /></Pressable>}
+          {!bar && <Pressable className={cn(styles.railBtn, styles.menuBtn)} aria-label={L.menu} onClick={() => setDrawer(true)}><ShellMenu /></Pressable>}
           <ShellBrand brand={brand} open={open} onToggle={() => setOpen(!open)} openLabel={L.openMenu} closeLabel={L.closeMenu}
             onHome={() => { const first = entriesOf(groups[0] ?? { id: '', label: '', items: [] }).find((e) => !e.head); if (first) go(first.id); }} />
           <Box className={styles.lane}>
@@ -194,7 +193,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           ) : null}
         </Box>
         {phoneGroups.length ? <PhoneRail label={L.menu} groups={phoneGroups} on={drawer ? phoneId : ''} current={groupOfView} pick={pickPhone} />
-          : tabs?.length ? <PhoneTabs tabs={tabs} view={view} go={go} menu={{ label: L.menu, icon: <MenuIcon size={18} />, open: drawer, onClick: () => setDrawer(!drawer) }} /> : null}
+          : tabs?.length ? <PhoneTabs tabs={tabs} view={view} go={go} menu={{ label: L.menu, icon: <ShellMenu size={18} />, open: drawer, onClick: () => setDrawer(!drawer) }} /> : null}
 
         <Drawer isOpen={drawer} onClose={() => setDrawer(false)} position="left" size="md" title={phoneGroup?.label ?? brand.name}
           footer={phoneGroup ? <PhoneRail inDrawer label={L.menu} groups={phoneGroups} on={phoneId} current={groupOfView} pick={pickPhone} /> : undefined}>
@@ -211,6 +210,6 @@ export const AppShell: React.FC<AppShellProps> = ({
 };
 
 export { APPS as APPS_RAIL } from './Rail';
-export { ShellBack, ShellBackButton, ShellPin } from './Brand';
+export { ShellBack, ShellBackButton, ShellMenu, ShellPin } from './Brand';
 export * from './context';
 export default AppShell;

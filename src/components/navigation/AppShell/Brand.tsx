@@ -13,6 +13,14 @@ export const ShellPin: React.FC<{ open: boolean }> = ({ open }) => (
   </svg>
 );
 
+/** The menu: two rounded lines, the top one longer, drawn like the pin (the same box, line and weight). */
+export const ShellMenu: React.FC<{ size?: number }> = ({ size = 20 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden="true">
+    <path d="M4 9h16" />
+    <path d="M4 15h9" />
+  </svg>
+);
+
 /** The back arrow, drawn like the pin: the same box, the same rounded line, the same weight. */
 export const ShellBack: React.FC = () => (
   <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

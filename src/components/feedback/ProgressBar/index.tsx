@@ -18,6 +18,9 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
   color?: string;
   /** A second colour for the rest of the track, so the bar shows two shares (for and against). */
   rest?: string;
+  /** A bar sits in a holder of the page's light (tokens.scss .phi-holder), never bare on a card; `bare` leaves it out
+   *  (the page's own loading line along the window's top). */
+  bare?: boolean;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
@@ -28,6 +31,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   size = 'md',
   color,
   rest,
+  bare = false,
   className,
   style,
   ...props
@@ -35,7 +39,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const isIndeterminate = value === undefined;
   const percentage = isIndeterminate ? 100 : Math.min(Math.max(value * 100, 0), 100);
 
-  return (
+  const bar = (
     <Box
       className={cn(
         styles.progressBar,
@@ -56,6 +60,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       <Box className={styles.meter} style={{ width: `${percentage}%` }} />
     </Box>
   );
+  return bare ? bar : <Box className={cn('phi-holder', styles.holder)}>{bar}</Box>;
 };
 
 export default ProgressBar;
