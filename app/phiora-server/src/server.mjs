@@ -235,7 +235,7 @@ export function createPhiora({
       await accountRoute(route, { RESET_TTL, accountOf, browserOf, demoLogin, devLinks, fail, forgots, linkFor, loopback, mailer, me, readBody, req, res, seedHandles, seedUsers, send, sendVerify, sessionId, sid, signins, store, token, u });
       if (res.writableEnded) return;
       // One sign-in for every app's domain (sign.mjs).
-      await signRoute(route, { delegation, fail, me, readBody, req, res, send, sid, store, u });
+      await signRoute(route, { delegation, fail, me, originOk, readBody, req, res, send, sid, store, u });
       if (res.writableEnded) return;
       // Signing in, or making an account, by a code Phione mails (code.mjs).
       await code.route(route, { accountOf, me, readBody, req, res, seedHandles, send, sid, store, u });
