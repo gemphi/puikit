@@ -8,6 +8,7 @@ import { Head, ItemPanel, YouView } from '@phi-kit/views';
 import { SettingsView } from '@phi-kit/settings';
 import { ontologyStore } from './state/ontologyStore';
 import { useAccessView } from './view/access';
+import { useCrashView } from './view/crash';
 import { useAgentView } from './view/agent';
 import { useDocView } from './view/doc';
 import { PLAYBOOK_VIEW, SPATIAL_VIEW } from './view/fixed';
@@ -34,6 +35,7 @@ const NAV = [
   { id: 'watch', label: 'Watch', icon: 'check', items: [
     { id: 'logs', label: 'Logs · PhiLog', icon: 'file' },
     { id: 'security', label: 'Security · PhiSec', icon: 'check' },
+    { id: 'crash', label: 'Crashes', icon: 'file' },
   ] },
   { id: 'operate', label: 'Operate', icon: 'grid', items: [
     { id: 'orchestration', label: 'Playbooks', icon: 'grid' },
@@ -52,6 +54,7 @@ const VIEW: Record<string, () => ConsoleView> = {
   spatial: () => SPATIAL_VIEW,
   logs: useLogView,
   security: useSecurityView,
+  crash: useCrashView,
   orchestration: () => PLAYBOOK_VIEW,
   governance: useGovernanceView,
   docs: useDocView,
