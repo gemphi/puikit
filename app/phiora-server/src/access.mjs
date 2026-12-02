@@ -16,6 +16,7 @@
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinMail, templates } from './mail.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const ACCESS_DATA = JSON.parse(readFileSync(join(here, '..', 'data', 'access.json'), 'utf8'));
@@ -38,7 +39,8 @@ export function createAccess({ dataDir, env = process.env, store, mailer, isAdmi
   /** Tell a person let in where to download, by mail where they gave an address (the mail may only be queued). */
   async function tell(person) {
     if (!person.email) return;
-    try { await mailer.send({ to: person.email, subject: ACCESS_DATA.mail.subject, text: fill(ACCESS_DATA.mail.text, { name: person.name || person.handle || '', link: ACCESS_DATA.link }) }); log('phiora', 'mailed the download', { person: person.handle || person.id }); }
+    const values = { app: templates(env).app ?? 'Phiogy', name: person.name || person.handle || '', email: person.email, link: ACCESS_DATA.link };
+    try { await mailer.send({ to: person.email, subject: ACCESS_DATA.mail.subject, text: fill(ACCESS_DATA.mail.text, values), look: ACCESS_DATA.mail.look, values }); log('phiora', 'mailed the download', { person: person.handle || person.id }); }
     catch (e) { log('phiora', 'mail failed', { person: person.handle || person.id, why: String(e?.message || e).slice(0, 200) }); }
   }
 
@@ -107,6 +109,11 @@ export function createAccess({ dataDir, env = process.env, store, mailer, isAdmi
       if (person) all.people[person.id] = { ...card(person), state: 'in', at: Date.now(), by: who, via: 'invite' };
       save(all); log(who, 'invited', { who: name });
       if (person) await tell(all.people[person.id]);
+      // An address with no account yet is told it is invited; the invitation waits for it (a handle has no address).
+      if (!person && name.includes('@')) {
+        try { await mailer.send(joinMail(name, u.name || who, ACCESS_DATA.link)); log('phiora', 'mailed the invitation', { who: name }); }
+        catch (e) { log('phiora', 'mail failed', { who: name, why: String(e?.message || e).slice(0, 200) }); }
+      }
       return send(res, 200, { ok: true, in: !!person });
     }
   }

@@ -1,19 +1,32 @@
 {
-  "_": "Account emails. Edit the words here; they are read again for every email sent, so no restart is needed. Placeholders: {app} {name} {email} {code} {link} {minutes} {hours}.",
+  "_": "Account emails. Edit the words here; they are read again for every email sent, so no restart is needed. Placeholders: {app} {name} {email} {code} {link} {minutes} {hours}. \"look\" names the letter Phione shows it as (phione data/letter/word.tsv): the same words in the house's box of light; the text here is the words-only part beside it.",
   "app": "Phiogy",
   "from": "Phiogy <hello@phiogy.com>",
   "template": {
     "verify": {
       "subject": "Your {app} code: {code}",
-      "text": "Hi {name},\n\nYour code to confirm {email} for {app} is:\n\n    {code}\n\nEnter it in {app} to finish signing up. Or open this link:\n{link}\n\nThe code and the link work once and expire in {hours} hours. If you didn't sign up, ignore this email.\n\nThe {app} team"
+      "text": "Hello {name},\n\nYour code to confirm {email} for {app} is:\n\n    {code}\n\nEnter it in {app} to finish signing up. Or open this link:\n{link}\n\nThe code and the link work once and expire in {hours} hours. If you didn't sign up, ignore this email.\n\nThe {app} team",
+      "look": "verify"
     },
     "reset": {
       "subject": "Reset your {app} password",
-      "text": "Hi {name},\n\nSomeone asked to reset the password for your {app} account. To choose a new one:\n{link}\n\nThe link works once and expires in {minutes} minutes. If it wasn't you, ignore this email: your password stays the same.\n\nThe {app} team"
+      "text": "Hello {name},\n\nSomeone asked to reset the password for your {app} account. To choose a new one:\n{link}\n\nThe link works once and expires in {minutes} minutes. If it wasn't you, ignore this email: your password stays the same.\n\nThe {app} team",
+      "look": "reset"
     },
     "invite": {
       "subject": "Your {app} work machine invitation",
-      "text": "Hi {name},\n\nYour administrator invited this machine to {app} work sync. Your invitation code is:\n\n    {code}\n\nOpen {app}, sign in, and enter it in the Work sync steps. It works once.\n\nThe {app} team"
+      "text": "Hello {name},\n\nYour administrator invited this machine to {app} work sync. Your invitation code is:\n\n    {code}\n\nOpen {app}, sign in, and enter it in the Work sync steps. It works once.\n\nThe {app} team",
+      "look": "machine"
+    },
+    "changed": {
+      "look": "changed",
+      "subject": "Your {app} password was changed",
+      "text": "Hello {name},\n\nThe password for your {app} account was just changed, and every other place you were signed in was signed out.\n\nIf it was you, there is nothing to do. If it wasn't, choose a new password now:\n{link}\n\nThe link works once and runs out in {minutes} minutes.\n\nThe {app} team"
+    },
+    "join": {
+      "look": "join",
+      "subject": "{by} invited you to {app}",
+      "text": "Hello,\n\n{by} invited you to join {app}. Sign in with {email} and you are in at once: no request, no wait.\n{link}\n\nThe invitation waits for {email} until you use it. If you don't know {by}, you can leave this letter.\n\nThe {app} team"
     }
   }
 }
