@@ -1,5 +1,5 @@
 {
-  "_": "Account emails. Edit the words here; they are read again for every email sent, so no restart is needed. Placeholders: {app} {name} {email} {code} {link} {minutes} {hours}. \"look\" names the letter Phione shows it as (phione data/letter/word.tsv): the same words in the house's box of light; the text here is the words-only part beside it.",
+  "_": "Account emails. Edit the words here; they are read again for every email sent, so no restart is needed. Placeholders: {app} {name} {email} {code} {link} {minutes} {hours} {days} {handle}. \"look\" names the letter Phione shows it as (phione data/letter/word.tsv): the same words in the house's box of light; the text here is the words-only part beside it.",
   "app": "Phiogy",
   "from": "Phiogy <hello@phiogy.com>",
   "template": {
@@ -27,6 +27,21 @@
       "look": "join",
       "subject": "{by} invited you to {app}",
       "text": "Hello,\n\n{by} invited you to join {app}. Sign in with {email} and you are in at once: no request, no wait.\n{link}\n\nThe invitation waits for {email} until you use it. If you don't know {by}, you can leave this letter.\n\nThe {app} team"
+    },
+    "asked": {
+      "look": "asked",
+      "subject": "Your request to join {app}",
+      "text": "Hello {name},\n\nThank you for asking to join {app}. Due to an unprecedented number of interested people, we are more than flattered by your interest in receiving an invite to our virtual world.\n\nYour request is on the list. We send invitations every day, by hand and by a draw; when yours comes, it holds a code that lets you in.\n\nThe {app} team"
+    },
+    "review": {
+      "look": "review",
+      "subject": "{name} asks to join {app}",
+      "text": "Hello,\n\n{name} ({email}, @{handle}) asks to join {app}. Approve or reject the request here:\n{link}\n\nApproving mails them an invitation code; rejecting tells them nothing.\n\n{app}"
+    },
+    "invited": {
+      "look": "invited",
+      "subject": "Your invitation to {app}",
+      "text": "Hello {name},\n\nYou are invited to {app}. Sign in, and enter this code when you are asked:\n\n    {code}\n\nIt works for {days} days; after that you are back on the list.\n{link}\n\nThe {app} team"
     }
   }
 }

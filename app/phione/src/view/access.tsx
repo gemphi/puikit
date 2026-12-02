@@ -6,9 +6,9 @@ import words from './access.json';
 import { usePoll, type ConsoleView } from './part';
 
 /** A person as Phiora keeps their standing (phiora-server/src/access.mjs). */
-type Person = { id: string; name?: string; handle?: string | null; email?: string | null; state: 'asked' | 'in' | 'refused'; at: number; by?: string; via?: string; note?: string };
+type Person = { id: string; name?: string; handle?: string | null; email?: string | null; state: 'asked' | 'invited' | 'in' | 'refused'; at: number; by?: string; via?: string; note?: string };
 type Invite = { who: string; by: string; at: number; used?: { id: string; at: number } };
-type People = { people: Person[]; invites: Invite[]; log: { at: number; who: string; what: string; person?: string }[] };
+type People = { people: Person[]; invites: Invite[]; lottery?: { next: number; count: number }; log: { at: number; who: string; what: string; person?: string }[] };
 
 const say = (line: string, fill: Record<string, string>) => Object.entries(fill).reduce((s, [k, v]) => s.replace('{' + k + '}', v), line);
 const when = (at: number) => <Text as="span" size="sm" numeric>{new Date(at).toLocaleString()}</Text>;
@@ -33,6 +33,7 @@ export const useAccessView = (): ConsoleView => {
   const read = useCallback(() => apiGet<People>('/access/people').then((d) => d && setData(d)), []);
   usePoll(admin, read, 15000);
   const decide = (p: Person, state: 'in' | 'refused') => void apiSend('POST', '/access/decide', { id: p.id, state }).then(read);
+  const draw = () => void apiSend<{ drawn: number }>('POST', '/access/draw').then((r) => { setNote(say(words.lottery.drawn, { n: String(r.ok ? r.body.drawn : 0) })); void read(); });
   const invite = () => {
     const target = name.trim(); if (!target) return;
     void apiSend<{ in: boolean }>('POST', '/access/invite', { who: target }).then((r) => { setNote(say(r.ok && r.body.in ? words.invite.doneIn : words.invite.done, { who: target })); setName(''); void read(); });
@@ -49,8 +50,9 @@ export const useAccessView = (): ConsoleView => {
       <Stack direction="row" gap={1} align="center">
         <Input value={name} placeholder={words.invite.placeholder} aria-label={words.invite.placeholder} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && invite()} />
         <Button size="sm" variant="primary" onClick={invite}>{words.invite.button}</Button>
+        <Button size="sm" variant="outline" onClick={draw}>{words.lottery.draw}</Button>
       </Stack>),
-    noteList: note ? [{ text: note, intent: 'secondary' }] : [],
+    noteList: [...(data?.lottery ? [{ text: say(words.lottery.next, { date: new Date(data.lottery.next).toLocaleString(), count: String(data.lottery.count) }), intent: 'secondary' as const }] : []), ...(note ? [{ text: note, intent: 'secondary' as const }] : [])],
     blocks: [
       { kind: 'table', title: words.asked.title, cols: [words.col.person, words.col.when, words.col.note, ''],
         rows: asked.length ? asked.map((p) => [who(p), when(p.at), <Text key="n" as="span" size="sm">{p.note || ''}</Text>,

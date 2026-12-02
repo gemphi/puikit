@@ -1,3 +1,4 @@
+import { letIn } from './let-in.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -37,6 +38,8 @@ for (const backend of BACKENDS) {
 
       const noor = client(); await noor('GET', '/me'); await noor('POST', '/auth/demo', { userId: 'u_noor' });
       const kai = client(); await kai('GET', '/me'); await kai('POST', '/auth/demo', { userId: 'u_kai' });
+      // Being signed in is not being in (access.mjs): Noor and Kai are let in, as their invitation codes would.
+      letIn(join(root, 'data'), (await noor('GET', '/me')).body.id, (await kai('GET', '/me')).body.id);
       const clubs = async () => (await noor('GET', '/tree?kind=club')).body.sources.find((s) => s.kind === 'club')?.rows ?? [];
       assert.equal((await kai('GET', `/tree/item/club/${OPAL}`)).body.editable, false);
       // Noor founded Opal (ids and refs are md5 now): she may edit it; Kai may not

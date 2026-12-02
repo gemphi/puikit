@@ -1,7 +1,9 @@
 import React from 'react';
 import { Box, Spinner, Stack, Text } from '@pui/components';
 import { appMeta, Barred, loadApp, loadWelcome, type AppData } from './data';
-import { isKeptOut, useMe } from './auth';
+import { isVisitor, useMe } from './auth';
+import { useKeptOut } from './standing';
+import { Gate } from './gate';
 import { openSignIn } from './signin';
 import gate from './gate.json';
 import { Access } from './module/access';
@@ -53,7 +55,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // whenever who is signed in changes, so signing in, or being let in, opens it.
   const [barred, setBarred] = React.useState(false);
   const me = useMe();
-  const visitor = isKeptOut(me, appKey);
+  // Kept out: not signed in, or signed in and not let in (standing.ts); being signed in is not being in.
+  const visitor = useKeptOut(appKey);
   React.useEffect(() => {
     if (visitor) { setData(null); setPeople(null); setBarred(false); return; }
     loadApp(appKey).then((d) => { setBarred(false); setData(d); return resolvePulls(d).then(setData); }, (e) => (e instanceof Barred ? (setData(null), setBarred(true)) : setErr(String(e.message || e))));
@@ -126,18 +129,20 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // A visitor reaches the welcome's pages and the few every app shows anyone (gate.json `page`); any other place (a
   // person, a room, a record, the people, the inbox, an account) asks for the one sign-in first, and opens once they
   // have signed in, the address kept.
-  const shut = guest && !views[cur] && !gate.page.includes(cur);
+  // Anyone not let in reads only the home page: the page the site starts on (its welcome's own first page) and the
+  // built-in welcome (gate.json `page`); any other place shows the way in.
+  const shut = guest && cur !== start && !gate.page.includes(cur);
 
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
   if (barred && welcome === null) return (
-    <Box as="main" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
+    <Box as="main" data-phi-gate="" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
       <Box style={{ width: 'min(32rem, 100%)' }}><Access b={{ kind: 'access', words: words.members }} /></Box>
     </Box>);
 
   let page: React.ReactNode;
   if (shut) page = <Box style={{ width: 'min(32rem, 100%)', margin: 'clamp(1rem, 6vh, 4rem) auto' }}><Access b={{ kind: 'access', words: visitor ? { ...words.members, ...words.gate } : words.members }} /></Box>;
   else if (invite) page = <InvitePage app={appKey} code={invite} go={go} />;
-  else if (cur === '_welcome') page = site ? <AppLanding data={site} go={go} signIn={visitor ? openSignIn : undefined} /> : <Loading />;
+  else if (cur === '_welcome') page = site ? <AppLanding data={site} go={go} signIn={visitor && isVisitor(me) ? openSignIn : undefined} /> : <Loading />;
   else if (onAccount) page = <Profile spec={data?.profile} section={section} mine={mine} onOpen={openItem} />;
   else if (cur === '_settings') page = <SettingsView />;
   else if (cur === '_hosts') page = <Hosts hosts={hosts} go={go} />;
@@ -167,6 +172,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
     const framed = <>{(data.top ?? []).map((b, i) => <Block key={'top' + i} b={b} onOpen={openItem} />)}{page}{(data.foot ?? []).map((b, i) => <Block key={'foot' + i} b={b} onOpen={openItem} />)}</>;
     return (
       <Box as="main" style={{ minHeight: '100vh', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
+        <Gate app={appKey} />
         {data.width ? <Stack direction="column" gap={8} style={{ maxWidth: data.width, margin: '0 auto', containerType: 'inline-size' }}>{framed}</Stack> : framed}
         {sheet}
       </Box>);
@@ -175,6 +181,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   return (
     <PhiShell app={app} nav={nav} side={data?.side} view={cur} onView={go} onRecord={openItem} account={account} people={shown} right={open ? <ItemPanel it={open} onClose={() => setOpen(null)} /> : null}>
       <Moving />
+      <Gate app={appKey} />
       {page}
       {sheet}
       {record && !held ? <RecordSheet kind={record.kind} id={record.id} onClose={() => go(cur)} go={go} formFor={formFor} /> : null}

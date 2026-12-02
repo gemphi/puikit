@@ -1,6 +1,7 @@
 // Rooms shared by their people (room.mjs, host.mjs, bond.mjs): two accounts read each other in a room, a direct
 // room is one room for both, an invite one makes works for another, roles and rights hold on the server, and no
 // unsigned /tree read ever serves a message.
+import { letIn } from './let-in.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -47,7 +48,8 @@ const account = async (handle, ua) => {
   assert.equal(r.status, 200); c.id = r.body.id; return c;
 };
 let ana, ben, cai;
-const people = async () => { ana = await account('ana'); ben = await account('ben'); cai = await account('cai', 'Phiogy (Windows)'); };
+// Being signed in is not being in (access.mjs): the three are let in, as their invitation codes would.
+const people = async () => { ana = await account('ana'); ben = await account('ben'); cai = await account('cai', 'Phiogy (Windows)'); letIn(join(root, 'data'), ana.id, ben.id, cai.id); };
 
 test('two accounts read each other in a room, and a page that asks again hears only what changed', async () => {
   const first = await ben.get('/room/club/lobby');

@@ -23,7 +23,7 @@ export async function readRoute(route, { access, appRecords, appsDir, catalog, f
   // its config) only for people who are in besides (access.mjs); any other app is anyone's. Its document is refused to
   // anyone else, and so are its data files, which nginx serves only after /access/in/<key> says yes (all but the
   // welcome's, gate.json `file`).
-  const barred = async (key, doc) => { const u = await who(); return gate.appRefusal(u, key) ?? access.refusal(u, doc); };
+  const barred = async (key, doc) => access.refusal(await who(), doc, gate.invites(key));
   let m;
   if (req.method === 'GET' && (m = pathname.match(/^\/app\/([\w-]+)$/))) {
     const got = await appDoc(m[1]);

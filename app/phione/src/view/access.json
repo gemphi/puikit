@@ -1,15 +1,61 @@
 {
   "_": "Phione's Access page (access.tsx): who is in Phiegg. Every word on it. The rules are Phiora's (phiora-server/src/access.mjs).",
   "title": "Access",
-  "sub": "Phiegg is joined by invitation, or by a request an administrator approves. Only people who are in may download its apps. Everyone with an account from before 28 November 2026 is in already.",
+  "sub": "Phiegg and its apps are by invitation. Signing up is asking; approving (here, from the letter, or by the draw) mails an invitation code that works for four days. Nobody is in by being signed in.",
   "denied": "Administrators only. Sign in as an administrator of Phiora to let people in.",
-  "invite": { "placeholder": "Invite by handle or email", "button": "Invite", "done": "Invited {who}.", "doneIn": "{who} has an account, and is in now." },
-  "asked": { "title": "Asking to join", "empty": "Nobody is waiting." },
-  "decided": { "title": "Let in, and not" },
-  "invites": { "title": "Invitations", "used": "Used", "open": "Waiting for the account" },
-  "log": { "title": "What happened" },
-  "col": { "person": "Person", "when": "When", "note": "Note", "state": "Standing", "by": "By", "who": "Invited", "what": "What" },
-  "state": { "asked": "Asking", "in": "In", "refused": "Not let in" },
-  "via": { "invite": "by invitation", "before": "from before", "admin": "administrator" },
-  "action": { "in": "Let in", "refuse": "Not now", "again": "Let in after all" }
+  "invite": {
+    "placeholder": "Invite by handle or email",
+    "button": "Invite",
+    "done": "Invited {who}.",
+    "doneIn": "{who} has an account, and is in now."
+  },
+  "asked": {
+    "title": "Asking to join",
+    "empty": "Nobody is waiting."
+  },
+  "decided": {
+    "title": "Let in, and not"
+  },
+  "invites": {
+    "title": "Invitations",
+    "used": "Used",
+    "open": "Waiting for the account"
+  },
+  "log": {
+    "title": "What happened"
+  },
+  "col": {
+    "person": "Person",
+    "when": "When",
+    "note": "Note",
+    "state": "Standing",
+    "by": "By",
+    "who": "Invited",
+    "what": "What"
+  },
+  "state": {
+    "asked": "Asking",
+    "in": "In",
+    "refused": "Not let in",
+    "invited": "Invited"
+  },
+  "via": {
+    "invite": "by invitation",
+    "before": "from before",
+    "admin": "administrator",
+    "lottery": "by the draw",
+    "review": "from the letter",
+    "signup": "signed up",
+    "lapsed": "code ran out"
+  },
+  "action": {
+    "in": "Approve",
+    "refuse": "Not now",
+    "again": "Let in after all"
+  },
+  "lottery": {
+    "draw": "Draw now",
+    "next": "The next draw is on {date}: {count} people from the list are invited.",
+    "drawn": "The draw invited {n}."
+  }
 }

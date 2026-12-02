@@ -104,20 +104,23 @@
   },
   "members": {
     "title": "Members",
-    "guest": "This app is for members of Phiegg. Sign in to come in.",
+    "guest": "Phiegg and its apps are by invitation. Sign in to ask for yours: signing up is asking.",
     "signIn": "Sign in",
-    "none": "You are signed in, but not in yet. Ask to join, or use your invitation.",
-    "note": "A note for the administrators (optional)",
-    "ask": "Ask to join",
-    "asked": "You asked on {date}. You can come in once an administrator lets you in.",
-    "refused": "Your request was not approved.",
+    "asked": "You are on the list since {date}. Due to an unprecedented number of interested people, we are more than flattered by your interest in receiving an invite to our virtual world. When yours comes, it holds a code that lets you in.",
+    "next": "The next draw is on {date}: {count} people from the list are invited.",
+    "invited": "You are invited. Type the code we mailed you; it works until {date}.",
+    "code": "Invitation code",
+    "enter": "Come in",
+    "wrong": "That code is not right, or has run out.",
+    "refused": "You are on the list. We will write when there is a place for you.",
     "in": "You are in.",
     "download": "Download {label}",
     "after": ""
   },
   "gate": {
-    "title": "Sign in",
-    "guest": "Sign in with your Phi One account to see this. One account opens every app."
+    "title": "By invitation",
+    "guest": "Phiegg and its apps are by invitation. Sign in with your Phi One account to ask for yours: signing up is asking.",
+    "close": "Close"
   },
   "host": {
     "add": "Add a host",
@@ -194,8 +197,9 @@
       "layoutSet": [
         "list",
         "deck",
-        "grid"
-      , "slide"],
+        "grid",
+        "slide"
+      ],
       "sort": [
         "title",
         "sub",

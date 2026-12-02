@@ -1,0 +1,13 @@
+{
+  "_": "Phione's Crashes page (crash.tsx): every word on it. The reports are Phione's, read through Phiora (phiora-server/src/crash.mjs, GET /crash?day=).",
+  "title": "Crashes",
+  "sub": "When an app closes by itself, it sends what happened the next time it opens: what broke, where, on what system, and the last steps the person took. Kept by day; only administrators read them.",
+  "denied": "Administrators only. Sign in as an administrator of Phiora to read the crash reports.",
+  "count": "{count} on {day}",
+  "none": "Nothing closed by itself on {day}.",
+  "table": "Reports",
+  "col": { "when": "When", "app": "App", "what": "What broke", "who": "Who", "steps": "Last steps" },
+  "guest": "a guest",
+  "steps": 6,
+  "between": " › "
+}

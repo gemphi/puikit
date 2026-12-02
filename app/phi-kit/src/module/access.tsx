@@ -1,49 +1,56 @@
 import React from 'react';
-import { Box, Button, Stack, Text, Textarea, Title } from '@pui/components';
-import { apiGet, apiSend, apiUrl } from '../api';
-import { useMe } from '../auth';
+import { Box, Button, Input, Stack, Text, Title } from '@pui/components';
+import { apiSend, apiUrl, refreshAll } from '../api';
 import { openSignIn } from '../signin';
+import { loadStanding, useStanding } from '../standing';
 import type { Block } from '../data';
 
-/** How a person stands with Phiegg (phiora-server/src/access.mjs), and what they may download. */
-type Stand = { state: 'guest' | 'none' | 'asked' | 'in' | 'refused'; at?: number; downloads?: { name: string; label: string }[] };
 /** Every word the block says (`words` in its data). */
-type Words = { title: string; guest: string; signIn: string; none: string; note: string; ask: string; asked: string; refused: string; in: string; download: string; after: string };
+type Words = { title: string; guest: string; signIn: string; asked: string; next: string; invited: string; code: string; enter: string; wrong: string; refused: string; in: string; download: string; after: string };
 
-const say = (line: string, fill: Record<string, string>) => Object.entries(fill).reduce((s, [k, v]) => s.replace('{' + k + '}', v), line);
+const say = (line: string, fill: Record<string, string>) => Object.entries(fill).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), line);
+const day = (at?: number) => new Date(at ?? Date.now()).toLocaleDateString();
 
 /**
- * Who is in, and the downloads for those who are. Phiegg is joined by invitation or by a request an administrator
- * approves (in Phione): a stranger is asked to sign in, a new account asks to join with a note, and only a person let
- * in sees the download, which the server gives to nobody else. Its words are data:
- *   { "kind": "access", "words": { "title": …, "guest": …, "ask": …, "download": "Download {label}", … } }
+ * How a person stands with the house, and what they may do (phiora-server/src/access.mjs). The house is joined by
+ * invitation: a stranger is asked to sign in; signing up is asking, and the person waits for an invitation, by hand or
+ * by the draw (when it is next is said); invited, they type the code mailed to them, and are in; in, they see the
+ * downloads, which the server gives to nobody else. Its words are data:
+ *   { "kind": "access", "words": { "title": …, "guest": …, "asked": …, "invited": …, "download": "Download {label}", … } }
  */
 export const Access: React.FC<{ b: Block }> = ({ b }) => {
   const words = b.words as Words;
-  const me = useMe();
-  const [stand, setStand] = React.useState<Stand>();
-  const [note, setNote] = React.useState('');
-  const read = React.useCallback(() => void apiGet<Stand>('/access').then((s) => s && setStand(s)), []);
-  React.useEffect(read, [read, me?.id]);
-  const ask = () => void apiSend<Stand>('POST', '/access/request', { note: note.trim() }).then(read);
-  if (!stand) return null;
+  const stand = useStanding();
+  const [code, setCode] = React.useState('');
+  const [wrong, setWrong] = React.useState(false);
+  const redeem = () => void apiSend('POST', '/access/redeem', { code }).then(async (r) => {
+    if (!r.ok) { setWrong(true); return; }
+    setWrong(false); await loadStanding(); await refreshAll();
+  });
+  const state = stand?.state ?? 'guest';
   const body = {
     guest: <Stack direction="column" gap={2}><Text>{words.guest}</Text><Stack direction="row"><Button variant="glass" onClick={openSignIn}>{words.signIn}</Button></Stack></Stack>,
-    none: (
+    asked: (
       <Stack direction="column" gap={2}>
-        <Text>{words.none}</Text>
-        <Textarea value={note} placeholder={words.note} aria-label={words.note} rows={3} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} />
-        <Stack direction="row"><Button variant="glass" onClick={ask}>{words.ask}</Button></Stack>
+        <Text role="status">{say(words.asked, { date: day(stand?.at) })}</Text>
+        {stand?.lottery ? <Text size="sm" intent="muted">{say(words.next, { date: day(stand.lottery.next), count: String(stand.lottery.count) })}</Text> : null}
       </Stack>),
-    asked: <Text role="status">{say(words.asked, { date: new Date(stand.at ?? Date.now()).toLocaleDateString() })}</Text>,
+    invited: (
+      <Stack direction="column" gap={2}>
+        <Text>{say(words.invited, { date: day(stand?.until) })}</Text>
+        <Input value={code} inputMode="numeric" autoComplete="one-time-code" placeholder={words.code} aria-label={words.code}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCode(e.target.value)} onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && redeem()} />
+        {wrong ? <Text size="sm" intent="danger" role="alert">{words.wrong}</Text> : null}
+        <Stack direction="row"><Button variant="glass" onClick={redeem}>{words.enter}</Button></Stack>
+      </Stack>),
     refused: <Text role="status">{words.refused}</Text>,
     in: (
       <Stack direction="column" gap={2}>
         <Text>{words.in}</Text>
-        <Stack direction="row" gap={2} wrap>{(stand.downloads ?? []).map((d) => <Button key={d.name} variant="glass" href={apiUrl('/download/' + encodeURIComponent(d.name))}>{say(words.download, { label: d.label })}</Button>)}</Stack>
-        <Text size="sm" intent="muted">{words.after}</Text>
+        <Stack direction="row" gap={2} wrap>{(stand?.downloads ?? []).map((d) => <Button key={d.name} variant="glass" href={apiUrl('/download/' + encodeURIComponent(d.name))}>{say(words.download, { label: d.label })}</Button>)}</Stack>
+        {words.after ? <Text size="sm" intent="muted">{words.after}</Text> : null}
       </Stack>),
-  }[stand.state];
+  }[state];
   return (
     <Box surface="region" style={{ padding: 'var(--phi-space-4)', borderRadius: 'var(--phi-radius-lg, 1rem)' }}>
       <Stack direction="column" gap={3}>
