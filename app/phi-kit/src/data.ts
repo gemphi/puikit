@@ -121,10 +121,13 @@ export const loadWelcome = async (key: string): Promise<AppData | null> => {
 
 /** A block whose cards are a file of their own (`source: "data/token.json"`, every token of a collection) gets them
  *  here, so the app document, and the block record Phiora seeds from it, stay small. A file that cannot be read is
- *  no cards. */
+ *  no cards. A file many blocks name (Phiogy's rooms all name data/room.json) is read once for all of them: one trip
+ *  to the server, not one a block. */
 const fillSources = async (d: AppData): Promise<AppData> => {
+  const read = new Map<string, Promise<unknown>>();
+  const once = (src: string) => read.get(src) ?? read.set(src, fetch(src).then((r) => (r.ok ? r.json() : []), () => [])).get(src)!;
   const fill = (b: Block): Promise<Block> => (b.source && !b.items?.length
-    ? fetch(assetUrl(b.source)).then((r) => (r.ok ? r.json() : []), () => []).then((items) => ({ ...b, items }))
+    ? once(assetUrl(b.source)).then((items) => ({ ...b, items } as Block))
     : Promise.resolve(b));
   const views = await Promise.all(Object.entries(d.views).map(async ([k, v]) => [k, { ...v, blocks: await Promise.all(v.blocks.map(fill)) }] as const));
   return { ...d, views: Object.fromEntries(views) };
