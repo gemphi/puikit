@@ -129,8 +129,9 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // A visitor reaches the welcome's pages and the few every app shows anyone (gate.json `page`); any other place (a
   // person, a room, a record, the people, the inbox, an account) asks for the one sign-in first, and opens once they
   // have signed in, the address kept.
-  // Anyone not let in reads only the home page (gate.json `page`); any other place shows the way in.
-  const shut = guest && !gate.page.includes(cur);
+  // Anyone not let in reads only the home page: the page the site starts on (its welcome's own first page) and the
+  // built-in welcome (gate.json `page`); any other place shows the way in.
+  const shut = guest && cur !== start && !gate.page.includes(cur);
 
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
   if (barred && welcome === null) return (
