@@ -3,7 +3,7 @@
 // answered has ended the response.
 import { checkEmail, checkPassword, checkSignup, hashPassword, verifyPassword } from './auth.mjs';
 import { ensureWallet } from './ledger.mjs';
-import { resetMail } from './mail.mjs';
+import { changedMail, resetMail } from './mail.mjs';
 
 /** Answer `route` when it is an account route; otherwise leave the response open for the next routes. */
 /** How many of the seeded people anyone may be, to try things (PHI_DEMO_USERS): the main accounts, 64 by default. */
@@ -73,6 +73,11 @@ export async function accountRoute(route, { RESET_TTL, accountOf, browserOf, dem
       // An account made by a code has no password yet: its first one needs none before it.
       if (u.passwordHash && !verifyPassword(current, u.passwordHash)) { signins.fail(key); return fail(res, 401, 'bad_credentials', 'Current password is wrong.'); }
       u.passwordHash = hashPassword(checkPassword(password)); await store.saveUser(u); await store.dropUserSessions(u.id, sid);
+      // Told at its address, with a link to choose another if it was not them; a letter that cannot go changes nothing.
+      if (u.email) {
+        try { const t = token(); await store.dropTokens('reset', u.id); await store.putToken('reset', t, u.id, { email: u.email }, RESET_TTL); await mailer.send(changedMail(u.email, u.name, linkFor(req, 'phi_reset', t))); }
+        catch (e) { console.warn('[phiora] the changed-password letter did not go:', String(e?.message || e).slice(0, 200)); }
+      }
       return send(res, 200, me(u));
     }
     // Signed-in browsers: list them, sign one (or all others) out.

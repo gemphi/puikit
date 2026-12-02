@@ -7,7 +7,8 @@
   "link": "https://phiogy.com/download",
   "mail": {
     "subject": "You are in: Phiogy for Windows",
-    "text": "Hello {name},\n\nAn administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:\n{link}\n\nThe download opens only while you are signed in, so the link is no use to anyone else."
+    "text": "Hello {name},\n\nAn administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:\n{link}\n\nThe download opens only while you are signed in, so the link is no use to anyone else.",
+    "look": "in"
   },
   "refuse": {
     "sign_in": "Sign in first.",

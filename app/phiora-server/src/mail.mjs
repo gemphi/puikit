@@ -46,8 +46,10 @@ export const fill = (text, values) => String(text ?? '').replace(/\{(\w+)\}/g, (
 export function mailOf(name, to, values, env = process.env) {
   const all = templates(env); const t = all.template?.[name] ?? {};
   const v = { app: all.app ?? 'Phiace', email: to, ...values };
-  return { to, link: values.link, code: values.code, subject: fill(t.subject ?? name, v), text: fill(t.text ?? '', v) };
+  return { to, link: values.link, code: values.code, subject: fill(t.subject ?? name, v), text: fill(t.text ?? '', v), look: t.look, values: v };
 }
 export const verifyMail = (to, name, link, code) => mailOf('verify', to, { name, link, code, hours: 24 });
 export const resetMail = (to, name, link) => mailOf('reset', to, { name, link, minutes: 30 });
 export const inviteMail = (to, name, code) => mailOf('invite', to, { name, code });
+export const changedMail = (to, name, link) => mailOf('changed', to, { name, link, minutes: 30 });
+export const joinMail = (to, by, link) => mailOf('join', to, { by, link });
