@@ -8,7 +8,7 @@
    changes. */
 .panelGroup > .navEntry:has(> :first-child > .caret) {
   --pui-tab-hue: var(--phi-color-primary);
-  --pui-tab-light: 22%;
+  --pui-tab-light: 34%;
   position: relative; border-radius: 0 var(--phi-radius-md) var(--phi-radius-md) 0;
   background-image:
     linear-gradient(270deg, color-mix(in srgb, var(--pui-tab-hue) var(--pui-tab-light), transparent) var(--phi-light-from),
@@ -17,10 +17,10 @@
   box-shadow: 0 0.45rem 0.8rem -0.7rem color-mix(in srgb, var(--phi-color-text-primary) 45%, transparent);
 }
 /* Shades of one colour, never other colours (the user, 2026-12-01: "only shades of the theme you choose", as a
-   lamp's lens is one red in several depths): the theme's primary deepened, as it is, then lightened twice, each only a step from the next so the edges stay soft. */
-.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 1) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 88%, black); }
-.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 3) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 88%, white); }
-.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 4) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 76%, white); }
+   lamp's lens is one red in several depths): the theme's primary deepened, as it is, then lightened twice. */
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 1) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 72%, black); }
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 3) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 74%, white); }
+.panelGroup > .navEntry:has(> :first-child > .caret):nth-child(4n + 4) { --pui-tab-hue: color-mix(in oklab, var(--phi-color-primary) 52%, white); }
 /* One tab on the next: it rises over the one above by a step, and keeps that step as room at its own top. */
 .panelGroup > .navEntry:has(> :first-child > .caret) + .navEntry:has(> :first-child > .caret) {
   margin-top: calc(var(--phi-space-2) * -1); padding-top: var(--phi-space-2); }
@@ -30,7 +30,7 @@
   border-radius: 0 var(--phi-radius-md) 0 0;
   background: linear-gradient(225deg, color-mix(in srgb, var(--pui-tab-hue) 55%, var(--phi-color-background)) 50%, transparent 50%); }
 /* The open tab: lit the most; what it holds in an inner light from the left (against it), gone by 64%. */
-.panelGroup > .navEntry:has(> :first-child > .caret[aria-expanded='true']) { --pui-tab-light: 34%; }
+.panelGroup > .navEntry:has(> :first-child > .caret[aria-expanded='true']) { --pui-tab-light: 52%; }
 .panelGroup > .navEntry:has(> :first-child > .caret[aria-expanded='true']) > :not(:first-child) {
   border-radius: 0 var(--phi-radius-sm) var(--phi-radius-sm) 0;
   background-image: linear-gradient(90deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
