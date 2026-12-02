@@ -1,0 +1,11 @@
+{
+  "_": "Phione's Review page (review.tsx): the page the house's letter about a request to join links to. Every word on it.",
+  "title": "A request to join",
+  "sub": "{who} asks to join. Approving mails them an invitation code that works for four days; rejecting tells them nothing.",
+  "table": "Who asks",
+  "col": { "who": "Person", "email": "Email", "when": "Asked", "note": "Note" },
+  "approve": "Approve",
+  "reject": "Reject",
+  "done": { "approve": "{who} is approved: their invitation code is on its way.", "reject": "{who} is not let in. They are told nothing." },
+  "gone": "This review link has been used, or has run out."
+}

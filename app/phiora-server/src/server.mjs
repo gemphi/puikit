@@ -124,13 +124,16 @@ export function createPhiora({
   const cookies = (req) => Object.fromEntries((req.headers.cookie || '').split(';').map((p) => p.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
   const sidCookie = (sid) => `phi_sid=${sid}; Path=/; HttpOnly; Max-Age=31536000; SameSite=${secure ? 'None; Secure' : 'Lax'}`;
 
+  /** The people of this server's requests who are let in (access.mjs), marked as each is looked up. */
+  const inside = new WeakSet();
+  const marked = async (u) => { if (u && !u.guest && (await access.stateOf(u)).state === 'in') inside.add(u); return u; };
   /** Every visitor gets a user: a guest until they sign in. */
   async function sessionOf(req, res) {
     const sid = cookies(req).phi_sid; const s = sid ? await store.session(sid) : undefined; const ua = String(req.headers['user-agent'] || '');
     if (s && Date.now() - s.at > IDLE) await store.dropSession(sid);           // idle too long: signed out
     else if (s) {
       const u = await store.user(s.userId);
-      if (u) { if (Date.now() - s.at > TOUCH_EVERY) await store.touchSession(sid, ua); return { sid, u }; }
+      if (u) { if (Date.now() - s.at > TOUCH_EVERY) await store.touchSession(sid, ua); return { sid, u: await marked(u) }; }
     }
     const u = ensureWallet(await store.createUser({ id: 'guest_' + randomBytes(6).toString('hex'), guest: true, name: 'Guest' }));
     await store.saveUser(u);
@@ -141,7 +144,7 @@ export function createPhiora({
    *  so a stranger at a locked door is not given a guest account each time). */
   async function knownOf(req) {
     const sid = cookies(req).phi_sid; const s = sid ? await store.session(sid) : undefined;
-    return s && Date.now() - s.at <= IDLE ? ((await store.user(s.userId)) ?? null) : null;
+    return s && Date.now() - s.at <= IDLE ? marked((await store.user(s.userId)) ?? null) : null;
   }
   // The account's links, tokens, confirming letter and lookups (account-help.mjs).
   const { loopback, linkFor, token, sendVerify, accountOf } = createAccountHelp({ store, mailer, originOk, publicUrl, devLinks, VERIFY_TTL });
@@ -169,7 +172,8 @@ export function createPhiora({
   const crash = createCrash({ dataDir, env, isAdmin: machines.isAdmin });
   const code = createCode({ env });
   // The one door (gate.mjs, the kit's gate.json): what a visitor who has not signed in may have.
-  const gate = createGate(gateFile);
+  // Whether a person is let in, as each request's person is looked up (access.mjs): the door asks it of everyone signed in.
+  const gate = createGate(gateFile, (u) => inside.has(u));
 
   const server = createServer(async (req, res) => {
     const origin = req.headers.origin;

@@ -1,8 +1,43 @@
 {
-  "_": "What a visitor sees before the one sign-in (Phione: sign.json, signin.tsx). One rule in three places: the kit draws by it (PhiApp.tsx), Phiora answers by it (phiora-server/src/gate.mjs), and nginx serves by it (build-all.mjs). A visitor is anyone who has not signed in (nobody yet, or a guest account). app: the apps on invitation only; a visitor to one sees its welcome and nothing else of it. Any other app shows its pages and data files to anyone. file: the files in a data/ folder of an app on invitation that its welcome reads, anyone's all the same; page: the pages such an app shows a visitor besides its welcome's own; kind: the kinds of record about people, members, profiles and rooms, which Phiora gives no visitor, whatever app asks, as every app shares them; word: what Phiora says to a visitor it turns away.",
-  "app": ["phiegg", "phiogy", "phipad", "phiber", "phisum"],
-  "file": ["welcome.json", "docs.json", "help.json"],
-  "page": ["_welcome", "_settings", "welcome", "about"],
-  "kind": ["person", "profilePft", "delegate", "moment", "application", "post", "comment", "like", "follow", "nest", "sale", "order", "room", "conversation", "message", "host", "direct", "invite", "bond"],
-  "word": { "sign_in": "Sign in to see this." }
+  "_": "What a visitor sees before the one sign-in (Phione: sign.json, signin.tsx). One rule in three places: the kit draws by it (PhiApp.tsx), Phiora answers by it (phiora-server/src/gate.mjs), and nginx serves by it (build-all.mjs). A visitor is anyone who has not signed in (nobody yet, or a guest account). app: the apps on invitation only; a visitor to one sees its welcome and nothing else of it. Any other app shows its pages and data files to anyone. file: the files in a data/ folder of an app on invitation that its welcome reads, anyone's all the same; page: the only pages such an app shows anyone not let in (its home); every press there opens the gate (gate.tsx); kind: the kinds of record about people, members, profiles and rooms, which Phiora gives no visitor, whatever app asks, as every app shares them; word: what Phiora says to a visitor it turns away.",
+  "app": [
+    "phiegg",
+    "phiogy",
+    "phipad",
+    "phiber",
+    "phisum"
+  ],
+  "file": [
+    "welcome.json",
+    "docs.json",
+    "help.json"
+  ],
+  "page": [
+    "_welcome",
+    "welcome"
+  ],
+  "kind": [
+    "person",
+    "profilePft",
+    "delegate",
+    "moment",
+    "application",
+    "post",
+    "comment",
+    "like",
+    "follow",
+    "nest",
+    "sale",
+    "order",
+    "room",
+    "conversation",
+    "message",
+    "host",
+    "direct",
+    "invite",
+    "bond"
+  ],
+  "word": {
+    "sign_in": "Sign in to see this."
+  }
 }

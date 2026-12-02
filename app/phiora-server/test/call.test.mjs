@@ -1,3 +1,4 @@
+import { letIn } from './let-in.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -24,7 +25,9 @@ const member = async () => {
   const r = await fetch(base + '/me', { headers: { origin: ORIGIN } }); const cookie = (r.headers.get('set-cookie') || '').split(';')[0]; await r.text();
   const handle = 'caller' + ++made;
   const g = await fetch(base + '/auth/register', { method: 'POST', headers: { origin: ORIGIN, cookie, 'content-type': 'application/json' }, body: JSON.stringify({ handle, name: handle, password: 'a long enough password 42' }) });
-  assert.equal(g.status, 200); await g.text();
+  assert.equal(g.status, 200);
+  // Being signed in is not being in (access.mjs): a caller is let in, as their invitation code would.
+  letIn(join(root, 'data'), (await g.json()).id);
   return { cookie, handle };
 };
 /** A page: its own session cookie (a person signed in), a peer id, the room's line (events read one at a time) and posts to the room. */

@@ -1,13 +1,12 @@
 {
-  "_": "Who is in (src/access.mjs): Phiegg is joined by invitation or by a request an administrator approves, and only people who are in may download its apps. Every account made before `since` (28 November 2026, 17:03 UTC) was in already and stays in. The downloads are files in <data>/downloads, by these names only. Every word said, and the mail sent on being let in, are here. Read once at start.",
-  "since": 1795885400000,
+  "_": "Who is in (src/access.mjs): every app on invitation is for people who are in, an administrator or a person let in by an invitation code. Signing up is asking: the person is mailed that their request came (mail.json `asked`) and every address of `admin.to` is mailed a page to approve or reject it (`review`, its link `review.link`, working `review.days`). Approving mails an invitation code of `invite.digits` digits that works `invite.days` days (`invited`); not used, the person is asking again. Rejecting tells nobody. The lottery invites `count` of the people asking every `every` hours, at random; it looks whether one is due every `check` minutes. Only people who are in download, by these names only. Every word said, and the letter on being let in, are here.",
   "download": {
     "phiogy-windows.zip": "Phiogy for Windows"
   },
   "link": "https://phiogy.com/download",
   "mail": {
     "subject": "You are in: Phiogy for Windows",
-    "text": "Hello {name},\n\nAn administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:\n{link}\n\nThe download opens only while you are signed in, so the link is no use to anyone else.",
+    "text": "Hello {name},\n\nYou are in now. Sign in on phiogy.com to download Phiogy for Windows:\n{link}\n\nThe download opens only while you are signed in, so the link is no use to anyone else.",
     "look": "in"
   },
   "refuse": {
@@ -18,10 +17,31 @@
     "admin_only": "Administrators only.",
     "no_file": "No such download.",
     "no_person": "No such person.",
-    "who": "Name a handle or an email."
+    "who": "Name a handle or an email.",
+    "code": "That invitation code is not right, or has run out.",
+    "review": "That review link has been used, or has run out."
   },
   "limit": {
     "note": 400,
     "list": 1000
+  },
+  "lottery": {
+    "every": 24,
+    "count": 32,
+    "check": 10
+  },
+  "admin": {
+    "to": [
+      "hello@phiogy.com"
+    ]
+  },
+  "review": {
+    "days": 14,
+    "link": "https://one.phiogy.com/#/review/{token}"
+  },
+  "invite": {
+    "days": 4,
+    "digits": 8,
+    "link": "https://phiogy.com"
   }
 }
