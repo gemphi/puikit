@@ -2,7 +2,7 @@
 
 Virtual worlds run by clubs: feed, explore, worlds, SS26 shows, series & films (Watch), hosts and nests, agents, quests/coins/pools,
 the League (standings + knockout rounds), events, Phipad and Lora's Spark shop (look viewer, cart, offers, buy from the wallet).
-Built from the Phiegg prototype port (formerly the `phiegg-v2` draft). The previous social app is `app/phiegg-v1`; both share the `owned` and `cartOffers` state documents.
+Built from the Phiegg prototype port (formerly the `phiegg-v2` draft). The previous social app (Phiegg v1) is retired; its state documents (`owned`, `cartOffers`) are this app's.
 
 ```bash
 cd app/phiegg && npm install && npm run dev   # http://localhost:3101

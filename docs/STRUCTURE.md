@@ -36,7 +36,7 @@ The layer is the folder `puiapp/`, beside the kit's `src/`: its body in `puiapp/
 The launch entries are in `gemphi/.claude/launch.json`; `node app/dev-all.mjs` starts them all from a terminal.
 The host entry `phi` points at the Python API on port 8000. When that is not running, use the entry `phi-phiora` (the same host on `localhost:3120` against Phiora on 4300); the pages below were recorded there, so lists that pull records have their rows.
 
-`uaia`, `chanel`, `phlick` and `phiegg-v1` are older apps that are not in the registry (`puiapp/src/registry.json`) and are not run; they are not in the tables.
+`uaia`, `chanel` and `phlick` are older apps that are not in the registry (`puiapp/src/registry.json`) and are not run; they are not in the tables.
 
 ## How this was measured
 
@@ -118,7 +118,7 @@ The config apps have no component of their own: every page is puiapp modules on 
 | Lists that lay their cards with `Rows`, `Grid` or `Collection` directly have no layout switch, sort or filter. | About 30 places in `app/phiegg/src` (Explore, Search, Create, Recent, Pool, Show, the record and item sheets), `puiapp/src/RecordSheet.tsx`, `module/runway.tsx`, `module/feed.tsx`, puikit `shop` and `social` lists, `overlays/BrowseSheet` | Each has its own card and some are a sheet's thumbnails; they move onto `ListView` one by one. |
 | App marks inside puikit. | `src/components/brand/marks.tsx` (phiegg, phipad) | Marks are data; they belong in the registry with the other app glyphs. Small, not done to keep this change to the app layer. |
 | Two components, one name: puiapp's `Table`, `Form` and `Grid` blocks wrap puikit's `Table`, `Form` and `Grid`. | `puiapp/src/blocks` | They follow the rule (a block over the kit component); only the names collide. Renaming touches every config, so it is listed, not done. |
-| The shared stylesheet still carries about thirty classes of the shell from before `AppShell`. | `puiapp/src/kit.module.scss` | Only `app/phiegg-v1` names them. They go when that app does. |
+| The shared stylesheet carried about thirty classes of the shell from before `AppShell`. | `puiapp/src/kit.module.scss` | Gone with `app/phiegg-v1`, the only app that named them (retired in phase 4 of the puiapp plan). |
 | Per-user state that was never saved answers 404, which the browser logs as an error on every page. | `GET /state/<name>` in `app/phiora-server` | Not a component matter; noted so the console noise is not mistaken for a fault. |
 
 ## Sites and pages
