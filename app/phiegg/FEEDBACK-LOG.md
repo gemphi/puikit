@@ -1334,3 +1334,13 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
 - Ask: "how do i login as admin to approve joining requests?" - **Answered**: the admin is the account `hello.phiogy` (`PHI_ADMINS` on the live server; the password is the user's own). The console is served at one.phiogy.com - phiegg.com/phione/ falls back to the Phiegg app and is not the console.
 - Ask: "the live server has no Resend key, so no mail leaves it - fix this now" - **Nothing to fix, claim corrected**: mail has been sending for real since the `phione` service went up (Phiora hands each letter to it at the local webhook; it sends from hello@phiogy.com through GoDaddy). Its log prints "A code went to someone at <place>" only after the mail server accepted the letter - confirmed on the live server, gmail included. So: approve, and the code mails itself.
 - Ask: "avoid hashes in the urls" - **Done** (branch console-path-urls): one.phiogy.com/access and /review/<key> are paths; a press writes a path and Back walks them; a letter mailed before this, with the old #/review link, still lands (the hash is read and the address set to the path form). The review letter's link loses the hash. Proven in the browser on the built console.
+
+## The phone opens the person's own files, and the forms' next round (2026-12-03, evening)
+- Ask: "when I'm in Instagram we're able to see all the files of the user - camera, videos; our users will want to save and open anything from their system" (screenshots in Downloads/missing-phiogy-features) - **Done** (phikit, branch phone-shares-files): the phone's shared storage is the work sync's home and the library's - its tree now opens Home, Camera (DCIM), Pictures, Videos (Movies), Music, Download and Documents on the phone, once the person lets the app read them (Android's own all-files page, asked as the Work drawer first comes up). Saving already goes to the shared Download. Walked in the emulator: a DCIM photo and the saved exports synced to the server; the drawer at Up to date.
+- Ask: "users can save to downloads and access those too" - **Done** with the above: Download is both where the app saves and a folder the library and the work sync read.
+- **Open - the forms' round, asked tonight**:
+  - Every form section wears the gradient ground, on every app.
+  - On the phone a long form is tabs, never one long scroll.
+  - Every press shows the pressed overlay, not only some inputs.
+  - The loading stands centred, the same everywhere; navigating always shows it, on all apps; a pressed button is disabled and spins.
+  - The loading shape is Phiegg's egg, softened - not a plain ring.
