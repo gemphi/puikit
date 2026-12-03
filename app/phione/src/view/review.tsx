@@ -8,10 +8,11 @@ import type { ConsoleView } from './part';
 type Request = { name?: string; handle?: string; email?: string; note?: string; at?: number; state: string };
 
 const say = (line: string, fill: Record<string, string>) => Object.entries(fill).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), line);
-const keyOf = () => window.location.hash.match(/^#\/?review\/([\w-]+)/)?.[1] ?? '';
+const keyOf = () => (window.location.hash.match(/^#\/?review\/([\w-]+)/) ?? window.location.pathname.match(/\/review\/([\w-]+)/))?.[1] ?? '';
 
 /**
- * Review: the page the house's letter links to (one.phiogy.com/#/review/<key>). The key in the link is the right to
+ * Review: the page the house's letter links to (one.phiogy.com/review/<key>; the `#/review` of a letter mailed
+ * before this still lands). The key in the link is the right to
  * decide, so no sign-in is asked: it shows who asks to join, and Approve (an invitation code is mailed to them) or
  * Reject (they are told nothing). A key works once, and runs out.
  */
