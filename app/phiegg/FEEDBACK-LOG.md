@@ -1344,3 +1344,8 @@ To give those three pools their records I ran `node scripts/pools.mjs`. It rewri
   - Every press shows the pressed overlay, not only some inputs.
   - The loading stands centred, the same everywhere; navigating always shows it, on all apps; a pressed button is disabled and spins.
   - The loading shape is Phiegg's egg, softened - not a plain ring.
+
+### Later the same evening - pictures in messages, hosts with their own rooms, the communities
+- **Ask**: "On the app I want to take a photo, send it to anyone, download it, and see it on the web too - messages come from the server and should be viewable and likeable, as on Discord and Instagram. And send feeds from Phiogy to Phiegg instantly." - **Open (the pictures round, after the forms round)**: the camera and the gallery feed a message; the picture goes through Phiora with the message; every window - phone, desk, web - shows it, downloads it, likes it; a Phiogy feed posts to Phiegg at once.
+- **Ask**: "Channel names must change as I move from one host to the other - currently all the channels are the same or secondary items, so the navigation doesn't show it changing; content on each host must be different." - **Open (data)**: every host seeded with rooms of its own, so the guide visibly changes; no two hosts share one room set.
+- **Ask**: "Get into my Discord and replicate all the people/communities - Kiro, VS Code etc - bring all the technology communities." - **Open (needs the user)**: mirror the communities' structure - hosts, their channel names and groupings - as Phiogy seed data. People are not copied: nobody's account is made for them. Reading the user's Discord happens only with them in the loop (their browser, their say-so).
