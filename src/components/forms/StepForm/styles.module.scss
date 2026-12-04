@@ -143,11 +143,13 @@
 .groupHint { margin-top: calc(-1 * var(--phi-space-1)); }
 
 /* A titled section: a bordered group that holds its own field grid. */
+/* A SECTION OF A STEPPED FORM IS A SECTION OF A FORM: its ground, corner and
+   room come from the one rule for them (tokens.scss, `[data-form-section]`),
+   which this says it is. It used to write a gradient of its own out of a theme
+   colour, so it was the one ground on a page that could not follow the look,
+   could not turn against what held it, and did not match the form beside it. */
 .section {
-  border-radius: var(--phi-radius-lg);
-  border: 1px solid var(--phi-color-border);
-  background: linear-gradient(90deg, var(--phi-color-background-secondary) 0%, color-mix(in srgb, var(--phi-color-background-secondary) 50%, transparent) 55%, transparent 100%);
-  padding: var(--phi-space-4);
+  min-width: 0;
 }
 .sectionHead {
   display: flex;

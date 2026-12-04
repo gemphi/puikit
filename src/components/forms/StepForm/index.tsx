@@ -91,7 +91,7 @@ const StepBody: React.FC<{ step?: StepFormStep }> = ({ step }) => {
     return (
       <Stack direction="column" gap={4}>
         {step.sections.map((sec, i) => (
-          <Box key={sec.id ?? i} as="section" className={styles.section}>
+          <Box key={sec.id ?? i} as="section" data-form-section="" className={styles.section}>
             {(sec.title || sec.hint) && (
               <Box className={styles.sectionHead}>
                 {sec.title && <Text weight="bold" className={styles.sectionTitle}>{sec.title}</Text>}

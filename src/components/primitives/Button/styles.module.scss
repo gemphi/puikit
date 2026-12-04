@@ -94,14 +94,10 @@
   &:hover:not(:disabled):not(.disabled) { background-color: transparent; background-image: var(--phi-control-ground-strong); }
 }
 .fullWidth { width: 100%; }
+/* At work: dead to the pointer, the egg running in its own ink. The ring that
+   used to turn here is gone; the shape is the house's (feedback/Spinner/egg). */
 .loading { cursor: wait; opacity: 0.8; }
 .disabled { cursor: not-allowed; opacity: 0.5; }
-.spin { animation: spin 0.8s linear infinite; }
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
 
 /* A list row: content at the start, the label takes the rest of the row. */
 .alignStart { justify-content: flex-start; text-align: start; }

@@ -1,9 +1,11 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { Span } from '../../primitives/Span';
 import { Stack } from '../../layout/Stack';
+import { EggRun } from './egg';
 import styles from './styles.module.scss';
+
+export { EggRun, EGG_SOFT } from './egg';
 
 export const SPINNER_SIZES = {
   SM: 'sm',
@@ -25,10 +27,11 @@ const sizeMap: Record<SpinnerSize, number> = {
   [SPINNER_SIZES.LG]: 32,
 };
 
+/** Something is on its way: the house's egg, with a light running its outline. */
 export const Spinner = ({ size = SPINNER_SIZES.MD, label, className = '' }: SpinnerProps) => {
   return (
     <Stack direction="row" align="center" gap={2} className={cn(styles.spinner, className)} role="status">
-      <Loader2 className={styles.spin} size={sizeMap[size]} />
+      <EggRun size={sizeMap[size]} />
       {label && <Span className={styles.label}>{label}</Span>}
     </Stack>
   );

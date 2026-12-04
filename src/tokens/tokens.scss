@@ -227,6 +227,31 @@ a.button,
 }
 
 
+/* A FORM IS A COLUMN OF SECTIONS, AND EVERY SECTION STANDS ON THE GROUND. A form's sections are things that belong
+   together inside a form, so they wear what every such group wears: the surface, the region's corner and its room.
+   The kit's FormSection says it of itself; a fieldset, and a form written before FormSection existed, get it here, so
+   no app has to be rewritten for its forms to be dressed. The light's side is not named: the depth rules above turn
+   it against whatever holds the form. A form with no sections of its own is one section - unless it stands directly
+   on a surface, which is already its ground: two grounds in one place read as a seam. */
+:where(form) :where(fieldset, [data-form-section]) {
+  min-width: 0; padding: var(--phi-space-3); border: 0; border-radius: var(--phi-radius-md); background-image: var(--phi-surface);
+}
+:where(form):not(:has(fieldset, [data-form-section])) {
+  min-width: 0; padding: var(--phi-space-3); border-radius: var(--phi-radius-md); background-image: var(--phi-surface);
+}
+:where(.pui-card, [data-surface], .phi-layers, .phi-region) > :where(form):not(:has(fieldset, [data-form-section])) {
+  padding: 0; background-image: none;
+}
+
+/* EVERY PRESS ANSWERS, NOT ONLY SOME. Whatever can be pressed - a button, a row, a tab, a choice, a field - takes
+   the light a press brings up (--phi-control-ground-strong, which the depth rules have already turned against the
+   ground it stands on) for as long as it is held down. Said once here, so no component has to remember it and no
+   control is left silent: a press that shows nothing reads as a press that was missed. Prose is left alone: a link
+   in a sentence is not a control and gets no block of light behind it. What cannot act shows nothing. */
+:where(button, summary, .pui-pressable, [role='button'], [role='tab'], [role='option'], [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'], [role='switch'], [role='radio'], [role='checkbox'], label:has(> input), input:not([type='hidden']), select, textarea):not(:disabled):not([aria-disabled='true']):active {
+  background-image: var(--phi-control-ground-strong);
+}
+
 /* What cannot act is not shown (an arrow at the end of its row, a step with nowhere to go): hidden always hides,
    whatever display a component gives itself. */
 [hidden] { display: none !important; }
