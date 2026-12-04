@@ -56,14 +56,17 @@ const VIEW: Record<string, () => ConsoleView> = {
   logs: useLogView,
   security: useSecurityView,
   crash: useCrashView,
-  // The page the house's letter about a request links to (#/review/<key>); not on the menu.
+  // The page the house's letter about a request links to (/review/<key>); not on the menu.
   review: useReviewView,
   orchestration: () => PLAYBOOK_VIEW,
   governance: useGovernanceView,
   docs: useDocView,
 };
 const START = 'agents';
-const readView = () => window.location.hash.match(/^#\/?([\w-]+)/)?.[1] ?? START;
+/** Where the app stands under its host: nothing at one.phiogy.com, `/phione` where it is served by that path. */
+const BASE = typeof window === 'undefined' ? '' : window.location.pathname.startsWith('/phione') ? '/phione' : '';
+/** The view in the address: the path (one.phiogy.com/access), or the `#/access` of a link mailed before. */
+const readView = () => window.location.hash.match(/^#\/?([\w-]+)/)?.[1] ?? window.location.pathname.slice(BASE.length).match(/^\/([\w-]+)/)?.[1] ?? START;
 
 /** One view, drawn the way PhiApp draws a config view: the shared head, then each block by its module. */
 const Screen: React.FC<{ id: string }> = ({ id }) => {
@@ -79,10 +82,22 @@ const Screen: React.FC<{ id: string }> = ({ id }) => {
 };
 
 export const App: React.FC = () => {
-  // The view is in the address (#/logs), as in every config app, so a page can be linked to and the shared blocks' links work.
+  // The view is in the address's path (/logs), so a page can be linked to and the shared blocks' links work. A link
+  // mailed before this (a `#/review/<key>`) still lands: the hash is read, and the address is set to the path form.
   const [view, setView] = useState<string>(readView);
-  useEffect(() => { const f = () => setView(readView()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
-  const go = (id: string) => { window.location.hash = '/' + id.replace(/^#?\/?/, ''); };
+  useEffect(() => {
+    const was = window.location.hash.match(/^#\/?(.+)$/)?.[1];
+    if (was) history.replaceState(null, '', BASE + '/' + was);
+    const f = () => setView(readView());
+    window.addEventListener('hashchange', f);
+    window.addEventListener('popstate', f);
+    return () => { window.removeEventListener('hashchange', f); window.removeEventListener('popstate', f); };
+  }, []);
+  const go = (id: string) => {
+    const to = id.replace(/^#?\/?/, '');
+    history.pushState(null, '', BASE + '/' + to);
+    setView(to);
+  };
 
   // The object picked in the ontology table opens in the shell's side panel, as a record does in every app.
   const ontology = useStore(ontologyStore);

@@ -37,7 +37,7 @@
   },
   "review": {
     "days": 14,
-    "link": "https://one.phiogy.com/#/review/{token}"
+    "link": "https://one.phiogy.com/review/{token}"
   },
   "invite": {
     "days": 4,
