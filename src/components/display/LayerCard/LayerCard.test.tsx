@@ -23,16 +23,34 @@ describe('LayerCard', () => {
     expect(card.style.getPropertyValue('--pui-layer-n')).toBe('64');
   });
 
-  it('rises in tiers: a layer counts the ledges under it, in the whole card and in its own stack', () => {
+  it('rises in tiers: a layer knows how far through its tier it is, from 0 at the crest', () => {
     render(<LayerCard aria-label="Card" layers={64} tiers={4} />);
-    const section = pairOf(screen.getByRole('group', { name: 'Card' })).firstElementChild as HTMLElement;
-    const layers = layersIn(section);
-    expect(layers[0].style.getPropertyValue('--j')).toBe('1');
-    expect(layers[0].style.getPropertyValue('--g')).toBe('0');
-    expect(layers[16].style.getPropertyValue('--j')).toBe('2');
-    expect(layers[16].style.getPropertyValue('--g')).toBe('1');
-    expect(layers[47].style.getPropertyValue('--j')).toBe('3');
-    expect(layers[47].style.getPropertyValue('--g')).toBe('2');
+    const card = screen.getByRole('group', { name: 'Card' });
+    const own = layersIn(deckOf(card));
+    const layers = layersIn(pairOf(card).firstElementChild as HTMLElement);
+    expect(own[0].style.getPropertyValue('--p')).toBe('0');
+    expect(own[8].style.getPropertyValue('--p')).toBe('0.5');
+    // The section's first layer begins the second tier, its seventeenth the third.
+    expect(layers[0].style.getPropertyValue('--p')).toBe('0');
+    expect(layers[4].style.getPropertyValue('--p')).toBe('0.25');
+    expect(layers[16].style.getPropertyValue('--p')).toBe('0');
+    expect(layers[47].style.getPropertyValue('--p')).toBe('0.9375');
+  });
+
+  it('is lit smoothly unless told to be lit in ridges', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect(card().getAttribute('data-look')).toBe('smooth');
+    rerender(<LayerCard aria-label="Card" look="ridge" />);
+    expect(card().getAttribute('data-look')).toBe('ridge');
+  });
+
+  it('takes more layers, the same share of them its own', () => {
+    render(<LayerCard aria-label="Card" layers={256} />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    expect(layersIn(deckOf(card))).toHaveLength(64);
+    expect(layersIn(pairOf(card).firstElementChild as HTMLElement)).toHaveLength(192);
+    expect(card.style.getPropertyValue('--pui-layer-n')).toBe('256');
   });
 
   it('always holds two sections, the thin one first unless the wide one leads, each holding what it is given', () => {

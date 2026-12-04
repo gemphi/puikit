@@ -1,5 +1,5 @@
 {
- "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side, and the card lies or stands; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side; the card lies or stands, is lit smoothly or in ridges, and is made of 64 layers or more; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
  "start": "card",
  "nav": [
   {
@@ -27,7 +27,36 @@
     {
      "kind": "layercard",
      "label": "Themes",
-     "layers": 64,
+     "layers": {
+      "label": "How many layers",
+      "option": [
+       {
+        "id": "64",
+        "label": "64 layers"
+       },
+       {
+        "id": "128",
+        "label": "128"
+       },
+       {
+        "id": "256",
+        "label": "256"
+       }
+      ]
+     },
+     "look": {
+      "label": "How the layers are lit",
+      "option": [
+       {
+        "id": "smooth",
+        "label": "Smooth"
+       },
+       {
+        "id": "ridge",
+        "label": "Ridges"
+       }
+      ]
+     },
      "scale": 2,
      "theme": [
       "phiace",
