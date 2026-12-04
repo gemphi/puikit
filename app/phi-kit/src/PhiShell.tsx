@@ -72,10 +72,21 @@ export const PhiShell: React.FC<ShellProps> = ({ app, nav, side = [], view, onVi
     if (leafId.startsWith('_you')) { onView(leafId); return; } // Overview / Wallet / Account: go to the section
     const leaf = nav.flatMap((n) => [n, ...(n.items ?? [])]).find((n) => n.id === leafId); const it = leaf?.previews?.find((p, i) => (p.id ?? String(i)) === id); if (it) onRecord?.(it);
   };
-  // The account (You) is a foot group with its own panel — the sidebar becomes the account menu, bank-style.
-  const foot = account?.length
-    ? [{ id: '_you', label: 'You', icon: me, items: account.map((a) => ({ id: a.id, label: a.label, icon: <NavIcon name={ACCOUNT_ICON[a.id] ?? 'layers'} size={18} />, previews: a.previews?.map((p) => ({ id: p.id, label: p.label, sub: p.sub })) })) }]
-    : [{ id: '_you', label: 'You', icon: me }, { id: '_settings', label: 'Settings', icon: <Settings size={18} /> }];
+  // The account (You) is ONE foot group: the person's photo alone on the rail's foot, and its menu the account,
+  // bank-style - the sections at the top, and in the menu's BOTTOM place Settings and then the person's own name,
+  // so the name at the secondary's foot stands in line with the photo at the primary's.
+  const myName = people?.member.find((m) => m.id === people.me)?.name ?? '';
+  const youTop = account?.length
+    ? account.map((a) => ({ id: a.id, label: a.label, icon: <NavIcon name={ACCOUNT_ICON[a.id] ?? 'layers'} size={18} />, previews: a.previews?.map((p) => ({ id: p.id, label: p.label, sub: p.sub })) }))
+    : [{ id: '_you', label: 'You', icon: <NavIcon name="user" size={18} /> }];
+  const youFoot = [
+    { id: '_settings', label: 'Settings', icon: <Settings size={18} /> },
+    ...(myName ? [{ id: '_you', label: myName, icon: me }] : []),
+  ];
+  const foot = [{ id: '_you', label: 'You', icon: me, items: [], sections: [
+    { id: '_you_main', items: youTop },
+    { id: '_you_foot', place: 'bottom' as const, items: youFoot },
+  ] }];
   const apps = APPS.filter((a) => a.built || a.key === app.key).map((a) => ({
     id: a.key, name: a.name, tagline: a.key === app.key ? 'This app' : a.tagline,
     href: appUrl(a.key), current: a.key === app.key, color: a.color, glyph: <AppGlyph paths={a.icon} size={20} />,

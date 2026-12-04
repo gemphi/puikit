@@ -18,12 +18,15 @@ describe('AppShell', () => {
     expect(screen.queryByRole('complementary', { name: 'Home' })).toBeNull();
     expect(localStorage.getItem('pui:shell:open')).toBe('0');
   });
-  it('folds a menu and an entry’s records with the arrow at the left', () => {
+  it('folds an entry’s records with the arrow at the left; the group’s name is a heading and folds nothing', () => {
     shell();
     expect(screen.queryByText('First post')).toBeNull();
     fireEvent.click(screen.getByLabelText('Open Feed'));
     expect(screen.getByText('First post')).toBeTruthy();
-    fireEvent.click(screen.getAllByLabelText('Fold Home')[0]);
+    // The group's name heads the whole menu (the user, 2026-12-04: the heading is not an accordion -
+    // only the category groups inside fold), so there is no fold on it and the records stay.
+    expect(screen.queryByLabelText('Fold Home')).toBeNull();
+    fireEvent.click(screen.getByLabelText('Fold Feed'));
     expect(screen.queryByText('First post')).toBeNull();
   });
   it('folds a heading’s rooms without going anywhere, and knows the group of a page under a heading', () => {

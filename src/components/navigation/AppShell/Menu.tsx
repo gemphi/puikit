@@ -37,9 +37,11 @@ const Entry: React.FC<MenuProps & { it: AppShellLeaf; folded: Record<string, boo
     <Box className={styles.navEntry}>
       <Stack direction="row" gap={0} align="center">
         {kids ? <Caret open={open} label={foldLabel(it.label, open)} onClick={() => fold(it.id, !open)} /> : <span className={styles.caretRoom} />}
-        <Pressable row gap={3} fill hover minHeight="var(--pui-shell-control)" paddingX={2} className={styles.navRow}
+        <Pressable row gap={2} fill hover minHeight="var(--pui-shell-control)" paddingX={2} className={styles.navRow}
           aria-current={on ? 'page' : undefined} onClick={() => { if (it.panel || it.head) { fold(it.id, !open); return; } if (subs.length) fold(it.id, true); go(it.id); }}>
-          {it.icon ?? null}
+          {/* An icon never sits bare: it stands in a chip of the label's light, as the kit's Label seats
+              every icon ("One surface, one label"). The words sit on nothing. */}
+          {it.icon ? <span className={cn('pui-label-icon', styles.rowSeat)}>{it.icon}</span> : null}
           <Text as="span" size={it.head ? 'xs' : undefined} intent={it.head ? 'muted' : 'inherit'} weight={on ? 'bold' : 'medium'} truncate>{it.label}</Text>
           {it.count ? <Box as="span" className={styles.rowCount}><Badge variant="count">{it.count}</Badge></Box> : null}
         </Pressable>
@@ -75,7 +77,6 @@ const Run: React.FC<MenuProps & { items: AppShellLeaf[] }> = ({ items, ...rest }
  * them, the arrow at the left of its row. A group in runs lays them like the rail: top runs from the top, a centre run in the middle, the bottom run at the foot.
  */
 export const GroupMenu: React.FC<MenuProps & { group: AppShellGroup }> = ({ group, ...rest }) => {
-  const [shut, setShut] = React.useState(false);
   const runs = group.sections ?? [{ id: group.id, items: group.items }];
   // The panel's three places: top runs from the top, the centre run sits in the very middle, bottom runs at the foot.
   // Each place holds its own runs (and scrolls on its own), so opening or folding the top never moves the centre.
@@ -85,13 +86,14 @@ export const GroupMenu: React.FC<MenuProps & { group: AppShellGroup }> = ({ grou
   const placeOf = (run: (typeof runs)[number]) => { const p = run.place ?? (run.end ? 'bottom' : group.place); return p === 'center' ? 'center' : p === 'bottom' ? 'bottom' : 'top'; };
   const block = (run: (typeof runs)[number], i: number) => (
     <Box key={run.id} className={styles.panelGroup}>
+      {/* The group's name is the HEADING of the whole menu - it names what follows and folds nothing.
+          Only the category groups inside fold (the entries' own accordions). */}
       {i === 0 && (
-        <Stack direction="row" gap={1} align="center" className={cn(styles.groupHead, !shut && styles.groupOpen)}>
-          <Caret open={!shut} label={rest.foldLabel(group.label, !shut)} onClick={() => setShut(!shut)} />
+        <Stack direction="row" gap={1} align="center" className={cn(styles.groupHead, styles.groupOpen)}>
           <Text as="span" size="sm" weight="semibold">{group.label}</Text>
         </Stack>
       )}
-      {(i > 0 || !shut) && <Run items={run.items} {...rest} />}
+      <Run items={run.items} {...rest} />
     </Box>
   );
   const at = (p: 'top' | 'center' | 'bottom') => runs.map((run, i) => ({ run, i })).filter((x) => placeOf(x.run) === p);
