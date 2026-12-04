@@ -50,6 +50,11 @@
           "label": "Demo Day",
           "icon": "spark",
           "image": "phiegg:worlds/w_marquee.png"
+        },
+        {
+          "id": "launches",
+          "label": "Launches",
+          "icon": "spark"
         }
       ]
     },
@@ -1043,6 +1048,53 @@
               "image": "phiegg:worlds/gen/w_gx_bramble_salon.webp"
             }
           ]
+        }
+      ]
+    },
+    "launches": {
+      "title": "Launches",
+      "sub": "Worlds launching through Phipad, each reviewed by an agent and a mentor. Live from Phiora.",
+      "blocks": [
+        {
+          "kind": "stage",
+          "pull": {
+            "kind": "launch",
+            "label": "name",
+            "sub": "status",
+            "body": "body",
+            "sort": "score",
+            "fields": [
+              "aiScore",
+              "expertScore",
+              "verdict"
+            ],
+            "n": 16
+          }
+        },
+        {
+          "kind": "table",
+          "title": "Reviews",
+          "cols": [
+            "Launch",
+            "Status",
+            "Agent",
+            "Mentor",
+            "Score",
+            "Verdict"
+          ],
+          "pull": {
+            "kind": "launch",
+            "sort": "score",
+            "fields": [
+              "name",
+              "status",
+              "aiScore",
+              "expertScore",
+              "score",
+              "verdict"
+            ],
+            "n": 16
+          }
         }
       ]
     }

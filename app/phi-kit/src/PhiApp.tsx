@@ -67,7 +67,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // pages, data/welcome.json); a member sees the app. The same for every app, decided here and nowhere else. An app
   // with no welcome of its own greets a visitor with the built-in one: its name, its line and the way in.
   const [welcome, setWelcome] = React.useState<AppData | null | undefined>(undefined);
-  React.useEffect(() => { void loadWelcome(appKey).then(setWelcome, () => setWelcome(null)); }, [appKey]);
+  // It paints at once, then its pulls fill (records anyone may read, as on any page).
+  React.useEffect(() => { void loadWelcome(appKey).then((w) => { setWelcome(w); if (w) void resolvePulls(w).then(setWelcome, () => undefined); }, () => setWelcome(null)); }, [appKey]);
   // Accounts exist only with Phiora (VITE_PHI_API); with none there is no one to keep out, and the app shows.
   const guest = barred || visitor;
   const site = guest ? (welcome === undefined ? null : welcome ?? { app: appKey, nav: [], views: {} }) : data;
