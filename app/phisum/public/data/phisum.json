@@ -67,6 +67,11 @@
           "image": "phiegg:worlds/w_lumen_gardens.png"
         },
         {
+          "id": "projects",
+          "label": "Projects",
+          "icon": "rocket"
+        },
+        {
           "id": "teams",
           "label": "Teams",
           "icon": "users",
@@ -97,6 +102,11 @@
             ]
           },
           "image": "phiegg:worlds/gen/w_calder.webp"
+        },
+        {
+          "id": "launches",
+          "label": "Launches",
+          "icon": "spark"
         },
         {
           "id": "tracks",
@@ -1980,6 +1990,89 @@
               "review": true
             }
           ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects",
+      "sub": "Every app of the house as a project of the fund: its stage, its review score. Live from Phiora.",
+      "blocks": [
+        {
+          "kind": "stage",
+          "pull": {
+            "kind": "project",
+            "label": "name",
+            "sub": "type",
+            "body": "body",
+            "sort": "score",
+            "fields": [
+              "status",
+              "score"
+            ],
+            "n": 16
+          }
+        },
+        {
+          "kind": "grid",
+          "pull": {
+            "kind": "project",
+            "label": "name",
+            "sub": "type",
+            "body": "body",
+            "sort": "score",
+            "fields": [
+              "status",
+              "score"
+            ],
+            "n": 16
+          }
+        }
+      ]
+    },
+    "launches": {
+      "title": "Launches",
+      "sub": "Worlds launching through Phipad, each reviewed by an agent and a mentor.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "pull": {
+            "kind": "launch",
+            "label": "name",
+            "sub": "status",
+            "body": "body",
+            "sort": "score",
+            "fields": [
+              "aiScore",
+              "expertScore",
+              "verdict"
+            ],
+            "n": 16
+          }
+        },
+        {
+          "kind": "table",
+          "title": "Reviews",
+          "cols": [
+            "Launch",
+            "Status",
+            "Agent",
+            "Mentor",
+            "Score",
+            "Verdict"
+          ],
+          "pull": {
+            "kind": "launch",
+            "sort": "score",
+            "fields": [
+              "name",
+              "status",
+              "aiScore",
+              "expertScore",
+              "score",
+              "verdict"
+            ],
+            "n": 16
+          }
         }
       ]
     }

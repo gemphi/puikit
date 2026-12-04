@@ -19,7 +19,7 @@
   },
   {
     "key": "phipad",
-    "name": "Phipad",
+    "name": "phipad",
     "tagline": "The accelerator for virtual worlds",
     "desc": "Phipad runs the cohorts of Phisum, the virtual world fund: teams building worlds apply, build for twelve weeks with mentors and Phiegg's players, and show their worlds at Demo Day.",
     "color": "#7a8a5e",
@@ -370,7 +370,7 @@
   },
   {
     "key": "phisum",
-    "name": "Phisum",
+    "name": "phisum",
     "tagline": "The virtual world fund",
     "desc": "Phisum sets aside 100T EGG, the Phiegg world's token, for teams building virtual worlds, and puts it into them cohort by cohort through Phipad. EGG is planned as a NEAR token.",
     "color": "#728157",

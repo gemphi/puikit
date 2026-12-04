@@ -1,0 +1,132 @@
+{
+  "_": "What anyone sees of phisum.com before they are let in: one page, the fund at a glance. Phisum is on invitation (phi-kit gate.json), so a visitor sees this home and every press opens the way in. Projects, launches, tracks and clubs are Phiora's records, pulled; the steps and stages come from the old Gemsum app (Envision to Scale; Idea to Scale).",
+  "start": "home",
+  "nav": [
+    { "id": "home", "label": "Home", "icon": "home" }
+  ],
+  "views": {
+    "home": {
+      "title": "",
+      "blocks": [
+        {
+          "kind": "hero",
+          "variant": "split",
+          "heading": "The virtual world fund",
+          "body": "100T EGG set aside for teams building worlds people can walk into: cities, venues, games and the agents that live in them. Teams build in twelve-week cohorts on Phipad and show their worlds at Demo Day.",
+          "glow": true,
+          "figures": ["phiegg:worlds/w_naimia.png", "phiegg:worlds/w_ember_coast.png"],
+          "image": "phiegg:worlds/w_prism_port.png",
+          "actions": [
+            { "label": "Apply on Phipad", "app": "phipad" },
+            { "label": "Sign in", "signin": true }
+          ]
+        },
+        {
+          "kind": "stats",
+          "items": [
+            { "label": "Programme supply", "value": "100T EGG", "sub": "Set aside for teams, cohort by cohort" },
+            { "label": "Projects", "value": "", "sub": "Evaluated and backed", "count": { "kind": "project" } },
+            { "label": "Tracks", "value": "", "sub": "Each with its mentors", "count": { "kind": "track" } },
+            { "label": "Clubs", "value": "", "sub": "The first players of every world", "count": { "kind": "club" } }
+          ]
+        },
+        {
+          "kind": "tabs",
+          "label": "How it works",
+          "blocks": [
+            { "kind": "hero", "variant": "card", "heading": "Envision", "body": "Say what you are building and why: the problem, who it is for, and what only your world can do.", "image": "phiegg:worlds/w_lumen_gardens.png" },
+            { "kind": "hero", "variant": "card", "heading": "Apply", "body": "Apply on Phipad with a prototype, a pitch or a world that is already live, and the milestones you are aiming for.", "image": "phiegg:worlds/w_runway_isle.png" },
+            { "kind": "hero", "variant": "card", "heading": "Evaluate", "body": "An agent's review and a mentor's review, each scored, then a call. Every team hears back.", "image": "phiegg:worlds/w_kaleido.png" },
+            { "kind": "hero", "variant": "card", "heading": "Iterate", "body": "Build with feedback: playtests with Phiegg's clubs from week two, office hours every week.", "image": "phiegg:worlds/w_marquee.png" },
+            { "kind": "hero", "variant": "card", "heading": "Scale", "body": "Demo Day, then the world opens to everyone: its place on the map, its hosts, its drops.", "image": "phiegg:worlds/w_nebula.png" }
+          ]
+        },
+        {
+          "kind": "grid",
+          "title": "Stages",
+          "toolbar": false,
+          "items": [
+            { "title": "Idea", "sub": "You have a concept", "tone": "accent", "image": "phiegg:worlds/w_glasshouse.png", "pointList": ["A clear problem", "Who it is for", "First sketches"] },
+            { "title": "Prototype", "sub": "You have a demo", "tone": "sage", "image": "phiegg:worlds/w_atelier_nine.png", "pointList": ["A working prototype", "Early feedback", "How it is built"] },
+            { "title": "Product", "sub": "You have players", "tone": "ink", "image": "phiegg:worlds/w_neon_atelier.png", "pointList": ["A live world", "People coming back", "What grows next"] },
+            { "title": "Scale", "sub": "You need to grow", "tone": "neutral", "image": "phiegg:worlds/w_aurum.png", "pointList": ["Proven pull", "A strong team", "A plan to grow"] }
+          ]
+        },
+        {
+          "kind": "stage",
+          "heading": "Projects",
+          "pull": { "kind": "project", "label": "name", "sub": "type", "body": "body", "sort": "score", "fields": ["status", "score"], "n": 16 }
+        },
+        {
+          "kind": "grid",
+          "title": "Launches",
+          "sub": "Worlds launching through Phipad, with their review scores.",
+          "toolbar": false,
+          "pull": { "kind": "launch", "label": "name", "sub": "status", "body": "body", "sort": "score", "fields": ["aiScore", "expertScore", "verdict"], "n": 8 }
+        },
+        {
+          "kind": "grid",
+          "title": "Tracks",
+          "toolbar": false,
+          "pull": { "kind": "track", "label": "name", "body": "body", "fields": [], "n": 8 }
+        },
+        {
+          "kind": "grid",
+          "title": "Clubs",
+          "layout": "slide",
+          "pull": { "kind": "club", "sort": "holders", "label": "name", "sub": "ticker", "body": "tagline", "fields": [], "n": 12,
+            "art": ["phiegg:worlds/w_velvet_dunes.png", "phiegg:worlds/w_neon_atelier.png", "phiegg:worlds/w_rosegold.png", "phiegg:worlds/w_opalia.png", "phiegg:worlds/w_satin_reef.png", "phiegg:worlds/w_sequin_sea.png", "phiegg:worlds/w_plume.png", "phiegg:worlds/w_veil.png", "phiegg:worlds/w_tulle_valley.png", "phiegg:worlds/w_gossamer.png", "phiegg:worlds/w_moonlace.png", "phiegg:worlds/w_organza.png"] }
+        },
+        {
+          "kind": "news",
+          "title": "News",
+          "items": [
+            { "date": "3 December 2026", "tag": "Projects", "title": "Sixteen projects on the board", "body": "Every app of the house is a project here, from Phione and Phiora to Wikium, each with its stage and its review score.", "image": "phiegg:worlds/w_glasshouse.png" },
+            { "date": "2 December 2026", "tag": "Reviews", "title": "Two reviews for every team", "body": "An agent reads every application first; a mentor reads it next. Both scores are kept on the team's page.", "image": "phiegg:worlds/w_kaleido.png" },
+            { "date": "1 December 2026", "tag": "Launches", "title": "Four worlds launching through Phipad", "body": "Bold Epics is live; Phibay Orbital and Naimia Prime are next; Phipen Studios has closed its first round.", "image": "phiegg:worlds/w_naimia.png" },
+            { "date": "30 November 2026", "tag": "Cohorts", "title": "Applications for the first cohort are open", "body": "Teams building worlds apply on Phipad. Applications are read every week, and a short video and a call follow for the shortlist.", "image": "phiegg:worlds/w_runway_isle.png" },
+            { "date": "29 November 2026", "tag": "Programme", "title": "100T EGG set aside for teams building worlds", "body": "The programme supply is fixed. Each cohort's share, and the terms that come with it, are published before that cohort opens.", "image": "phiegg:worlds/w_aurum.png" },
+            { "date": "28 November 2026", "tag": "Token", "title": "EGG on NEAR: where it stands", "body": "EGG is planned as a NEP-141 token on NEAR. The sites already sign people in with a NEAR wallet, so a team can name the account EGG will go to.", "image": "phiegg:worlds/w_crystalline.png" },
+            { "date": "27 November 2026", "tag": "Tracks", "title": "Eight tracks for the first cohort", "body": "Virtual worlds, agentic worlds, AR, avatars and authenticity, runway and shows, club commerce, quests and play, and creator tools.", "image": "phiegg:worlds/w_prism_port.png" },
+            { "date": "26 November 2026", "tag": "Stages", "title": "From idea to scale", "body": "Four stages, each with what a team shows to move on: a problem, a prototype, players who return, and a plan to grow.", "image": "phiegg:worlds/w_atelier_nine.png" },
+            { "date": "25 November 2026", "tag": "Demo Day", "title": "Demo Day is online, in the worlds themselves", "body": "Each team walks its world live in front of the Phiegg community, partners and other funds. Every demo is kept on its team's page.", "image": "phiegg:worlds/w_marquee.png" },
+            { "date": "24 November 2026", "tag": "Mentors", "title": "A mentor for every track", "body": "Builders of live worlds hold office hours each week and review each team at week six and before Demo Day.", "image": "phiegg:worlds/w_lumen_gardens.png" },
+            { "date": "23 November 2026", "tag": "Players", "title": "Playtests with Phiegg's clubs", "body": "From week two of a cohort, teams put their worlds in front of Phiegg's clubs and hear back in Phiogy.", "image": "phiegg:worlds/w_ember_coast.png" },
+            { "date": "22 November 2026", "tag": "Kit", "title": "The Phiace kit, open to every team", "body": "Phiora for records, Phient for agents, Phiber for 4D scenes and puikit for the site: the tools the Phiegg world is made with.", "image": "phiegg:worlds/w_neon_atelier.png" },
+            { "date": "21 November 2026", "tag": "Terms", "title": "How a cohort's terms are set", "body": "Allocation size, the stages it is released in, and what the fund asks in return, if anything. The same for every team in a cohort, and published first.", "image": "phiegg:worlds/w_silk_atlas.png" },
+            { "date": "20 November 2026", "tag": "Portfolio", "title": "The portfolio is live from Phiora", "body": "Pools, clubs and worlds the programme works with are read straight from the Phiegg world's one database.", "image": "phiegg:worlds/w_opalia.png" },
+            { "date": "19 November 2026", "tag": "Nests", "title": "Nests: where teams and their players meet", "body": "Every club and city has its nests. Teams use them for playtests, feedback and the first gatherings in their worlds.", "image": "phiegg:worlds/w_halo.png" },
+            { "date": "18 November 2026", "tag": "Backers", "title": "Backing a pool or a round", "body": "Members can record their support for a pool or a team's round. It shows on their profile; nothing is charged and nothing is promised in return.", "image": "phiegg:worlds/w_cobalt_cove.png" }
+          ]
+        },
+        {
+          "kind": "faq",
+          "title": "FAQ",
+          "items": [
+            { "q": "What is Phisum?", "a": "A fund for teams building virtual worlds. It sets aside 100 trillion EGG, the Phiegg world's token, and puts it into teams cohort by cohort." },
+            { "q": "Who can apply?", "a": "Any team, from one founder up, building a world people can enter. Apply on Phipad." },
+            { "q": "How is a team reviewed?", "a": "An agent's review and a mentor's review, each scored, then a call. The scores stay on the team's page." },
+            { "q": "How much EGG does a team get?", "a": "It is set per cohort and published with that cohort's terms, before applications close. Every team in a cohort gets the same terms." },
+            { "q": "Is EGG an investment?", "a": "No. EGG is the token of the Phiegg world, made for use inside it. It is not offered as an investment, no return is promised, and it may have no value outside the world." },
+            { "q": "Why NEAR?", "a": "Readable account names, wallets that work in a browser, and quick, cheap transfers. EGG is planned as a NEAR token under the NEP-141 standard." },
+            { "q": "How do I get in?", "a": "Phisum is open by invitation. Sign in and ask; members let people in, and a share of those asking is let in by lottery." },
+            { "q": "How do Phisum and Phipad fit together?", "a": "Phisum is the fund and sets the terms. Phipad is the accelerator: applications, cohorts and Demo Day." }
+          ]
+        },
+        {
+          "kind": "prose",
+          "lead": "EGG is the token of the Phiegg world, made for use inside it. Nothing on this site is an offer of securities or investment advice, and no return is promised. The terms of each cohort are set by the fund and published before it opens."
+        },
+        {
+          "kind": "hero",
+          "variant": "wide",
+          "heading": "Build the next world.",
+          "actions": [
+            { "label": "Apply on Phipad", "app": "phipad" },
+            { "label": "Sign in", "signin": true }
+          ]
+        }
+      ]
+    }
+  }
+}

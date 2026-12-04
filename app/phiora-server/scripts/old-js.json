@@ -1,0 +1,121 @@
+{
+  "_": "What old-js.mjs takes from the old JS apps (Gemsum became Phisum, Gempad became Phipad) into Phiora, as records of the house's kinds. Each source names a file under `root`, the array it reads (an export, or a top-level `const` in a view), the kind it becomes, how a row's id is made (`id`: a field, slugged), the fields kept (`keep`, renamed by `as`), the words a field's values become (`value`), the name each old name has now (`name`), the words the old text used that the house has renamed (`word`), the picture each record wears (`image`, by id), and rows of another source merged in by name (`merge`). Money fields (raised, goal, hardCap, price, participants, invested) and the old team names are left out: the sites promise no returns and name nobody.",
+  "root": "D:/Dowloads/Workspace/gemrepo/gemphi/phiadk/app-backups",
+  "name": {
+    "PhiOne": "Phione",
+    "PhiOra": "Phiora",
+    "PhiHub": "Phihub",
+    "GemSum": "Phisum",
+    "PhiMan": "Phiman",
+    "PhiAce": "Phiace",
+    "PhiNet": "Phinet",
+    "GemBar": "Phibar",
+    "PhiDoc": "Phidoc",
+    "PhiCat": "Phicat",
+    "PhiGem": "Phigem",
+    "PhiTon": "Phiton",
+    "PhiMVC": "Phimvc",
+    "PhiAPM": "Phiapm",
+    "GemBay Orbital": "Phibay Orbital",
+    "GemPen Studios": "Phipen Studios"
+  },
+  "source": [
+    {
+      "file": "gemsum/lib/mocks/ventures.ts",
+      "export": "FEATURED_PROJECTS",
+      "kind": "project",
+      "id": "name",
+      "keep": [
+        "name",
+        "type",
+        "status",
+        "symbol",
+        "score",
+        "tags",
+        "desc"
+      ],
+      "as": {
+        "desc": "body"
+      },
+      "value": {
+        "status": {
+          "Funded": "Funded",
+          "On Gempad": "On Phipad",
+          "Approved": "Approved",
+          "Evaluating": "Evaluating"
+        },
+        "symbol": {
+          "GSUM": "PSUM",
+          "GBAR": "PBAR"
+        }
+      },
+      "image": {
+        "phione": "phiegg:worlds/w_glasshouse.png",
+        "phiora": "phiegg:worlds/w_crystalline.png",
+        "pedium": "phiegg:worlds/w_loom.png",
+        "phihub": "phiegg:worlds/w_prism_port.png",
+        "phisum": "phiegg:worlds/w_aurum.png",
+        "phiman": "phiegg:worlds/w_mosaic.png",
+        "phiace": "phiegg:worlds/w_neon_atelier.png",
+        "phinet": "phiegg:worlds/w_nebula.png",
+        "phibar": "phiegg:worlds/w_marquee.png",
+        "phidoc": "phiegg:worlds/w_silk_atlas.png",
+        "phicat": "phiegg:worlds/w_kaleido.png",
+        "phigem": "phiegg:worlds/w_opalia.png",
+        "phiton": "phiegg:worlds/w_cobalt_cove.png",
+        "phimvc": "phiegg:worlds/w_atelier_nine.png",
+        "wikium": "phiegg:worlds/w_lumen_gardens.png",
+        "phiapm": "phiegg:worlds/w_halo.png"
+      }
+    },
+    {
+      "file": "gempad/lib/mocks/launches.ts",
+      "export": "LAUNCHES",
+      "kind": "launch",
+      "id": "name",
+      "keep": [
+        "name",
+        "symbol",
+        "desc",
+        "status",
+        "tags",
+        "score"
+      ],
+      "as": {
+        "desc": "body"
+      },
+      "value": {
+        "status": {
+          "live": "Live",
+          "upcoming": "Next",
+          "filled": "Closed"
+        },
+        "symbol": {
+          "GBAY": "PBAY",
+          "GPEN": "PPEN"
+        }
+      },
+      "merge": {
+        "file": "gemsum/dots/views/evaluationsView.tsx",
+        "const": "EVALUATIONS",
+        "by": "project",
+        "keep": [
+          "aiScore",
+          "expertScore",
+          "verdict",
+          "evaluator"
+        ]
+      },
+      "image": {
+        "bold-epics": "phiegg:worlds/w_ember_coast.png",
+        "phibay-orbital": "phiegg:worlds/w_starling.png",
+        "phipen-studios": "phiegg:worlds/w_atelier_nine.png",
+        "naimia-prime": "phiegg:worlds/w_naimia.png"
+      }
+    }
+  ],
+  "word": {
+    "the Gemium ecosystem": "the Phiegg world",
+    "the Gemium blockchain": "the Phiegg world"
+  }
+}
