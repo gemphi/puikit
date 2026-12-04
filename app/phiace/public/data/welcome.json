@@ -1,0 +1,84 @@
+{
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side, and the card lies or stands; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
+ "start": "card",
+ "nav": [
+  {
+   "id": "card",
+   "label": "Card",
+   "icon": "layers"
+  }
+ ],
+ "views": {
+  "card": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "hero",
+     "variant": "wide",
+     "heading": "Phiace",
+     "subtitle": "A digital computer, spatial by nature.",
+     "actions": [
+      {
+       "label": "Open Phiace",
+       "signin": true
+      }
+     ]
+    },
+    {
+     "kind": "layercard",
+     "label": "Themes",
+     "layers": 64,
+     "scale": 2,
+     "theme": [
+      "phiace",
+      "phiogy",
+      "phiegg",
+      "boldland",
+      "discord",
+      "whatsapp",
+      "apple",
+      "telegram",
+      "slack",
+      "spotify",
+      "notion",
+      "github",
+      "twitch",
+      "snapchat",
+      "instagram",
+      "linear"
+     ],
+     "wide": {
+      "title": "Phiace",
+      "text": "A digital computer"
+     },
+     "place": {
+      "label": "Where the themes stand",
+      "option": [
+       {
+        "id": "top",
+        "label": "Across"
+       },
+       {
+        "id": "left",
+        "label": "Down"
+       }
+      ]
+     },
+     "way": {
+      "label": "How the card stands",
+      "option": [
+       {
+        "id": "horizontal",
+        "label": "Lying"
+       },
+       {
+        "id": "vertical",
+        "label": "Standing"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

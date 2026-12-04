@@ -1,0 +1,14 @@
+// The layercard block: the themes as tabs over the card, or beside it; the card in the middle of what is left.
+.block { width: 100%; min-width: 0; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: var(--phi-space-6); min-width: 0; }
+.stage[data-place='left'] { flex-direction: row; align-items: flex-start; }
+.tabs { min-width: 0; max-width: 100%; display: flex; justify-content: center; }
+.stage[data-place='left'] .tabs { flex: none; }
+/* The card stands in the middle of its room, with room round it to lean. */
+.holder { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; align-items: center; padding: var(--phi-space-6) var(--phi-space-4); }
+.stage[data-place='top'] .holder { width: 100%; }
+/* A theme's tab wears a small card of its own colour. */
+.chip { display: block; }
+/* Words in a heart take the heart's own size (the card sets it by its width). */
+.word { margin: 0; color: inherit; font-size: 1em; line-height: inherit; overflow-wrap: anywhere; }
+.name { font-size: 1.6em; }

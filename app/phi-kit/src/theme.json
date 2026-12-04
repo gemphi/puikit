@@ -3,6 +3,7 @@
   "theme": [
     { "id": "phiogy", "label": "Phiogy", "swatch": ["#0f1e46", "#2f6bff", "#1fb5e8"] },
     { "id": "phiegg", "label": "Phiegg", "seed": "#2A1D16", "lightSeed": "#FBF4EE", "accent": [24, 56, 50], "accent2": [36, 80, 60], "accent3": [12, 60, 48], "swatch": ["#2a1d16", "#c67139", "#e8a64a"] },
+    { "id": "phiace", "label": "Phiace", "seed": "#2A1418", "lightSeed": "#FBF3F3", "accent": [354, 70, 44], "accent2": [8, 72, 50], "accent3": [346, 62, 36], "swatch": ["#2a1418", "#bf2232", "#d9553f"] },
     { "id": "phisum", "label": "Phisum", "seed": "#0D170D", "lightSeed": "#F2F8F3", "accent": [142, 71, 45], "accent2": [173, 80, 40], "accent3": [160, 84, 39], "swatch": ["#0d170d", "#22c55e", "#14b8a6"] },
     { "id": "phipad", "label": "Phipad", "seed": "#1A0C14", "lightSeed": "#FBF2F6", "accent": [330, 81, 60], "accent2": [350, 89, 60], "accent3": [292, 84, 61], "swatch": ["#1a0c14", "#ec4899", "#f43f5e"] },
     { "id": "boldland", "label": "Boldland", "seed": "#1C1426", "lightSeed": "#F7F2FB", "accent": [284, 70, 62], "accent2": [36, 99, 52], "accent3": [330, 80, 60], "swatch": ["#1c1426", "#c25ee8", "#f99a0b"] },

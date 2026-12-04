@@ -154,3 +154,8 @@
 |:---|:---|:---|
 | `BankCard` | A bank card face from any two colours: weave, light, ring, chip and contactless (`display/card/bank/chip.svg`, `contactless.svg`), a picture laid on its right | `from`, `to`, `art`, `label`, `title`, `number`, `note`, `name`, `value`, `change` ({ text, up }), `onClick` |
 | `Text` (size) | Size from the parent's stylesheet | `size="inherit"` |
+
+## Round 34 additions
+| Component | Description | Props & Features |
+|:---|:---|:---|
+| `LayerCard` | A card made of layers of light, as a lamp shows through its lens: each layer a faint wash of one theme colour, stepped in and a little nearer the eye, lit from the side against the one that holds it, so the rim is dim and the heart bright. The layers rise in tiers with a ledge between; the card always holds two sections, one thin and one twice it; it leans under the pointer so the layers part | `layers` (64), `tiers` (4), `way` (horizontal, vertical), `lead` (thin, wide), `thin`, `wide`, `color`, `scale` (a bank card's true size times it), `still` |

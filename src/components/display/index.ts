@@ -18,3 +18,4 @@ export * from './Swatch';
 export * from './Ladder';
 export * from './Figure';
 export * from './Player';
+export * from './LayerCard';

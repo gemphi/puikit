@@ -1,0 +1,100 @@
+// LayerCard: layers of light stepping in and rising in tiers, two sections (one thin, one twice it), lying or standing.
+// Every layer is one faint wash of one theme colour: the shades come from how many layers lie over one another.
+// Corners are shares of the theme's corner; light ends at the theme's marks; lengths follow the card's own width
+// (container units), so a small card and a screen-wide one are one drawing.
+.card {
+  /* The one colour; how much of it the outermost layer is (the rest is the page's ground, so the rim sinks into the
+     page); how much one layer lays down; and the white light of the heart, with how far the heart warms toward it. */
+  --pui-layer-color: var(--phi-color-primary);
+  --pui-layer-rim: 42%;
+  --pui-layer-wash: 10%;
+  --pui-layer-light: var(--phi-glass-light, var(--phi-color-text-inverse));
+  --pui-layer-hot: 10%;
+  /* Words in a heart are written in that white light, on a glow of the colour. */
+  --pui-layer-ink: var(--pui-layer-light);
+  /* A bank card's shape; `short` is its short side, read by what is inside it. */
+  --pui-layer-ratio: 1.586;
+  --pui-layer-short: calc(100cqw / var(--pui-layer-ratio));
+  /* One layer's step in at its foot (a share of the short side), and the ledge between two tiers, so many steps wide:
+     a tier is a fine bevel of its layers, then a flat ledge. A layer steps in most at its foot, half that at its
+     right, a quarter at its head and left: the kit's card. */
+  --pui-layer-depth: 0.0016;
+  --pui-layer-step: calc(var(--pui-layer-short) * var(--pui-layer-depth));
+  --pui-layer-ledge: calc(var(--pui-layer-step) * 40);
+  /* How far the last layer stands toward the eye (a share of the short side), and one layer's rise of it. */
+  --pui-layer-height: 0.25;
+  --pui-layer-rise: calc(var(--pui-layer-short) * var(--pui-layer-height) / var(--pui-layer-n));
+  /* The card's corner: a card's share of the theme's, grown with the card's true size; and the least a layer's
+     corner comes to. */
+  --pui-layer-corner: calc(var(--phi-radius-lg) * var(--pui-layer-scale, 1));
+  --pui-layer-corner-least: calc(var(--phi-radius-sm) * var(--pui-layer-scale, 1));
+  /* How far it leans under the pointer; --pui-layer-x / -y are where the pointer is, -1 to 1. */
+  --pui-layer-lean: 16deg;
+  --pui-layer-x: 0; --pui-layer-y: 0;
+  position: relative; width: 100%; min-width: 0; aspect-ratio: var(--pui-layer-ratio);
+  container-type: inline-size;
+  /* Seen from far off, so a layer nearer the eye is no larger: the layers part only when the card leans. */
+  perspective: 400rem;
+  transition: aspect-ratio var(--phi-transition-slow), width var(--phi-transition-slow);
+}
+.card[data-way='vertical'] { aspect-ratio: calc(1 / var(--pui-layer-ratio)); --pui-layer-short: 100cqw; }
+/* At its true size: a bank card's long side, times `scale`; standing, that long side is its height. */
+.card[data-sized] { --pui-layer-long: 85.6mm; flex: none; width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1)); max-width: 100%; }
+.card[data-sized][data-way='vertical'] { width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1) / var(--pui-layer-ratio)); }
+
+.deck {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--pui-layer-y) * var(--pui-layer-lean) * -1)) rotateY(calc(var(--pui-layer-x) * var(--pui-layer-lean)));
+  transition: transform var(--phi-transition-normal);
+}
+
+/* One layer. In its own stack it has stepped in --k steps and --g ledges; in the whole card it is the --i-th, over
+   --j ledges: that sets its corner and how near the eye it stands. */
+.layer, .heart {
+  --d: calc(var(--k) * var(--pui-layer-step) + var(--g) * var(--pui-layer-ledge));
+  --all: calc(var(--i) * var(--pui-layer-step) + var(--j) * var(--pui-layer-ledge));
+  position: absolute; inset: calc(var(--d) / 4) calc(var(--d) / 2) var(--d) calc(var(--d) / 4);
+  /* Its corner follows the card's round: the card's corner less how far the layer stands in at its head. */
+  border-radius: max(var(--pui-layer-corner-least), calc(var(--pui-layer-corner) - var(--all) / 4));
+  transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
+}
+.layer {
+  /* Nearer the colour the nearer the heart, and always only a wash: what is under it shows through. */
+  --tone: color-mix(in oklab, var(--pui-layer-color) calc(var(--pui-layer-rim) + var(--i) / var(--pui-layer-n) * (100% - var(--pui-layer-rim))), var(--phi-color-background));
+  --shade: color-mix(in oklab, var(--tone) var(--pui-layer-wash), transparent);
+  --turn: 90deg;
+  display: block; pointer-events: none;
+  background: linear-gradient(var(--turn), var(--shade) var(--phi-light-from), transparent var(--phi-light-to));
+}
+/* Each layer is lit against the one that holds it. */
+.layer:nth-child(even) { --turn: 270deg; }
+
+/* The two sections stand on the card's own tier, inside its last layer and one ledge in: the thin one a third, the
+   wide one two thirds, a ledge of room between them. */
+.pair {
+  --own: calc(var(--pui-layer-own) * var(--pui-layer-step) + var(--pui-layer-ledge));
+  position: absolute; inset: calc(var(--own) / 4) calc(var(--own) / 2) var(--own) calc(var(--own) / 4);
+  display: flex; flex-direction: row; gap: var(--pui-layer-ledge); transform-style: preserve-3d;
+}
+.card[data-way='vertical'] .pair { flex-direction: column; }
+.section { position: relative; min-width: 0; min-height: 0; transform-style: preserve-3d; }
+.thin { flex: 1 1 0; }
+.wide { flex: 2 1 0; }
+
+/* A section's heart: what it holds, written in white light over the brightest of the layers. */
+.heart {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.2em; min-width: 0; overflow: hidden;
+  padding: 0.6em; color: var(--pui-layer-ink);
+  /* The heart is the lamp itself: the colour whole, warmed a little toward white, lit from the side like every layer. */
+  --glow: color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-hot), var(--pui-layer-color));
+  background: linear-gradient(90deg, var(--glow) var(--phi-light-from), transparent var(--phi-light-to));
+  /* Words grow with the card: a share of its short side, never under the kit's smallest. */
+  font-size: max(var(--phi-font-size-xs), calc(var(--pui-layer-short) * 0.058)); line-height: 1.15;
+  text-shadow: 0 0 calc(var(--pui-layer-step) * 4) var(--pui-layer-color);
+}
+.heart:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { --pui-layer-lean: 0deg; transition: none; }
+  .deck { transition: none; }
+}

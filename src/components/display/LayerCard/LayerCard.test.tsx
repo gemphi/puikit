@@ -1,0 +1,83 @@
+import React from 'react';
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { LayerCard } from './index';
+
+const layersIn = (el: Element) => Array.from(el.children).filter((c) => c.tagName === 'SPAN' && c.getAttribute('aria-hidden') === 'true') as HTMLElement[];
+const deckOf = (card: HTMLElement) => card.firstElementChild as HTMLElement;
+const pairOf = (card: HTMLElement) => deckOf(card).lastElementChild as HTMLElement;
+
+describe('LayerCard', () => {
+  it('lays 64 layers between its edge and the heart of each section: the first tier its own, the rest the section\'s', () => {
+    render(<LayerCard aria-label="Card" thin="a" wide="b" />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    const own = layersIn(deckOf(card));
+    expect(own).toHaveLength(16);
+    const sections = Array.from(pairOf(card).children) as HTMLElement[];
+    expect(sections).toHaveLength(2);
+    for (const section of sections) expect(own.length + layersIn(section).length).toBe(64);
+    // A layer is told where it stands in the whole card: the section's first follows the card's last.
+    expect(own[15].style.getPropertyValue('--i')).toBe('15');
+    expect(layersIn(sections[0])[0].style.getPropertyValue('--i')).toBe('16');
+    expect(layersIn(sections[0])[47].style.getPropertyValue('--i')).toBe('63');
+    expect(card.style.getPropertyValue('--pui-layer-n')).toBe('64');
+  });
+
+  it('rises in tiers: a layer counts the ledges under it, in the whole card and in its own stack', () => {
+    render(<LayerCard aria-label="Card" layers={64} tiers={4} />);
+    const section = pairOf(screen.getByRole('group', { name: 'Card' })).firstElementChild as HTMLElement;
+    const layers = layersIn(section);
+    expect(layers[0].style.getPropertyValue('--j')).toBe('1');
+    expect(layers[0].style.getPropertyValue('--g')).toBe('0');
+    expect(layers[16].style.getPropertyValue('--j')).toBe('2');
+    expect(layers[16].style.getPropertyValue('--g')).toBe('1');
+    expect(layers[47].style.getPropertyValue('--j')).toBe('3');
+    expect(layers[47].style.getPropertyValue('--g')).toBe('2');
+  });
+
+  it('always holds two sections, the thin one first unless the wide one leads, each holding what it is given', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" thin="thin words" wide="wide words" />);
+    const parts = () => Array.from(pairOf(screen.getByRole('group', { name: 'Card' })).children).map((s) => s.getAttribute('data-part'));
+    expect(parts()).toEqual(['thin', 'wide']);
+    expect(screen.getByText('thin words').closest('[data-part]')?.getAttribute('data-part')).toBe('thin');
+    expect(screen.getByText('wide words').closest('[data-part]')?.getAttribute('data-part')).toBe('wide');
+    rerender(<LayerCard aria-label="Card" lead="wide" thin="thin words" wide="wide words" />);
+    expect(parts()).toEqual(['wide', 'thin']);
+  });
+
+  it('lies unless told to stand, wears a colour it is given, and takes its true size from a scale', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect(card().getAttribute('data-way')).toBe('horizontal');
+    expect(card().hasAttribute('data-sized')).toBe(false);
+    expect(card().style.getPropertyValue('--pui-layer-color')).toBe('');
+    rerender(<LayerCard aria-label="Card" way="vertical" color="#bf2232" scale={2} />);
+    expect(card().getAttribute('data-way')).toBe('vertical');
+    expect(card().style.getPropertyValue('--pui-layer-color')).toBe('#bf2232');
+    expect(card().hasAttribute('data-sized')).toBe(true);
+    expect(card().style.getPropertyValue('--pui-layer-scale')).toBe('2');
+  });
+
+  it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    card().getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100, x: 0, y: 0, toJSON: () => ({}) });
+    // jsdom's pointer events carry no place, so the move is a mouse event of the pointer's name.
+    const move = () => fireEvent(card(), new MouseEvent('pointermove', { bubbles: true, clientX: 200, clientY: 0 }));
+    move();
+    expect(card().style.getPropertyValue('--pui-layer-x')).toBe('1');
+    expect(card().style.getPropertyValue('--pui-layer-y')).toBe('-1');
+    fireEvent.pointerLeave(card());
+    expect(card().style.getPropertyValue('--pui-layer-x')).toBe('');
+    rerender(<LayerCard aria-label="Card" still />);
+    move();
+    expect(card().style.getPropertyValue('--pui-layer-x')).toBe('');
+  });
+
+  it('keeps any count of layers and tiers whole (a small card in a tab)', () => {
+    render(<LayerCard aria-label="Card" layers={16} tiers={2} still />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    expect(layersIn(deckOf(card))).toHaveLength(8);
+    expect(layersIn(pairOf(card).firstElementChild as HTMLElement)).toHaveLength(8);
+  });
+});

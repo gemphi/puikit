@@ -16,6 +16,7 @@ import { Marquee, SiteBar, SiteFooter } from '../blocks/Site';
 import { Access } from './access';
 import { Feed } from './feed';
 import { Help } from './help';
+import { LayerCardBlock } from './layercard';
 import { Product } from './product';
 import { Query } from './query';
 import { Runway } from './runway';
@@ -44,6 +45,7 @@ const MODULE: Record<string, ModuleView> = {
   grid: Grid,
   help: ({ b }) => <Help b={b} />,
   hero: ({ b }) => <Hero b={b} />,
+  layercard: ({ b }) => <LayerCardBlock b={b} />,
   marquee: ({ b }) => <Marquee b={b} />,
   news: ({ b }) => <News b={b} />,
   product: ({ b }) => <Product b={b} />,
