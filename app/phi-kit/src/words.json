@@ -303,5 +303,9 @@
     "reading": "Reading...",
     "none": "{symbol} is not a NEAR token yet. Once its contract is live, your balance shows here.",
     "failed": "The wallet did not connect. Try again."
+  },
+  "form": {
+    "resumed": "Picked up where you left off: saved {when}. It is kept until you send it.",
+    "restart": "Start over"
   }
 }

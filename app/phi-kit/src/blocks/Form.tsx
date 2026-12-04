@@ -2,7 +2,9 @@ import React from 'react';
 import { Button, Checkbox, Input, Select, Stack, StepForm, type StepFormStep, TabList, Text, Textarea } from '@pui/components';
 import { CheckCircle2 } from 'lucide-react';
 import type { Block } from '../data';
-import { apiSend, hasApi } from '../api';
+import { apiSend, hasApi, persisted } from '../api';
+import { currentAppKey } from '../data';
+import words from '../words.json';
 import { useMe } from '../auth';
 import { AccountPanel } from '../AccountDialog';
 import { NavIcon } from '../icons';
@@ -25,6 +27,12 @@ type FieldDef = {
 type StepDef = { id: string; label: string; icon?: string; title?: string; lede?: string; fields?: FieldDef[]; review?: boolean };
 type Option = { value: string; label: string; title?: string };
 
+const W = words.form;
+/** A step form's draft: what one person has written and the step they were on, kept on this device and in Phiora
+ *  (/state, theirs alone), until it is sent: by the form's `id` (one form used by two sites keeps one draft), else by
+ *  app and the kind it creates. */
+type Draft = { vals: Record<string, string>; at: number; savedAt: number } | null;
+const draftOf = (b: Block) => persisted<Draft>('draft.' + String(b.id ?? currentAppKey() + '.' + (b.createKind ?? b.heading ?? 'form')).replace(/[^\w.-]/g, '-').slice(0, 58), null);
 const trim = (s: string, n = 36) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const missing = (f: FieldDef, v: string) => !!f.required && (f.control === 'consent' ? v !== 'yes' : !v.trim());
 
@@ -61,13 +69,32 @@ export const Form: React.FC<{ b: Block }> = ({ b }) => {
   const blank = () => ({ ...Object.fromEntries(allFields.map((f) => [f.id, f.value ?? ''])), ...queryOf() });
   const me = useMe();
   const guest = hasApi && (!me || me.guest);
-  const [vals, setVals] = React.useState<Record<string, string>>(blank);
-  const [at, setAt] = React.useState(0);
+  // What the person has written so far is theirs to come back to (a step form only, not an inline one).
+  const keep = b.variant !== 'inline' && b.draft !== false;
+  const draft = React.useMemo(() => draftOf(b), [b]);
+  const stored = draft.use();
+  const touched = React.useRef(false);
+  const [vals, setVals] = React.useState<Record<string, string>>(() => (keep && stored ? { ...blank(), ...stored.vals, ...queryOf() } : blank()));
+  const [at, setAt] = React.useState(() => (keep && stored ? stored.at : 0));
+  const [resumed, setResumed] = React.useState(keep && stored ? stored.savedAt : 0);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
   const [done, setDone] = React.useState<{ name: string } | null>(null);
   const [opts, setOpts] = React.useState<Record<string, Option[]>>({});
-  const set = (id: string) => (v: string) => setVals((x) => ({ ...x, [id]: v }));
+  const set = (id: string) => (v: string) => { touched.current = true; setVals((x) => ({ ...x, [id]: v })); };
+  const step = (n: number) => { touched.current = true; setAt(n); };
+  // The draft Phiora holds (written on another device) arrives after the first paint: taken while nothing is typed here.
+  React.useEffect(() => {
+    if (!keep || touched.current || !stored || stored.savedAt === resumed) return;
+    setVals({ ...blank(), ...stored.vals, ...queryOf() }); setAt(stored.at); setResumed(stored.savedAt);
+  }, [stored]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Every change is kept a moment after the typing stops.
+  React.useEffect(() => {
+    if (!keep || !touched.current) return;
+    const t = window.setTimeout(() => draft.set({ vals, at, savedAt: Date.now() }), 700);
+    return () => window.clearTimeout(t);
+  }, [vals, at]); // eslint-disable-line react-hooks/exhaustive-deps
+  const restart = () => { touched.current = false; draft.set(null); setVals(blank()); setAt(0); setResumed(0); };
 
   // Link fields: their choices are records, read live.
   React.useEffect(() => {
@@ -91,6 +118,7 @@ export const Form: React.FC<{ b: Block }> = ({ b }) => {
       setBusy(false);
       if (!r.ok) { setError(r.message || 'That did not go through. Try again.'); return; }
     } else setBusy(false);
+    touched.current = false; draft.set(null); setResumed(0);
     setDone({ name: String(fields.name) });
   };
 
@@ -170,7 +198,15 @@ export const Form: React.FC<{ b: Block }> = ({ b }) => {
   });
 
   return (
-    <StepForm steps={steps} activeIndex={at} onStepChange={setAt} onSubmit={submit}
-      submitLabel={b.submitLabel ?? 'Submit'} busy={busy} title={b.heading ?? b.title} sub={b.sub} fill={false} />
+    <Stack direction="column" gap={3}>
+      {resumed ? (
+        <Stack direction="row" gap={2} align="center" wrap surface="card">
+          <Text size="sm" intent="secondary" flex="1">{W.resumed.replace('{when}', new Date(resumed).toLocaleString())}</Text>
+          <Button variant="glass" size="sm" onClick={restart}>{W.restart}</Button>
+        </Stack>
+      ) : null}
+      <StepForm steps={steps} activeIndex={at} onStepChange={step} onSubmit={submit}
+        submitLabel={b.submitLabel ?? 'Submit'} busy={busy} title={b.heading ?? b.title} sub={b.sub} fill={false} />
+    </Stack>
   );
 };

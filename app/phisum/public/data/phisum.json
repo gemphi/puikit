@@ -914,24 +914,12 @@
       ]
     },
     "apply": {
-      "title": "",
+      "title": "Apply",
+      "sub": "One application for the fund and its cohort on Phipad. Leave at any step: you pick up where you stopped, here or on Phipad.",
       "blocks": [
         {
-          "kind": "hero",
-          "heading": "Apply on Phipad",
-          "subtitle": "One application, read every week.",
-          "body": "Phipad runs Phisum's cohorts, so applications go there: the team, the world, a link to see it and a short video. It is free.",
-          "image": "phiegg:worlds/w_lumen_gardens.png",
-          "actions": [
-            {
-              "label": "Go to Phipad",
-              "app": "phipad"
-            },
-            {
-              "label": "Read the FAQ",
-              "view": "faq"
-            }
-          ]
+          "kind": "form",
+          "use": "phipad:data/apply.json"
         }
       ]
     },
@@ -2079,6 +2067,21 @@
   },
   "profile": {
     "sections": [
+      {
+        "title": "Your applications",
+        "kind": "application",
+        "fields": [
+          "name",
+          "track",
+          "stage",
+          "submittedAt"
+        ],
+        "empty": "No applications yet.",
+        "action": {
+          "label": "Apply",
+          "view": "apply"
+        }
+      },
       {
         "title": "Your pools",
         "kind": "pool",

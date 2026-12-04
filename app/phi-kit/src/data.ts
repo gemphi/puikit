@@ -126,9 +126,16 @@ export const loadWelcome = async (key: string): Promise<AppData | null> => {
 const fillSources = async (d: AppData): Promise<AppData> => {
   const read = new Map<string, Promise<unknown>>();
   const once = (src: string) => read.get(src) ?? read.set(src, fetch(src).then((r) => (r.ok ? r.json() : []), () => [])).get(src)!;
-  const fill = (b: Block): Promise<Block> => (b.source && !b.items?.length
+  // A block that names a file of its own (`use: "phipad:data/apply.json"`, one application form for two sites) is that
+  // file's block, with what the page writes beside `use` on top. A file that cannot be read leaves the page's own.
+  const used = async (b: Block): Promise<Block> => {
+    if (!b.use) return b;
+    const { use, ...own } = b; const shared = await once(assetUrl(use));
+    return shared && typeof shared === 'object' && !Array.isArray(shared) ? { ...(shared as Block), ...own } : own as Block;
+  };
+  const fill = (b0: Block): Promise<Block> => used(b0).then((b) => (b.source && !b.items?.length
     ? once(assetUrl(b.source)).then((items) => ({ ...b, items } as Block))
-    : Promise.resolve(b));
+    : b));
   const views = await Promise.all(Object.entries(d.views).map(async ([k, v]) => [k, { ...v, blocks: await Promise.all(v.blocks.map(fill)) }] as const));
   return { ...d, views: Object.fromEntries(views) };
 };
