@@ -57,7 +57,9 @@ test('work machines: an admin invites, the person joins, files sync as versions,
     const m = machine(joined.body.key); const id = joined.body.id;
     assert.equal((await machine('wrong')('POST', '/machine/beat', {})).status, 401);
     const beat = await m('POST', '/machine/beat', { host: 'KAI-PC', found: [{ path: 'Videos', files: 3 }, { path: 'Documents', files: 9 }] });
-    assert.deepEqual(beat.body.folders.map((f) => f.path), ['Documents', 'Downloads', 'Videos']);
+    // No admin has set folders, so the listed folders follow the machine's report (machine-phone.test.mjs
+    // has the whole rule): this machine has no Downloads, so none is listed for it.
+    assert.deepEqual(beat.body.folders.map((f) => f.path), ['Videos', 'Documents']);
     // pick: the machine lists what it has, and nothing is asked for until an admin ticks it; the list is newest made first
     const offer = [{ path: 'Documents/old.txt', size: 3, mtime: 1, created: 1 }, { path: 'Videos/cut.mp4', size: 5, mtime: 1, created: 2 }, { path: '../escape', size: 1, mtime: 1 }];
     assert.deepEqual((await m('POST', '/machine/index', { files: offer })).body.want, []);

@@ -113,6 +113,17 @@ export function createMachines({ dataDir, env = process.env }) {
       m.lastSeen = Date.now(); m.status = b.status && typeof b.status === 'object' ? { pending: Number(b.status.pending) || 0, error: String(b.status.error || '').slice(0, 200), at: Date.now() } : m.status;
       const sync = !!m.syncNow; m.syncNow = false; m.host = String(b.host || m.host || '').slice(0, 80);
       m.found = (Array.isArray(b.found) ? b.found : []).slice(0, 60).map((f) => ({ path: String(f.path).slice(0, 200), files: Number(f.files) || 0 }));
+      // THE MACHINE SAYS WHAT FOLDERS IT HAS. The list it scans was seeded before it ever spoke
+      // (PHI_MACHINE_FOLDERS - a desktop's names), so a phone, whose folders are DCIM, Movies and
+      // Download, scanned three folders it does not have and synced nothing, with no error to show
+      // for it. Until an administrator sets the folders themselves (foldersBy, the folders route),
+      // the listed folders follow the machine's own report: each folder it found, under its own
+      // name, nothing copied (auto stays off) and a name already listed keeping its auto flag. An
+      // administrator's word, once given, stands, whatever the machine reports after.
+      if (!m.foldersBy && m.found.length) {
+        const had = new Map((m.folders || []).map((f) => [f.path, f.auto]));
+        m.folders = folderList(m.found.map((f) => ({ path: f.path, auto: had.get(f.path) === true })));
+      }
       // While recording, what the admins asked to see before it syncs, and how soon to beat again while they watch.
       const peek = m.recording ? peeks.due(m) : []; const soon = m.recording ? peeks.soon(m) : 0;
       save(all); return send(res, 200, { id: m.id, recording: m.recording, folders: m.folders, sync, peek, ...(soon ? { soon } : {}) });
@@ -199,7 +210,8 @@ export function createMachines({ dataDir, env = process.env }) {
       const b = (await readBody(req)) || {}; const all = load(); const id = 'm_' + randomBytes(6).toString('hex'); const code = codeOf();
       // The person it is for: their handle or email; when they sign in on Phiogy and consent, it is theirs, no code.
       const person = String(b.person || b.name || '').trim().replace(/^@/, '').slice(0, 80);
-      all[id] = { id, name: String(b.name || 'Work machine').slice(0, 60), state: 'invited', recording: false, person, code, codeHash: sha(code), folders: folderList(b.folders ?? FOLDERS), found: [], pick: [], createdAt: Date.now(), createdBy: u.handle || u.id };
+      // Folders named at enrolling are an administrator's word too: they stand, and the machine's own report never reshapes them.
+      all[id] = { id, name: String(b.name || 'Work machine').slice(0, 60), state: 'invited', recording: false, person, code, codeHash: sha(code), folders: folderList(b.folders ?? FOLDERS), ...(b.folders ? { foldersBy: u.handle || u.id } : {}), found: [], pick: [], createdAt: Date.now(), createdBy: u.handle || u.id };
       save(all); log(id, u.handle || u.id, 'enrolled; invitation issued', { person });
       return send(res, 201, { id, code, person, folders: all[id].folders });
     }
@@ -252,7 +264,7 @@ export function createMachines({ dataDir, env = process.env }) {
       return send(res, 200, { asked: asked.length });
     }
     if (m[2] === 'folders') {
-      one.folders = folderList(b.folders); one.syncNow = true; save(all);
+      one.folders = folderList(b.folders); one.foldersBy = who; one.syncNow = true; save(all);
       log(one.id, who, 'folders set', { folders: one.folders.map((f) => f.path), auto: one.folders.filter((f) => f.auto).map((f) => f.path) }); return send(res, 200, { folders: one.folders });
     }
     if (m[2] === 'recording') {
