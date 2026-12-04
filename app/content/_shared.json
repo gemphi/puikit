@@ -142,6 +142,21 @@
  "profile": {
   "sections": [
    {
+    "title": "Your applications",
+    "kind": "application",
+    "fields": [
+     "name",
+     "track",
+     "stage",
+     "submittedAt"
+    ],
+    "empty": "No applications yet.",
+    "action": {
+     "label": "Apply",
+     "view": "apply"
+    }
+   },
+   {
     "title": "Your pools",
     "kind": "pool",
     "fields": [

@@ -542,6 +542,62 @@
               "Week 12, online"
             ]
           ]
+        },
+        {
+          "kind": "grid",
+          "toolbar": false,
+          "items": [
+            {
+              "title": "A Phipad cohort",
+              "body": "Twelve weeks with mentors and players, EGG from Phisum, and Demo Day.",
+              "pointList": [
+                "EGG from the Phisum programme",
+                "Mentors and playtests",
+                "A slot at Demo Day"
+              ],
+              "route": "cohorts",
+              "image": "phiegg:worlds/gen/w_gx_fable_works.webp",
+              "genImage": true
+            },
+            {
+              "title": "Straight to Phiegg",
+              "body": "Already built and funded? Open a host on Phiegg and list your world today, no cohort needed.",
+              "pointList": [
+                "Open a host",
+                "List your world",
+                "Join the clubs"
+              ],
+              "app": "phiegg",
+              "action": "Open Phiegg",
+              "image": "phiegg:worlds/gen/w_gx_amber_salon.webp",
+              "genImage": true
+            },
+            {
+              "title": "Office hours",
+              "body": "Each week, with the track's mentor.",
+              "gen": true,
+              "image": "phiegg:worlds/w_paisley.png"
+            },
+            {
+              "title": "Midpoint review",
+              "body": "Week six: what works, what to cut.",
+              "gen": true,
+              "image": "phiegg:worlds/gen/w_gx_linden_row.webp"
+            },
+            {
+              "title": "Playtests",
+              "body": "Phiegg's clubs in your world from week two.",
+              "gen": true,
+              "image": "phiegg:worlds/w_verdigris.png"
+            },
+            {
+              "title": "The kit",
+              "body": "Phiora, Phient, Phiber and puikit.",
+              "gen": true,
+              "image": "phiegg:worlds/w_petal_park.png"
+            }
+          ],
+          "title": "Ways in"
         }
       ]
     },
@@ -665,189 +721,11 @@
     },
     "apply": {
       "title": "Apply",
-      "sub": "Two ways in. Pick the one that fits where your team is.",
+      "sub": "Four steps, one at a time. Leave whenever you like: what you write is kept, and you pick up where you stopped.",
       "blocks": [
         {
-          "kind": "grid",
-          "toolbar": false,
-          "items": [
-            {
-              "title": "A Phipad cohort",
-              "body": "Twelve weeks with mentors and players, EGG from Phisum, and Demo Day.",
-              "pointList": [
-                "EGG from the Phisum programme",
-                "Mentors and playtests",
-                "A slot at Demo Day"
-              ],
-              "route": "cohorts",
-              "image": "phiegg:worlds/gen/w_gx_fable_works.webp",
-              "genImage": true
-            },
-            {
-              "title": "Straight to Phiegg",
-              "body": "Already built and funded? Open a host on Phiegg and list your world today, no cohort needed.",
-              "pointList": [
-                "Open a host",
-                "List your world",
-                "Join the clubs"
-              ],
-              "app": "phiegg",
-              "action": "Open Phiegg",
-              "image": "phiegg:worlds/gen/w_gx_amber_salon.webp",
-              "genImage": true
-            },
-            {
-              "title": "Office hours",
-              "body": "Each week, with the track's mentor.",
-              "gen": true,
-              "image": "phiegg:worlds/w_paisley.png"
-            },
-            {
-              "title": "Midpoint review",
-              "body": "Week six: what works, what to cut.",
-              "gen": true,
-              "image": "phiegg:worlds/gen/w_gx_linden_row.webp"
-            },
-            {
-              "title": "Playtests",
-              "body": "Phiegg's clubs in your world from week two.",
-              "gen": true,
-              "image": "phiegg:worlds/w_verdigris.png"
-            },
-            {
-              "title": "The kit",
-              "body": "Phiora, Phient, Phiber and puikit.",
-              "gen": true,
-              "image": "phiegg:worlds/w_petal_park.png"
-            }
-          ]
-        },
-        {
           "kind": "form",
-          "heading": "Apply to a cohort",
-          "sub": "Four steps. Everything can be changed before you send it.",
-          "createKind": "application",
-          "set": {
-            "programme": "phisum"
-          },
-          "submitLabel": "Send the application",
-          "doneTitle": "Application sent",
-          "done": "Thank you. Applications are read every week; a reply comes to your Phiegg messages.",
-          "againLabel": "Start another",
-          "steps": [
-            {
-              "id": "team",
-              "label": "Team",
-              "icon": "users",
-              "title": "The team",
-              "lede": "Who you are and the track you are applying to.",
-              "fields": [
-                {
-                  "id": "name",
-                  "label": "Team or club name",
-                  "required": true
-                },
-                {
-                  "id": "track",
-                  "label": "Track",
-                  "control": "select",
-                  "options": [
-                    "AR",
-                    "Virtual worlds",
-                    "Agentic worlds",
-                    "PFP & authenticity",
-                    "Runway & shows",
-                    "Club commerce",
-                    "Quests & play",
-                    "Creator tools"
-                  ],
-                  "required": true
-                },
-                {
-                  "id": "people",
-                  "label": "Who is on the team, and what each person does",
-                  "control": "textarea",
-                  "full": true,
-                  "required": true
-                },
-                {
-                  "id": "near",
-                  "label": "NEAR account (optional)",
-                  "placeholder": "yourname.near",
-                  "hint": "Where EGG goes once it is live. You can add it later."
-                }
-              ]
-            },
-            {
-              "id": "world",
-              "label": "World",
-              "icon": "map",
-              "title": "The world",
-              "lede": "What you are building and how far it has come.",
-              "fields": [
-                {
-                  "id": "world",
-                  "label": "The world, in a few lines",
-                  "control": "textarea",
-                  "full": true,
-                  "required": true
-                },
-                {
-                  "id": "players",
-                  "label": "What people do there",
-                  "control": "textarea",
-                  "full": true
-                },
-                {
-                  "id": "stage",
-                  "label": "How far along",
-                  "control": "select",
-                  "options": [
-                    "An idea",
-                    "A prototype",
-                    "Playable",
-                    "Live"
-                  ],
-                  "required": true
-                },
-                {
-                  "id": "link",
-                  "label": "A link to see it",
-                  "full": true
-                }
-              ]
-            },
-            {
-              "id": "video",
-              "label": "Video",
-              "icon": "spark",
-              "title": "Video",
-              "lede": "Two minutes, the team on camera, saying what you are building and why.",
-              "fields": [
-                {
-                  "id": "video",
-                  "label": "Link to the video",
-                  "full": true,
-                  "required": true
-                },
-                {
-                  "id": "terms",
-                  "label": "I understand the terms are set per cohort and published before it opens, and that nothing here is an offer.",
-                  "control": "consent",
-                  "required": true,
-                  "full": true
-                }
-              ]
-            },
-            {
-              "id": "review",
-              "label": "Review",
-              "icon": "clipboard",
-              "title": "Review",
-              "lede": "Check what you wrote, then send it.",
-              "review": true
-            }
-          ]
+          "use": "phipad:data/apply.json"
         }
       ]
     },
@@ -1098,5 +976,24 @@
         }
       ]
     }
+  },
+  "profile": {
+    "sections": [
+      {
+        "title": "Applications",
+        "kind": "application",
+        "fields": [
+          "name",
+          "track",
+          "stage",
+          "submittedAt"
+        ],
+        "empty": "No applications yet.",
+        "action": {
+          "label": "Apply",
+          "view": "apply"
+        }
+      }
+    ]
   }
 }
