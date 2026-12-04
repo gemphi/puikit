@@ -1365,4 +1365,18 @@ Standing rule the user set tonight: **"avoid custom fixes and assume my requests
 - **Open**:
   - Phigen's mark is still a font outline, not a row in the measures table.
   - puikit's web icons are a set of their own and have not had this pass.
-  - Not yet walked in the emulator or on the Redmi: the ground, the new marks and the gated welcome are proven on the drawn SVGs and a clean `cargo check -p appkit`, not yet on a phone.
+  - Walked on the emulator, 4 December: the welcome carries the menu alone; signed in, the mark and the name arrive; the rail's marks (chat, hosts, the new cart, the card) stand on one ground at one height.
+
+### The icons the item and person pages were missing (2026-12-04)
+- **Ask** (the user): "you're missing a lot of icons for the item profile pages and user profiles, all those icons and headings and settings." - **Done** (phikit, branch icon-one-ground). Two things were wrong at once:
+  - Phiogy reads every icon name through `app/phiogy/data/icon.tsv`, and a name with no row there fell to the `any` row - a circle. The table had twenty-one rows, so `bell`, `bookmark`, `box`, `check`, `file`, `help` and `star`, marks the house had drawn all along, came out as circles, and with them every tab of a profile, every heading of an item's page and every line of the settings. The kit now says what it draws (`pui/core/icon.rs`, `drawn`, reading the roll `script/icon.py` writes to `asset/mark.tsv`), and a name the house draws is drawn. The `any` row is left for a name nothing draws.
+  - Of the names the data asks for, seventy-nine had no mark at all, nearly all of them what a club makes and what an item is. Forty-five are drawn in `asset/icon-wear.tsv` (the wardrobe, the shoes, the bags, the jewels, what is worn besides) and eight in `asset/icon-sign.tsv` (coin, compass, cpu, db, map, rocket, terminal, vote). The other twenty-six are those kinds under another word and are rows of the map: a slip and a nightgown are a dress, a bustier a corset, a loafer a sneaker, pearls a necklace, `chart` the bar-chart, `sliders` the settings.
+  - 229 marks now, all drawn from the measures; a kit test fails if the roll and the drawings disagree.
+- **Open**: puikit's web icons are a set of their own and have not had this pass; Phigen's mark is still a font outline.
+
+### Sharing and downloading, walked end to end (2026-12-04)
+- **Ask** (the user): "we need to be sure users will be able to share and receive files, and download." - **Proven on the emulator**, against a local Phiora, with the package built from this branch:
+  - The phone's own storage is read: the machine reports DCIM 1, Download 5, Pictures 1, Movies 1, Music 1.
+  - An administrator chose DCIM, Download and Pictures and turned the sync on; the phone's drawer then read **Up to date**, last sync **Just now**, files waiting **0**, and the server held ten files, each with its version, in `work-machines/<machine>/latest/`.
+  - Taking a file back down: the administrator's download of `DCIM/phiogy-test-photo.png` came back 2,009 bytes, a real PNG, byte for byte the same as the phone's.
+  - Saving on the phone: **Save a copy** wrote `Download/phiogy-export (5).json` with the person's own record in it, numbered because the name was taken, where the phone's Files app lists it.
