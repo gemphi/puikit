@@ -5,11 +5,13 @@ import { Text } from '../../primitives/Text';
 import { Pressable } from '../../primitives/Pressable';
 import styles from './styles.module.scss';
 
-/** The pin: a rounded square with a pill at its left that widens while the menu panel is open. */
+/** The pin is NOT a pin: it is the square with the vertical bar - the window with its sidebar, which is the
+ *  house's logic for it. The bar is the stroke's own weight while the panel is folded, and fills the sidebar's
+ *  share of the square while it is open. */
 export const ShellPin: React.FC<{ open: boolean }> = ({ open }) => (
   <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2.5" y="3.5" width="19" height="17" rx="5.5" />
-    <rect x="6" y="7" height="10" width={open ? 6.5 : 3} rx={open ? 3.25 : 1.5} fill="currentColor" stroke="none" className={styles.pinPill} />
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <rect x="6.5" y="6.5" height="11" width={open ? 6 : 1.75} rx={open ? 3 : 0.875} fill="currentColor" stroke="none" className={styles.pinPill} />
   </svg>
 );
 

@@ -157,9 +157,13 @@
 .panel :global([role='tablist']) { flex-wrap: wrap; overflow: visible; mask-image: none; -webkit-mask-image: none; max-width: 100%;
   /* In the sidebar a row of tabs is a plain row: not centred, not pinned, no glass of its own. */
   position: static; margin-inline: 0; width: auto; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.placeTop { grid-row: 1; align-self: start; min-height: 0; display: flex; flex-direction: column; gap: var(--phi-space-2); }
-.placeCenter { grid-row: 2; display: flex; flex-direction: column; gap: var(--phi-space-2); }
-.placeBottom { grid-row: 3; align-self: end; min-height: 0; display: flex; flex-direction: column; gap: var(--phi-space-2); }
+.placeTop, .placeCenter, .placeBottom { min-height: 0; display: flex; flex-direction: column; gap: var(--phi-space-2); }
+/* Only the sidebar's panel pins the places to its three rows. Anywhere else - the phone's menu, where the same
+   groups stand in a drawer - they are plain rows: an align-self meant for a grid that is not there pushed the
+   foot's group to the right edge and left a hole where its row should have been. */
+.panelScroll > .placeTop { grid-row: 1; align-self: start; }
+.panelScroll > .placeCenter { grid-row: 2; }
+.panelScroll > .placeBottom { grid-row: 3; align-self: end; }
 /* A group's heading has no ground of its own: it is part of the region it heads, whose light is already under it. */
 .groupOpen { border-radius: var(--phi-radius-sm); }
 /* An entry that folds is a card in its region: a faint light running against the region's (the sidebar's way), its
@@ -189,6 +193,11 @@
 /* Menu rows run the full width of the menu, in the page's shades, no borders: a shade under the pointer, a deeper
    one for the page you are on, both running against the sidebar they are in (.nav). */
 .navRow, .pullRow { flex: 1 1 auto; width: 100%; min-width: 0; min-height: var(--pui-shell-control); border-radius: var(--phi-radius-sm); border: 0; background: transparent; }
+/* EVERY MENU ICON STANDS ON A GROUND OF ITS OWN, square at the control ladder's size, so a run of rows reads as
+   marks on chips beside words - as the Apps rows already stood theirs - and never as thin signs floating in text.
+   The row's height follows the seat, with a breath over and under it. */
+.rowSeat { width: calc(var(--pui-shell-control) - 0.5rem); height: calc(var(--pui-shell-control) - 0.5rem); min-width: 0; min-height: 0; padding: 0; display: inline-grid; place-items: center; flex: none; }
+.navRow { padding-block: 0.25rem; }
 .navRow:hover, .pullRow:hover { background-image: var(--pui-nav-item-soft, var(--phi-label-soft)); color: var(--phi-color-text-primary); }
 .navRow[aria-current='page'] { background-image: var(--pui-nav-item, var(--phi-label)); color: var(--phi-color-text-primary); }
 
@@ -248,48 +257,5 @@
 
 .right::-webkit-scrollbar { display: none; }
 
-/* Phone tabs: the menu and the app's tabs in a glass bar at the foot (phones only). */
-.tabs { display: none; }
-.tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--phi-space-1); border-radius: var(--phi-radius-xs); color: var(--phi-color-text-secondary); cursor: pointer; }
-.tabOn { color: var(--phi-color-text-primary); background-image: var(--phi-label); }
-/* The rail as the phone's bar: an icon alone, on the ground every control stands on; lit when its menu is open. */
-/* The same bar at the foot of an open menu (the drawer covers the page's own), so another icon swaps the menu and the
-   same one shuts it. */
-.tabsIn { display: flex; gap: var(--phi-space-3); width: 100%; }
-.tabIcon { justify-content: center; min-height: 3rem; border-radius: var(--phi-radius-md); background-image: var(--phi-surface-strong); }
-.tabIcon.tabOn { background-image: var(--phi-surface-strong), var(--phi-surface-strong), var(--phi-surface); }
-/* A menu opened from the bar: every row on a ground lit from top to bottom, with room between the rows. */
-/* The drawer is drawn outside the shell, so the shell's own sizes are said again here (a finger's height for a row). */
-.phoneMenu, .tabsIn { --pui-shell-control: 2.75rem; --pui-shell-icon: 1.25rem; --pui-shell-stroke: 1.75; }
-.phoneMenu { display: flex; flex-direction: column; gap: var(--phi-space-3); padding: var(--phi-space-2); border-radius: var(--phi-radius-md); }
-.phoneMenu > * { align-self: stretch; }
-.phoneMenu .panelGroup { gap: var(--phi-space-2); flex: 1 1 auto; width: 100%; box-sizing: border-box; }
-.tabIcon svg { width: var(--pui-shell-icon) !important; height: var(--pui-shell-icon) !important; stroke-width: var(--pui-shell-stroke); }
-
-/* The right sidebar: the same holder mirrored. It is lit at its left, toward the page, and disappears to the right;
-   its icons and rows are lit at the right and gone to the left. */
-.navEnd { margin: 0 var(--pui-shell-gap) var(--pui-shell-gap) 0; --pui-nav-ground: var(--phi-label);
-  --pui-nav-a-soft: var(--phi-label-back-soft); --pui-nav-a: var(--phi-label-back); --pui-nav-a-strong: var(--phi-label-back-strong);
-  --pui-nav-w-soft: var(--phi-label-soft); --pui-nav-w: var(--phi-label); --pui-nav-w-strong: var(--phi-label-strong); }
-
-/* Phone: no sidebar; the header shows the menu button and the glyph, the drawer carries the whole menu. */
-@media (max-width: 900px) {
-  .nav, .crumbs, .right, .pin { display: none; }
-  .head .menuBtn { display: inline-flex; margin-left: var(--pui-shell-gap); }
-  .brandCell { width: auto; padding-left: var(--phi-space-1); }
-  .brandClosed:hover .brand { opacity: 1; }
-  .brandClosed .brand { margin-left: 0; }
-  .lane { padding-inline: var(--phi-space-4); }
-  .inner { padding: var(--phi-space-3); }
-  .inner :global(.pui-sections[data-expanded]), .inner :global(.pui-columns[data-expanded]) { left: var(--pui-shell-gap); }
-  .withTabs .tabs { display: flex; flex: none; gap: var(--phi-space-3); margin: 0 var(--pui-shell-gap) var(--pui-shell-gap); padding: var(--phi-space-2);
-    border: 0; border-radius: var(--phi-radius-md); background: var(--phi-surface); backdrop-filter: var(--phi-glass-blur); -webkit-backdrop-filter: var(--phi-glass-blur); }
-  /* A phone with the bar has no logo in its header: Home is in the bar, and the row is for the page's tools. */
-  .withTabs .brandCell { display: none; }
-}
-
-/* An item full screen (overlays/FullScreen) has the whole window: the header and the sidebar are not shown at all. */
-:global(html[data-pui-fullscreen]) .head, :global(html[data-pui-fullscreen]) .nav { visibility: hidden; }
-
-/* The grounds of the rail, the panel and the page's sections. */
+@import './phone';
 @import './grounds';

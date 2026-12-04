@@ -7,7 +7,7 @@ import { Stack } from '../../layout/Stack';
 import { Text } from '../../primitives/Text';
 import { Pressable } from '../../primitives/Pressable';
 import { Drawer } from '../../overlays/Drawer';
-import { Menu as MenuIcon } from 'lucide-react';
+import { MenuMark } from './MenuMark';
 import { ShellProvider } from './context';
 import { useLayoutRoot, usePuiTheme } from '../../../providers';
 import { ShellBrand } from './Brand';
@@ -87,10 +87,12 @@ export const AppShell: React.FC<AppShellProps> = ({
   // middle or at the foot become that one menu: its icon opens them in the second column, each its own run there.
   const folded = given.filter((g) => g.place === 'center' || g.place === 'bottom');
   const groups: AppShellGroup[] = folded.length > 1
-    ? [...given.filter((g) => !folded.includes(g)), { id: '__menu', label: L.menu, icon: <MenuIcon size={20} />, place: 'center', items: folded.flatMap((g) => entriesOf(g)), sections: folded.map((g) => ({ id: g.id, items: entriesOf(g), place: g.place === 'bottom' ? 'bottom' : 'top' })) }]
+    ? [...given.filter((g) => !folded.includes(g)), { id: '__menu', label: L.menu, icon: <MenuMark size={20} />, place: 'center', items: folded.flatMap((g) => entriesOf(g)), sections: folded.map((g) => ({ id: g.id, items: entriesOf(g), place: g.place === 'bottom' ? 'bottom' : 'top' })) }]
     : given;
-  const footGroups = foot.filter((f): f is AppShellGroup => Array.isArray(f.items) && f.items.length > 0);
-  const footLeaves = foot.filter((f) => !f.items?.length);
+  // A group is a group by its entries OR its sections: one with places and no flat list (the person's, whose
+  // menu is sections top and bottom) is still a rail group, never a bare row at the panel's foot.
+  const footGroups = foot.filter((f): f is AppShellGroup => (Array.isArray(f.items) && f.items.length > 0) || ((f as AppShellGroup).sections?.length ?? 0) > 0);
+  const footLeaves = foot.filter((f) => !footGroups.includes(f as AppShellGroup));
   const allGroups = [...groups, ...footGroups];
   const groupOfView = allGroups.find((g) => entriesOf(g).some((i) => i.id === view))?.id;
   const [ownRail, setOwnRail] = React.useState<string>(() => rail ?? groupOfView ?? groups[0]?.id ?? '');
@@ -145,7 +147,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const menu = { view, go, onPreview: pulled, foldLabel: L.fold };
   const footRows = footLeaves.map((f) => (
     <Pressable key={f.id} row gap={3} fill hover minHeight="40px" paddingX={3} className={styles.navRow} aria-current={view === f.id ? 'page' : undefined} onClick={() => go(f.id)}>
-      {f.icon ?? null}<Text as="span" intent="inherit" weight={view === f.id ? 'bold' : 'medium'}>{f.label}</Text>
+      {f.icon ? <span className={cn('pui-label-icon', styles.rowSeat)}>{f.icon}</span> : null}<Text as="span" intent="inherit" weight={view === f.id ? 'bold' : 'medium'}>{f.label}</Text>
     </Pressable>
   ));
   const panelBody = railId === APPS ? <Box className={styles.panelGroup}><AppsList apps={apps ?? []} moreLabel={L.moreApps} /></Box>
@@ -169,7 +171,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       <Box className={cn(styles.root, open ? styles.open : styles.closed, bar && styles.withTabs, className)}>
         <Box ref={setStage} className={styles.stage} aria-hidden />
         <Box as="header" className={styles.head}>
-          {!bar && <Pressable className={cn(styles.railBtn, styles.menuBtn)} aria-label={L.menu} onClick={() => setDrawer(true)}><MenuIcon size={20} /></Pressable>}
+          {/* In a hand the header carries the menu alone (the styles hide the brand there and show this): the
+              house's own mark, and a press slides the menu in from the left, the same menu as the desk's. */}
+          <Pressable className={cn(styles.railBtn, styles.menuBtn)} aria-label={L.menu} onClick={() => setDrawer(!drawer)}><MenuMark size={20} /></Pressable>
           <ShellBrand brand={brand} open={open} onToggle={() => setOpen(!open)} openLabel={L.openMenu} closeLabel={L.closeMenu}
             onHome={() => { const first = entriesOf(groups[0] ?? { id: '', label: '', items: [] }).find((e) => !e.head); if (first) go(first.id); }} />
           <Box className={styles.lane}>
@@ -194,16 +198,23 @@ export const AppShell: React.FC<AppShellProps> = ({
           ) : null}
         </Box>
         {phoneGroups.length ? <PhoneRail label={L.menu} groups={phoneGroups} on={drawer ? phoneId : ''} current={groupOfView} pick={pickPhone} />
-          : tabs?.length ? <PhoneTabs tabs={tabs} view={view} go={go} menu={{ label: L.menu, icon: <MenuIcon size={18} />, open: drawer, onClick: () => setDrawer(!drawer) }} /> : null}
+          : tabs?.length ? <PhoneTabs tabs={tabs} view={view} go={go} menu={{ label: L.menu, icon: <MenuMark size={18} />, open: drawer, onClick: () => setDrawer(!drawer) }} /> : null}
 
-        <Drawer isOpen={drawer} onClose={() => setDrawer(false)} position="left" size="md" title={phoneGroup?.label ?? brand.name}
+        <Drawer isOpen={drawer} onClose={() => setDrawer(false)} position="left" size="md"
+          header={<Stack direction="row" gap={2} align="center">{brand.glyph}<Text as="span" weight="semibold">{(phoneGroup?.label ?? brand.name).toLowerCase()}</Text></Stack>}
           footer={phoneGroup ? <PhoneRail inDrawer label={L.menu} groups={phoneGroups} on={phoneId} current={groupOfView} pick={pickPhone} /> : undefined}>
-          {phoneGroup ? <Box className={styles.phoneMenu}><GroupMenu key={phoneGroup.id} group={phoneGroup} {...menu} /></Box> : <Stack direction="column" gap={3}>
-            {pages.length > 0 && <PageMenu pages={pages} {...menu} />}
-            {allGroups.filter((g) => !leafOf(g)).map((g) => <GroupMenu key={g.id} group={g} {...menu} />)}
-            {apps && apps.length > 0 && <Box className={styles.panelGroup}><Text size="sm" weight="semibold">{appsLabel}</Text><AppsList apps={apps} moreLabel={L.moreApps} /></Box>}
-            {(tools || footRows.length > 0) && <Stack direction="column" gap={1}>{tools}{footRows}</Stack>}
-          </Stack>}
+          {/* THE MENU IS PRIMARY AND SECONDARY, in a hand as at a desk: the rail of groups at the left -
+              the first at its top, the one menu in its middle, the person's photo alone at its foot - and
+              beside it the open group's own menu, headed by its name, in its three places. A press on a
+              group turns the secondary to it; a page goes there and the drawer slides away. */}
+          {phoneGroup ? <Box className={styles.phoneMenu}><GroupMenu key={phoneGroup.id} group={phoneGroup} {...menu} /></Box> : (
+            <Box className={cn(styles.nav, styles.navDrawer, styles.phoneMenu, 'phi-layers')}>
+              <Rail label={brand.name} groups={groups} footGroups={footGroups} footLeaves={footLeaves} railId={railId} groupOfView={groupOfView} view={view}
+                apps={apps?.length ? { label: appsLabel, icon: appsIcon } : undefined}
+                pick={(g) => { const leaf = leafOf(g); if (leaf) { go(leaf.id); return; } setRail(g.id); }} pickApps={() => setRail(APPS)} go={go} />
+              {panel}
+            </Box>
+          )}
         </Drawer>
       </Box>
     </ShellProvider>
