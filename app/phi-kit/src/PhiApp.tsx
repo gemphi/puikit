@@ -41,9 +41,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const [err, setErr] = React.useState('');
   const [people, setPeople] = React.useState<People | null>(null);
   const [route, setRoute] = React.useState(readAddress);
-  // A new place is drawn in the background (a transition), so the press answers at once: the bar runs over the top
-  // while the next page is made (loading.tsx), and stops once it is drawn.
-  React.useEffect(() => { stopMoving(); }, [route]);
+  // A new place is drawn in the background (a transition), so the press answers at once: the egg stands over the
+  // middle of the window while the next page is made (loading.tsx), and goes once it is drawn.
+  const at = React.useRef(route);
+  React.useEffect(() => { at.current = route; stopMoving(); }, [route]);
   const [open, setOpen] = React.useState<GridItem | null>(null);
   const lastTab = React.useRef('');
 
@@ -71,7 +72,14 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const guest = barred || visitor;
   const site = guest ? (welcome === undefined ? null : welcome ?? { app: appKey, nav: [], views: {} }) : data;
   // The address is the place (address.ts): a path, followed in the page, walked by back and forward.
-  React.useEffect(() => { followLinks(); return onAddress(() => { startMoving(); React.startTransition(() => setRoute(readAddress())); }); }, []);
+  // The wait is for a change of PLACE. A value changed in the address (a look picked on a runway, setQuery) tells the
+  // same listener but leaves the place alone, and the effect above, which puts the wait away, only runs when the
+  // place changes - so starting the wait for one would leave the egg turning over a page that had already arrived.
+  React.useEffect(() => { followLinks(); return onAddress(() => {
+    const next = readAddress();
+    if (next.seg0 !== at.current.seg0 || next.seg1 !== at.current.seg1) startMoving();
+    React.startTransition(() => setRoute(next));
+  }); }, []);
   React.useEffect(() => { document.title = app ? app.name + ' · ' + app.tagline : appKey; }, [app, appKey]);
 
   // Every app opens on the same Welcome landing (built from its own data); it leads the rail.
@@ -136,6 +144,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
   if (barred && welcome === null) return (
     <Box as="main" data-phi-gate="" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
+      <Moving />
       <Box style={{ width: 'min(32rem, 100%)' }}><Access b={{ kind: 'access', words: words.members }} /></Box>
     </Box>);
 
@@ -172,6 +181,8 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
     const framed = <>{(data.top ?? []).map((b, i) => <Block key={'top' + i} b={b} onOpen={openItem} />)}{page}{(data.foot ?? []).map((b, i) => <Block key={'foot' + i} b={b} onOpen={openItem} />)}</>;
     return (
       <Box as="main" style={{ minHeight: '100vh', padding: 'clamp(1rem, 3vw, 2.5rem)' }}>
+        {/* A bare page moves like any other, so it waits like any other: the egg over its middle. */}
+        <Moving />
         <Gate app={appKey} />
         {data.width ? <Stack direction="column" gap={8} style={{ maxWidth: data.width, margin: '0 auto', containerType: 'inline-size' }}>{framed}</Stack> : framed}
         {sheet}

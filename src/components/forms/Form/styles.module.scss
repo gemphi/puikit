@@ -8,6 +8,30 @@
   color: var(--phi-color-error);
 }
 
+/* A SECTION OF A FORM IS A GROUP OF THINGS THAT BELONG TOGETHER, so it wears
+   what every such group wears: the surface, the region's corner and its room.
+   The light's side is not chosen here - the depth rules in tokens.scss turn it
+   against whatever holds the form, so a form inside a card runs against the
+   card and a form on the page runs against the page. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--phi-space-3);
+  min-width: 0;
+  padding: var(--phi-space-3);
+  border-radius: var(--phi-radius-md);
+  background-image: var(--phi-surface);
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.sectionHint {
+  margin: 0;
+  color: var(--phi-color-text-secondary);
+}
+
 .field {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,8 @@
 import React from 'react';
-import { Loader2, type LucideIcon } from 'lucide-react';
+import { type LucideIcon } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { EggRun } from '../../feedback/Spinner/egg';
+import { useBusy, useWork } from '../../shared/busy';
 import { BUTTON_SIZES, BUTTON_VARIANTS, type ButtonSize, type ButtonVariant } from './constants';
 import styles from './styles.module.scss';
 
@@ -55,6 +57,15 @@ export const Button = ({
   const iconSize = size === BUTTON_SIZES.SM ? 14 : size === BUTTON_SIZES.LG ? 20 : 16;
   const iconSizeForIconVariant = size === BUTTON_SIZES.SM ? 16 : size === BUTTON_SIZES.LG ? 24 : 20;
 
+  /* A PRESS THAT STARTS SOMETHING SHOWS IT, WITHOUT BEING ASKED. `loading` is
+     still honoured where an app holds the flag itself, but it no longer has
+     to: a handler that returns a promise raises the flag on its own, and a
+     submit button takes its form's (shared/busy.ts). While it is up the
+     button is dead and the egg runs in it, so no press ever looks ignored. */
+  const [onPress, pressing] = useWork(('href' in props ? undefined : props.onClick) as ((event: React.MouseEvent<HTMLButtonElement>) => unknown) | undefined);
+  const submitting = useBusy() && !('href' in props) && props.type === 'submit';
+  const busy = loading || pressing || submitting;
+
   const classes = cn(
     styles.button,
     !isIcon && styles[size],
@@ -64,7 +75,7 @@ export const Button = ({
     align === 'start' && styles.alignStart,
     tall && styles.tall,
     indent !== undefined && styles.indent,
-    loading && styles.loading,
+    busy && styles.loading,
     'disabled' in props && props.disabled && styles.disabled,
     className
   );
@@ -73,9 +84,9 @@ export const Button = ({
   const IconLeft = iconLeft;
   const IconRight = iconRight;
 
-  const content = loading ? (
+  const content = busy ? (
     <>
-      <Loader2 className={styles.spin} aria-hidden size={isIcon ? iconSizeForIconVariant : iconSize} />
+      <EggRun size={isIcon ? iconSizeForIconVariant : iconSize} />
       {!isIcon && <span>{loadingText || children}</span>}
     </>
   ) : (
@@ -99,9 +110,9 @@ export const Button = ({
     );
   }
 
-  const { disabled, ...buttonProps } = props as ButtonAsButton;
+  const { disabled, onClick: _onClick, ...buttonProps } = props as ButtonAsButton;
   return (
-    <button className={classes} disabled={disabled || loading} {...buttonProps} style={merged}>
+    <button className={classes} disabled={disabled || busy} aria-busy={busy || undefined} {...buttonProps} onClick={onPress} style={merged}>
       {content}
     </button>
   );
