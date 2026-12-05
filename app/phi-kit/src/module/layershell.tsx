@@ -8,7 +8,7 @@ import { THEMES } from '../appearance';
 import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
 import { NavIcon } from '../icons';
-import { colourOf, first, GLASS, Held, Logo, turn, type Turn } from './layercard';
+import { colourOf, first, GLASS, Held, Logo, Mark, turn, type Turn } from './layercard';
 import s from './layershell.module.scss';
 
 type Entry = { id: string; label: string; icon: string; place?: 'top' | 'center' | 'bottom'; view?: string; /** It brings the sheet up (a profile). */ sheet?: boolean };
@@ -26,7 +26,7 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  *
  * The page is the card: its thin section is the nav, a third at most and drawn in to its icons until it is opened;
  * its wide section is the content. The nav stands in three places, as the house's rail does: `top` (the brand, then
- * its entries), `center`, `bottom`. The brand is a logo (Phi-Pill, small letters): its `lead` letter alone while the nav is
+ * its entries), `center`, `bottom`. The brand is a logo (Phi-Pill, small letters): its mark (the app's icon) while the nav is
  * drawn in (a press opens it), `lead` + `rest` with the kit's pin when it is open, and again at the content's head. The content is the words and ways in, then `cell`, a
  * grid of the same card, each again a thin and a wide section, turned toward its neighbours so corners of one size face: `per` in a row (a choice, or one number), lying while
  * there is room and standing from three in a row; `row` says whether each row of them stands as cards or is an
@@ -76,7 +76,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.start}>
         <Stack direction="row" gap={1} align="center" justify="between" className={s.brandRow}>
           <Pressable className={s.brand} onClick={() => setOpen(true)} aria-label={open ? brand.name : brand.open} aria-expanded={open}>
-            <Logo>{open ? (brand.lead ?? '') + (brand.rest ?? '') : brand.lead}</Logo>
+            {open ? <Logo>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo> : <Mark />}
           </Pressable>
           {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open /></Pressable> : null}
         </Stack>

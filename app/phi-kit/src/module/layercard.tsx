@@ -4,7 +4,8 @@ import { hsl, paletteColors, paletteOf } from '@pui/providers/palette';
 import React from 'react';
 import { THEMES } from '../appearance';
 import { Ways } from '../blocks/Site';
-import type { Block } from '../data';
+import { appMeta, currentAppKey, type Block } from '../data';
+import { AppGlyph } from '../icons';
 import s from './layercard.module.scss';
 
 export type Choice = { id: string; label: string };
@@ -29,6 +30,13 @@ export const colourOf = (id: string, dark: boolean): string | undefined => {
  *  letters. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. */
 export const Logo: React.FC<{ children?: React.ReactNode; className?: string }> = ({ children, className }) => (
   <Box as="span" className={className ? s.logo + ' ' + className : s.logo}>{children}</Box>);
+
+/** A mark: the app's own icon (its `icon` in the registry, which scripts/mark.py makes of a letter of the logo's
+ *  face), in the ink of what it stands on. It is what stands for the app where there is no room for its name. */
+export const Mark: React.FC<{ size?: number; className?: string }> = ({ size = 34, className }) => {
+  const app = appMeta(currentAppKey());
+  return app?.icon ? <Box as="span" className={className ? s.mark + ' ' + className : s.mark}><AppGlyph paths={app.icon} size={size} /></Box> : null;
+};
 
 export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text || w?.logo ? (<>
   {w.logo ? <Logo>{w.logo}</Logo> : null}
