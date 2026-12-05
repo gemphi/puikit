@@ -5,6 +5,7 @@ import styles from './styles.module.scss';
 
 export type LayerCardWay = 'horizontal' | 'vertical';
 export type LayerCardLook = 'smooth' | 'faint' | 'soft' | 'ridge';
+export type LayerCardShape = 'even' | 'p' | 'b';
 
 export type LayerCardProps = {
   /** How many layers of light lie between the card's edge and the heart of a section: 64 unless said. */
@@ -32,6 +33,17 @@ export type LayerCardProps = {
   glass?: boolean;
   /** Its true size: a bank card's (85.6 mm on its long side) times this. Left out, it fills what holds it. */
   scale?: number;
+  /** Its room. `card` (the default): a bank card's shape. `room`: it fills what holds it, whatever that shape is, as
+   *  a layout does: its thin section is then a nav's (a third at most) and its hearts hold content that scrolls. */
+  fit?: 'card' | 'room';
+  /** The thin section drawn in to its icons alone. */
+  narrow?: boolean;
+  /** Its corners. `even` (the default): all alike. `p` and `b`: unlike, as the letters stand: a sharp corner where
+   *  the stem ends, the fullest round where the bowl is. */
+  shape?: LayerCardShape;
+  /** Its ground. `flat` (the default): the colour, whole. `gradient`: the colour running to a lighter shade from side
+   *  to side, and a card inside a card runs against the one that holds it, so they enter one another. */
+  ground?: 'flat' | 'gradient';
   /** A box: said (shut or open), the card is the base of a box with a lid on it, hinged on its long side. Shut, the
    *  lid lies on the base and shows its `cover`; open, it has turned half a turn on the hinge and lies beyond the
    *  base, showing what it holds inside, `lid`. A box always lies. Left out, the card is a card. */
@@ -89,7 +101,7 @@ const Leaf = ({ n, per, own, parts, className }: { n: number; per: number; own: 
  * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
  * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
@@ -110,7 +122,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   } : { role: 'group' };
   return (
     <Box ref={el} {...press} aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={boxed ? 'horizontal' : way} data-look={look}
-      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
+      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-ground={ground} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
       style={{ '--pui-layer-n': n, '--pui-layer-own': own, ...(color && !glass ? { '--pui-layer-color': color } : {}), ...(scale ? { '--pui-layer-scale': scale } : {}), ...(contrast != null ? { '--pui-layer-contrast': contrast } : {}) } as Var}
       {...(still ? {} : { onPointerMove: lean, onPointerLeave: settle })}>
       <Box className={styles.tilt}>

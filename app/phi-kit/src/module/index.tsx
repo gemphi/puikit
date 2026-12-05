@@ -17,6 +17,7 @@ import { Access } from './access';
 import { Feed } from './feed';
 import { Help } from './help';
 import { LayerCardBlock } from './layercard';
+import { LayerShell } from './layershell';
 import { Product } from './product';
 import { Query } from './query';
 import { Runway } from './runway';
@@ -46,6 +47,7 @@ const MODULE: Record<string, ModuleView> = {
   help: ({ b }) => <Help b={b} />,
   hero: ({ b }) => <Hero b={b} />,
   layercard: ({ b }) => <LayerCardBlock b={b} />,
+  layershell: ({ b }) => <LayerShell b={b} />,
   marquee: ({ b }) => <Marquee b={b} />,
   news: ({ b }) => <News b={b} />,
   product: ({ b }) => <Product b={b} />,

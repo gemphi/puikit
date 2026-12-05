@@ -7,25 +7,25 @@ import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
 import s from './layercard.module.scss';
 
-type Choice = { id: string; label: string };
-type Turn = { label?: string; open?: string; option?: Choice[] };
+export type Choice = { id: string; label: string };
+export type Turn = { label?: string; open?: string; option?: Choice[] };
 /** A choice as data writes it: its options (a control is shown), or the one value it is (no control). */
-const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
+export const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
 /** The option a choice opens on: the one it names, or its first. */
-const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
-type Words = { title?: string; text?: string };
+export const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
+export type Words = { title?: string; text?: string };
 
 /** The tab that is no theme: the card as glass. */
-const GLASS = '_glass';
+export const GLASS = '_glass';
 
 /** A theme's one colour in this mode (the kit derives it from the theme's palette), or its picture's when the kit
  *  has no palette for it. */
-const colourOf = (id: string, dark: boolean): string | undefined => {
+export const colourOf = (id: string, dark: boolean): string | undefined => {
   const p = paletteOf(id);
   return p ? hsl(paletteColors(p, dark).accent) : THEMES.find((t) => t.id === id)?.swatch[1];
 };
 
-const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (<>
+export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (<>
   {w.title ? <Title level={3} className={s.word + ' ' + s.name}>{w.title}</Title> : null}
   {w.text ? <Text as="span" size="inherit" intent="inherit" className={s.word}>{w.text}</Text> : null}
 </>) : null);

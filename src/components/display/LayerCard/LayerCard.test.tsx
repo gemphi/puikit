@@ -131,6 +131,16 @@ describe('LayerCard', () => {
     expect(pressed).toBe(3);
   });
 
+  it('is a card of even corners on a flat ground unless told its room, its shape and its ground', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['card', 'even', 'flat', false]);
+    rerender(<LayerCard aria-label="Card" fit="room" narrow shape="p" ground="gradient" />);
+    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['room', 'p', 'gradient', true]);
+    rerender(<LayerCard aria-label="Card" shape="b" />);
+    expect(card().getAttribute('data-shape')).toBe('b');
+  });
+
   it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
     const { rerender } = render(<LayerCard aria-label="Card" />);
     const card = () => screen.getByRole('group', { name: 'Card' });

@@ -1,0 +1,95 @@
+import { Box, LayerCard, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
+import { usePuiTheme } from '@pui/providers';
+import React from 'react';
+import { createPortal } from 'react-dom';
+import { go } from '../address';
+import { THEMES } from '../appearance';
+import { Ways } from '../blocks/Site';
+import type { Block } from '../data';
+import { NavIcon } from '../icons';
+import { colourOf, first, GLASS, Held, turn, type Turn } from './layercard';
+import s from './layershell.module.scss';
+
+type Entry = { id: string; label: string; icon: string; place?: 'top' | 'center' | 'bottom'; view?: string };
+type Cell = { title?: string; text?: string; icon?: string };
+type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
+
+/**
+ * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut}, "nav": [{id, label, icon, place,
+ *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
+ *  "layers", "per", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
+ *
+ * The page is the card: its thin section is the nav, a third at most and drawn in to its icons until it is opened;
+ * its wide section is the content. The nav stands in three places, as the house's rail does: `top` (the brand, then
+ * its entries), `center`, `bottom`. The brand is its `lead` letter alone while the nav is drawn in (a press opens
+ * it) and `lead` + `rest` with the kit's pin when it is open. The content is the words and ways in, then `cell`, a
+ * grid of the same card, each again a thin and a wide section: `per` in a row (a choice, or one number), lying while
+ * there is room and standing from three in a row. `layers` is how deep the layout is (a choice, shown when the
+ * pointer is over it). It wears `wear`: a theme, or glass; `theme` and `glass` are what it may be changed to.
+ * `room: "window"` lays it over the whole window, with nothing at its sides; left out, it fills its block.
+ */
+export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
+  const { isDark } = usePuiTheme();
+  const themes = ((b.theme ?? []) as string[]).map((id) => THEMES.find((t) => t.id === id)).filter((t): t is (typeof THEMES)[number] => !!t);
+  const glass = b.glass as { label?: string } | undefined;
+  const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string };
+  const count = turn(b.layers); const per = turn(b.per);
+  const [on, setOn] = React.useState<string>(b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
+  const [open, setOpen] = React.useState(false);
+  const [many, setMany] = React.useState(first(count) ?? '');
+  const [each, setEach] = React.useState(first(per) ?? '2');
+  const dress = { look: b.look as LayerCardLook | undefined, contrast: b.contrast as number | undefined, glass: on === GLASS, color: colourOf(on, isDark), ground: 'gradient' as const };
+  const pick = (t: Turn, at: string, set: (id: string) => void, cls?: string) => (t.option?.length
+    ? <Box className={cls}><TabList size="sm" variant="pills" place="start" aria-label={t.label} items={t.option} activeId={at} onChange={set} /></Box> : null);
+  const wears: Turn = { label: b.label, option: [...(glass ? [{ id: GLASS, label: glass.label ?? '' }] : []), ...themes.map((t) => ({ id: t.id, label: t.label }))] };
+  const entry = (n: Entry) => (
+    <Pressable key={n.id} row gap={2} hover className={s.entry} onClick={() => { if (n.view) go(n.view); }} aria-label={n.label} title={n.label}>
+      <NavIcon name={n.icon} size={20} />{open ? <Text as="span" size="inherit" intent="inherit" truncate>{n.label}</Text> : null}
+    </Pressable>);
+  const placed = (p: Entry['place']) => ((b.nav ?? []) as Entry[]).filter((n) => (n.place ?? 'top') === p).map(entry);
+  const nav = (
+    <Box as="nav" className={s.nav} data-open={open ? '' : undefined} aria-label={brand.name}>
+      <Stack direction="column" gap={1} className={s.start}>
+        <Stack direction="row" gap={1} align="center" justify="between" className={s.brandRow}>
+          <Pressable className={s.brand} onClick={() => setOpen(true)} aria-label={open ? brand.name : brand.open} aria-expanded={open}>
+            <Box as="span" className={s.letter}>{brand.lead}</Box>{open ? <Box as="span" className={s.letter}>{brand.rest}</Box> : null}
+          </Pressable>
+          {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open /></Pressable> : null}
+        </Stack>
+        {placed('top')}
+      </Stack>
+      <Stack direction="column" gap={1} className={s.middle}>{placed('center')}</Stack>
+      <Stack direction="column" gap={1} className={s.end}>{placed('bottom')}</Stack>
+    </Box>);
+  const cells = (b.cell ?? []) as Cell[];
+  const content = (
+    <Stack direction="column" gap={5} className={s.content}>
+      <Stack direction="row" gap={4} justify="between" align="start" wrap>
+        <Stack direction="column" gap={3} className={s.words}>
+          <Title level={1} size="3xl" className={s.ink}>{b.heading}</Title>
+          {b.subtitle ? <Text size="xl" intent="inherit">{b.subtitle}</Text> : null}
+          <Ways items={b.actions} />
+        </Stack>
+        <Stack direction="row" gap={2} align="center" wrap className={s.tools}>
+          {pick(count, many, setMany, s.onHover)}
+          {wears.option && wears.option.length > 1 ? pick(wears, on, setOn) : null}
+          {per.option?.length ? (
+            <Stack direction="row" gap={2} align="center">
+              <Text as="span" size="sm" intent="inherit">{per.label}</Text>
+              <Select size="sm" aria-label={per.label} value={each} options={per.option.map((o) => ({ value: o.id, label: o.label }))} onChange={(e) => setEach(e.target.value)} />
+            </Stack>) : null}
+        </Stack>
+      </Stack>
+      <Box className={s.grid} style={{ '--per': each } as Var}>
+        {cells.map((c, i) => (
+          <LayerCard key={i} still layers={b.depth ?? 16} tiers={2} way={Number(each) > 2 ? 'vertical' : 'horizontal'} shape={(i % 2 ? 'b' : 'p') as LayerCardShape} {...dress} aria-label={c.title}
+            thin={c.icon ? <NavIcon name={c.icon} size={22} /> : null} wide={<Held w={c} />} />
+        ))}
+      </Box>
+    </Stack>);
+  const room = (
+    <Box className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
+      <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} thin={nav} wide={content} />
+    </Box>);
+  return b.room === 'window' && typeof document !== 'undefined' ? createPortal(room, document.body) : room;
+};

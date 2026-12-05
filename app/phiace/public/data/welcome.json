@@ -1,11 +1,16 @@
 {
- "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`); a member sees the app (phiace.json) and reaches these pages by their addresses, /computer and /card. Its menu: Phiace, the landing, in the card's own shape, one to two (module `layercard`, `split`: the words and the way in on the left, the computer on the right: the kit's card of layers of light as a box, which opens by itself a moment after it is shown, its lid turning on the long hinge, and opens and shuts on a press); and Looks, the same card tried on in sixteen themes, four looks, three contrasts and 64 layers or more, lying or standing, the themes as tabs in a row over it or moved to its side. The card opens as glass, light, with no theme, and a theme is chosen after; the first of them, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
- "start": "computer",
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`); a member sees the app (phiace.json) and reaches these pages by their addresses, /spatial, /computer and /card. Phiace, the landing (module `layershell`): the page is the kit's card of layers of light, over the whole window in Phiace's red or as glass, its thin section the nav (the brand p that opens to phiace, home and chat, the menu, you and settings) and its wide section the words, the ways in and four cards of the same kind, so many to a row. Box (module `layercard`, `split` and `box`): the computer as a box that opens by itself, its lid turning on the long hinge. Looks: the card tried on in sixteen themes, four looks, three contrasts and 64 layers or more, lying or standing. Every theme is a row of phi-kit theme.json; the words are here.",
+ "start": "spatial",
  "nav": [
   {
-   "id": "computer",
+   "id": "spatial",
    "label": "Phiace",
    "icon": "home"
+  },
+  {
+   "id": "computer",
+   "label": "Box",
+   "icon": "box"
   },
   {
    "id": "card",
@@ -14,6 +19,145 @@
   }
  ],
  "views": {
+  "spatial": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershell",
+     "label": "Phiace",
+     "room": "window",
+     "brand": {
+      "lead": "p",
+      "rest": "hiace",
+      "name": "Phiace",
+      "open": "Open the menu",
+      "shut": "Close the menu"
+     },
+     "nav": [
+      {
+       "id": "home",
+       "label": "Home",
+       "icon": "home",
+       "place": "top",
+       "view": "spatial"
+      },
+      {
+       "id": "chat",
+       "label": "Chat",
+       "icon": "chat",
+       "place": "top"
+      },
+      {
+       "id": "menu",
+       "label": "Menu",
+       "icon": "menu",
+       "place": "center"
+      },
+      {
+       "id": "user",
+       "label": "You",
+       "icon": "user",
+       "place": "bottom"
+      },
+      {
+       "id": "settings",
+       "label": "Settings",
+       "icon": "settings",
+       "place": "bottom"
+      }
+     ],
+     "heading": "Phiace",
+     "subtitle": "A digital computer, spatial by nature.",
+     "actions": [
+      {
+       "label": "Open Phiace",
+       "signin": true
+      },
+      {
+       "label": "See the box open",
+       "view": "computer"
+      },
+      {
+       "label": "Looks",
+       "view": "card"
+      }
+     ],
+     "theme": [
+      "phiace"
+     ],
+     "glass": {
+      "label": "Glass"
+     },
+     "wear": "phiace",
+     "look": "faint",
+     "contrast": 1,
+     "shape": "p",
+     "layers": {
+      "label": "How deep",
+      "open": "30",
+      "option": [
+       {
+        "id": "20",
+        "label": "20 layers"
+       },
+       {
+        "id": "30",
+        "label": "30"
+       },
+       {
+        "id": "50",
+        "label": "50"
+       }
+      ]
+     },
+     "per": {
+      "label": "Per row",
+      "open": "2",
+      "option": [
+       {
+        "id": "1",
+        "label": "1"
+       },
+       {
+        "id": "2",
+        "label": "2"
+       },
+       {
+        "id": "3",
+        "label": "3"
+       },
+       {
+        "id": "4",
+        "label": "4"
+       }
+      ]
+     },
+     "depth": 16,
+     "cell": [
+      {
+       "title": "The box",
+       "text": "A gadget the size of a lunchbox that opens into a laptop.",
+       "icon": "box"
+      },
+      {
+       "title": "On the web",
+       "text": "The same computer, opened here at phiace.ai.",
+       "icon": "globe"
+      },
+      {
+       "title": "Glasses",
+       "text": "The first way in.",
+       "icon": "eye"
+      },
+      {
+       "title": "Apps",
+       "text": "From Phihub, as from a store.",
+       "icon": "grid"
+      }
+     ]
+    }
+   ]
+  },
   "computer": {
    "title": "",
    "blocks": [
