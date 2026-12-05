@@ -3,14 +3,20 @@ import { usePuiTheme } from '@pui/providers';
 import { hsl, paletteColors, paletteOf } from '@pui/providers/palette';
 import React from 'react';
 import { THEMES } from '../appearance';
+import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
 import s from './layercard.module.scss';
 
 type Choice = { id: string; label: string };
 type Turn = { label?: string; open?: string; option?: Choice[] };
+/** A choice as data writes it: its options (a control is shown), or the one value it is (no control). */
+const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
 /** The option a choice opens on: the one it names, or its first. */
 const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
 type Words = { title?: string; text?: string };
+
+/** The tab that is no theme: the card as glass. */
+const GLASS = '_glass';
 
 /** A theme's one colour in this mode (the kit derives it from the theme's palette), or its picture's when the kit
  *  has no palette for it. */
@@ -26,38 +32,57 @@ const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (<>
 
 /**
  * `{ "kind": "layercard", "label", "theme": [ids], "scale", "chip", "thin": {title, text}, "wide": {title, text},
- *  "place": {label, option: [{id: "top"|"left", label}]}, "way": {label, option: [{id: "horizontal"|"vertical", label}]},
- *  "look": {label, option: [{id: "smooth"|"soft"|"ridge", label}]}, "contrast": {label, option: [{id: "1", label}, ...]},
- *  "layers": {label, option: [{id: "64", label}, ...]} }`:
- * the kit's card of layers of light, tried on in each of its themes. The themes are tabs: in a row over the card
- * (`top`) or, moved to its side (`left`), standing in a column. The card lies or stands, is lit smoothly, in ridges or
- * between the two, with more or less contrast between its shades (`contrast`: each option's id is its strength),
- * and is made of as many layers as the choice says (`layers` may also be one number). Each choice opens on its
- * `open` option, or its first; one left out of the data shows no control. A theme picked here is worn by the card alone (its
- * name stands in the thin section unless `thin` says other words): the person's own theme (Settings) is not
- * touched. Every word and every theme comes from data.
+ *  "glass": {label}, "place", "way", "look", "contrast", "layers" }`: the kit's card of layers of light.
+ *
+ * `glass`: the card opens as frosted glass, light, with no theme; in the themes' tabs it is the first, under its
+ * `label`, and a theme is then chosen after it.
+ *
+ * Each of the five choices is its options, `{label, open, option: [{id, label}]}` (a control is shown, opening on
+ * `open` or the first), or one plain value (no control): `place` top | left, `way` horizontal | vertical, `look`
+ * smooth | faint | soft | ridge, `contrast` a strength (1 as drawn), `layers` a count.
+ *
+ * Plain, it is the card tried on in each of its themes: the themes are tabs, in a row over the card (`top`) or,
+ * moved to its side (`left`), standing in a column; the theme's name stands in the thin section unless `thin` says
+ * other words. A theme picked here is worn by the card alone: the person's own theme (Settings) is not touched.
+ *
+ * `variant: "split"` is a landing in the card's own shape, one to two: the words (`heading`, `subtitle`, `body`
+ * and the ways in, `actions`, as a hero writes them) in the thin column, the card in the wide one, in its first
+ * theme; one column in a narrow block. Every word and every theme comes from data.
  */
 export const LayerCardBlock: React.FC<{ b: Block }> = ({ b }) => {
   const { isDark } = usePuiTheme();
   const themes = ((b.theme ?? THEMES.map((t) => t.id)) as string[]).map((id) => THEMES.find((t) => t.id === id)).filter((t): t is (typeof THEMES)[number] => !!t);
-  const place = (b.place ?? {}) as Turn; const way = (b.way ?? {}) as Turn; const look = (b.look ?? {}) as Turn; const tone = (b.contrast ?? {}) as Turn;
-  const count = (typeof b.layers === 'object' && b.layers ? b.layers : {}) as Turn;
-  const [on, setOn] = React.useState(themes[0]?.id ?? '');
+  const place = turn(b.place); const way = turn(b.way); const look = turn(b.look); const tone = turn(b.contrast); const count = turn(b.layers);
+  const glass = b.glass as { label?: string } | undefined;
+  const [on, setOn] = React.useState(glass ? GLASS : themes[0]?.id ?? '');
   const [at, setAt] = React.useState(first(place) ?? 'top');
   const [lie, setLie] = React.useState<LayerCardWay>((first(way) as LayerCardWay) ?? 'horizontal');
   const [lit, setLit] = React.useState<LayerCardLook>((first(look) as LayerCardLook) ?? 'smooth');
   const [many, setMany] = React.useState(first(count) ?? '');
   const [strong, setStrong] = React.useState(first(tone) ?? '');
   const contrast = strong ? Number(strong) : undefined;
-  const layers = Number(many) || (typeof b.layers === 'number' ? b.layers : undefined);
+  const shown = themes.find((t) => t.id === on);
+  const split = b.variant === 'split';
+  const card = (
+    <LayerCard layers={Number(many) || undefined} look={lit} contrast={contrast} scale={b.scale ?? 1} way={lie} glass={on === GLASS} color={colourOf(on, isDark)} aria-label={shown?.label ?? glass?.label}
+      thin={<Held w={split ? (b.thin as Words) : { text: shown?.label ?? glass?.label, ...(b.thin as Words) }} />} wide={<Held w={b.wide as Words} />} />
+  );
+  if (split) return (
+    <Box as="section" surface="card" className={s.split}>
+      <Stack direction="column" gap={4} className={s.words}>
+        <Title level={1} size="3xl">{b.heading}</Title>
+        {b.subtitle ? <Text size="xl" intent="secondary">{b.subtitle}</Text> : null}
+        {b.body ? <Text intent="secondary">{b.body}</Text> : null}
+        <Ways items={b.actions} />
+      </Stack>
+      <Box className={s.holder}>{card}</Box>
+    </Box>
+  );
   const side = at === 'left';
   const pick = (t: Turn, on: string, set: (id: string) => void) => (t.option?.length
     ? <TabList size="sm" variant="pills" place="start" aria-label={t.label} items={t.option} activeId={on} onChange={set} /> : null);
-  const items = themes.map((t) => ({
-    id: t.id, label: t.label,
-    icon: <Box as="span" className={s.chip}><LayerCard still layers={16} tiers={2} look={lit} contrast={contrast} scale={b.chip ?? 0.09} color={colourOf(t.id, isDark)} /></Box>,
-  }));
-  const shown = themes.find((t) => t.id === on);
+  const chip = (id: string) => <Box as="span" className={s.chip}><LayerCard still layers={16} tiers={2} look={lit} contrast={contrast} scale={b.chip ?? 0.09} glass={id === GLASS} color={colourOf(id, isDark)} /></Box>;
+  const items = [...(glass ? [{ id: GLASS, label: glass.label ?? '' }] : []), ...themes].map((t) => ({ id: t.id, label: t.label, icon: chip(t.id) }));
   return (
     <Stack direction="column" gap={4} className={s.block}>
       <Stack direction="row" gap={3} justify="between" align="center" wrap>
@@ -69,10 +94,7 @@ export const LayerCardBlock: React.FC<{ b: Block }> = ({ b }) => {
       </Stack>
       <Box className={s.stage} data-place={side ? 'left' : 'top'}>
         <Box className={s.tabs}><TabList size="sm" place={side ? 'side' : 'start'} aria-label={b.label} items={items} activeId={on} onChange={setOn} /></Box>
-        <Box className={s.holder}>
-          <LayerCard layers={layers} look={lit} contrast={contrast} scale={b.scale ?? 1} way={lie} color={colourOf(on, isDark)} aria-label={shown?.label}
-            thin={<Held w={{ text: shown?.label, ...(b.thin as Words) }} />} wide={<Held w={b.wide as Words} />} />
-        </Box>
+        <Box className={s.holder}>{card}</Box>
       </Box>
     </Stack>
   );

@@ -12,3 +12,8 @@
 /* Words in a heart take the heart's own size (the card sets it by its width). */
 .word { margin: 0; color: inherit; font-size: 1em; line-height: inherit; overflow-wrap: anywhere; }
 .name { font-size: 1.6em; }
+/* `split`: a landing in the card's own shape, one to two: the words in the thin column, the card in the wide one.
+   In a narrow block the words stand over the card. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: var(--phi-space-6); width: 100%; min-width: 0; }
+.words { min-width: 0; justify-content: center; }
+@container (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } }

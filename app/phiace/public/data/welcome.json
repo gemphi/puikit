@@ -1,29 +1,58 @@
 {
- "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side; the card lies or stands, is lit smoothly, in ridges or between the two, with less or more contrast, and is made of 64 layers or more; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
- "start": "card",
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`); a member sees the app (phiace.json) and reaches these pages by their addresses, /computer and /card. Its menu: Phiace, the landing, in the card's own shape, one to two (module `layercard`, `split`: the words and the way in on the left, the computer, the kit's card of layers of light, on the right); and Looks, the same card tried on in sixteen themes, four looks, three contrasts and 64 layers or more, lying or standing, the themes as tabs in a row over it or moved to its side. The card opens as glass, light, with no theme, and a theme is chosen after; the first of them, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
+ "start": "computer",
  "nav": [
   {
+   "id": "computer",
+   "label": "Phiace",
+   "icon": "home"
+  },
+  {
    "id": "card",
-   "label": "Card",
+   "label": "Looks",
    "icon": "layers"
   }
  ],
  "views": {
-  "card": {
+  "computer": {
    "title": "",
    "blocks": [
     {
-     "kind": "hero",
-     "variant": "wide",
+     "kind": "layercard",
+     "variant": "split",
      "heading": "Phiace",
      "subtitle": "A digital computer, spatial by nature.",
+     "body": "Take it as a box that opens into a laptop, or open it right here. Its apps come from Phihub.",
      "actions": [
       {
        "label": "Open Phiace",
        "signin": true
+      },
+      {
+       "label": "See the looks",
+       "view": "card"
       }
-     ]
-    },
+     ],
+     "glass": {
+      "label": "Glass"
+     },
+     "theme": [
+      "phiace"
+     ],
+     "look": "faint",
+     "contrast": 1,
+     "layers": 64,
+     "scale": 2,
+     "wide": {
+      "title": "Phiace",
+      "text": "A digital computer"
+     }
+    }
+   ]
+  },
+  "card": {
+   "title": "Looks",
+   "blocks": [
     {
      "kind": "layercard",
      "label": "Themes",
@@ -50,6 +79,10 @@
        {
         "id": "smooth",
         "label": "Smooth"
+       },
+       {
+        "id": "faint",
+        "label": "Faint ridges"
        },
        {
         "id": "soft",
@@ -80,6 +113,9 @@
       ]
      },
      "scale": 2,
+     "glass": {
+      "label": "Glass"
+     },
      "theme": [
       "phiace",
       "phiogy",

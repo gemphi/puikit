@@ -12,7 +12,7 @@
   --pui-layer-lay: max(var(--pui-layer-wash), min(100%, calc(var(--pui-layer-wash) * 64 / var(--pui-layer-n))));
   /* How much white light the brightest shades hold: `hot` what the hearts gain over the rim, layer by layer; `crest`
      what the head of each tier gains over its foot. A look is the pair of them: `smooth` all hot, `ridge` all crest,
-     `soft` some of each. `contrast` strengthens or weakens both. */
+     `faint` and `soft` some of each. `contrast` strengthens or weakens both. */
   --pui-layer-hot: 28%;
   --pui-layer-crest: 0%;
   --pui-layer-contrast: 1;
@@ -43,10 +43,25 @@
   perspective: 400rem;
   transition: aspect-ratio var(--phi-transition-slow), width var(--phi-transition-slow);
 }
-/* The looks. `ridge`: lit crests on the bare colour. `soft`: between the two, gentler crests on a card that still
-   brightens toward its hearts. */
-.card[data-look='ridge'] { --pui-layer-hot: 0%; --pui-layer-crest: 60%; }
+/* The looks, from no crests to all crests. `ridge`: lit crests on the bare colour. `soft`: between the two, gentler
+   crests on a card that still brightens toward its hearts. `faint`: between `smooth` and `soft`, the crests only a
+   breath on the smooth card. */
+.card[data-look='faint'] { --pui-layer-hot: 24%; --pui-layer-crest: 16%; }
 .card[data-look='soft'] { --pui-layer-hot: 20%; --pui-layer-crest: 32%; }
+.card[data-look='ridge'] { --pui-layer-hot: 0%; --pui-layer-crest: 60%; }
+/* Glass: the card before any theme is chosen. It has no colour of its own: its ground is a breath of the page's ink
+   over the blurred page, and its layers lay down white light alone, as strong as the kit's own glass in this mode
+   (whole on a light page, a little on a dark one), so it reads as frosted glass on both and a dark page's glass
+   stays dim. Words in it are written in the page's ink. */
+.card[data-glass] {
+  --pui-layer-ground: color-mix(in oklab, var(--phi-color-text-primary) var(--pui-layer-smoke), transparent);
+  --pui-layer-smoke: 6%;
+  --pui-layer-color: transparent;
+  --pui-layer-light: color-mix(in oklab, var(--phi-glass-light, var(--phi-color-text-inverse)) min(100%, calc(var(--phi-glass-pct, 38%) * 2)), transparent);
+  --pui-layer-ink: var(--phi-color-text-primary);
+}
+.card[data-glass] .deck { -webkit-backdrop-filter: var(--phi-glass-blur); backdrop-filter: var(--phi-glass-blur); }
+.card[data-glass] .heart { text-shadow: none; }
 .card[data-way='vertical'] { aspect-ratio: calc(1 / var(--pui-layer-ratio)); --pui-layer-short: 100cqw; }
 /* At its true size: a bank card's long side, times `scale`; standing, that long side is its height. */
 .card[data-sized] { --pui-layer-long: 85.6mm; flex: none; width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1)); max-width: 100%; }
@@ -55,7 +70,7 @@
 /* The card itself: the colour, whole, to its edge. Nothing of it is darker than the colour. */
 .deck {
   position: absolute; inset: 0; transform-style: preserve-3d;
-  border-radius: var(--pui-layer-corner); background: var(--pui-layer-color);
+  border-radius: var(--pui-layer-corner); background: var(--pui-layer-ground, var(--pui-layer-color));
   transform: rotateX(calc(var(--pui-layer-y) * var(--pui-layer-lean) * -1)) rotateY(calc(var(--pui-layer-x) * var(--pui-layer-lean)));
   transition: transform var(--phi-transition-normal);
 }

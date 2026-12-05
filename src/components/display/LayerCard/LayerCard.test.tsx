@@ -45,6 +45,8 @@ describe('LayerCard', () => {
     expect(card().getAttribute('data-look')).toBe('ridge');
     rerender(<LayerCard aria-label="Card" look="soft" />);
     expect(card().getAttribute('data-look')).toBe('soft');
+    rerender(<LayerCard aria-label="Card" look="faint" />);
+    expect(card().getAttribute('data-look')).toBe('faint');
   });
 
   it('differs in its shades as its look draws them unless told how strongly', () => {
@@ -86,6 +88,13 @@ describe('LayerCard', () => {
     expect(card().style.getPropertyValue('--pui-layer-color')).toBe('#bf2232');
     expect(card().hasAttribute('data-sized')).toBe(true);
     expect(card().style.getPropertyValue('--pui-layer-scale')).toBe('2');
+  });
+
+  it('is glass when told to be: no colour of its own, whatever colour it is handed', () => {
+    render(<LayerCard aria-label="Card" glass color="#bf2232" />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    expect(card.hasAttribute('data-glass')).toBe(true);
+    expect(card.style.getPropertyValue('--pui-layer-color')).toBe('');
   });
 
   it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
