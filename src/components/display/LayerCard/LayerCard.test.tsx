@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { LayerCard } from './index';
 
-const layersIn = (el: Element) => Array.from(el.children).filter((c) => c.tagName === 'SPAN' && c.getAttribute('aria-hidden') === 'true') as HTMLElement[];
+const layersIn = (el: Element) => Array.from(el.querySelectorAll(':scope > [data-stack] > span')) as HTMLElement[];
 const deckOf = (card: HTMLElement) => card.firstElementChild!.firstElementChild as HTMLElement;
 const pairOf = (card: HTMLElement) => deckOf(card).lastElementChild as HTMLElement;
 
@@ -21,6 +21,16 @@ describe('LayerCard', () => {
     expect(layersIn(sections[0])[0].style.getPropertyValue('--i')).toBe('16');
     expect(layersIn(sections[0])[47].style.getPropertyValue('--i')).toBe('63');
     expect(card.style.getPropertyValue('--pui-layer-n')).toBe('64');
+  });
+
+  it('keeps each tier in a stack of its own, which fades as one', () => {
+    render(<LayerCard aria-label="Card" />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    expect(deckOf(card).querySelectorAll(':scope > [data-stack]')).toHaveLength(1);
+    const section = pairOf(card).firstElementChild as HTMLElement;
+    const stacks = Array.from(section.querySelectorAll(':scope > [data-stack]')) as HTMLElement[];
+    expect(stacks.map((x) => x.children.length)).toEqual([16, 16, 16]);
+    expect(stacks.map((x) => x.style.getPropertyValue('--i'))).toEqual(['16', '32', '48']);
   });
 
   it('rises in tiers: a layer knows how far through its tier it is, from 0 at the crest', () => {
@@ -134,11 +144,14 @@ describe('LayerCard', () => {
   it('is a card of even corners on a flat ground unless told its room, its shape and its ground', () => {
     const { rerender } = render(<LayerCard aria-label="Card" />);
     const card = () => screen.getByRole('group', { name: 'Card' });
-    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['card', 'even', 'flat', false]);
-    rerender(<LayerCard aria-label="Card" fit="room" narrow shape="p" ground="gradient" />);
-    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['room', 'p', 'gradient', true]);
+    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['card', 'even', 'gradient', false]);
+    rerender(<LayerCard aria-label="Card" fit="room" narrow shape="p" ground="flat" />);
+    expect([card().getAttribute('data-fit'), card().getAttribute('data-shape'), card().getAttribute('data-ground'), card().hasAttribute('data-narrow')]).toEqual(['room', 'p', 'flat', true]);
     rerender(<LayerCard aria-label="Card" shape="b" />);
     expect(card().getAttribute('data-shape')).toBe('b');
+    expect(card().hasAttribute('data-flip')).toBe(false);
+    rerender(<LayerCard aria-label="Card" shape="p" flip="xy" />);
+    expect(card().getAttribute('data-flip')).toBe('xy');
   });
 
   it('names two tabs for its sections when told to, and shows the one whose tab is pressed (the wide one first)', () => {

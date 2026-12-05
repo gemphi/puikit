@@ -34,13 +34,10 @@
 .nav:not([data-open]) .brandRow, .nav:not([data-open]) .entry { justify-content: center; }
 .entry { width: 100%; min-height: var(--phi-control-height-md, 2.5rem); padding: 0 var(--phi-space-2); border-radius: var(--phi-radius-md); color: inherit; font-size: var(--phi-font-size-base); }
 .pin { flex: none; display: grid; place-items: center; width: var(--phi-control-height-md, 2.5rem); height: var(--phi-control-height-md, 2.5rem); border-radius: var(--phi-radius-md); color: inherit; }
-/* The brand: the house's Phiber face, small letters, raised off the card in steps of its own shade. */
-.brand { display: inline-flex; align-items: baseline; padding: 0 var(--phi-space-2); color: inherit; min-width: 0; }
-.letter {
-  --rise: color-mix(in oklab, var(--pui-layer-ink) 38%, var(--pui-layer-color, transparent));
-  font-family: var(--phi-font-phiber); font-size: 2rem; line-height: 1; text-transform: lowercase;
-  text-shadow: 0.03em 0.03em 0 var(--rise), 0.06em 0.06em 0 var(--rise), 0.09em 0.09em 0 var(--rise), 0.12em 0.12em 0 var(--rise);
-}
+/* The brand is the kit's logo; under glass it falls away toward the page, not toward a colour. */
+.brand { display: inline-flex; align-items: baseline; padding: 0 var(--phi-space-2); color: inherit; min-width: 0; font-size: 1.25rem; }
+.room[data-glass] { --pui-layer-color: var(--phi-color-background); }
+.head { font-size: clamp(2.75rem, 5.5vw, 4.5rem); }
 
 /* The content: words and tools at its head, then the cards. A choice marked `onHover` waits for the pointer. */
 .content { min-width: 0; color: var(--pui-layer-ink); }

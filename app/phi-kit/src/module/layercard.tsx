@@ -13,7 +13,7 @@ export type Turn = { label?: string; open?: string; option?: Choice[] };
 export const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
 /** The option a choice opens on: the one it names, or its first. */
 export const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
-export type Words = { title?: string; text?: string };
+export type Words = { title?: string; text?: string; /** The name as a logo, in place of a title. */ logo?: string };
 
 /** The tab that is no theme: the card as glass. */
 export const GLASS = '_glass';
@@ -25,7 +25,13 @@ export const colourOf = (id: string, dark: boolean): string | undefined => {
   return p ? hsl(paletteColors(p, dark).accent) : THEMES.find((t) => t.id === id)?.swatch[1];
 };
 
-export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (<>
+/** A logo: the name in the house's Phiber face, always in small letters, raised off its ground in steps so it stands
+ *  in depth. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. */
+export const Logo: React.FC<{ children?: React.ReactNode; className?: string }> = ({ children, className }) => (
+  <Box as="span" className={className ? s.logo + ' ' + className : s.logo}>{children}</Box>);
+
+export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text || w?.logo ? (<>
+  {w.logo ? <Logo>{w.logo}</Logo> : null}
   {w.title ? <Title level={3} className={s.word + ' ' + s.name}>{w.title}</Title> : null}
   {w.text ? <Text as="span" size="inherit" intent="inherit" className={s.word}>{w.text}</Text> : null}
 </>) : null);
@@ -49,7 +55,7 @@ export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (
  * itself `after` so many thousandths of a second, when said) and then shows `lid`, the words of its inside; `open`
  * and `shut` are what the press is called to someone who cannot see it.
  *
- * `variant: "split"` is a landing in the card's own shape, one to two: the words (`heading`, `subtitle`, `body`
+ * `variant: "split"` is a landing in the card's own shape, one to two: the words (`logo`, the name as a logo, or `heading`; `subtitle`, `body`
  * and the ways in, `actions`, as a hero writes them) in the thin column, the card in the wide one, in its first
  * theme; one column in a narrow block. Every word and every theme comes from data.
  */
@@ -84,7 +90,7 @@ export const LayerCardBlock: React.FC<{ b: Block }> = ({ b }) => {
   if (split) return (
     <Box as="section" surface="card" className={s.split}>
       <Stack direction="column" gap={4} className={s.words}>
-        <Title level={1} size="3xl">{b.heading}</Title>
+        {b.logo ? <Title level={1} className={s.word}><Logo className={s.big}>{b.logo}</Logo></Title> : <Title level={1} size="3xl">{b.heading}</Title>}
         {b.subtitle ? <Text size="xl" intent="secondary">{b.subtitle}</Text> : null}
         {b.body ? <Text intent="secondary">{b.body}</Text> : null}
         <Ways items={b.actions} />

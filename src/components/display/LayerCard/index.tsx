@@ -39,11 +39,14 @@ export type LayerCardProps = {
   fit?: 'card' | 'room';
   /** The thin section drawn in to its icons alone. */
   narrow?: boolean;
-  /** Its corners. `even` (the default): all alike. `p` and `b`: unlike, as the letters stand: a sharp corner where
-   *  the stem ends, the fullest round where the bowl is. */
+  /** Its corners. `even` (the default): all alike. `p` and `b`: unlike, as the letters stand: the least round where
+   *  the stem ends, the fullest where the bowl is; none is sharp. Its two sections meet with corners of one size. */
   shape?: LayerCardShape;
-  /** Its ground. `flat` (the default): the colour, whole. `gradient`: the colour running to a lighter shade from side
-   *  to side, and a card inside a card runs against the one that holds it, so they enter one another. */
+  /** The shape turned over, across (`x`), up and down (`y`) or both, so that a card beside another, or over it, can
+   *  turn the corners of one size toward it. */
+  flip?: 'x' | 'y' | 'xy';
+  /** Its ground. `gradient` (the default): the colour running to a lighter shade from side to side, and a card
+   *  inside a card runs against the one that holds it, so they enter one another. `flat`: the colour, whole. */
   ground?: 'flat' | 'gradient';
   /** With no room for both sections (a card too small, a layout on a phone), the card shows one at a time under two
    *  tabs; these are their names, and the row's. Left out, the sections only grow smaller. */
@@ -67,15 +70,21 @@ export type LayerCardProps = {
 
 type Var = React.CSSProperties & Record<`--${string}`, string | number>;
 
-/** `count` layers, the first of them the `from`-th of the whole card, `per` to a tier. A layer is told where it
- *  stands: `--i` in the whole card (its shade, its corner, how near the eye), `--k` in its own stack (how far it
- *  steps in) and `--p` how far through its tier it is, from 0 at the crest (the `ridge` look's light). */
-const LayerStack = ({ from, count, per }: { from: number; count: number; per: number }) => (<>
-  {Array.from({ length: count }, (_, k) => (
-    <Box as="span" key={k} className={styles.layer} aria-hidden="true"
-      style={{ '--i': from + k, '--k': k, '--p': ((from + k) % per) / per } as Var} />
-  ))}
-</>);
+/** `count` layers, the first of them the `from`-th of the whole card, `per` to a tier, each tier in its own stack. A
+ *  layer is told where it stands: `--i` in the whole card (its shade, its corner), `--k` in its own section (how far
+ *  it steps in) and `--p` how far through its tier it is, from 0 at the crest. A stack stands as near the eye as its
+ *  first layer, and fades as one from its lit side to nothing: no layer ends in a line of its own. */
+const LayerStack = ({ from, count, per }: { from: number; count: number; per: number }) => {
+  const tiers: number[][] = [];
+  for (let k = 0; k < count; k += 1) (tiers[Math.floor((from + k) / per) - Math.floor(from / per)] ??= []).push(k);
+  return (<>
+    {tiers.map((ks, t) => (
+      <Box key={t} className={styles.stack} data-stack="" aria-hidden="true" style={{ '--i': from + ks[0] } as Var}>
+        {ks.map((k) => <Box as="span" key={k} className={styles.layer} style={{ '--i': from + k, '--k': k, '--p': ((from + k) % per) / per } as Var} />)}
+      </Box>
+    ))}
+  </>);
+};
 
 type Part = 'thin' | 'wide' | 'whole';
 /** A base's two sections in their order. */
@@ -99,8 +108,9 @@ const Leaf = ({ n, per, own, parts, head, className }: { n: number; per: number;
 
 /**
  * LayerCard: a card made of layers of light, as a lamp shows through its lens. The card is the one colour, whole,
- * from edge to edge; every layer over it is a thin, even wash of a shade of light, stepped in evenly from the one
- * under it and a little nearer the eye. No layer has an edge of its own to see: the steps are fine and each lays
+ * running to a lighter shade of itself from side to side; every layer over it is a thin wash of a shade of light,
+ * stepped in evenly from the one under it, and each tier of layers is lit from one side and gone before the other,
+ * against the ground that holds it. Nothing in it is one flat colour and nothing ends in a line: the steps are fine and each lays
  * down only a little, so the shades run into one another, and more layers (`layers`) only make that smoother. `look`
  * says how the light falls: evenly brighter toward the hearts (`smooth`), a lit crest at the head of each tier
  * (`ridge`), or some of each (`faint`, `soft`); `contrast` how strongly; `glass` leaves the colour out. The card
@@ -110,7 +120,7 @@ const Leaf = ({ n, per, own, parts, head, className }: { n: number; per: number;
  * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
  * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', tabs, show = 'wide', open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', flip, ground = 'gradient', tabs, show = 'wide', open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
@@ -138,7 +148,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   } : { role: 'group' };
   return (
     <Box ref={el} {...press} aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={boxed ? 'horizontal' : way} data-look={look}
-      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-ground={ground} data-tabs={tabs ? '' : undefined} data-shown={tabs ? shown : undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
+      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-flip={flip} data-ground={ground} data-tabs={tabs ? '' : undefined} data-shown={tabs ? shown : undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
       style={{ '--pui-layer-n': n, '--pui-layer-own': own, ...(color && !glass ? { '--pui-layer-color': color } : {}), ...(scale ? { '--pui-layer-scale': scale } : {}), ...(contrast != null ? { '--pui-layer-contrast': contrast } : {}) } as Var}
       {...(still ? {} : { onPointerMove: lean, onPointerLeave: settle })}>
       <Box className={styles.tilt}>

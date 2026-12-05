@@ -34,9 +34,14 @@
   /* The card's corner: the theme's own, whole, grown with the card's true size; and the least a layer's comes to. */
   --pui-layer-corner: calc(var(--phi-radius-xl) * var(--pui-layer-scale, 1));
   --pui-layer-corner-least: calc(var(--phi-radius-md) * var(--pui-layer-scale, 1));
-  /* Each corner's share of the card's round: all alike unless a shape says. */
-  --pui-layer-tl: 1; --pui-layer-tr: 1; --pui-layer-br: 1; --pui-layer-bl: 1;
+  /* A shape is four shares of the card's round, from its head's left corner round by the right: all alike unless a
+     shape says. Turned over (`flip`), they are the card's four corners; and no corner is ever under the least. */
+  --pui-layer-a: 1; --pui-layer-b: 1; --pui-layer-c: 1; --pui-layer-d: 1;
+  --pui-layer-1: var(--pui-layer-a); --pui-layer-2: var(--pui-layer-b); --pui-layer-3: var(--pui-layer-c); --pui-layer-4: var(--pui-layer-d);
+  --pui-layer-tl: var(--pui-layer-1); --pui-layer-tr: var(--pui-layer-2); --pui-layer-br: var(--pui-layer-3); --pui-layer-bl: var(--pui-layer-4);
   --pui-layer-far: 14%;
+  /* The way its light runs, and the way against it: a child runs against what holds it. */
+  --pui-layer-with: 90deg; --pui-layer-against: 270deg;
   /* How far it leans under the pointer; --pui-layer-x / -y are where the pointer is, -1 to 1. */
   --pui-layer-lean: 16deg;
   --pui-layer-x: 0; --pui-layer-y: 0;
@@ -53,16 +58,26 @@
 .card[data-look='soft'] { --pui-layer-hot: 20%; --pui-layer-crest: 32%; }
 .card[data-look='ridge'] { --pui-layer-hot: 0%; --pui-layer-crest: 60%; }
 /* Shapes, after the letters: p, its stem down at the left and its bowl up at the right; b, the stem up at the left
-   and the bowl down at the right. The sharp corner is where the stem ends, the fullest where the bowl is. */
-.card[data-shape='p'] { --pui-layer-tl: 0.5; --pui-layer-tr: 1.6; --pui-layer-br: 1; --pui-layer-bl: 0.2; }
-.card[data-shape='b'] { --pui-layer-tl: 0.2; --pui-layer-tr: 1; --pui-layer-br: 1.6; --pui-layer-bl: 0.5; }
+   and the bowl down at the right. The least corner is where the stem ends, the fullest where the bowl is; none is
+   sharp. */
+.card[data-shape='p'] { --pui-layer-a: 0.8; --pui-layer-b: 1.5; --pui-layer-c: 1.1; --pui-layer-d: 0.65; }
+.card[data-shape='b'] { --pui-layer-a: 0.65; --pui-layer-b: 1.1; --pui-layer-c: 1.5; --pui-layer-d: 0.8; }
+/* Turned over: across (`x`), up and down (`y`) or both, so that two cards side by side, or one over another, can
+   turn the corners of one size toward each other. */
+.card[data-flip='x'] { --pui-layer-1: var(--pui-layer-b); --pui-layer-2: var(--pui-layer-a); --pui-layer-3: var(--pui-layer-d); --pui-layer-4: var(--pui-layer-c); }
+.card[data-flip='y'] { --pui-layer-1: var(--pui-layer-d); --pui-layer-2: var(--pui-layer-c); --pui-layer-3: var(--pui-layer-b); --pui-layer-4: var(--pui-layer-a); }
+.card[data-flip='xy'] { --pui-layer-1: var(--pui-layer-c); --pui-layer-2: var(--pui-layer-d); --pui-layer-3: var(--pui-layer-a); --pui-layer-4: var(--pui-layer-b); }
+/* Inside a card its second section is the first one turned over, so the two meet with corners of one size: across
+   when they stand side by side, up and down when one stands over the other. */
+.pair > .section:last-child:not(:only-child) { --pui-layer-tl: var(--pui-layer-2); --pui-layer-tr: var(--pui-layer-1); --pui-layer-br: var(--pui-layer-4); --pui-layer-bl: var(--pui-layer-3); }
+.card[data-way='vertical']:not([data-fit='room']) > .tilt > .deck > .pair > .section:last-child:not(:only-child) { --pui-layer-tl: var(--pui-layer-4); --pui-layer-tr: var(--pui-layer-3); --pui-layer-br: var(--pui-layer-2); --pui-layer-bl: var(--pui-layer-1); }
 /* A room: the card fills what holds it and is a layout. Its steps and its rise are shallower (it is large), its
    corner fuller; its thin section is a nav's, a third at most, drawn in to its icons when `narrow`; its hearts hold
    content, from their heads, that scrolls. */
 .card[data-fit='room'] {
   aspect-ratio: auto; height: 100%; container-type: size;
   --pui-layer-short: 100cqmin; --pui-layer-depth: 0.06; --pui-layer-height: 0.1; --pui-layer-gap: calc(var(--pui-layer-short) * 0.014);
-  --pui-layer-corner: calc(var(--phi-radius-xl) * 2); --pui-layer-nav: 16rem; --pui-layer-icons: 4.75rem;
+  --pui-layer-corner: calc(var(--phi-radius-xl) * 2); --pui-layer-corner-least: var(--phi-radius-xl); --pui-layer-nav: 16rem; --pui-layer-icons: 4.75rem;
 }
 .card[data-fit='room'] .thin { flex: 0 1 min(33.333%, var(--pui-layer-nav)); transition: flex-basis var(--phi-transition-slow); }
 .card[data-fit='room'][data-narrow] .thin { flex-basis: var(--pui-layer-icons); }
@@ -105,11 +120,21 @@
 /* A gradient ground: the colour running to a lighter shade of itself from side to side. A card in a card's heart
    runs against the card that holds it, and one inside that with it again, so each enters the next. */
 .card[data-ground='gradient'] .deck {
-  background: linear-gradient(var(--pui-layer-turn, 90deg), var(--pui-layer-ground, var(--pui-layer-color)), color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-ground, var(--pui-layer-color))));
+  background: linear-gradient(var(--pui-layer-with), var(--pui-layer-ground, var(--pui-layer-color)), color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-ground, var(--pui-layer-color))));
 }
-.heart .card { --pui-layer-turn: 270deg; }
-.heart .heart .card { --pui-layer-turn: 90deg; }
-.heart .heart .heart .card { --pui-layer-turn: 270deg; }
+.heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; }
+.heart .heart .card { --pui-layer-with: 90deg; --pui-layer-against: 270deg; }
+.heart .heart .heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; }
+/* A stack: one tier of layers, as near the eye as its first. It is lit from one side and gone before the other, at
+   the kit's two marks, as one: the card's own tier with its ground, a section's tiers against it. So a layer's far
+   edge is never seen, and where the light ends the ground carries on. */
+.stack {
+  position: absolute; inset: 0; pointer-events: none; transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
+  --lit-from: var(--pui-layer-with);
+  -webkit-mask-image: linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%));
+  mask-image: linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%));
+}
+.section > .stack { --lit-from: var(--pui-layer-against); }
 
 /* A box. Its room is the open box's: the base at the foot, the lid's own height above it, the hinge's gap between
    (a share of the short side). --pui-layer-open is 0 shut and 1 open. */
@@ -135,7 +160,7 @@
 .card[data-box] .tilt > .deck > .pair { opacity: var(--pui-layer-open); transition: opacity var(--pui-layer-swing) var(--phi-ease-in-out, ease-in-out); }
 .lid .in { transform: rotateX(180deg); }
 /* Only the face turned to the eye is seen. */
-.lid .deck, .lid .layer, .lid .heart { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.lid .deck, .lid .stack, .lid .heart { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .card[role='button'] { cursor: pointer; }
 .card[role='button']:focus-visible { outline: 2px solid var(--phi-color-primary); outline-offset: var(--phi-space-2); border-radius: var(--pui-layer-corner); }
 
@@ -144,7 +169,7 @@
    its own --i. */
 .deck, .layer, .heart {
   --pui-layer-r: max(var(--pui-layer-corner-least), calc(var(--pui-layer-corner) - var(--i, 0) * var(--pui-layer-step) / 4));
-  --pui-layer-round: calc(var(--pui-layer-r) * var(--pui-layer-tl)) calc(var(--pui-layer-r) * var(--pui-layer-tr)) calc(var(--pui-layer-r) * var(--pui-layer-br)) calc(var(--pui-layer-r) * var(--pui-layer-bl));
+  --pui-layer-round: max(var(--pui-layer-corner-least), calc(var(--pui-layer-r) * var(--pui-layer-tl))) max(var(--pui-layer-corner-least), calc(var(--pui-layer-r) * var(--pui-layer-tr))) max(var(--pui-layer-corner-least), calc(var(--pui-layer-r) * var(--pui-layer-br))) max(var(--pui-layer-corner-least), calc(var(--pui-layer-r) * var(--pui-layer-bl)));
 }
 /* One layer: stepped in by its place in its own stack (--k); its corner and how near the eye it stands by its place
    in the whole card (--i). */
@@ -152,14 +177,14 @@
   --d: calc(var(--k) * var(--pui-layer-step));
   position: absolute; inset: calc(var(--d) / 4) calc(var(--d) / 2) var(--d) calc(var(--d) / 4);
   border-radius: var(--pui-layer-round);
-  transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
 }
+.heart { transform: translateZ(calc(var(--i) * var(--pui-layer-rise))); }
 .layer {
   /* Its shade: the colour with a share of white light, --lit: a little more with every layer (hot), and most at its
      tier's crest (--p is 0 there), falling away before the next crest. */
   --lit: min(100%, calc((var(--i) / var(--pui-layer-n) * var(--pui-layer-hot) + (1 - var(--p)) * (1 - var(--p)) * var(--pui-layer-crest)) * var(--pui-layer-contrast)));
-  /* An even wash, edge to edge: a fade inside every layer cannot be drawn finely enough once a layer lays down so
-     little, and the sum of them streaks. The light's fall is in the stack, not in any one layer. */
+  /* An even wash in itself: a fade inside every layer cannot be drawn finely enough once a layer lays down so little,
+     and the sum of them streaks. The fade is the stack's, drawn once over all its layers. */
   display: block; pointer-events: none;
   background: color-mix(in oklab, color-mix(in oklab, var(--pui-layer-light) var(--lit), var(--pui-layer-color)) var(--pui-layer-lay), transparent);
 }

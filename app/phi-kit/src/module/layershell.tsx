@@ -7,7 +7,7 @@ import { THEMES } from '../appearance';
 import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
 import { NavIcon } from '../icons';
-import { colourOf, first, GLASS, Held, turn, type Turn } from './layercard';
+import { colourOf, first, GLASS, Held, Logo, turn, type Turn } from './layercard';
 import s from './layershell.module.scss';
 
 type Entry = { id: string; label: string; icon: string; place?: 'top' | 'center' | 'bottom'; view?: string };
@@ -21,9 +21,9 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  *
  * The page is the card: its thin section is the nav, a third at most and drawn in to its icons until it is opened;
  * its wide section is the content. The nav stands in three places, as the house's rail does: `top` (the brand, then
- * its entries), `center`, `bottom`. The brand is its `lead` letter alone while the nav is drawn in (a press opens
- * it) and `lead` + `rest` with the kit's pin when it is open. The content is the words and ways in, then `cell`, a
- * grid of the same card, each again a thin and a wide section: `per` in a row (a choice, or one number), lying while
+ * its entries), `center`, `bottom`. The brand is a logo (small letters, standing in depth): its `lead` letter alone while the nav is
+ * drawn in (a press opens it), `lead` + `rest` with the kit's pin when it is open, and again at the content's head. The content is the words and ways in, then `cell`, a
+ * grid of the same card, each again a thin and a wide section, turned toward its neighbours so corners of one size face: `per` in a row (a choice, or one number), lying while
  * there is room and standing from three in a row; `row` says whether each row of them stands as cards or is an
  * accordion, named by its cards, that opens to them. With no room for both its sections, the layout shows one under
  * the two tabs `tab` names, and a card one under the two `part` names. `layers` is how deep the layout is (a choice, shown when the
@@ -60,7 +60,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.start}>
         <Stack direction="row" gap={1} align="center" justify="between" className={s.brandRow}>
           <Pressable className={s.brand} onClick={() => setOpen(true)} aria-label={open ? brand.name : brand.open} aria-expanded={open}>
-            <Box as="span" className={s.letter}>{brand.lead}</Box>{open ? <Box as="span" className={s.letter}>{brand.rest}</Box> : null}
+            <Logo>{open ? (brand.lead ?? '') + (brand.rest ?? '') : brand.lead}</Logo>
           </Pressable>
           {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open /></Pressable> : null}
         </Stack>
@@ -70,8 +70,11 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.end}>{placed('bottom')}</Stack>
     </Box>);
   const cells = ((b.cell ?? []) as Cell[]).map((c, i) => ({ ...c, at: i }));
+  // A card turns its shape toward its neighbours: every other one across a row, every other row up and down, so
+  // corners of one size always face each other and none looks cut.
+  const turned = (at: number) => { const n = Number(each) || 1; const x = at % n % 2 === 1; const y = Math.floor(at / n) % 2 === 1; return x && y ? 'xy' : x ? 'x' : y ? 'y' : undefined; };
   const cellOf = (c: Cell & { at: number }) => (
-    <LayerCard key={c.at} still layers={b.depth ?? 16} tiers={2} way={Number(each) > 2 ? 'vertical' : 'horizontal'} shape={(c.at % 2 ? 'b' : 'p') as LayerCardShape} {...dress} aria-label={c.title}
+    <LayerCard key={c.at} still layers={b.depth ?? 16} tiers={2} way={Number(each) > 2 ? 'vertical' : 'horizontal'} shape={(b.cellShape ?? b.shape ?? 'p') as LayerCardShape} flip={turned(c.at)} {...dress} aria-label={c.title}
       tabs={b.part} thin={c.icon ? <NavIcon name={c.icon} size={22} /> : null} wide={<Held w={c} />} />);
   // The cards in their rows, so many to a row.
   const lines = cells.reduce<(Cell & { at: number })[][]>((all, c, i) => { (all[Math.floor(i / (Number(each) || 1))] ??= []).push(c); return all; }, []);
@@ -79,7 +82,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     <Stack direction="column" gap={5} className={s.content}>
       <Stack direction="row" gap={4} justify="between" align="start" wrap>
         <Stack direction="column" gap={3} className={s.words}>
-          <Title level={1} size="3xl" className={s.ink}>{b.heading}</Title>
+          <Title level={1} className={s.ink} aria-label={b.heading}><Logo className={s.head}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo></Title>
           {b.subtitle ? <Text size="xl" intent="inherit">{b.subtitle}</Text> : null}
           <Ways items={b.actions} />
         </Stack>

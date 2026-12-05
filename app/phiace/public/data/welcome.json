@@ -217,12 +217,13 @@
       "after": 1400
      },
      "cover": {
-      "title": "Phiace"
+      "logo": "phiace"
      },
      "lid": {
-      "title": "Phiace",
+      "logo": "phiace",
       "text": "A digital computer"
-     }
+     },
+     "logo": "phiace"
     }
    ]
   },
@@ -311,7 +312,7 @@
       "linear"
      ],
      "wide": {
-      "title": "Phiace",
+      "logo": "phiace",
       "text": "A digital computer"
      },
      "place": {
