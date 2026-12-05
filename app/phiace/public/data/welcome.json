@@ -32,7 +32,8 @@
       "name": "Phiace",
       "open": "Open the menu",
       "shut": "Close the menu",
-      "short": true
+      "short": true,
+      "pair": true
      },
      "nav": [
       {

@@ -7,13 +7,21 @@ import styles from './styles.module.scss';
 
 /** The pin is NOT a pin: it is the square with the vertical bar - the window with its sidebar, which is the
  *  house's logic for it. The bar is the stroke's own weight while the panel is folded, and fills the sidebar's
- *  share of the square while it is open. */
-export const ShellPin: React.FC<{ open: boolean }> = ({ open }) => (
-  <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="5" />
-    <rect x="6.5" y="6.5" height="11" width={open ? 6 : 1.75} rx={open ? 3 : 0.875} fill="currentColor" stroke="none" className={styles.pinPill} />
-  </svg>
-);
+ *  share of the square while it is open.
+ *  `pair` gives it a second part: a square at the top right, half the bar's height, the window's content beside
+ *  its sidebar. The open bar is then narrower, so the two stand side by side with room between them. */
+const PIN = { from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4 };
+export const ShellPin: React.FC<{ open: boolean; pair?: boolean }> = ({ open, pair }) => {
+  const wide = open ? (pair ? PIN.beside : PIN.wide) : PIN.thin;
+  const side = PIN.high / 2;
+  return (
+    <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <rect x={PIN.from} y={PIN.from} height={PIN.high} width={wide} rx={wide / 2} fill="currentColor" stroke="none" className={styles.pinPill} />
+      {pair ? <rect x={24 - PIN.from - side} y={PIN.from} height={side} width={side} rx={side * 0.3} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
+    </svg>
+  );
+};
 
 /** The back arrow, drawn like the pin: the same box, the same rounded line, the same weight. */
 export const ShellBack: React.FC = () => (
