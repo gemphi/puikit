@@ -10,9 +10,12 @@
      few layers still reaches its light; with more, the same, and the finer steps make it smoother. */
   --pui-layer-wash: 18%;
   --pui-layer-lay: max(var(--pui-layer-wash), min(100%, calc(var(--pui-layer-wash) * 64 / var(--pui-layer-n))));
-  /* How much white light the brightest shade holds: at the hearts (`smooth`), and at a tier's crest (`ridge`). */
+  /* How much white light the brightest shades hold: `hot` what the hearts gain over the rim, layer by layer; `crest`
+     what the head of each tier gains over its foot. A look is the pair of them: `smooth` all hot, `ridge` all crest,
+     `soft` some of each. `contrast` strengthens or weakens both. */
   --pui-layer-hot: 28%;
-  --pui-layer-crest: 60%;
+  --pui-layer-crest: 0%;
+  --pui-layer-contrast: 1;
   /* Words in a heart are written in that white light, on a glow of the colour. */
   --pui-layer-ink: var(--pui-layer-light);
   /* A bank card's shape; `short` is its short side, read by what is inside it. */
@@ -40,6 +43,10 @@
   perspective: 400rem;
   transition: aspect-ratio var(--phi-transition-slow), width var(--phi-transition-slow);
 }
+/* The looks. `ridge`: lit crests on the bare colour. `soft`: between the two, gentler crests on a card that still
+   brightens toward its hearts. */
+.card[data-look='ridge'] { --pui-layer-hot: 0%; --pui-layer-crest: 60%; }
+.card[data-look='soft'] { --pui-layer-hot: 20%; --pui-layer-crest: 32%; }
 .card[data-way='vertical'] { aspect-ratio: calc(1 / var(--pui-layer-ratio)); --pui-layer-short: 100cqw; }
 /* At its true size: a bank card's long side, times `scale`; standing, that long side is its height. */
 .card[data-sized] { --pui-layer-long: 85.6mm; flex: none; width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1)); max-width: 100%; }
@@ -63,15 +70,14 @@
   transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
 }
 .layer {
-  /* Its shade: the colour with a share of white light, --lit. `smooth`: a little more light with every layer. */
-  --lit: calc(var(--i) / var(--pui-layer-n) * var(--pui-layer-hot));
+  /* Its shade: the colour with a share of white light, --lit: a little more with every layer (hot), and most at its
+     tier's crest (--p is 0 there), falling away before the next crest. */
+  --lit: min(100%, calc((var(--i) / var(--pui-layer-n) * var(--pui-layer-hot) + (1 - var(--p)) * (1 - var(--p)) * var(--pui-layer-crest)) * var(--pui-layer-contrast)));
   /* An even wash, edge to edge: a fade inside every layer cannot be drawn finely enough once a layer lays down so
      little, and the sum of them streaks. The light's fall is in the stack, not in any one layer. */
   display: block; pointer-events: none;
   background: color-mix(in oklab, color-mix(in oklab, var(--pui-layer-light) var(--lit), var(--pui-layer-color)) var(--pui-layer-lay), transparent);
 }
-/* `ridge`: most light at a tier's crest (--p is 0 there), falling away to the colour before the next crest. */
-.card[data-look='ridge'] .layer { --lit: calc((1 - var(--p)) * (1 - var(--p)) * var(--pui-layer-crest)); }
 
 /* The two sections stand on the card's own tier, inside its last layer: the thin one a third, the wide one two
    thirds, the gap between them and round them. */

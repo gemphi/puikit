@@ -37,12 +37,24 @@ describe('LayerCard', () => {
     expect(layers[47].style.getPropertyValue('--p')).toBe('0.9375');
   });
 
-  it('is lit smoothly unless told to be lit in ridges', () => {
+  it('is lit smoothly unless told to be lit in ridges, or between the two', () => {
     const { rerender } = render(<LayerCard aria-label="Card" />);
     const card = () => screen.getByRole('group', { name: 'Card' });
     expect(card().getAttribute('data-look')).toBe('smooth');
     rerender(<LayerCard aria-label="Card" look="ridge" />);
     expect(card().getAttribute('data-look')).toBe('ridge');
+    rerender(<LayerCard aria-label="Card" look="soft" />);
+    expect(card().getAttribute('data-look')).toBe('soft');
+  });
+
+  it('differs in its shades as its look draws them unless told how strongly', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect(card().style.getPropertyValue('--pui-layer-contrast')).toBe('');
+    rerender(<LayerCard aria-label="Card" contrast={0.6} />);
+    expect(card().style.getPropertyValue('--pui-layer-contrast')).toBe('0.6');
+    rerender(<LayerCard aria-label="Card" contrast={1.5} />);
+    expect(card().style.getPropertyValue('--pui-layer-contrast')).toBe('1.5');
   });
 
   it('takes more layers, the same share of them its own', () => {

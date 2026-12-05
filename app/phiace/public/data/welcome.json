@@ -1,5 +1,5 @@
 {
- "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side; the card lies or stands, is lit smoothly or in ridges, and is made of 64 layers or more; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`): this page is then their home, and a press on it opens the way in. A member sees the app (phiace.json) and reaches this page by its address, /card. First look: the name and the way in, then the kit's card of layers of light (module `layercard`) tried on in sixteen themes. The themes are tabs, in a row over the card or moved to its side; the card lies or stands, is lit smoothly, in ridges or between the two, with less or more contrast, and is made of 64 layers or more; the first theme, Phiace's own, is the red of the lamp the card is drawn after. Every theme is a row of phi-kit theme.json; the words are here.",
  "start": "card",
  "nav": [
   {
@@ -52,8 +52,30 @@
         "label": "Smooth"
        },
        {
+        "id": "soft",
+        "label": "Soft ridges"
+       },
+       {
         "id": "ridge",
         "label": "Ridges"
+       }
+      ]
+     },
+     "contrast": {
+      "label": "How strongly the shades differ",
+      "open": "1",
+      "option": [
+       {
+        "id": "0.6",
+        "label": "Less contrast"
+       },
+       {
+        "id": "1",
+        "label": "Normal"
+       },
+       {
+        "id": "1.5",
+        "label": "More"
        }
       ]
      },
