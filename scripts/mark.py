@@ -1,6 +1,6 @@
 """An app's mark, made of a letter of the face its logo is set in.
 
-    python scripts/mark.py <app key> <letter> [turned] [pair|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
+    python scripts/mark.py <app key> <letter> [turned] [pair|double|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
 
 The letter is taken from Phi-Pill Bold (src/tokens/fonts/phi/Phi-Pill), as it is: its body's outline, hole and all.
 `turned` turns it upside down, so a b stands as a p whose tail is as short and as flat as a b's head. Phi-Pill is a
@@ -8,8 +8,8 @@ colour font whose letters stand in depth: behind the body lies its side, the sam
 right. The mark keeps that depth on the side the face keeps it, whichever way the letter is turned, by laying the
 body's own outline behind itself in steps down to where the face's side ends.
 
-The middle may be other than the letter's own hole. `pair`: the hole as an upright bar at the left and, at its right
-and level with its head, a square half as high. `square`: a square alone. Either is cut through the letter as the
+The middle may be other than the letter's own hole. `pair`: the hole as an upright pill at the left and, at its
+right and level with its head, a square half as high; `double`: the same with a square twice as wide as the pill. `square`: a square alone. Either is cut through the letter as the
 hole is, and stands where the hole stood.
 
 Nothing is drawn by hand: every measure is read from the font.
@@ -32,6 +32,7 @@ STEP = 12          # how many straight pieces a curve is drawn in
 DEEP = 6           # how many copies of the outline make the depth
 ROUND = 0.3        # how round the square's corners are, a share of its side
 ALONE = 0.75       # a square alone: its side, a share of the hole's height
+APART = 0.4        # the room between the pill and its square, a share of the pill's width
 # The depth, and the letter's own light. Whoever draws the mark may give them colours (a logo gives the face's own);
 # left alone the depth is a share of the mark's ink and the light is not drawn.
 SIDE = 'var(--mark-side, color-mix(in srgb, currentColor 46%, transparent))'
@@ -97,9 +98,13 @@ def mark(letter, turned=False, middle='plain'):
             poly = corner(x1 - r, y1 - r, 0) + corner(x0 + r, y1 - r, 90) + corner(x0 + r, y0 + r, 180) + corner(x1 - r, y0 + r, 270)
             return poly if (signed(poly) > 0) == wind else poly[::-1]
 
-        if middle == 'pair':
-            # The bar at the left and, half a bar's width to its right and level with its head, a square half as high.
-            side = (hy1 - hy0) / 2; gap = (hx1 - hx0) / 2; left = (gap + side) / 2
+        if middle in ('pair', 'double'):
+            # The hole as an upright pill at the left and, a share of its width to its right and level with its head, a
+            # square: half as high as the pill (`pair`), or twice as wide as the pill (`double`). The two stand
+            # together where the hole stood alone, so the pill moves left by half of what the square adds.
+            wide = hx1 - hx0
+            side = (hy1 - hy0) / 2 if middle == 'pair' else wide * 2
+            gap = wide * APART; left = (gap + side) / 2
             inside = [[(x - left, y) for x, y in body[at]], square(hx1 - left + gap, hy1, side)]
         else:
             # A square alone, three quarters as high as the bar was.
@@ -128,7 +133,7 @@ def mark(letter, turned=False, middle='plain'):
 
 if __name__ == '__main__':
     key, letter = sys.argv[1], sys.argv[2]
-    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'square') if m in sys.argv[3:]), 'plain'))
+    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'square') if m in sys.argv[3:]), 'plain'))
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     next(a for a in registry if a['key'] == key)['icon'] = parts
     REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
