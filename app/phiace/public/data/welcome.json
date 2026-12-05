@@ -31,7 +31,8 @@
       "rest": "hiace",
       "name": "Phiace",
       "open": "Open the menu",
-      "shut": "Close the menu"
+      "shut": "Close the menu",
+      "short": true
      },
      "nav": [
       {
@@ -246,13 +247,16 @@
       "after": 1400
      },
      "cover": {
-      "logo": "phiace"
+      "logo": "phiace",
+      "short": true
      },
      "lid": {
       "logo": "phiace",
-      "text": "A digital computer"
+      "text": "A digital computer",
+      "short": true
      },
-     "logo": "phiace"
+     "logo": "phiace",
+     "short": true
     }
    ]
   },
@@ -342,7 +346,8 @@
      ],
      "wide": {
       "logo": "phiace",
-      "text": "A digital computer"
+      "text": "A digital computer",
+      "short": true
      },
      "place": {
       "label": "Where the themes stand",

@@ -20,7 +20,7 @@ type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
 
 /**
- * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut}, "nav": [{id, label, icon, place,
+ * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short}, "nav": [{id, label, icon, place,
  *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
  *  "layers", "per", "row", "tab", "part", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
  *
@@ -47,7 +47,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // What it may wear: a theme of the kit by its id, or a colour of the block's own, `{id, label, colour: [h, s, l]}`.
   const themes = ((b.theme ?? []) as (string | Worn)[]).map((t) => (typeof t === 'string' ? THEMES.find((x) => x.id === t) : t)).filter((t): t is Worn => !!t);
   const glass = b.glass as { label?: string } | undefined;
-  const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string };
+  const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string; short?: boolean };
   const count = turn(b.layers); const per = turn(b.per); const row = turn(b.row);
   const [rows, setRows] = React.useState(queryOf().row ?? first(row) ?? 'card');
   // In accordions the first row is open; a press on a row's name opens and shuts it.
@@ -76,7 +76,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.start}>
         <Stack direction="row" gap={1} align="center" justify="between" className={s.brandRow}>
           <Pressable className={s.brand} onClick={() => setOpen(true)} aria-label={open ? brand.name : brand.open} aria-expanded={open}>
-            {open ? <Logo>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo> : <Mark />}
+            {open ? <Logo short={brand.short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo> : <Mark />}
           </Pressable>
           {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open /></Pressable> : null}
         </Stack>
@@ -98,7 +98,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     <Stack direction="column" gap={5} className={s.content}>
       <Stack direction="row" gap={4} justify="between" align="start" wrap>
         <Stack direction="column" gap={3} className={s.words}>
-          <Title level={1} className={s.ink} aria-label={b.heading}><Logo className={s.head}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo></Title>
+          <Title level={1} className={s.ink} aria-label={b.heading}><Logo className={s.head} short={brand.short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo></Title>
           {b.subtitle ? <Text size="xl" intent="inherit">{b.subtitle}</Text> : null}
           <Ways items={b.actions} />
         </Stack>

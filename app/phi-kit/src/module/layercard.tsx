@@ -14,7 +14,7 @@ export type Turn = { label?: string; open?: string; option?: Choice[] };
 export const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
 /** The option a choice opens on: the one it names, or its first. */
 export const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
-export type Words = { title?: string; text?: string; /** The name as a logo, in place of a title. */ logo?: string };
+export type Words = { title?: string; text?: string; /** The name as a logo, in place of a title; `short`: with the app's mark as its first letter. */ logo?: string; short?: boolean };
 
 /** The tab that is no theme: the card as glass. */
 export const GLASS = '_glass';
@@ -27,9 +27,16 @@ export const colourOf = (id: string, dark: boolean): string | undefined => {
 };
 
 /** A logo: the name in Phi-Pill, the house's letters that are drawn flat to stand in depth, always in small
- *  letters. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. */
-export const Logo: React.FC<{ children?: React.ReactNode; className?: string }> = ({ children, className }) => (
-  <Box as="span" className={className ? s.logo + ' ' + className : s.logo}>{children}</Box>);
+ *  letters. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. `short`: its
+ *  first letter is the app's mark in the letter's place (a p with a short tail for a tall one), in the face's own
+ *  colours, so the name sits lower and tighter. */
+export const Logo: React.FC<{ children?: React.ReactNode; short?: boolean; className?: string }> = ({ children, short, className }) => {
+  const name = typeof children === 'string' ? children : '';
+  return (
+    <Box as="span" className={className ? s.logo + ' ' + className : s.logo} aria-label={name || undefined}>
+      {short && name ? <><Mark className={s.letter} />{name.slice(1)}</> : children}
+    </Box>);
+};
 
 /** A mark: the app's own icon (its `icon` in the registry, which scripts/mark.py makes of a letter of the logo's
  *  face), in the ink of what it stands on. It is what stands for the app where there is no room for its name. */
@@ -39,7 +46,7 @@ export const Mark: React.FC<{ size?: number; className?: string }> = ({ size = 3
 };
 
 export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text || w?.logo ? (<>
-  {w.logo ? <Logo>{w.logo}</Logo> : null}
+  {w.logo ? <Logo short={w.short}>{w.logo}</Logo> : null}
   {w.title ? <Title level={3} className={s.word + ' ' + s.name}>{w.title}</Title> : null}
   {w.text ? <Text as="span" size="inherit" intent="inherit" className={s.word}>{w.text}</Text> : null}
 </>) : null);
@@ -98,7 +105,7 @@ export const LayerCardBlock: React.FC<{ b: Block }> = ({ b }) => {
   if (split) return (
     <Box as="section" surface="card" className={s.split}>
       <Stack direction="column" gap={4} className={s.words}>
-        {b.logo ? <Title level={1} className={s.word}><Logo className={s.big}>{b.logo}</Logo></Title> : <Title level={1} size="3xl">{b.heading}</Title>}
+        {b.logo ? <Title level={1} className={s.word}><Logo className={s.big} short={b.short}>{b.logo}</Logo></Title> : <Title level={1} size="3xl">{b.heading}</Title>}
         {b.subtitle ? <Text size="xl" intent="secondary">{b.subtitle}</Text> : null}
         {b.body ? <Text intent="secondary">{b.body}</Text> : null}
         <Ways items={b.actions} />

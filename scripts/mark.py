@@ -1,6 +1,6 @@
 """An app's mark, made of a letter of the face its logo is set in.
 
-    python scripts/mark.py <app key> <letter> [turned]     # writes the app's `icon` in app/phi-kit/src/registry.json
+    python scripts/mark.py <app key> <letter> [turned] [pair|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
 
 The letter is taken from Phi-Pill Bold (src/tokens/fonts/phi/Phi-Pill), as it is: its body's outline, hole and all.
 `turned` turns it upside down, so a b stands as a p whose tail is as short and as flat as a b's head. Phi-Pill is a
@@ -8,9 +8,14 @@ colour font whose letters stand in depth: behind the body lies its side, the sam
 right. The mark keeps that depth on the side the face keeps it, whichever way the letter is turned, by laying the
 body's own outline behind itself in steps down to where the face's side ends.
 
+The middle may be other than the letter's own hole. `pair`: the hole as an upright bar at the left and, at its right
+and level with its head, a square half as high. `square`: a square alone. Either is cut through the letter as the
+hole is, and stands where the hole stood.
+
 Nothing is drawn by hand: every measure is read from the font.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -25,7 +30,12 @@ BOX = 100          # the registry draws an icon in a box this wide and high
 MARGIN = 0.06      # the room left round the mark, a share of the box
 STEP = 12          # how many straight pieces a curve is drawn in
 DEEP = 6           # how many copies of the outline make the depth
-SIDE = 'color-mix(in srgb, currentColor 46%, transparent)'
+ROUND = 0.3        # how round the square's corners are, a share of its side
+ALONE = 0.75       # a square alone: its side, a share of the hole's height
+# The depth, and the letter's own light. Whoever draws the mark may give them colours (a logo gives the face's own);
+# left alone the depth is a share of the mark's ink and the light is not drawn.
+SIDE = 'var(--mark-side, color-mix(in srgb, currentColor 46%, transparent))'
+PILL = 'var(--mark-pill, transparent)'
 
 
 def contours(glyphs, name):
@@ -56,7 +66,11 @@ def bounds(polys):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def mark(letter, turned=False):
+def signed(poly):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) / 2
+
+
+def mark(letter, turned=False, middle='plain'):
     font = TTFont(FONT)
     glyphs = font.getGlyphSet()
     name = font.getBestCmap()[ord(letter)]
@@ -65,25 +79,58 @@ def mark(letter, turned=False):
     bx0, by0, bx1, by1 = bounds(body)
     sx0, sy0, sx1, sy1 = bounds(contours(glyphs, layer['side']))
     right, down = sx1 - bx1, by0 - sy0                     # how far the face's side lies to the right and below
-    if turned: body = [[(x, by0 + by1 - y) for x, y in poly] for poly in body]
+    pill = contours(glyphs, layer['pill']) if middle == 'plain' and 'pill' in layer else []
+    if turned:
+        body = [[(x, by0 + by1 - y) for x, y in poly] for poly in body]
+        pill = [[(x, by0 + by1 - y) for x, y in poly] for poly in pill]
+    if middle != 'plain' and len(body) > 1:
+        # The hole is the smaller outline, an upright bar. Whatever stands in its place is wound the way it is, so it
+        # is cut through the letter as the hole is, and stands centred where the hole stood.
+        at = min(range(len(body)), key=lambda k: abs(signed(body[k])))
+        hx0, hy0, hx1, hy1 = bounds([body[at]])
+        wind = signed(body[at]) > 0
+
+        def square(x0, y1, side):
+            # A square from its head's left corner, its corners rounded by a share of its side.
+            r = side * ROUND; x1, y0 = x0 + side, y1 - side
+            corner = lambda cx, cy, a0: [(cx + r * math.cos(math.radians(a0 + 90 * k / STEP)), cy + r * math.sin(math.radians(a0 + 90 * k / STEP))) for k in range(STEP + 1)]
+            poly = corner(x1 - r, y1 - r, 0) + corner(x0 + r, y1 - r, 90) + corner(x0 + r, y0 + r, 180) + corner(x1 - r, y0 + r, 270)
+            return poly if (signed(poly) > 0) == wind else poly[::-1]
+
+        if middle == 'pair':
+            # The bar at the left and, half a bar's width to its right and level with its head, a square half as high.
+            side = (hy1 - hy0) / 2; gap = (hx1 - hx0) / 2; left = (gap + side) / 2
+            inside = [[(x - left, y) for x, y in body[at]], square(hx1 - left + gap, hy1, side)]
+        else:
+            # A square alone, three quarters as high as the bar was.
+            side = (hy1 - hy0) * ALONE
+            inside = [square((hx0 + hx1 - side) / 2, (hy0 + hy1 + side) / 2, side)]
+        body = body[:at] + body[at + 1:] + inside
     depth = [[(x + right * i / DEEP, y - down * i / DEEP) for x, y in poly] for i in range(1, DEEP + 1) for poly in body]
     x0, y0, x1, y1 = bounds(body + depth)
     scale = BOX * (1 - 2 * MARGIN) / max(x1 - x0, y1 - y0)
     ox = (BOX - (x1 - x0) * scale) / 2 - x0 * scale
     oy = (BOX - (y1 - y0) * scale) / 2 + y1 * scale        # y turns over: the font's is up, the box's is down
     path = lambda polys: ' '.join('M' + ' L'.join('%g %g' % (round(x * scale + ox, 2), round(oy - y * scale, 2)) for x, y in poly) + ' Z' for poly in polys)
+    # What a logo needs to set the mark among its letters, as shares of the box: how high the small letters are,
+    # how far down the line they stand on is, and where the ink begins.
+    small = bounds(contours(glyphs, font.getBestCmap()[ord('x')] + '.body'))[3]
+    line = (by0 + by1 - small) if turned else by0
+    mark.measure = {'small': round(small * scale / BOX, 4), 'line': round((oy - line * scale) / BOX, 4), 'from': round((bx0 * scale + ox) / BOX, 4),
+                    'em': round(font['head'].unitsPerEm * scale / BOX, 4), 'advance': round(font['hmtx'][name][0] * scale / BOX, 4)}
     return [
         # The depth's copies overlap one another; filled together, only what every copy's hole shares stays open, as
         # the hole of a letter that stands in depth does.
         {'d': path(depth), 'fill': SIDE, 'stroke': 'none', 'sw': 0},
         {'d': path(body), 'fill': 'currentColor', 'stroke': 'none', 'sw': 0},
-    ]
+    ] + ([{'d': path(pill), 'fill': PILL, 'stroke': 'none', 'sw': 0}] if pill else [])
 
 
 if __name__ == '__main__':
     key, letter = sys.argv[1], sys.argv[2]
-    parts = mark(letter, 'turned' in sys.argv[3:])
+    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'square') if m in sys.argv[3:]), 'plain'))
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     next(a for a in registry if a['key'] == key)['icon'] = parts
     REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+    print('measures, as shares of the box:', mark.measure)
     print(key, 'mark:', letter, 'turned' if 'turned' in sys.argv[3:] else 'as it stands', '-', sum(len(p['d']) for p in parts), 'characters of path')

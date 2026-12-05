@@ -31,4 +31,17 @@
    colour (the page's under glass). */
 .mark { display: inline-grid; place-items: center; flex: none; color: var(--pui-layer-ink, var(--phi-color-text-primary)); --color-bg: var(--pui-layer-color, var(--phi-color-background)); }
 :global(.pui-layer-card[data-glass]) .mark { --color-bg: var(--phi-color-background); }
+/* The mark as a logo's first letter. Its box is set by the font's own measures (scripts/mark.py prints them, as
+   shares of the mark's box): the type's size is 1.2941 boxes, the letters' line is 0.7006 down the box, the ink begins
+   0.0826 in (the face's own letters begin 0.0802 in) and the letter's room is 0.9369 of a box. Its colours are the
+   face's: palette 5 (silver: body, side, light) or 6 (ink), as tokens/_phi-fonts.scss names them. */
+.letter {
+  --mark-box: calc(1em / 1.2941);
+  --logo-body: #d1d1d6; --mark-side: #636366; --mark-pill: #ffffff;
+  display: inline-block; width: var(--mark-box); height: var(--mark-box); color: var(--logo-body);
+  vertical-align: calc(var(--mark-box) * (0.7006 - 1));
+  margin: 0 calc(var(--mark-box) * (0.9369 - 1 + 0.0024)) 0 calc(var(--mark-box) * -0.0024);
+}
+.letter svg { display: block; width: 100%; height: 100%; }
+:global(.pui-layer-card[data-tone='pale']) .letter, :global([data-theme='light'] .pui-layer-card[data-glass]) .letter { --logo-body: #2c2c2e; --mark-side: #000000; --mark-pill: #8e8e93; }
 .big { font-size: clamp(2.75rem, 6vw, 4.5rem); }
