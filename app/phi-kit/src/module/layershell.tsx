@@ -2,7 +2,7 @@ import { Accordion, AccordionItem, Box, Label, LayerCard, Pressable, Select, She
 import { usePuiTheme } from '@pui/providers';
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { go } from '../address';
+import { go, queryOf } from '../address';
 import { THEMES } from '../appearance';
 import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
@@ -28,6 +28,8 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  * accordion, named by its cards, that opens to them. With no room for both its sections, the layout shows one under
  * the two tabs `tab` names, and a card one under the two `part` names. `layers` is how deep the layout is (a choice, shown when the
  * pointer is over it). It wears `wear`: a theme, or glass; `theme` and `glass` are what it may be changed to.
+ * The address may say how it opens (`?wear=`, `?open=1`, `?row=`, `?layers=`, `?per=`, `?show=thin`), so a state of
+ * it can be linked to and pictured.
  * `room: "window"` lays it over the whole window, with nothing at its sides; left out, it fills its block.
  */
 export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
@@ -36,13 +38,14 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   const glass = b.glass as { label?: string } | undefined;
   const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string };
   const count = turn(b.layers); const per = turn(b.per); const row = turn(b.row);
-  const [rows, setRows] = React.useState(first(row) ?? 'card');
+  const [rows, setRows] = React.useState(queryOf().row ?? first(row) ?? 'card');
   // In accordions the first row is open; a press on a row's name opens and shuts it.
   const [shut, setShut] = React.useState<Record<number, boolean>>({});
-  const [on, setOn] = React.useState<string>(b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
-  const [open, setOpen] = React.useState(false);
-  const [many, setMany] = React.useState(first(count) ?? '');
-  const [each, setEach] = React.useState(first(per) ?? '2');
+  const said = React.useMemo(() => queryOf(), []);
+  const [on, setOn] = React.useState<string>(said.wear ?? b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
+  const [open, setOpen] = React.useState(said.open === '1');
+  const [many, setMany] = React.useState(said.layers ?? first(count) ?? '');
+  const [each, setEach] = React.useState(said.per ?? first(per) ?? '2');
   const dress = { look: b.look as LayerCardLook | undefined, contrast: b.contrast as number | undefined, glass: on === GLASS, color: colourOf(on, isDark), ground: 'gradient' as const };
   const pick = (t: Turn, at: string, set: (id: string) => void, cls?: string) => (t.option?.length
     ? <Box className={cls}><TabList size="sm" variant="pills" place="start" aria-label={t.label} items={t.option} activeId={at} onChange={set} /></Box> : null);
@@ -104,7 +107,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     </Stack>);
   const room = (
     <Box className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
-      <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} thin={nav} wide={content} />
+      <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} show={said.show === 'thin' ? 'thin' : 'wide'} thin={nav} wide={content} />
     </Box>);
   return b.room === 'window' && typeof document !== 'undefined' ? createPortal(room, document.body) : room;
 };

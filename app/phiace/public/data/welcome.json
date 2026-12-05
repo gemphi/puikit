@@ -1,5 +1,5 @@
 {
- "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`); a member sees the app (phiace.json) and reaches these pages by their addresses, /spatial, /computer and /card. Phiace, the landing (module `layershell`): the page is the kit's card of layers of light, over the whole window in Phiace's red or as glass, its thin section the nav (the brand p that opens to phiace, home and chat, the menu, you and settings) and its wide section the words, the ways in and four cards of the same kind, so many to a row. Box (module `layercard`, `split` and `box`): the computer as a box that opens by itself, its lid turning on the long hinge. Looks: the card tried on in sixteen themes, four looks, three contrasts and 64 layers or more, lying or standing. Every theme is a row of phi-kit theme.json; the words are here.",
+ "_": "Phiace's welcome (phi-kit data.ts loadWelcome): what a visitor sees where Phiace is on invitation (phi-kit gate.json `app`); a member sees the app (phiace.json) and reaches these pages by their addresses, /spatial, /computer and /card. Phiace, the landing (module `layershell`): the page is the kit's card of layers of light, over the whole window in Phiace's red or as glass, its thin section the nav (the brand p that opens to phiace, home and chat, the menu, you and settings) and its wide section the words, the ways in and four cards of the same kind, so many to a row. Box (module `layercard`, `split` and `box`): the computer as a box that opens by itself, its lid turning on the long hinge. Looks: the card tried on in sixteen themes, four looks, three contrasts and 64 layers or more, lying or standing. Every theme is a row of phi-kit theme.json; the words are here. The pages shot-1 to shot-5 (module `layershot`) are the store's pictures: a heading over the landing as a phone shows it, each a state of it said in its address; they are in no menu.",
  "start": "spatial",
  "nav": [
   {
@@ -340,6 +340,71 @@
        }
       ]
      }
+    }
+   ]
+  },
+  "shot-1": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershot",
+     "heading": "A computer in your pocket",
+     "subtitle": "Phiace is spatial by nature",
+     "wear": "phiace",
+     "view": "spatial",
+     "state": ""
+    }
+   ]
+  },
+  "shot-2": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershot",
+     "heading": "One tap from menu to page",
+     "subtitle": "Every window is a menu and a page",
+     "wear": "phiace",
+     "view": "spatial",
+     "state": "show=thin&open=1"
+    }
+   ]
+  },
+  "shot-3": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershot",
+     "heading": "Glass until you choose",
+     "subtitle": "Then wear any theme",
+     "wear": "phiace",
+     "view": "spatial",
+     "state": "wear=_glass"
+    }
+   ]
+  },
+  "shot-4": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershot",
+     "heading": "Rows that fold away",
+     "subtitle": "Cards or accordions, your call",
+     "wear": "phiace",
+     "view": "spatial",
+     "state": "row=accordion"
+    }
+   ]
+  },
+  "shot-5": {
+   "title": "",
+   "blocks": [
+    {
+     "kind": "layershot",
+     "heading": "As deep as you like",
+     "subtitle": "Twenty layers of light, or fifty",
+     "wear": "phiace",
+     "view": "spatial",
+     "state": "layers=50&wear=_glass"
     }
    ]
   }

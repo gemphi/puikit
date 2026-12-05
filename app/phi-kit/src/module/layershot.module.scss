@@ -1,0 +1,22 @@
+// The layershot block: a store's picture. A ground of the theme's colour, a heading, and a phone holding the page.
+.shot {
+  --shot-far: color-mix(in oklab, var(--phi-glass-light, var(--phi-color-text-inverse)) 18%, var(--shot-colour, var(--phi-color-primary)));
+  --shot-ink: var(--phi-glass-light, var(--phi-color-text-inverse));
+  /* A phone's screen as the page is drawn for one, and the frame round it. */
+  --shot-screen-w: 390px; --shot-screen-h: 844px; --shot-bezel: var(--phi-space-2);
+  position: fixed; inset: 0; z-index: 70; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: var(--phi-space-8);
+  padding: 9vh var(--phi-space-4) 0;
+  background: linear-gradient(270deg, var(--shot-colour, var(--phi-color-primary)), var(--shot-far));
+  color: var(--shot-ink);
+}
+.head { flex: none; max-width: 100%; text-align: center; }
+/* The heading: the house's face, light, in the case it is written in; no capitals put on it. */
+.title { margin: 0; color: inherit; font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.05; text-align: center; }
+.line { font-size: clamp(1.05rem, 4.4vw, 1.5rem); line-height: 1.2; }
+/* The phone: the theme's fullest corner, the page's own ground as its body; it runs off the picture's foot. */
+.phone {
+  flex: none; padding: var(--shot-bezel); border-radius: calc(var(--phi-radius-xl) + var(--shot-bezel));
+  background: var(--phi-color-background);
+}
+.screen { display: block; width: var(--shot-screen-w); height: var(--shot-screen-h); border: 0; border-radius: var(--phi-radius-xl); background: var(--phi-color-background); }

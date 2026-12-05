@@ -48,6 +48,8 @@ export type LayerCardProps = {
   /** With no room for both sections (a card too small, a layout on a phone), the card shows one at a time under two
    *  tabs; these are their names, and the row's. Left out, the sections only grow smaller. */
   tabs?: { thin: string; wide: string; label?: string };
+  /** Which of the two shows first under the tabs: the wide one unless said. */
+  show?: 'thin' | 'wide';
   /** A box: said (shut or open), the card is the base of a box with a lid on it, hinged on its long side. Shut, the
    *  lid lies on the base and shows its `cover`; open, it has turned half a turn on the hinge and lies beyond the
    *  base, showing what it holds inside, `lid`. A box always lies. Left out, the card is a card. */
@@ -108,13 +110,13 @@ const Leaf = ({ n, per, own, parts, head, className }: { n: number; per: number;
  * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
  * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', tabs, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', tabs, show = 'wide', open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
   const boxed = open !== undefined;
   // Which section shows while there is room for one only: the wide one until the other's tab is pressed.
-  const [shown, setShown] = useState<'thin' | 'wide'>('wide');
+  const [shown, setShown] = useState<'thin' | 'wide'>(show);
   const head = tabs ? (
     <Box className={styles.tabs}>
       <TabList size="sm" variant="pills" place="start" aria-label={tabs.label} activeId={shown} onChange={(id) => setShown(id as 'thin' | 'wide')}
