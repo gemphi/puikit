@@ -1,6 +1,6 @@
 """An app's mark, made of a letter of the face its logo is set in.
 
-    python scripts/mark.py <app key> <letter> [turned] [pair|double|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
+    python scripts/mark.py <app key> <letter> [turned] [pair|double|stem|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
 
 The letter is taken from Phi-Pill Bold (src/tokens/fonts/phi/Phi-Pill), as it is: its body's outline, hole and all.
 `turned` turns it upside down, so a b stands as a p whose tail is as short and as flat as a b's head. Phi-Pill is a
@@ -9,8 +9,9 @@ right. The mark keeps that depth on the side the face keeps it, whichever way th
 body's own outline behind itself in steps down to where the face's side ends.
 
 The middle may be other than the letter's own hole. `pair`: the hole as an upright pill at the left and, at its
-right and level with its head, a square half as high; `double`: the same with a square twice as wide as the pill. `square`: a square alone. Either is cut through the letter as the
-hole is, and stands where the hole stood.
+right and level with its head, a square half as high; `double`: the same with a square twice as wide as the pill; `stem`: as `double`, the pill
+moved onto the stem's axis and run along the stem to twice its length, or as far as its wall lets it. `square`: a
+square alone. Each is cut through the letter as the hole is.
 
 Nothing is drawn by hand: every measure is read from the font.
 """
@@ -80,7 +81,8 @@ def mark(letter, turned=False, middle='plain'):
     bx0, by0, bx1, by1 = bounds(body)
     sx0, sy0, sx1, sy1 = bounds(contours(glyphs, layer['side']))
     right, down = sx1 - bx1, by0 - sy0                     # how far the face's side lies to the right and below
-    pill = contours(glyphs, layer['pill']) if middle == 'plain' and 'pill' in layer else []
+    light = contours(glyphs, layer['pill']) if 'pill' in layer else []
+    pill = light if middle == 'plain' else []
     if turned:
         body = [[(x, by0 + by1 - y) for x, y in poly] for poly in body]
         pill = [[(x, by0 + by1 - y) for x, y in poly] for poly in pill]
@@ -98,14 +100,26 @@ def mark(letter, turned=False, middle='plain'):
             poly = corner(x1 - r, y1 - r, 0) + corner(x0 + r, y1 - r, 90) + corner(x0 + r, y0 + r, 180) + corner(x1 - r, y0 + r, 270)
             return poly if (signed(poly) > 0) == wind else poly[::-1]
 
-        if middle in ('pair', 'double'):
+        if middle in ('pair', 'double', 'stem'):
             # The hole as an upright pill at the left and, a share of its width to its right and level with its head, a
             # square: half as high as the pill (`pair`), or twice as wide as the pill (`double`). The two stand
             # together where the hole stood alone, so the pill moves left by half of what the square adds.
             wide = hx1 - hx0
             side = (hy1 - hy0) / 2 if middle == 'pair' else wide * 2
             gap = wide * APART; left = (gap + side) / 2
-            inside = [[(x - left, y) for x, y in body[at]], square(hx1 - left + gap, hy1, side)]
+            bar = [(x - left, y) for x, y in body[at]]
+            if middle == 'stem':
+                # The pill stands on the stem's own axis (where the face lays the stem's light) and runs along the
+                # stem, toward its end, to twice its length or as far as leaves the wall it has at its sides. Its
+                # round ends are the hole's own: the half toward the stem's end is moved, the sides grow.
+                light = max(light, key=lambda poly: bounds([poly])[3] - bounds([poly])[1])
+                axis = (bounds([light])[0] + bounds([light])[2]) / 2
+                wall = axis - wide / 2 - bx0
+                below = hy0 - by0 > by1 - hy1                # the stem's end lies below the hole, or above it
+                more = min(hy1 - hy0, (hy0 - by0 if below else by1 - hy1) - wall)
+                over = (hx0 + hx1) / 2 - axis; half = (hy0 + hy1) / 2
+                bar = [(x - over, y + (-more if below else more) * ((y < half) == below)) for x, y in body[at]]
+            inside = [bar, square(hx1 - left + gap, hy1, side)]
         else:
             # A square alone, three quarters as high as the bar was.
             side = (hy1 - hy0) * ALONE
@@ -133,7 +147,7 @@ def mark(letter, turned=False, middle='plain'):
 
 if __name__ == '__main__':
     key, letter = sys.argv[1], sys.argv[2]
-    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'square') if m in sys.argv[3:]), 'plain'))
+    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'stem', 'square') if m in sys.argv[3:]), 'plain'))
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     next(a for a in registry if a['key'] == key)['icon'] = parts
     REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
