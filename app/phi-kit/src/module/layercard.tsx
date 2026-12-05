@@ -45,6 +45,10 @@ const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text ? (<>
  * moved to its side (`left`), standing in a column; the theme's name stands in the thin section unless `thin` says
  * other words. A theme picked here is worn by the card alone: the person's own theme (Settings) is not touched.
  *
+ * `box: {open, shut, after}`: the card is a box, shut at first: its lid shows `cover`, opens on a press (and by
+ * itself `after` so many thousandths of a second, when said) and then shows `lid`, the words of its inside; `open`
+ * and `shut` are what the press is called to someone who cannot see it.
+ *
  * `variant: "split"` is a landing in the card's own shape, one to two: the words (`heading`, `subtitle`, `body`
  * and the ways in, `actions`, as a hero writes them) in the thin column, the card in the wide one, in its first
  * theme; one column in a narrow block. Every word and every theme comes from data.
@@ -61,10 +65,20 @@ export const LayerCardBlock: React.FC<{ b: Block }> = ({ b }) => {
   const [many, setMany] = React.useState(first(count) ?? '');
   const [strong, setStrong] = React.useState(first(tone) ?? '');
   const contrast = strong ? Number(strong) : undefined;
+  // A box opens by itself once, a moment after it is shown, when its data says after how long; a press opens and shuts it.
+  const box = b.box as { open?: string; shut?: string; after?: number } | undefined;
+  const [opened, setOpened] = React.useState(false);
+  React.useEffect(() => {
+    if (box?.after == null) return;
+    const t = window.setTimeout(() => setOpened(true), box.after);
+    return () => window.clearTimeout(t);
+  }, [box?.after]);
+  const boxed = box ? { open: opened, onPress: () => setOpened((o) => !o), cover: <Held w={b.cover as Words} />, lid: <Held w={b.lid as Words} /> } : {};
   const shown = themes.find((t) => t.id === on);
   const split = b.variant === 'split';
   const card = (
-    <LayerCard layers={Number(many) || undefined} look={lit} contrast={contrast} scale={b.scale ?? 1} way={lie} glass={on === GLASS} color={colourOf(on, isDark)} aria-label={shown?.label ?? glass?.label}
+    <LayerCard layers={Number(many) || undefined} look={lit} contrast={contrast} scale={b.scale ?? 1} way={lie} glass={on === GLASS} color={colourOf(on, isDark)} {...boxed}
+      aria-label={box ? (opened ? box.shut : box.open) : shown?.label ?? glass?.label}
       thin={<Held w={split ? (b.thin as Words) : { text: shown?.label ?? glass?.label, ...(b.thin as Words) }} />} wide={<Held w={b.wide as Words} />} />
   );
   if (split) return (

@@ -32,6 +32,15 @@ export type LayerCardProps = {
   glass?: boolean;
   /** Its true size: a bank card's (85.6 mm on its long side) times this. Left out, it fills what holds it. */
   scale?: number;
+  /** A box: said (shut or open), the card is the base of a box with a lid on it, hinged on its long side. Shut, the
+   *  lid lies on the base and shows its `cover`; open, it has turned half a turn on the hinge and lies beyond the
+   *  base, showing what it holds inside, `lid`. A box always lies. Left out, the card is a card. */
+  open?: boolean;
+  /** What stands on the lid's outside, and in its inside (the one wide tray). */
+  cover?: React.ReactNode;
+  lid?: React.ReactNode;
+  /** Pressed (or Enter, Space): the card is then a button, and says whether it is open. */
+  onPress?: () => void;
   /** Held flat: the card does not lean under the pointer (a small one in a tab, a list of many). */
   still?: boolean;
   'aria-label'?: string;
@@ -50,21 +59,41 @@ const LayerStack = ({ from, count, per }: { from: number; count: number; per: nu
   ))}
 </>);
 
+type Part = 'thin' | 'wide' | 'whole';
+/** One leaf: the card's own tier, then its sections side by side (a base's two, a lid's one), each `n - own` layers
+ *  more to its heart. */
+const Leaf = ({ n, per, own, parts, className }: { n: number; per: number; own: number; parts: [Part, React.ReactNode][]; className?: string }) => (
+  <Box className={cn(styles.deck, className)}>
+    <LayerStack from={0} count={own} per={per} />
+    <Box className={styles.pair}>
+      {parts.map(([part, held]) => (
+        <Box key={part} className={cn(styles.section, styles[part])} data-part={part}>
+          <LayerStack from={own} count={n - own} per={per} />
+          <Box className={styles.heart} style={{ '--i': n, '--k': n - own } as Var}>{held}</Box>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+);
+
 /**
  * LayerCard: a card made of layers of light, as a lamp shows through its lens. The card is the one colour, whole,
  * from edge to edge; every layer over it is a thin, even wash of a shade of light, stepped in evenly from the one
- * under it and a little nearer the eye. No layer has an edge of its own to
- * see: the steps are fine and each lays down only a little, so the shades run into one another, and more layers
- * (`layers`) only make that smoother. `look` says how the light falls: evenly brighter toward the hearts (`smooth`),
- * a lit crest at the head of each tier (`ridge`), or some of each (`faint`, `soft`); `contrast` how strongly. The card always holds two sections, one thin and one twice it;
- * it lies or stands (`way`), and its size is a bank card's. Any line from its edge to a section's heart crosses
- * `layers` layers: the first tier the card's own, the rest the section's. Under the pointer it leans, so the layers
- * part and the depth shows. Colour, corners, light and motion are theme tokens; nothing is a picture.
+ * under it and a little nearer the eye. No layer has an edge of its own to see: the steps are fine and each lays
+ * down only a little, so the shades run into one another, and more layers (`layers`) only make that smoother. `look`
+ * says how the light falls: evenly brighter toward the hearts (`smooth`), a lit crest at the head of each tier
+ * (`ridge`), or some of each (`faint`, `soft`); `contrast` how strongly; `glass` leaves the colour out. The card
+ * always holds two sections, one thin and one twice it; it lies or stands (`way`), and its size is a bank card's. Any
+ * line from its edge to a section's heart crosses `layers` layers: the first tier the card's own, the rest the
+ * section's. Under the pointer it leans, so the layers part and the depth shows. With `open` it is a box: a lid of
+ * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
+ * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
+  const boxed = open !== undefined;
   const el = useRef<HTMLElement | null>(null);
   const lean = (e: React.PointerEvent<HTMLElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -73,20 +102,25 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
     el.current?.style.setProperty('--pui-layer-y', String(((e.clientY - box.top) / box.height) * 2 - 1));
   };
   const settle = () => { el.current?.style.removeProperty('--pui-layer-x'); el.current?.style.removeProperty('--pui-layer-y'); };
-  const section = (part: 'thin' | 'wide', held: React.ReactNode) => (
-    <Box key={part} className={cn(styles.section, styles[part])} data-part={part}>
-      <LayerStack from={own} count={n - own} per={per} />
-      <Box className={styles.heart} style={{ '--i': n, '--k': n - own } as Var}>{held}</Box>
-    </Box>
-  );
-  const order = lead === 'thin' ? [section('thin', thin), section('wide', wide)] : [section('wide', wide), section('thin', thin)];
+  const base: [Part, React.ReactNode][] = lead === 'thin' ? [['thin', thin], ['wide', wide]] : [['wide', wide], ['thin', thin]];
+  const leaf = { n, per, own };
+  const press = onPress ? {
+    role: 'button', tabIndex: 0, 'aria-expanded': boxed ? !!open : undefined, onClick: onPress,
+    onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPress(); } },
+  } : { role: 'group' };
   return (
-    <Box ref={el} role="group" aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={way} data-look={look} data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined}
+    <Box ref={el} {...press} aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={boxed ? 'horizontal' : way} data-look={look}
+      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
       style={{ '--pui-layer-n': n, '--pui-layer-own': own, ...(color && !glass ? { '--pui-layer-color': color } : {}), ...(scale ? { '--pui-layer-scale': scale } : {}), ...(contrast != null ? { '--pui-layer-contrast': contrast } : {}) } as Var}
       {...(still ? {} : { onPointerMove: lean, onPointerLeave: settle })}>
-      <Box className={styles.deck}>
-        <LayerStack from={0} count={own} per={per} />
-        <Box className={styles.pair}>{order}</Box>
+      <Box className={styles.tilt}>
+        <Leaf {...leaf} parts={base} />
+        {boxed ? (
+          <Box className={styles.lid}>
+            <Leaf {...leaf} parts={[['whole', cover]]} className={styles.out} />
+            <Leaf {...leaf} parts={[['whole', lid]]} className={styles.in} />
+          </Box>
+        ) : null}
       </Box>
     </Box>
   );

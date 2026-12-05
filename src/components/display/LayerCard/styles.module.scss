@@ -67,13 +67,47 @@
 .card[data-sized] { --pui-layer-long: 85.6mm; flex: none; width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1)); max-width: 100%; }
 .card[data-sized][data-way='vertical'] { width: calc(var(--pui-layer-long) * var(--pui-layer-scale, 1) / var(--pui-layer-ratio)); }
 
-/* The card itself: the colour, whole, to its edge. Nothing of it is darker than the colour. */
+/* What leans under the pointer: the card, or the whole box. A shut box stands in the middle of the room the open one
+   takes, so nothing round it moves when it opens. */
+.tilt {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translateY(var(--pui-layer-shift, 0px)) rotateX(calc(var(--pui-layer-y) * var(--pui-layer-lean) * -1)) rotateY(calc(var(--pui-layer-x) * var(--pui-layer-lean)));
+  transition: transform var(--phi-transition-normal);
+}
+/* A leaf (the card; a box's base; a face of its lid): the colour, whole, to its edge. Nothing of it is darker than
+   the colour. */
 .deck {
   position: absolute; inset: 0; transform-style: preserve-3d;
   border-radius: var(--pui-layer-corner); background: var(--pui-layer-ground, var(--pui-layer-color));
-  transform: rotateX(calc(var(--pui-layer-y) * var(--pui-layer-lean) * -1)) rotateY(calc(var(--pui-layer-x) * var(--pui-layer-lean)));
-  transition: transform var(--phi-transition-normal);
 }
+
+/* A box. Its room is the open box's: the base at the foot, the lid's own height above it, the hinge's gap between
+   (a share of the short side). --pui-layer-open is 0 shut and 1 open. */
+.card[data-box] {
+  --pui-layer-hinge: 0.05;
+  --pui-layer-open: 0;
+  --pui-layer-swing: calc(var(--phi-duration-slow, 0.4s) * 3);
+  --pui-layer-shift: calc((1 - var(--pui-layer-open)) * var(--pui-layer-short) * (1 + var(--pui-layer-hinge)) / -2);
+  aspect-ratio: calc(var(--pui-layer-ratio) / (2 + var(--pui-layer-hinge)));
+}
+.card[data-box][data-open='true'] { --pui-layer-open: 1; }
+.card[data-box] .tilt { transition: transform var(--pui-layer-swing) var(--phi-ease-in-out, ease-in-out); }
+.card[data-box] .tilt > .deck, .lid { inset: auto 0 0 0; height: calc(100% / (2 + var(--pui-layer-hinge))); }
+/* The lid lies on the base, clear of its layers, its cover up. Opening, it turns half a turn about the hinge, a line
+   half the gap beyond the base's far edge, and comes down beyond the base with its inside up. */
+.lid {
+  position: absolute; transform-style: preserve-3d;
+  transform-origin: 50% calc(var(--pui-layer-short) * var(--pui-layer-hinge) / -2);
+  transform: translateZ(calc((1 - var(--pui-layer-open)) * var(--pui-layer-short) * (var(--pui-layer-height) + 0.03))) rotateX(calc(var(--pui-layer-open) * 180deg));
+  transition: transform var(--pui-layer-swing) var(--phi-ease-in-out, ease-in-out);
+}
+/* Under a shut lid the base's sections are not there to see (a glass lid would show them through): they come as it opens. */
+.card[data-box] .tilt > .deck > .pair { opacity: var(--pui-layer-open); transition: opacity var(--pui-layer-swing) var(--phi-ease-in-out, ease-in-out); }
+.lid .in { transform: rotateX(180deg); }
+/* Only the face turned to the eye is seen. */
+.lid .deck, .lid .layer, .lid .heart { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.card[role='button'] { cursor: pointer; }
+.card[role='button']:focus-visible { outline: 2px solid var(--phi-color-primary); outline-offset: var(--phi-space-2); border-radius: var(--pui-layer-corner); }
 
 /* One layer: stepped in by its place in its own stack (--k); its corner and how near the eye it stands by its place
    in the whole card (--i). */
@@ -105,6 +139,7 @@
 .section { position: relative; min-width: 0; min-height: 0; transform-style: preserve-3d; }
 .thin { flex: 1 1 0; }
 .wide { flex: 2 1 0; }
+.whole { flex: 1 1 0; }
 
 /* A section's heart: what it holds, written in white light over the last of the layers. */
 .heart {
@@ -118,5 +153,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card { --pui-layer-lean: 0deg; transition: none; }
-  .deck { transition: none; }
+  .tilt, .card[data-box] .tilt, .card[data-box] .tilt > .deck > .pair, .lid { transition: none; }
 }

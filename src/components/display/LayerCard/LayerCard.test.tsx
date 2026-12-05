@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { LayerCard } from './index';
 
 const layersIn = (el: Element) => Array.from(el.children).filter((c) => c.tagName === 'SPAN' && c.getAttribute('aria-hidden') === 'true') as HTMLElement[];
-const deckOf = (card: HTMLElement) => card.firstElementChild as HTMLElement;
+const deckOf = (card: HTMLElement) => card.firstElementChild!.firstElementChild as HTMLElement;
 const pairOf = (card: HTMLElement) => deckOf(card).lastElementChild as HTMLElement;
 
 describe('LayerCard', () => {
@@ -95,6 +95,40 @@ describe('LayerCard', () => {
     const card = screen.getByRole('group', { name: 'Card' });
     expect(card.hasAttribute('data-glass')).toBe(true);
     expect(card.style.getPropertyValue('--pui-layer-color')).toBe('');
+  });
+
+  it('is a box when told whether it is open: a lid of the same layers, its cover out and its inside in', () => {
+    const { rerender } = render(<LayerCard aria-label="Box" open={false} cover="on the lid" lid="in the lid" thin="a" wide="b" way="vertical" />);
+    const card = () => screen.getByRole('group', { name: 'Box' });
+    expect(card().hasAttribute('data-box')).toBe(true);
+    expect(card().getAttribute('data-open')).toBe('false');
+    // A box always lies.
+    expect(card().getAttribute('data-way')).toBe('horizontal');
+    // Each face of the lid is one whole section, 64 layers from its edge to its heart like the base's.
+    for (const words of ['on the lid', 'in the lid']) {
+      const section = screen.getByText(words).closest('[data-part]') as HTMLElement;
+      expect(section.getAttribute('data-part')).toBe('whole');
+      expect(layersIn(section)).toHaveLength(48);
+      expect(layersIn(section.parentElement!.parentElement!)).toHaveLength(16);
+    }
+    rerender(<LayerCard aria-label="Box" open cover="on the lid" lid="in the lid" />);
+    expect(card().getAttribute('data-open')).toBe('true');
+    rerender(<LayerCard aria-label="Box" />);
+    expect(card().hasAttribute('data-box')).toBe(false);
+    expect(screen.queryByText('in the lid')).toBeNull();
+  });
+
+  it('is a button when it can be pressed: a press, Enter or Space, and it says whether it is open', () => {
+    let pressed = 0;
+    render(<LayerCard aria-label="Open the box" open={false} onPress={() => { pressed += 1; }} />);
+    const card = screen.getByRole('button', { name: 'Open the box' });
+    expect(card.getAttribute('aria-expanded')).toBe('false');
+    expect(card.tabIndex).toBe(0);
+    fireEvent.click(card);
+    fireEvent.keyDown(card, { key: 'Enter' });
+    fireEvent.keyDown(card, { key: ' ' });
+    fireEvent.keyDown(card, { key: 'a' });
+    expect(pressed).toBe(3);
   });
 
   it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
