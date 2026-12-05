@@ -1,5 +1,6 @@
 import { Accordion, AccordionItem, Box, drawGrounds, Label, LayerCard, type LayerCardPart, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
+import { hsl, paletteColors, paletteOf, type HSL } from '@pui/providers/palette';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { go, queryOf } from '../address';
@@ -11,6 +12,10 @@ import { colourOf, first, GLASS, Held, Logo, turn, type Turn } from './layercard
 import s from './layershell.module.scss';
 
 type Entry = { id: string; label: string; icon: string; place?: 'top' | 'center' | 'bottom'; view?: string; /** It brings the sheet up (a profile). */ sheet?: boolean };
+type Worn = { id: string; label: string; colour?: HSL };
+/** A colour too light for white light to show on is `pale`, one nearly black `deep`; the lightness marks are the kit's. */
+const toneOf = (c?: HSL): 'pale' | 'deep' | undefined => (!c ? undefined : c[2] >= PALE ? 'pale' : c[2] <= DEEP ? 'deep' : undefined);
+const PALE = 66; const DEEP = 20;
 type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
 
@@ -27,7 +32,8 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  * there is room and standing from three in a row; `row` says whether each row of them stands as cards or is an
  * accordion, named by its cards, that opens to them. With no room for both its sections, the layout shows one under
  * the two tabs `tab` names, and a card one under the two `part` names. `layers` is how deep the layout is (a choice, shown when the
- * pointer is over it). It wears `wear`: a theme, or glass; `theme` and `glass` are what it may be changed to.
+ * pointer is over it). It wears `wear`: a theme, or glass; `theme` and `glass` are what it may be changed to (a
+ * theme is a row of the kit's by its id, or a colour of this block's own: `{id, label, colour: [h, s, l]}`).
  * A press on a card opens it in a third section, the side: a third column while there is room, a third pane to
  * slide to on a phone, with the way back beside the tabs (`tab` names the three and the way back; `side.close` the
  * way to shut it). A nav entry marked `sheet` brings `profile` (its title, its line and `close`) up from the foot
@@ -38,7 +44,8 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  */
 export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   const { isDark } = usePuiTheme();
-  const themes = ((b.theme ?? []) as string[]).map((id) => THEMES.find((t) => t.id === id)).filter((t): t is (typeof THEMES)[number] => !!t);
+  // What it may wear: a theme of the kit by its id, or a colour of the block's own, `{id, label, colour: [h, s, l]}`.
+  const themes = ((b.theme ?? []) as (string | Worn)[]).map((t) => (typeof t === 'string' ? THEMES.find((x) => x.id === t) : t)).filter((t): t is Worn => !!t);
   const glass = b.glass as { label?: string } | undefined;
   const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string };
   const count = turn(b.layers); const per = turn(b.per); const row = turn(b.row);
@@ -54,7 +61,8 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   const [sheet, setSheet] = React.useState(said.sheet === '1');
   const [many, setMany] = React.useState(said.layers ?? first(count) ?? '');
   const [each, setEach] = React.useState(said.per ?? first(per) ?? '2');
-  const dress = { look: b.look as LayerCardLook | undefined, contrast: b.contrast as number | undefined, glass: on === GLASS, color: colourOf(on, isDark), ground: 'gradient' as const };
+  const wornColour = themes.find((t) => t.id === on)?.colour;
+  const dress = { look: b.look as LayerCardLook | undefined, contrast: b.contrast as number | undefined, glass: on === GLASS, color: wornColour ? hsl(wornColour) : colourOf(on, isDark), tone: toneOf(wornColour ?? (paletteOf(on) ? paletteColors(paletteOf(on)!, isDark).accent : undefined)), ground: 'gradient' as const };
   const pick = (t: Turn, at: string, set: (id: string) => void, cls?: string) => (t.option?.length
     ? <Box className={cls}><TabList size="sm" variant="pills" place="start" aria-label={t.label} items={t.option} activeId={at} onChange={set} /></Box> : null);
   const wears: Turn = { label: b.label, option: [...(glass ? [{ id: GLASS, label: glass.label ?? '' }] : []), ...themes.map((t) => ({ id: t.id, label: t.label }))] };

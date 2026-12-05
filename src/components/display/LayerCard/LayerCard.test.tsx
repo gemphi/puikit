@@ -100,6 +100,16 @@ describe('LayerCard', () => {
     expect(card().style.getPropertyValue('--pui-layer-scale')).toBe('2');
   });
 
+  it('says when its colour is very light or very dark, and never under glass', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" color="#eef0f3" tone="pale" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect(card().getAttribute('data-tone')).toBe('pale');
+    rerender(<LayerCard aria-label="Card" color="#141416" tone="deep" />);
+    expect(card().getAttribute('data-tone')).toBe('deep');
+    rerender(<LayerCard aria-label="Card" tone="pale" glass />);
+    expect(card().hasAttribute('data-tone')).toBe(false);
+  });
+
   it('is glass when told to be: no colour of its own, whatever colour it is handed', () => {
     render(<LayerCard aria-label="Card" glass color="#bf2232" />);
     const card = screen.getByRole('group', { name: 'Card' });

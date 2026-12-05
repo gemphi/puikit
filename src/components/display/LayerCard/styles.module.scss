@@ -86,6 +86,16 @@
 .card[data-fit='room'] > .tilt > .deck > .pair > .section > .heart, .sheet {
   justify-content: flex-start; overflow: auto; padding: var(--phi-space-3); font-size: inherit; line-height: inherit; text-shadow: none; scrollbar-width: none;
 }
+/* A very light colour: white light would not show on it, nor white words. Its ink is the page's darkest, and its
+   layers lay down a little of that ink, so the card still deepens toward its hearts. */
+.card[data-tone='pale'] {
+  --pui-layer-ink: var(--phi-color-gray-900, var(--phi-color-text-primary));
+  --pui-layer-light: var(--pui-layer-ink);
+  --pui-layer-hot: 9%; --pui-layer-far: 7%;
+}
+.card[data-tone='pale'][data-look='ridge'] { --pui-layer-crest: 16%; }
+.card[data-tone='pale'][data-look='soft'] { --pui-layer-hot: 7%; --pui-layer-crest: 10%; }
+.card[data-tone='pale'][data-look='faint'] { --pui-layer-hot: 8%; --pui-layer-crest: 6%; }
 /* Glass: the card before any theme is chosen. It has no colour of its own: its ground is a breath of the page's ink
    over the blurred page, and its layers lay down white light alone, as strong as the kit's own glass in this mode
    (whole on a light page, a little on a dark one), so it reads as frosted glass on both and a dark page's glass

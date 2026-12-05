@@ -35,6 +35,9 @@ export type LayerCardProps = {
   wide?: React.ReactNode;
   /** The one colour the layers are shades of; the theme's own primary unless given. */
   color?: string;
+  /** Said when the colour is very light (`pale`: its words are then written dark and its layers are shades, not
+   *  light, or neither would show) or very dark (`deep`). Left out, the colour is one that white light reads on. */
+  tone?: 'pale' | 'deep';
   /** No colour at all: the card is frosted glass, light on a light page, until a theme is chosen for it. */
   glass?: boolean;
   /** Its true size: a bank card's (85.6 mm on its long side) times this. Left out, it fills what holds it. */
@@ -140,7 +143,7 @@ const Leaf = ({ n, per, own, parts, head, className, ...swipe }: { n: number; pe
  * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
  * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', flip, ground = 'gradient', tabs, show = 'wide', onShow, side, sheet, sheetOpen, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, tone, glass, scale, fit = 'card', narrow, shape = 'even', flip, ground = 'gradient', tabs, show = 'wide', onShow, side, sheet, sheetOpen, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
@@ -175,7 +178,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   const { isDark, paletteId, brandId, themeStyle } = usePuiTheme();
   useEffect(() => {
     if (el.current) drawGrounds(el.current, 'pui-layer', GROUND_NEAR, GROUND_FAR, ['--phi-light-from', '--phi-light-to']);
-  }, [color, glass, ground, isDark, paletteId, brandId, themeStyle]);
+  }, [color, tone, glass, ground, isDark, paletteId, brandId, themeStyle]);
   const settle = () => { el.current?.style.removeProperty('--pui-layer-x'); el.current?.style.removeProperty('--pui-layer-y'); };
   const base: [Part, React.ReactNode][] = [...(lead === 'thin' ? [['thin', thin], ['wide', wide]] : [['wide', wide], ['thin', thin]]) as [Part, React.ReactNode][], ...(side !== undefined ? [['side', side] as [Part, React.ReactNode]] : [])];
   const leaf = { n, per, own };
@@ -185,7 +188,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   } : { role: 'group' };
   return (
     <Box ref={el} {...press} aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={boxed ? 'horizontal' : way} data-look={look}
-      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-flip={flip} data-ground={ground} data-tabs={tabs ? '' : undefined} data-shown={tabs ? shown : undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
+      data-glass={glass ? '' : undefined} data-tone={glass ? undefined : tone} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-flip={flip} data-ground={ground} data-tabs={tabs ? '' : undefined} data-shown={tabs ? shown : undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
       style={{ '--pui-layer-n': n, '--pui-layer-own': own, '--pui-layer-at': at, ...(color && !glass ? { '--pui-layer-color': color } : {}), ...(scale ? { '--pui-layer-scale': scale } : {}), ...(contrast != null ? { '--pui-layer-contrast': contrast } : {}) } as Var}
       {...(still ? {} : { onPointerMove: lean, onPointerLeave: settle })}>
       <Box className={styles.tilt}>
