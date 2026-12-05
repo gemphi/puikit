@@ -98,9 +98,12 @@ export function postgresStore(url) {
         const prevOrder = await orderOf(run);
         await run("DELETE FROM items WHERE origin='file' AND NOT edited");
         const base = Number((await run('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items')).rows[0].n);
-        for (let i = 0; i < c.rows.length; i++) {
-          const [k, r] = c.rows[i];
-          await run("INSERT INTO items (kind, id, slug, ord, doc, origin) VALUES ($1,$2,$3,$4,$5,'file') ON CONFLICT (kind, id) DO NOTHING", [k, r.id, r.slug ?? null, base + i, JSON.stringify(r)]);
+        // A thousand rows a statement: a seed is 100,000+ records, one round trip each took minutes.
+        for (let i = 0; i < c.rows.length; i += 1000) {
+          const part = c.rows.slice(i, i + 1000).map(([kind, r], j) => ({ kind, id: r.id, slug: r.slug ?? null, ord: base + i + j, doc: r }));
+          await run(`INSERT INTO items (kind, id, slug, ord, doc, origin)
+            SELECT x.kind, x.id, x.slug, x.ord, x.doc, 'file' FROM jsonb_to_recordset($1::jsonb) AS x(kind text, id text, slug text, ord bigint, doc jsonb)
+            ON CONFLICT (kind, id) DO NOTHING`, [JSON.stringify(part)]);
         }
         const order = [...c.kinds, ...prevOrder.filter((k) => !c.kinds.includes(k))];
         const counts = await saveMeta(run, order, stamp ?? null, Date.now());
@@ -138,17 +141,22 @@ export function postgresStore(url) {
       // What is stored already, in one query; then only the new and the changed rows are written.
       const had = new Map((await run('SELECT id, doc, deleted FROM items WHERE kind=$1 AND id = ANY($2)', [kind, rows.map((r) => r.id)])).rows.map((r) => [r.id, r]));
       let ord = Number((await run('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items')).rows[0].n);
-      let written = 0, same = 0, gone = 0; const now = Date.now();
+      let same = 0, gone = 0; const now = Date.now(); const put = [];
       for (const d of rows) {
         const h = had.get(d.id);
         // A record someone deleted stays deleted; an import does not bring it back.
         if (h?.deleted) { gone++; continue; }
         if (h && canon(doc(h.doc)) === canon(d)) { same++; continue; }
-        await run(`INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8,$9)
-          ON CONFLICT (kind, id) DO UPDATE SET doc=$5, slug=$3, edited=TRUE, updated_at=$8, updated_by=$9`,
-          [kind, d.id, d.slug ?? null, ord++, JSON.stringify(d), m.origin ?? 'import', m.owner ?? null, now, m.by ?? null]);
-        written++;
+        put.push({ id: d.id, slug: d.slug ?? null, ord: ord++, doc: d });
       }
+      // A thousand rows a statement (one round trip each), not one statement a row.
+      for (let i = 0; i < put.length; i += 1000) {
+        await run(`INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by)
+          SELECT $1, x.id, x.slug, x.ord, x.doc, $2, TRUE, $3, $4, $5 FROM jsonb_to_recordset($6::jsonb) AS x(id text, slug text, ord bigint, doc jsonb)
+          ON CONFLICT (kind, id) DO UPDATE SET doc=EXCLUDED.doc, slug=EXCLUDED.slug, edited=TRUE, updated_at=EXCLUDED.updated_at, updated_by=EXCLUDED.updated_by`,
+          [kind, m.origin ?? 'import', m.owner ?? null, now, m.by ?? null, JSON.stringify(put.slice(i, i + 1000))]);
+      }
+      const written = put.length;
       if (written) {
         await logChange(run, kind, change.id ?? '*', change);
         const order = await orderOf(run); if (!order.includes(kind)) order.push(kind);
