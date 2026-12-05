@@ -132,6 +132,30 @@
        }
       ]
      },
+     "row": {
+      "label": "Rows as",
+      "open": "card",
+      "option": [
+       {
+        "id": "card",
+        "label": "Cards"
+       },
+       {
+        "id": "accordion",
+        "label": "Accordions"
+       }
+      ]
+     },
+     "tab": {
+      "label": "Section",
+      "thin": "Menu",
+      "wide": "Page"
+     },
+     "part": {
+      "label": "Part",
+      "thin": "Mark",
+      "wide": "Words"
+     },
      "depth": 16,
      "cell": [
       {

@@ -141,6 +141,23 @@ describe('LayerCard', () => {
     expect(card().getAttribute('data-shape')).toBe('b');
   });
 
+  it('names two tabs for its sections when told to, and shows the one whose tab is pressed (the wide one first)', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" tabs={{ label: 'Part', thin: 'Mark', wide: 'Words' }} thin="a" wide="b" />);
+    const card = () => screen.getByRole('group', { name: 'Card' });
+    expect(card().hasAttribute('data-tabs')).toBe(true);
+    expect(card().getAttribute('data-shown')).toBe('wide');
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Mark', 'Words']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Mark' }));
+    expect(card().getAttribute('data-shown')).toBe('thin');
+    expect(screen.getByRole('tab', { name: 'Mark' }).getAttribute('aria-selected')).toBe('true');
+    // The tabs stand in the order of the sections.
+    rerender(<LayerCard aria-label="Card" lead="wide" tabs={{ thin: 'Mark', wide: 'Words' }} />);
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Words', 'Mark']);
+    rerender(<LayerCard aria-label="Card" />);
+    expect(card().hasAttribute('data-tabs')).toBe(false);
+    expect(screen.queryByRole('tab')).toBeNull();
+  });
+
   it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
     const { rerender } = render(<LayerCard aria-label="Card" />);
     const card = () => screen.getByRole('group', { name: 'Card' });

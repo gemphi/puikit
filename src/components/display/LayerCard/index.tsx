@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { cn } from '../../../utils/cn';
 import { Box } from '../../layout/Box';
+import { TabList } from '../../navigation/TabList';
 import styles from './styles.module.scss';
 
 export type LayerCardWay = 'horizontal' | 'vertical';
@@ -44,6 +45,9 @@ export type LayerCardProps = {
   /** Its ground. `flat` (the default): the colour, whole. `gradient`: the colour running to a lighter shade from side
    *  to side, and a card inside a card runs against the one that holds it, so they enter one another. */
   ground?: 'flat' | 'gradient';
+  /** With no room for both sections (a card too small, a layout on a phone), the card shows one at a time under two
+   *  tabs; these are their names, and the row's. Left out, the sections only grow smaller. */
+  tabs?: { thin: string; wide: string; label?: string };
   /** A box: said (shut or open), the card is the base of a box with a lid on it, hinged on its long side. Shut, the
    *  lid lies on the base and shows its `cover`; open, it has turned half a turn on the hinge and lies beyond the
    *  base, showing what it holds inside, `lid`. A box always lies. Left out, the card is a card. */
@@ -72,12 +76,15 @@ const LayerStack = ({ from, count, per }: { from: number; count: number; per: nu
 </>);
 
 type Part = 'thin' | 'wide' | 'whole';
+/** A base's two sections in their order. */
+const base0 = (lead: 'thin' | 'wide'): ('thin' | 'wide')[] => (lead === 'thin' ? ['thin', 'wide'] : ['wide', 'thin']);
 /** One leaf: the card's own tier, then its sections side by side (a base's two, a lid's one), each `n - own` layers
  *  more to its heart. */
-const Leaf = ({ n, per, own, parts, className }: { n: number; per: number; own: number; parts: [Part, React.ReactNode][]; className?: string }) => (
+const Leaf = ({ n, per, own, parts, head, className }: { n: number; per: number; own: number; parts: [Part, React.ReactNode][]; head?: React.ReactNode; className?: string }) => (
   <Box className={cn(styles.deck, className)}>
     <LayerStack from={0} count={own} per={per} />
     <Box className={styles.pair}>
+      {head}
       {parts.map(([part, held]) => (
         <Box key={part} className={cn(styles.section, styles[part])} data-part={part}>
           <LayerStack from={own} count={n - own} per={per} />
@@ -101,11 +108,18 @@ const Leaf = ({ n, per, own, parts, className }: { n: number; per: number; own: 
  * the same layers lies on it and turns on the long hinge to lie beyond it. Colour, corners, light and motion are
  * theme tokens; nothing is a picture.
  */
-export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
+export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, way = 'horizontal', lead = 'thin', thin, wide, color, glass, scale, fit = 'card', narrow, shape = 'even', ground = 'flat', tabs, open, cover, lid, onPress, still, className, ...rest }: LayerCardProps) => {
   const n = Math.max(2, Math.round(layers));
   const per = Math.max(1, Math.round(n / Math.max(1, Math.min(tiers, n))));
   const own = Math.min(n - 1, per);
   const boxed = open !== undefined;
+  // Which section shows while there is room for one only: the wide one until the other's tab is pressed.
+  const [shown, setShown] = useState<'thin' | 'wide'>('wide');
+  const head = tabs ? (
+    <Box className={styles.tabs}>
+      <TabList size="sm" variant="pills" place="start" aria-label={tabs.label} activeId={shown} onChange={(id) => setShown(id as 'thin' | 'wide')}
+        items={base0(lead).map((part) => ({ id: part, label: tabs[part] }))} />
+    </Box>) : null;
   const el = useRef<HTMLElement | null>(null);
   const lean = (e: React.PointerEvent<HTMLElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -122,11 +136,11 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   } : { role: 'group' };
   return (
     <Box ref={el} {...press} aria-label={rest['aria-label']} className={cn('pui-layer-card', styles.card, className)} data-way={boxed ? 'horizontal' : way} data-look={look}
-      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-ground={ground} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
+      data-glass={glass ? '' : undefined} data-sized={scale ? '' : undefined} data-still={still || undefined} data-fit={fit} data-narrow={narrow ? '' : undefined} data-shape={shape} data-ground={ground} data-tabs={tabs ? '' : undefined} data-shown={tabs ? shown : undefined} data-box={boxed ? '' : undefined} data-open={boxed ? String(!!open) : undefined}
       style={{ '--pui-layer-n': n, '--pui-layer-own': own, ...(color && !glass ? { '--pui-layer-color': color } : {}), ...(scale ? { '--pui-layer-scale': scale } : {}), ...(contrast != null ? { '--pui-layer-contrast': contrast } : {}) } as Var}
       {...(still ? {} : { onPointerMove: lean, onPointerLeave: settle })}>
       <Box className={styles.tilt}>
-        <Leaf {...leaf} parts={base} />
+        <Leaf {...leaf} parts={base} head={head} />
         {boxed ? (
           <Box className={styles.lid}>
             <Leaf {...leaf} parts={[['whole', cover]]} className={styles.out} />

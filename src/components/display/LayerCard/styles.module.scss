@@ -177,6 +177,22 @@
 .wide { flex: 2 1 0; }
 .whole { flex: 1 1 0; }
 
+/* Tabs. While there is room the two sections stand side by side and the tabs are not there. With no room for both
+   (a card under $cramped-card wide, a layout under $cramped-room) the card shows one section, whole, under its two
+   tabs, which stand on the card's own tier. */
+$cramped-card: 12rem;
+$cramped-room: 40rem;
+.tabs { display: none; flex: none; min-width: 0; justify-content: center; transform: translateZ(calc(var(--pui-layer-own) * var(--pui-layer-rise))); }
+@mixin cramped($fit) {
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair { flex-direction: column; }
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .tabs { display: flex; }
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .section { flex: 1 1 0; }
+  .card[data-fit='#{$fit}'][data-tabs][data-shown='wide'] > .tilt > .deck > .pair > .thin,
+  .card[data-fit='#{$fit}'][data-tabs][data-shown='thin'] > .tilt > .deck > .pair > .wide { display: none; }
+}
+@container (max-width: #{$cramped-card}) { @include cramped('card'); }
+@container (max-width: #{$cramped-room}) { @include cramped('room'); }
+
 /* A section's heart: what it holds, written in white light over the last of the layers. */
 .heart {
   display: flex; flex-direction: column; justify-content: center; gap: 0.2em; min-width: 0; overflow: hidden;

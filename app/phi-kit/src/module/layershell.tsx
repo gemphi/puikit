@@ -1,4 +1,4 @@
-import { Box, LayerCard, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
+import { Accordion, AccordionItem, Box, Label, LayerCard, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
 import React from 'react';
 import { createPortal } from 'react-dom';
@@ -17,14 +17,16 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
 /**
  * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut}, "nav": [{id, label, icon, place,
  *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
- *  "layers", "per", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
+ *  "layers", "per", "row", "tab", "part", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
  *
  * The page is the card: its thin section is the nav, a third at most and drawn in to its icons until it is opened;
  * its wide section is the content. The nav stands in three places, as the house's rail does: `top` (the brand, then
  * its entries), `center`, `bottom`. The brand is its `lead` letter alone while the nav is drawn in (a press opens
  * it) and `lead` + `rest` with the kit's pin when it is open. The content is the words and ways in, then `cell`, a
  * grid of the same card, each again a thin and a wide section: `per` in a row (a choice, or one number), lying while
- * there is room and standing from three in a row. `layers` is how deep the layout is (a choice, shown when the
+ * there is room and standing from three in a row; `row` says whether each row of them stands as cards or is an
+ * accordion, named by its cards, that opens to them. With no room for both its sections, the layout shows one under
+ * the two tabs `tab` names, and a card one under the two `part` names. `layers` is how deep the layout is (a choice, shown when the
  * pointer is over it). It wears `wear`: a theme, or glass; `theme` and `glass` are what it may be changed to.
  * `room: "window"` lays it over the whole window, with nothing at its sides; left out, it fills its block.
  */
@@ -33,7 +35,10 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   const themes = ((b.theme ?? []) as string[]).map((id) => THEMES.find((t) => t.id === id)).filter((t): t is (typeof THEMES)[number] => !!t);
   const glass = b.glass as { label?: string } | undefined;
   const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string };
-  const count = turn(b.layers); const per = turn(b.per);
+  const count = turn(b.layers); const per = turn(b.per); const row = turn(b.row);
+  const [rows, setRows] = React.useState(first(row) ?? 'card');
+  // In accordions the first row is open; a press on a row's name opens and shuts it.
+  const [shut, setShut] = React.useState<Record<number, boolean>>({});
   const [on, setOn] = React.useState<string>(b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
   const [open, setOpen] = React.useState(false);
   const [many, setMany] = React.useState(first(count) ?? '');
@@ -61,7 +66,12 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.middle}>{placed('center')}</Stack>
       <Stack direction="column" gap={1} className={s.end}>{placed('bottom')}</Stack>
     </Box>);
-  const cells = (b.cell ?? []) as Cell[];
+  const cells = ((b.cell ?? []) as Cell[]).map((c, i) => ({ ...c, at: i }));
+  const cellOf = (c: Cell & { at: number }) => (
+    <LayerCard key={c.at} still layers={b.depth ?? 16} tiers={2} way={Number(each) > 2 ? 'vertical' : 'horizontal'} shape={(c.at % 2 ? 'b' : 'p') as LayerCardShape} {...dress} aria-label={c.title}
+      tabs={b.part} thin={c.icon ? <NavIcon name={c.icon} size={22} /> : null} wide={<Held w={c} />} />);
+  // The cards in their rows, so many to a row.
+  const lines = cells.reduce<(Cell & { at: number })[][]>((all, c, i) => { (all[Math.floor(i / (Number(each) || 1))] ??= []).push(c); return all; }, []);
   const content = (
     <Stack direction="column" gap={5} className={s.content}>
       <Stack direction="row" gap={4} justify="between" align="start" wrap>
@@ -72,6 +82,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
         </Stack>
         <Stack direction="row" gap={2} align="center" wrap className={s.tools}>
           {pick(count, many, setMany, s.onHover)}
+          {pick(row, rows, setRows)}
           {wears.option && wears.option.length > 1 ? pick(wears, on, setOn) : null}
           {per.option?.length ? (
             <Stack direction="row" gap={2} align="center">
@@ -80,16 +91,20 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
             </Stack>) : null}
         </Stack>
       </Stack>
-      <Box className={s.grid} style={{ '--per': each } as Var}>
-        {cells.map((c, i) => (
-          <LayerCard key={i} still layers={b.depth ?? 16} tiers={2} way={Number(each) > 2 ? 'vertical' : 'horizontal'} shape={(i % 2 ? 'b' : 'p') as LayerCardShape} {...dress} aria-label={c.title}
-            thin={c.icon ? <NavIcon name={c.icon} size={22} /> : null} wide={<Held w={c} />} />
-        ))}
-      </Box>
+      {rows === 'accordion' ? (
+        <Accordion>
+          {lines.map((line, r) => (
+            <AccordionItem key={r} open={!(shut[r] ?? r > 0)} onToggle={() => setShut((o) => ({ ...o, [r]: !(o[r] ?? r > 0) }))}
+              title={<Label icon={line[0].icon ? <NavIcon name={line[0].icon} size={18} /> : undefined}>{line.map((c) => c.title).join(b.join ?? ', ')}</Label>}>
+              <Box className={s.grid} style={{ '--per': each } as Var}>{line.map(cellOf)}</Box>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      ) : <Box className={s.grid} style={{ '--per': each } as Var}>{cells.map(cellOf)}</Box>}
     </Stack>);
   const room = (
     <Box className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
-      <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} thin={nav} wide={content} />
+      <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} thin={nav} wide={content} />
     </Box>);
   return b.room === 'window' && typeof document !== 'undefined' ? createPortal(room, document.body) : room;
 };
