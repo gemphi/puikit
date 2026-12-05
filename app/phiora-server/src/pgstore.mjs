@@ -124,6 +124,13 @@ export function postgresStore(url) {
     itemsWhere: async (kind, field, value) => { await ready; if (!/^[A-Za-z_]\w{0,63}$/.test(field)) return [];
       return (await q('SELECT doc FROM items WHERE kind = $1 AND NOT deleted AND doc->>$2 = $3 ORDER BY ord', [kind, field, String(value)])).rows.map((r) => doc(r.doc));
     },
+    /** One page of a kind in stored order, every [field, value] pair holding: { total, rows }, counted and cut in SQL. */
+    itemsPage: async (kind, where, at, n) => { await ready; if (where.some(([f]) => !/^[A-Za-z_]\w{0,63}$/.test(f))) return { total: 0, rows: [] };
+      const cond = where.map((_, i) => ` AND doc->>$${2 + 2 * i} = $${3 + 2 * i}`).join(''); const args = [kind, ...where.flatMap(([f, v]) => [f, String(v)])];
+      const total = Number((await one(`SELECT COUNT(*) AS n FROM items WHERE kind = $1 AND NOT deleted${cond}`, args)).n);
+      const rows = (await q(`SELECT doc FROM items WHERE kind = $1 AND NOT deleted${cond} ORDER BY ord OFFSET ${Math.max(0, at | 0)} LIMIT ${Math.max(1, n | 0)}`, args)).rows.map((r) => doc(r.doc));
+      return { total, rows };
+    },
     itemStamp: async () => { await ready; return (await one('SELECT stamp FROM item_meta'))?.stamp ?? null; },
     itemInfo: async () => { await ready; return metaOf(await one('SELECT * FROM item_meta')); },
     getItem: async (kind, id) => { await ready; const r = await one('SELECT doc, origin, edited, owner, updated_at, updated_by FROM items WHERE kind=$1 AND id=$2 AND NOT deleted', [kind, id]); return r ? { doc: doc(r.doc), origin: r.origin, edited: r.edited, owner: r.owner ?? null, updatedAt: num(r.updated_at), updatedBy: r.updated_by ?? null } : null; },

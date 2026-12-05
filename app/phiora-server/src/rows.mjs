@@ -14,13 +14,16 @@ export async function rowsOf(store, params) {
   const where = (params.get('where') || '').split(',').map((x) => x.split(':')).filter((x) => x.length === 2 && x[0]);
   const joins = (params.get('join') || '').split(',').map((x) => x.trim()).filter((f) => refKind(f));
   const kinds = [kind, ...new Set(joins.map(refKind))];
+  const at = Math.max(0, Number(params.get('at')) || 0);
+  // A plain page (no sort, no join) the database cuts itself where it can (Postgres): a collection's 10,000 tokens
+  // are read 500 at a time, not all of them for every page.
+  if (store.itemsPage && !params.get('sort') && !joins.length) return { kind, ...(await store.itemsPage(kind, where, at, n)) };
   const got = await store.itemsOf(kinds);
   let rows = (got[kind] ?? []).filter((r) => where.every(([f, v]) => String(r[f] ?? '') === v));
   const total = rows.length;
   const sort = params.get('sort');
   if (sort) { const dir = params.get('dir') === 'asc' ? 1 : -1; rows = [...rows].sort((a, b) => dir * cmp(a[sort], b[sort])); }
   // `at` pages through a kind larger than one page (a collection's 10,000 tokens): rows at..at+n.
-  const at = Math.max(0, Number(params.get('at')) || 0);
   rows = rows.slice(at, at + n);
   if (joins.length) {
     const index = new Map(); for (const k of new Set(joins.map(refKind))) for (const r of got[k] ?? []) index.set(k + ':' + r.id, r);
