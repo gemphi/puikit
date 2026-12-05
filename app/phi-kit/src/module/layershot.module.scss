@@ -7,7 +7,7 @@
   position: fixed; inset: 0; z-index: 70; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; gap: var(--phi-space-8);
   padding: 9vh var(--phi-space-4) 0;
-  background: linear-gradient(270deg, var(--shot-colour, var(--phi-color-primary)), var(--shot-far));
+  background: var(--shot-ground-against, linear-gradient(270deg, var(--shot-colour, var(--phi-color-primary)), var(--shot-far))) center / 100% 100% no-repeat;
   color: var(--shot-ink);
 }
 .head { flex: none; max-width: 100%; text-align: center; }

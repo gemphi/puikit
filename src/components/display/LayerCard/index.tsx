@@ -1,8 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '../../../utils/cn';
 import { Box } from '../../layout/Box';
 import { ShellBack } from '../../navigation/AppShell/Brand';
 import { TabList } from '../../navigation/TabList';
+import { usePuiTheme } from '../../../providers/PuiProvider';
+import { drawGrounds } from './ground';
+
+export { drawGrounds } from './ground';
 import styles from './styles.module.scss';
 
 export type LayerCardWay = 'horizontal' | 'vertical';
@@ -97,6 +101,9 @@ const LayerStack = ({ from, count, per }: { from: number; count: number; per: nu
 
 type Part = 'thin' | 'wide' | 'side' | 'whole';
 export type LayerCardPart = 'thin' | 'wide' | 'side';
+/** The card's ground at its near side and its far side, as its stylesheet names them. */
+const GROUND_NEAR = 'var(--pui-layer-ground, var(--pui-layer-color))';
+const GROUND_FAR = 'color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-ground, var(--pui-layer-color)))';
 /** How far a finger or a pointer must travel across a card to slide it to the next section, in CSS pixels. */
 const SWIPE = 56;
 /** A base's two sections in their order. */
@@ -122,7 +129,8 @@ const Leaf = ({ n, per, own, parts, head, className, ...swipe }: { n: number; pe
  * LayerCard: a card made of layers of light, as a lamp shows through its lens. The card is the one colour, whole,
  * running to a lighter shade of itself from side to side; every layer over it is a thin wash of a shade of light,
  * stepped in evenly from the one under it, and each tier of layers is lit from one side and gone before the other,
- * against the ground that holds it. Nothing in it is one flat colour and nothing ends in a line: the steps are fine and each lays
+ * against the ground that holds it. Grounds and fades are drawn as SVG by the kit's phisvg, in linear light and
+ * eased, not as CSS gradients. Nothing in it is one flat colour and nothing ends in a line: the steps are fine and each lays
  * down only a little, so the shades run into one another, and more layers (`layers`) only make that smoother. `look`
  * says how the light falls: evenly brighter toward the hearts (`smooth`), a lit crest at the head of each tier
  * (`ridge`), or some of each (`faint`, `soft`); `contrast` how strongly; `glass` leaves the colour out. The card
@@ -162,6 +170,12 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
     el.current?.style.setProperty('--pui-layer-x', String(((e.clientX - box.left) / box.width) * 2 - 1));
     el.current?.style.setProperty('--pui-layer-y', String(((e.clientY - box.top) / box.height) * 2 - 1));
   };
+  // Its grounds and fades are drawn as SVG (phisvg), from its colours as they are now: again when the theme, the
+  // colour or glass changes.
+  const { isDark, paletteId, brandId, themeStyle } = usePuiTheme();
+  useEffect(() => {
+    if (el.current) drawGrounds(el.current, 'pui-layer', GROUND_NEAR, GROUND_FAR, ['--phi-light-from', '--phi-light-to']);
+  }, [color, glass, ground, isDark, paletteId, brandId, themeStyle]);
   const settle = () => { el.current?.style.removeProperty('--pui-layer-x'); el.current?.style.removeProperty('--pui-layer-y'); };
   const base: [Part, React.ReactNode][] = [...(lead === 'thin' ? [['thin', thin], ['wide', wide]] : [['wide', wide], ['thin', thin]]) as [Part, React.ReactNode][], ...(side !== undefined ? [['side', side] as [Part, React.ReactNode]] : [])];
   const leaf = { n, per, own };

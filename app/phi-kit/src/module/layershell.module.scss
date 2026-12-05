@@ -6,7 +6,8 @@
   --room-pad: clamp(var(--phi-space-4), 4vw, var(--phi-space-10));
   --room-layer: 60;
   width: 100%; height: min(82vh, 52rem); min-width: 0; padding: var(--room-pad);
-  background: linear-gradient(270deg, var(--room-colour, transparent), var(--room-far));
+  /* Drawn as SVG by phisvg (the block writes --room-ground-against on the room); the CSS gradient stands until it has. */
+  background: var(--room-ground-against, linear-gradient(270deg, var(--room-colour, transparent), var(--room-far))) center / 100% 100% no-repeat;
   border-radius: var(--phi-radius-xl);
 }
 .room[data-glass] { background: none; }

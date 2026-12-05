@@ -121,21 +121,26 @@
 /* A gradient ground: the colour running to a lighter shade of itself from side to side. A card in a card's heart
    runs against the card that holds it, and one inside that with it again, so each enters the next. */
 .card[data-ground='gradient'] .deck {
-  background: linear-gradient(var(--pui-layer-with), var(--pui-layer-ground, var(--pui-layer-color)), color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-ground, var(--pui-layer-color))));
+  /* Drawn as SVG by phisvg (the card writes --pui-layer-ground-with / -against on itself); the CSS gradient stands
+     only until it has. */
+  background: var(--pui-layer-ground-own, linear-gradient(var(--pui-layer-with), var(--pui-layer-ground, var(--pui-layer-color)), color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-ground, var(--pui-layer-color))))) center / 100% 100% no-repeat;
 }
-.heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; }
-.heart .heart .card { --pui-layer-with: 90deg; --pui-layer-against: 270deg; }
-.heart .heart .heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; }
+/* Which way a card runs: with the page, or, inside another card's heart, against that card, and so on down. */
+.card { --pui-layer-ground-own: var(--pui-layer-ground-with); --pui-layer-fade-own: var(--pui-layer-fade-with); --pui-layer-fade-child: var(--pui-layer-fade-against); }
+.heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; --pui-layer-ground-own: var(--pui-layer-ground-against); --pui-layer-fade-own: var(--pui-layer-fade-against); --pui-layer-fade-child: var(--pui-layer-fade-with); }
+.heart .heart .card { --pui-layer-with: 90deg; --pui-layer-against: 270deg; --pui-layer-ground-own: var(--pui-layer-ground-with); --pui-layer-fade-own: var(--pui-layer-fade-with); --pui-layer-fade-child: var(--pui-layer-fade-against); }
+.heart .heart .heart .card { --pui-layer-with: 270deg; --pui-layer-against: 90deg; --pui-layer-ground-own: var(--pui-layer-ground-against); --pui-layer-fade-own: var(--pui-layer-fade-against); --pui-layer-fade-child: var(--pui-layer-fade-with); }
 /* A stack: one tier of layers, as near the eye as its first. It is lit from one side and gone before the other, at
    the kit's two marks, as one: the card's own tier with its ground, a section's tiers against it. So a layer's far
    edge is never seen, and where the light ends the ground carries on. */
 .stack {
   position: absolute; inset: 0; pointer-events: none; transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
-  --lit-from: var(--pui-layer-with);
-  -webkit-mask-image: linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%));
-  mask-image: linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%));
+  /* The fade is an SVG mask drawn by phisvg, eased between the two marks; the CSS one stands only until it is drawn. */
+  --lit-from: var(--pui-layer-with); --lit: var(--pui-layer-fade-own, linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%)));
+  -webkit-mask: var(--lit) center / 100% 100% no-repeat;
+  mask: var(--lit) center / 100% 100% no-repeat;
 }
-.section > .stack { --lit-from: var(--pui-layer-against); }
+.section > .stack { --lit-from: var(--pui-layer-against); --lit: var(--pui-layer-fade-child, linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%))); }
 
 /* A box. Its room is the open box's: the base at the foot, the lid's own height above it, the hinge's gap between
    (a share of the short side). --pui-layer-open is 0 shut and 1 open. */
@@ -238,6 +243,8 @@ $cramped-room: 40rem;
 }
 .sheet[data-open] { transform: translateY(0) translateZ(calc((var(--pui-layer-n) + 2) * var(--pui-layer-rise))); visibility: visible; }
 .card[data-glass] .sheet { --pui-layer-sheet: var(--phi-color-background); }
+/* In a colour the sheet's ground is the card's own, drawn by phisvg, running against the card. */
+.card:not([data-glass]) > .tilt > .sheet { background: var(--pui-layer-ground-against, var(--pui-layer-sheet)) center / 100% 100% no-repeat; }
 
 /* A section's heart: what it holds, written in white light over the last of the layers. */
 .heart {

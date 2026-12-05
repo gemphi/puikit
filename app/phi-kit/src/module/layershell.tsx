@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, Box, Label, LayerCard, type LayerCardPart, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
+import { Accordion, AccordionItem, Box, drawGrounds, Label, LayerCard, type LayerCardPart, Pressable, Select, ShellPin, Stack, TabList, Text, Title, type LayerCardLook, type LayerCardShape } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
 import React from 'react';
 import { createPortal } from 'react-dom';
@@ -138,8 +138,11 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     {profile.text ? <Text intent="inherit">{profile.text}</Text> : null}
     <Ways items={b.actions?.slice(0, 1)} />
   </>) : null;
+  // The room's ground is drawn as SVG (phisvg), like the card's, from the colour it wears now.
+  const walls = React.useRef<HTMLElement | null>(null);
+  React.useEffect(() => { if (walls.current) drawGrounds(walls.current, 'room', 'var(--room-colour, transparent)', 'var(--room-far)'); }, [dress.color, dress.glass, isDark]);
   const room = (
-    <Box className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
+    <Box ref={walls} className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
       <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} show={at} onShow={setAt} thin={nav} wide={content}
         side={one ? side : undefined} sheet={profile ? sheetOf : undefined} sheetOpen={sheet} />
     </Box>);
