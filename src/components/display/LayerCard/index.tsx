@@ -161,7 +161,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
     onPointerUp: (e: React.PointerEvent) => { const dx = from.current == null ? 0 : e.clientX - from.current; from.current = null; if (Math.abs(dx) > SWIPE) move(at + (dx < 0 ? 1 : -1)); },
   } : {};
   const head = tabs ? (
-    <Box className={styles.tabs}>
+    <Box className={styles.tabs} data-tabrow="">
       {at > 0 ? <Box as="button" {...{ type: 'button' }} className={styles.back} onClick={() => move(at - 1)} aria-label={tabs.back} title={tabs.back}><ShellBack /></Box> : null}
       <TabList size="sm" variant="pills" place="start" aria-label={tabs.label} activeId={shown} onChange={(id) => move(order.indexOf(id as LayerCardPart))}
         items={order.map((part) => ({ id: part, label: tabs[part] ?? part }))} />

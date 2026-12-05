@@ -208,6 +208,66 @@
       "title": "You",
       "text": "Sign in to see your own Phiace: your theme, your apps and your box.",
       "close": "Put the sheet down"
+     },
+     "bar": [
+      {
+       "id": "home",
+       "label": "Home",
+       "icon": "home",
+       "view": "spatial"
+      },
+      {
+       "id": "explore",
+       "label": "Explore",
+       "icon": "spark",
+       "sheet": "explore"
+      },
+      {
+       "id": "menu",
+       "label": "Menu",
+       "icon": "menu",
+       "menu": true
+      },
+      {
+       "id": "user",
+       "label": "You",
+       "icon": "user",
+       "sheet": "profile"
+      }
+     ],
+     "explore": {
+      "title": "Explore",
+      "close": "Put the sheet down",
+      "area": [
+       {
+        "place": "top",
+        "label": "Cards",
+        "of": "cell"
+       },
+       {
+        "place": "center",
+        "label": "Pages",
+        "item": [
+         {
+          "id": "box",
+          "label": "The box that opens",
+          "icon": "box",
+          "view": "computer"
+         },
+         {
+          "id": "looks",
+          "label": "Looks",
+          "icon": "layers",
+          "view": "card"
+         }
+        ]
+       },
+       {
+        "place": "bottom",
+        "label": "Themes",
+        "of": "wear"
+       }
+      ]
      }
     }
    ]

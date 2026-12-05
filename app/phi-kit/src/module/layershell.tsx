@@ -38,6 +38,10 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number | undefin
  * slide to on a phone, with the way back beside the tabs (`tab` names the three and the way back; `side.close` the
  * way to shut it). A nav entry marked `sheet` brings `profile` (its title, its line and `close`) up from the foot
  * as a sheet, and down again.
+ * `bar`: on a phone, the primary nav as a bar at the foot, `[{id, label, icon, view | menu | sheet}]`: an entry goes to
+ * a page, brings the menu in from the left and sends it back (`menu`), or brings up from the foot the secondary its
+ * `sheet` names, a block field `{title, close, area: [{place, label, of: "cell" | "wear", item}]}` laid in three
+ * areas. Over the layout stands a bar with the app's icon at the left and, at the right, what it wears, you and the pin.
  * The address may say how it opens (`?wear=`, `?open=1`, `?row=`, `?layers=`, `?per=`, `?show=thin`), so a state of
  * it can be linked to and pictured.
  * `room: "window"` lays it over the whole window, with nothing at its sides; left out, it fills its block.
@@ -58,7 +62,8 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // The path: which section a phone shows, the card that is open in the side (none: no side), and the sheet.
   const [at, setAt] = React.useState<LayerCardPart>((said.show as LayerCardPart) ?? 'wide');
   const [picked, setPicked] = React.useState<number | null>(said.pick != null ? Number(said.pick) : null);
-  const [sheet, setSheet] = React.useState(said.sheet === '1');
+  // What is up from the foot: nothing, the profile, or a bar entry's secondary (by its name).
+  const [up, setUp] = React.useState<string | null>(said.sheet === '1' ? 'profile' : said.sheet ?? null);
   const [many, setMany] = React.useState(said.layers ?? first(count) ?? '');
   const [each, setEach] = React.useState(said.per ?? first(per) ?? '2');
   const wornColour = themes.find((t) => t.id === on)?.colour;
@@ -67,7 +72,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     ? <Box className={cls}><TabList size="sm" variant="pills" place="start" aria-label={t.label} items={t.option} activeId={at} onChange={set} /></Box> : null);
   const wears: Turn = { label: b.label, option: [...(glass ? [{ id: GLASS, label: glass.label ?? '' }] : []), ...themes.map((t) => ({ id: t.id, label: t.label }))] };
   const entry = (n: Entry) => (
-    <Pressable key={n.id} row gap={2} hover className={s.entry} onClick={() => { if (n.sheet) setSheet(true); else { if (n.view) go(n.view); setAt('wide'); } }} aria-label={n.label} title={n.label}>
+    <Pressable key={n.id} row gap={2} hover className={s.entry} onClick={() => { if (n.sheet) setUp('profile'); else { if (n.view) go(n.view); setAt('wide'); } }} aria-label={n.label} title={n.label}>
       <NavIcon name={n.icon} size={20} />{open ? <Text as="span" size="inherit" intent="inherit" truncate>{n.label}</Text> : null}
     </Pressable>);
   const placed = (p: Entry['place']) => ((b.nav ?? []) as Entry[]).filter((n) => (n.place ?? 'top') === p).map(entry);
@@ -141,7 +146,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   const sheetOf = profile ? (<>
     <Stack direction="row" gap={2} justify="between" align="center">
       <Label icon={<NavIcon name="user" size={18} />}>{profile.title}</Label>
-      <Pressable hover className={s.pin} onClick={() => setSheet(false)} aria-label={profile.close} title={profile.close}><NavIcon name="chevron-down" size={18} /></Pressable>
+      <Pressable hover className={s.pin} onClick={() => setUp(null)} aria-label={profile.close} title={profile.close}><NavIcon name="chevron-down" size={18} /></Pressable>
     </Stack>
     {profile.text ? <Text intent="inherit">{profile.text}</Text> : null}
     <Ways items={b.actions?.slice(0, 1)} />
@@ -149,10 +154,52 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // The room's ground is drawn as SVG (phisvg), like the card's, from the colour it wears now.
   const walls = React.useRef<HTMLElement | null>(null);
   React.useEffect(() => { if (walls.current) drawGrounds(walls.current, 'room', 'var(--room-colour, transparent)', 'var(--room-far)'); }, [dress.color, dress.glass, isDark]);
+  // On a phone: a bar at the foot, the primary nav, as the house's webs have it. An entry goes to a page, brings the
+  // menu in from the left (and sends it back), or brings its secondary up from the foot (and sends it back down).
+  type Bar = { id: string; label: string; icon: string; view?: string; menu?: boolean; sheet?: string };
+  const bar = (b.bar ?? []) as Bar[];
+  const menu = () => { setUp(null); setOpen(true); setAt(at === 'thin' ? 'wide' : 'thin'); };
+  const nextWear = () => { const all = wears.option ?? []; setOn(all[(all.findIndex((o) => o.id === on) + 1) % all.length]?.id ?? on); };
+  const barOn = (e: Bar) => (e.sheet ? up === e.sheet : e.menu ? at === 'thin' && !up : !up && at !== 'thin');
+  const barOf = (e: Bar) => (
+    <Pressable key={e.id} className={s.barIcon} data-on={barOn(e) ? '' : undefined} aria-label={e.label} title={e.label} aria-pressed={barOn(e)}
+      onClick={() => { if (e.menu) menu(); else if (e.sheet) setUp(up === e.sheet ? null : e.sheet); else { if (e.view) go(e.view); setUp(null); setAt('wide'); } }}>
+      <NavIcon name={e.icon} size={22} />
+    </Pressable>);
+  // A secondary: what a bar entry brings up, in three areas (top, centre, foot). An area lists the cards, the themes,
+  // or entries of its own.
+  type Area = { place?: 'top' | 'center' | 'bottom'; label?: string; of?: 'cell' | 'wear'; item?: Entry[] };
+  const second = up && up !== 'profile' ? (b[up] as { title?: string; close?: string; area?: Area[] } | undefined) : undefined;
+  const rowOf = (key: string | number, icon: string | undefined, label: string | undefined, act: () => void, lit?: boolean) => (
+    <Pressable key={key} row gap={2} hover className={s.entry} data-on={lit ? '' : undefined} onClick={act}>{icon ? <NavIcon name={icon} size={20} /> : null}<Text as="span" size="inherit" intent="inherit" truncate>{label}</Text></Pressable>);
+  const areaOf = (a: Area, i: number) => (
+    <Stack key={i} direction="column" gap={1} className={s.area} data-place={a.place ?? 'top'}>
+      {a.label ? <Text as="span" size="sm" intent="inherit" className={s.areaName}>{a.label}</Text> : null}
+      {a.of === 'cell' ? cells.map((c) => rowOf(c.at, c.icon, c.title, () => { setPicked(c.at); setAt('side'); setUp(null); }, picked === c.at)) : null}
+      {a.of === 'wear' ? (wears.option ?? []).map((o) => rowOf(o.id, undefined, o.label, () => setOn(o.id), on === o.id)) : null}
+      {(a.item ?? []).map((n) => rowOf(n.id, n.icon, n.label, () => { if (n.view) go(n.view); setUp(null); }))}
+    </Stack>);
+  const secondOf = second ? (<>
+    <Stack direction="row" gap={2} justify="between" align="center">
+      <Label>{second.title}</Label>
+      <Pressable hover className={s.pin} onClick={() => setUp(null)} aria-label={second.close} title={second.close}><NavIcon name="chevron-down" size={18} /></Pressable>
+    </Stack>
+    <Box className={s.areas}>{(second.area ?? []).map(areaOf)}</Box>
+  </>) : null;
   const room = (
-    <Box ref={walls} className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
+    <Box ref={walls} className={s.room} data-window={b.room === 'window' ? '' : undefined} data-glass={dress.glass ? '' : undefined} data-tone={dress.glass ? undefined : dress.tone} data-bar={bar.length ? '' : undefined} style={{ '--room-colour': dress.color } as Var}>
+      {bar.length ? (
+        <Box className={s.top}>
+          <Pressable className={s.barMark} onClick={() => { setUp(null); setAt('wide'); }} aria-label={brand.name}><Mark size={30} /></Pressable>
+          <Stack direction="row" gap={2} align="center">
+            {wears.option && wears.option.length > 1 ? <Pressable className={s.topIcon} onClick={nextWear} aria-label={wears.label} title={wears.option.find((o) => o.id === on)?.label}><LayerCard still layers={16} tiers={2} scale={0.09} {...dress} /></Pressable> : null}
+            {profile ? <Pressable className={s.topIcon} onClick={() => setUp(up === 'profile' ? null : 'profile')} aria-label={profile.title}><NavIcon name="user" size={20} /></Pressable> : null}
+            <Pressable className={s.topIcon} onClick={menu} aria-expanded={at === 'thin'} aria-label={at === 'thin' ? brand.shut : brand.open}><ShellPin open={at === 'thin'} /></Pressable>
+          </Stack>
+        </Box>) : null}
       <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} show={at} onShow={setAt} thin={nav} wide={content}
-        side={one ? side : undefined} sheet={profile ? sheetOf : undefined} sheetOpen={sheet} />
+        side={one ? side : undefined} sheet={profile || second ? (up && up !== 'profile' ? secondOf : sheetOf) : undefined} sheetOpen={!!up} />
+      {bar.length ? <Box as="nav" className={s.bottom} aria-label={b.label}>{bar.map(barOf)}</Box> : null}
     </Box>);
   return b.room === 'window' && typeof document !== 'undefined' ? createPortal(room, document.body) : room;
 };
