@@ -25,8 +25,8 @@ export const colourOf = (id: string, dark: boolean): string | undefined => {
   return p ? hsl(paletteColors(p, dark).accent) : THEMES.find((t) => t.id === id)?.swatch[1];
 };
 
-/** A logo: the name in the house's Phiber face, always in small letters, raised off its ground in steps so it stands
- *  in depth. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. */
+/** A logo: the name in Phi-Pill, the house's letters that are drawn flat to stand in depth, always in small
+ *  letters. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. */
 export const Logo: React.FC<{ children?: React.ReactNode; className?: string }> = ({ children, className }) => (
   <Box as="span" className={className ? s.logo + ' ' + className : s.logo}>{children}</Box>);
 

@@ -17,20 +17,14 @@
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: var(--phi-space-6); width: 100%; min-width: 0; }
 .words { min-width: 0; justify-content: center; }
 @container (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } }
-/* A logo: Phiber, small letters always, standing in depth. Its face is the ink, whole, so the letters read; behind
-   it the depth is ONE colour, clear of the face and of the ground, six steps down and to the right, and a soft shade
-   under the last. The depth is the ground's own deeper shade on a colour, and a share of the ink where the ground is
-   very dark, very light or glass (a deeper shade would not show there). */
+/* A logo: the house's own letters that stand in depth, Phi-Pill, in small letters always. The face is a colour font:
+   each letter is drawn flat with its own depth and its own light, so nothing is added to it here, no shadow and no
+   steps. It wears one of the face's palettes (tokens/_phi-fonts.scss): silver where the ground is a colour or dark,
+   ink where it is light; a holder may name another with --logo-palette. */
 .logo {
-  --logo-ink: var(--pui-layer-ink, var(--phi-color-text-primary));
-  --logo-ground: var(--pui-layer-color, var(--phi-color-background));
-  --logo-side: color-mix(in oklab, var(--logo-ink) 36%, var(--logo-ground));
-  display: inline-block; font-family: var(--phi-font-phiber); font-weight: var(--phi-font-weight-bold, 600); font-size: 1.6em; line-height: 1.1;
-  text-transform: lowercase; letter-spacing: 0; color: var(--logo-ink); padding: 0 0.2em 0.2em 0;
-  text-shadow:
-    0.018em 0.018em 0 var(--logo-side), 0.036em 0.036em 0 var(--logo-side), 0.054em 0.054em 0 var(--logo-side),
-    0.072em 0.072em 0 var(--logo-side), 0.09em 0.09em 0 var(--logo-side), 0.108em 0.108em 0 var(--logo-side),
-    0.16em 0.2em 0.26em color-mix(in oklab, var(--logo-side) 60%, transparent);
+  display: inline-block; font-family: var(--phi-font-pill); font-weight: 700; font-size: 1.6em; line-height: 1.15;
+  text-transform: lowercase; letter-spacing: 0; padding: 0 0.1em 0.1em 0;
+  font-palette: var(--logo-palette, --phi-pill-silver);
 }
-:global(.pui-layer-card:not([data-glass]):not([data-tone])) .logo { --logo-side: color-mix(in oklab, var(--logo-ground), black 42%); }
+:global(.pui-layer-card[data-tone='pale']) .logo, :global([data-theme='light'] .pui-layer-card[data-glass]) .logo { font-palette: var(--logo-palette, --phi-pill-ink); }
 .big { font-size: clamp(2.75rem, 6vw, 4.5rem); }
