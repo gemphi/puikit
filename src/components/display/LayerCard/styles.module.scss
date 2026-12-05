@@ -82,7 +82,8 @@
 .card[data-fit='room'] .thin { flex: 0 1 min(33.333%, var(--pui-layer-nav)); transition: flex-basis var(--phi-transition-slow); }
 .card[data-fit='room'][data-narrow] .thin { flex-basis: var(--pui-layer-icons); }
 .card[data-fit='room'] .wide { flex: 1 1 0; }
-.card[data-fit='room'] > .tilt > .deck > .pair > .section > .heart {
+.card[data-fit='room'] .side { flex: 0 1 min(30%, 22rem); }
+.card[data-fit='room'] > .tilt > .deck > .pair > .section > .heart, .sheet {
   justify-content: flex-start; overflow: auto; padding: var(--phi-space-3); font-size: inherit; line-height: inherit; text-shadow: none; scrollbar-width: none;
 }
 /* Glass: the card before any theme is chosen. It has no colour of its own: its ground is a breath of the page's ink
@@ -201,22 +202,42 @@
 .thin { flex: 1 1 0; }
 .wide { flex: 2 1 0; }
 .whole { flex: 1 1 0; }
+.side { flex: 1 1 0; }
 
 /* Tabs. While there is room the two sections stand side by side and the tabs are not there. With no room for both
    (a card under $cramped-card wide, a layout under $cramped-room) the card shows one section, whole, under its two
    tabs, which stand on the card's own tier. */
 $cramped-card: 12rem;
 $cramped-room: 40rem;
-.tabs { display: none; flex: none; min-width: 0; justify-content: center; transform: translateZ(calc(var(--pui-layer-own) * var(--pui-layer-rise))); }
+.tabs { display: none; flex: none; min-width: 0; justify-content: center; align-items: center; gap: var(--phi-space-2); transform: translateZ(calc(var(--pui-layer-own) * var(--pui-layer-rise))); }
+/* Cramped, the sections are panes on one track: each fills the card, the one that shows in view and the others a
+   pane's width to either side, and the track slides as the path is walked. */
 @mixin cramped($fit) {
-  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair { flex-direction: column; }
-  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .tabs { display: flex; }
-  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .section { flex: 1 1 0; }
-  .card[data-fit='#{$fit}'][data-tabs][data-shown='wide'] > .tilt > .deck > .pair > .thin,
-  .card[data-fit='#{$fit}'][data-tabs][data-shown='thin'] > .tilt > .deck > .pair > .wide { display: none; }
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); overflow: clip; touch-action: pan-y; }
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .tabs { display: flex; grid-area: 1 / 1; }
+  .card[data-fit='#{$fit}'][data-tabs] > .tilt > .deck > .pair > .section {
+    grid-area: 2 / 1; min-width: 0;
+    transform: translateX(calc((var(--me) - var(--pui-layer-at)) * (100% + var(--pui-layer-gap))));
+    transition: transform var(--phi-transition-slow);
+  }
 }
 @container (max-width: #{$cramped-card}) { @include cramped('card'); }
 @container (max-width: #{$cramped-room}) { @include cramped('room'); }
+
+/* The way back, beside the tabs: the kit's own arrow. */
+.back { flex: none; display: grid; place-items: center; width: var(--phi-control-height-sm, 2rem); height: var(--phi-control-height-sm, 2rem); border: 0; border-radius: var(--phi-radius-md); background: var(--phi-surface); color: var(--pui-layer-ink); cursor: pointer; }
+/* A sheet: it waits under the card's foot and comes up over it, a gradient of the card's colour against the card's
+   own, its head's corners the card's; it goes back down the way it came. */
+.sheet {
+  --pui-layer-sheet: var(--pui-layer-color);
+  position: absolute; inset: auto 0 0 0; max-height: 82%; display: flex; flex-direction: column; gap: var(--phi-space-3); color: var(--pui-layer-ink);
+  border-radius: var(--pui-layer-corner) var(--pui-layer-corner) 0 0;
+  background: linear-gradient(var(--pui-layer-against), var(--pui-layer-sheet), color-mix(in oklab, var(--pui-layer-light) var(--pui-layer-far), var(--pui-layer-sheet)));
+  transform: translateY(104%) translateZ(calc((var(--pui-layer-n) + 2) * var(--pui-layer-rise)));
+  transition: transform var(--phi-transition-slow); visibility: hidden;
+}
+.sheet[data-open] { transform: translateY(0) translateZ(calc((var(--pui-layer-n) + 2) * var(--pui-layer-rise))); visibility: visible; }
+.card[data-glass] .sheet { --pui-layer-sheet: var(--phi-color-background); }
 
 /* A section's heart: what it holds, written in white light over the last of the layers. */
 .heart {
@@ -230,5 +251,5 @@ $cramped-room: 40rem;
 
 @media (prefers-reduced-motion: reduce) {
   .card { --pui-layer-lean: 0deg; transition: none; }
-  .tilt, .card[data-box] .tilt, .card[data-box] .tilt > .deck > .pair, .lid { transition: none; }
+  .tilt, .card[data-box] .tilt, .card[data-box] .tilt > .deck > .pair, .lid, .sheet, .section { transition: none; }
 }

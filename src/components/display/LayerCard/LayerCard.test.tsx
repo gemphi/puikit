@@ -171,6 +171,46 @@ describe('LayerCard', () => {
     expect(screen.queryByRole('tab')).toBeNull();
   });
 
+  it('takes a third section, and walks the path of the three: a tab to any, the way back to the one before', () => {
+    const names = { label: 'Section', thin: 'Menu', wide: 'Page', side: 'Card', back: 'Back' };
+    render(<LayerCard aria-label="Card" tabs={names} show="side" thin="a" wide="b" side="c" />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    expect(screen.getByText('c').closest('[data-part]')?.getAttribute('data-part')).toBe('side');
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Menu', 'Page', 'Card']);
+    expect([card.getAttribute('data-shown'), card.style.getPropertyValue('--pui-layer-at')]).toEqual(['side', '2']);
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect([card.getAttribute('data-shown'), card.style.getPropertyValue('--pui-layer-at')]).toEqual(['wide', '1']);
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(card.getAttribute('data-shown')).toBe('thin');
+    // At the head of the path there is no way back.
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+  });
+
+  it('lets its holder keep the path, and slides to the next section on a swipe', () => {
+    const asked: string[] = [];
+    render(<LayerCard aria-label="Card" tabs={{ thin: 'Menu', wide: 'Page', side: 'Card' }} show="wide" onShow={(p) => asked.push(p)} side="c" />);
+    const card = screen.getByRole('group', { name: 'Card' });
+    fireEvent.click(screen.getByRole('tab', { name: 'Menu' }));
+    // The holder was asked, and has not answered: the card still shows what it was told.
+    expect(asked).toEqual(['thin']);
+    expect(card.getAttribute('data-shown')).toBe('wide');
+    const track = pairOf(card);
+    fireEvent(track, new MouseEvent('pointerdown', { bubbles: true, clientX: 200 }));
+    fireEvent(track, new MouseEvent('pointerup', { bubbles: true, clientX: 100 }));
+    expect(asked).toEqual(['thin', 'side']);
+    fireEvent(track, new MouseEvent('pointerdown', { bubbles: true, clientX: 100 }));
+    fireEvent(track, new MouseEvent('pointerup', { bubbles: true, clientX: 120 }));
+    expect(asked).toEqual(['thin', 'side']);
+  });
+
+  it('holds a sheet that is up or down', () => {
+    const { rerender } = render(<LayerCard aria-label="Card" sheet="mine" />);
+    const sheet = () => screen.getByText('mine');
+    expect(sheet().hasAttribute('data-open')).toBe(false);
+    rerender(<LayerCard aria-label="Card" sheet="mine" sheetOpen />);
+    expect(sheet().hasAttribute('data-open')).toBe(true);
+  });
+
   it('leans toward the pointer and settles when it leaves; held still, it does not lean', () => {
     const { rerender } = render(<LayerCard aria-label="Card" />);
     const card = () => screen.getByRole('group', { name: 'Card' });
