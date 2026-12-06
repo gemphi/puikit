@@ -46,8 +46,12 @@ const filled = (words: string, from: Record<string, unknown>) => words.replace(/
 
 const text = (file: string) => fetch(appBase() + 'data/' + file).then((r) => (r.ok ? r.text() : ''), () => '');
 const loaded = new Map<string, Promise<Screens>>();
-/** An app's screens, read once. */
-export const loadScreens = (app: string) => loaded.get(app) ?? loaded.set(app, Promise.all(['screen.tsv', 'screen-record.tsv', 'screen-deed.tsv'].map(text)).then(([s, r, d]) => readScreens(s, r, d))).get(app)!;
+/** An app's screens, read once; a read that brought none is not kept, so the next one asks again. */
+export const loadScreens = (app: string) => loaded.get(app) ?? loaded.set(app, Promise.all(['screen.tsv', 'screen-record.tsv', 'screen-deed.tsv'].map(text)).then(([s, r, d]) => {
+  const got = readScreens(s, r, d);
+  if (!got.parts.length) loaded.delete(app);
+  return got;
+})).get(app)!;
 
 /** For one signed in, the kinds Phiora keeps stand in its records for the file's: a kind it gives none of keeps the
  *  file's own. Phiora gives a visitor none of them. */
@@ -104,12 +108,13 @@ export const partsOf = (s: Screens, screen: string) => s.parts.filter((p) => p.s
 /** A screen with the brand on it is a cover: the lunch box shut. */
 export const isCover = (s: Screens, screen: string) => s.parts.some((p) => p.screen === screen && p.part === 'logo');
 
-/** What a go is: nothing, back, a mode or a surface picked, or a screen. */
-export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode'; value: string } | { to: 'surface'; value: string } | { to: 'screen'; value: string };
+/** What a go is: nothing, back, a mode or a surface picked, a file to open, or a screen. */
+export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode' | 'surface' | 'link'; value: string } | { to: 'screen'; value: string };
 export const goOf = (go: string): Go => {
   if (!go || go === '-') return { to: 'none' };
   if (go === 'back') return { to: 'back' };
-  const [form, value] = go.split(':');
-  if (value !== undefined && (form === 'mode' || form === 'surface')) return { to: form, value };
+  const at = go.indexOf(':');
+  const [form, value] = at < 0 ? [go, undefined] : [go.slice(0, at), go.slice(at + 1)];
+  if (value !== undefined && (form === 'mode' || form === 'surface' || form === 'link')) return { to: form, value };
   return { to: 'screen', value: go };
 };

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
+import { hrefOf } from './address';
 import { useMe } from './auth';
 import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Rec, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
@@ -28,7 +29,8 @@ const walk = (at: string) => {
 };
 
 /** LIGHT: every ground runs opposite to the ground it sits on. The screen is lit from the left; the lid's panel from
- *  below and its foot from above; under them each child turns the other way. The board's rule, by the same walk. */
+ *  below and its foot from above, which do not count in the side-to-side turns: a row on them is lit against the rim,
+ *  as a compartment is in the open box. Under them each child turns the other way. The board's rule, by its walk. */
 const OPPOSITE: Record<string, string> = { l: 'r', r: 'l', u: 'd', d: 'u' };
 const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small, .mark';
 const light = (node: Element, side: string) => {
@@ -38,7 +40,7 @@ const light = (node: Element, side: string) => {
     else if (child.matches('.tabs')) mine = 'd';
     else if (child.matches(GROUND) && !child.matches('.group > .row:not(.item)')) mine = OPPOSITE[side];
     if (mine !== side) (child as HTMLElement).dataset.side = mine; else delete (child as HTMLElement).dataset.side;
-    light(child, mine);
+    light(child, child.matches('.panel, .tabs') ? side : mine);
   }
 };
 
@@ -73,6 +75,8 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (g.to === 'back') { if (walked.length > 1) window.history.back(); else go(start); return; }
     if (g.to === 'mode') return setMode(g.value);
     if (g.to === 'surface') return setSurface(g.value);
+    // A file opens at its path, beside the screens.
+    if (g.to === 'link') { window.open(hrefOf(g.value), '_blank', 'noopener'); return; }
     if (g.to !== 'screen') return;
     const deed = s.deeds.find((d) => d.screen === from.split('@')[0] && d.go === g.value);
     if (!deed) return go(g.value);
