@@ -53,6 +53,17 @@ describe('ShellPin', () => {
     expect(Math.min(...radii(square(container)!), ...radii(bar(container)))).toBeGreaterThan(0);
   });
 
+  it('soft: the leaf, its square rounder at the top right and bottom left, still less than at the others', () => {
+    const { container, rerender } = render(<ShellPin open pair="leaf" />);
+    const leaf = radii(square(container)!); const barLeaf = radii(bar(container));
+    rerender(<ShellPin open pair="soft" />);
+    const soft = radii(square(container)!);
+    // Written top right, bottom right, bottom left, top left.
+    expect(soft[0]).toBeGreaterThan(leaf[0]); expect(soft[2]).toBeGreaterThan(leaf[2]);
+    expect(soft[0]).toBeLessThan(soft[1]); expect(soft[1]).toBe(leaf[1]); expect(soft[3]).toBe(leaf[3]);
+    expect(radii(bar(container))).toEqual(barLeaf);
+  });
+
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
     const { container } = render(<ShellPin open pair="cut" />);
     expect(container.querySelector('svg > path:not([data-pin-pair]):not([data-pin-bar])')).not.toBeNull();
