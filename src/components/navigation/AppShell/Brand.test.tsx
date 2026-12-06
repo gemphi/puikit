@@ -64,6 +64,18 @@ describe('ShellPin', () => {
     expect(radii(bar(container))).toEqual(barLeaf);
   });
 
+  it('step and cross: the square takes its four own sizes, the bar as in the leaf', () => {
+    const { container, rerender } = render(<ShellPin open pair="leaf" />);
+    const barLeaf = radii(bar(container));
+    rerender(<ShellPin open pair="step" />);
+    // Written top right, bottom right, bottom left, top left.
+    expect(radii(square(container)!)).toEqual([2.5, 2, 1.5, 3]);
+    expect(radii(bar(container))).toEqual(barLeaf);
+    rerender(<ShellPin open pair="cross" />);
+    expect(radii(square(container)!)).toEqual([2, 2.5, 1.5, 3]);
+    expect(radii(bar(container))).toEqual(barLeaf);
+  });
+
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
     const { container } = render(<ShellPin open pair="cut" />);
     expect(container.querySelector('svg > path:not([data-pin-pair]):not([data-pin-bar])')).not.toBeNull();

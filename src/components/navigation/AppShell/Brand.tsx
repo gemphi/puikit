@@ -16,10 +16,13 @@ import styles from './styles.module.scss';
  *  `pair="leaf"`: the two are leaves turned toward each other: the square as in `sharp` with its top left rounder,
  *  the bar sharp at its top left and bottom right, round at the other two.
  *  `pair="soft"`: the leaf with its square's top right and bottom left rounder, between sharp and round.
+ *  `pair="step"`: the leaf with its square's corners stepping down round it from the top left: 3, 2.5, 2, 1.5 of
+ *  the pin's 24, so no two are alike and the top's two fill its side.
+ *  `pair="cross"`: the same four sizes with the larger two across from each other: 3, 2, 2.5, 1.5.
  *  `pair="cut"`: the frame is cut at its foot, from its right side as far as the square's near side and as high as
  *  leaves the square its room, so the frame is a p: the bar stands in its stem, the square in its bowl. */
-export type ShellPinPair = boolean | 'sharp' | 'leaf' | 'soft' | 'cut';
-const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22 };
+export type ShellPinPair = boolean | 'sharp' | 'leaf' | 'soft' | 'step' | 'cross' | 'cut';
+const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22, step: [3, 2.5, 2, 1.5], cross: [3, 2, 2.5, 1.5] };
 /** A box from its top left corner, each corner by its own radius: top left, top right, bottom right, bottom left. */
 const box = (x: number, y: number, w: number, h: number, corner: number[]) => {
   const n = (v: number) => Math.round(v * 100) / 100; const [a, b, c, d] = corner.map(n);
@@ -33,7 +36,7 @@ const cutFrame = (stem: number, foot: number) => {
     + `V${far - end}A${end} ${end} 0 0 1 ${stem - end} ${far}H${e + bowl}A${bowl} ${bowl} 0 0 1 ${e} ${far - bowl}V${e + c}A${c} ${c} 0 0 1 ${e + c} ${e}Z`;
 };
 export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ open, pair }) => {
-  const cut = pair === 'cut'; const soft = pair === 'soft'; const leaf = pair === 'leaf' || soft;
+  const cut = pair === 'cut'; const soft = pair === 'soft'; const own = pair === 'step' || pair === 'cross' ? PIN[pair] : null; const leaf = pair === 'leaf' || soft || !!own;
   const alone = open ? PIN.wide : PIN.thin;
   const wide = pair ? (cut ? PIN.stem : PIN.beside) : alone;
   const side = PIN.high / 2; const at = PIN.box - PIN.from - side; const room = PIN.from - PIN.edge;
@@ -44,7 +47,7 @@ export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ ope
   const s = side * PIN.least;
   const bar = leaf ? [s, half, s, half] : [half, half, half, half];
   const t = side * (soft ? PIN.soft : PIN.least);
-  const square = leaf ? [side * PIN.rounder, t, r, t] : pair === 'sharp' ? [r, s, r, s] : [r, r, r, r];
+  const square = own ? own : leaf ? [side * PIN.rounder, t, r, t] : pair === 'sharp' ? [r, s, r, s] : [r, r, r, r];
   return (
     <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-pin={pair === true ? 'pair' : pair || undefined}>
       {cut ? <path d={cutFrame(at, PIN.from + side + room)} /> : <rect x={PIN.edge} y={PIN.edge} width={PIN.box - 2 * PIN.edge} height={PIN.box - 2 * PIN.edge} rx={PIN.corner} />}
