@@ -19,7 +19,7 @@ There are two shared layers and every site is built from them.
 4. Everything extends. A new need becomes a new variant or a new prop on the component that exists, in the layer it belongs to. It never becomes a second component beside the first, and never a copy inside a site.
 5. A site never writes plain HTML or its own styles where a puikit component exists, never hard-codes a colour, and never keeps its own copy of a puiapp component.
 
-No folder is called `puiapp`. The layer is `puiapp`; `app/phiapp` is the runnable app that shows it (the landing and demo, and the home of its tests), and `puiapp` is the host that serves every config app at `/<key>/`.
+The layer is the folder `puiapp/`, beside the kit's `src/`: its body in `puiapp/src` and the host that serves every config app at `/<key>/` (before the move these were `app/phi-kit` and `app/phi`); `app/phiapp` is its landing and demo, data only like every config app, and its tests are in `puiapp/test`.
 
 ## How the sites run
 
@@ -27,7 +27,6 @@ No folder is called `puiapp`. The layer is `puiapp`; `app/phiapp` is the runnabl
 |:---|:---|:---|
 | Phiora API | `localhost:4300` | launch entry `phiora` |
 | Host: the thirteen config apps | `localhost:3100/<key>/` | launch entry `phi` |
-| Phiapp alone | `localhost:3114` | launch entry `phiapp` |
 | Phiegg | `localhost:3101` | launch entry `phiegg` |
 | Phipad | `localhost:3102` | launch entry `phipad` |
 | Phidao | `localhost:3112` | launch entry `phidao` |

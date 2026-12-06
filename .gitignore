@@ -46,3 +46,5 @@ app/*/public/**/*.jpg
 app/*/public/**/*.jpeg
 app/*/public/**/*.gif
 app/*/public/**/*.avif
+# What build-all.mjs builds (every app under its key): never in git.
+app/dist-all/

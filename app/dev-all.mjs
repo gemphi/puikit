@@ -23,7 +23,7 @@ const want = process.argv.slice(2).filter((a) => a !== '--python');
 // Config apps all run inside the one host (puiapp, :3100); apps with their own code keep their own server.
 const chosen = want.length ? buildable.filter((a) => want.includes(a.key)) : buildable;
 const apps = chosen.filter((a) => !a.config);
-const hosted = chosen.some((a) => a.config);
+const hosted = (want.length ? registry.filter((a) => want.includes(a.key)) : registry).some((a) => a.config);
 
 const children = [];
 const run = (name, cwd, args, env) => {

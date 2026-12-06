@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { md5 } from '../../../puiapp/src/md5';
-import { buildIdMap, mapKeys, remapDeep, reverseOf, slugify, treeId } from '../../../puiapp/src/normalize';
+import { md5 } from '../src/md5';
+import { buildIdMap, mapKeys, remapDeep, reverseOf, slugify, treeId } from '../src/normalize';
 
 describe('client-side ids match the database', () => {
   it('md5 equals node crypto md5 (so client ids equal seed ids)', () => {

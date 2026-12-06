@@ -13,10 +13,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const registry = JSON.parse(readFileSync(join(here, '..', 'puiapp', 'src', 'registry.json'), 'utf8'));
 const DIST = join(here, 'dist-all');
 
-// The apps we can build from source here: a registry key with its own package.json + vite build.
-const buildable = registry
-  .map((a) => a.key)
-  .filter((k) => existsSync(join(here, k, 'package.json')) && existsSync(join(here, k, 'vite.config.ts')));
+// The apps built here: every config app (the one app, puiapp, under its key, with its own public/ laid in) and every
+// app that still has code of its own (its package.json + vite build).
+const ONE = join(here, '..', 'puiapp');
+const hosted = (k) => registry.some((a) => a.key === k && a.config) && existsSync(join(here, k, 'public'));
+const own = (k) => existsSync(join(here, k, 'package.json')) && existsSync(join(here, k, 'vite.config.ts'));
+const buildable = registry.map((a) => a.key).filter((k) => hosted(k) || own(k));
 // --backend python routes nginx /api/ to the phiadk container (Phiora FastAPI, :4400); default is the Node one.
 const backendIx = process.argv.indexOf('--backend');
 const backend = backendIx > -1 ? process.argv[backendIx + 1] : 'node';
@@ -28,14 +30,16 @@ if (!keys.length) { console.error('Nothing to build. Known:', buildable.join(', 
 mkdirSync(DIST, { recursive: true });
 for (const key of keys) {
   process.stdout.write(`\nbuilding ${key} … `);
-  execFileSync('npm', ['run', 'build'], {
-    cwd: join(here, key),
-    stdio: ['ignore', 'ignore', 'inherit'],
-    env: { ...process.env, PHI_BASE: `/${key}/`, VITE_PHI_API: '/api', VITE_PHI_APPS_BASE: '/' },
-  });
   const out = join(DIST, key);
   rmSync(out, { recursive: true, force: true });
-  cpSync(join(here, key, 'dist'), out, { recursive: true });
+  const env = { ...process.env, PHI_BASE: `/${key}/`, VITE_PHI_API: '/api', VITE_PHI_APPS_BASE: '/' };
+  if (own(key)) {
+    execFileSync('npm', ['run', 'build'], { cwd: join(here, key), stdio: ['ignore', 'ignore', 'inherit'], env });
+    cpSync(join(here, key, 'dist'), out, { recursive: true });
+  } else {
+    execFileSync('npx', ['vite', 'build', '--outDir', out, '--emptyOutDir'], { cwd: ONE, stdio: ['ignore', 'ignore', 'inherit'], env, shell: process.platform === 'win32' });
+    cpSync(join(here, key, 'public'), out, { recursive: true });
+  }
   console.log('ok');
 }
 

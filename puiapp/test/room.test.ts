@@ -3,8 +3,8 @@
 // keeps what the page does.
 import { describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { marksOf, memberOf, messagesOf, markedOf, spoken, useRoom, withPeople, type Live } from '../../../puiapp/src/room';
-import type { People } from '../../../puiapp/src/people';
+import { marksOf, memberOf, messagesOf, markedOf, spoken, useRoom, withPeople, type Live } from '../src/room';
+import type { People } from '../src/people';
 
 const NOW = Date.now();
 const live: Live = {
