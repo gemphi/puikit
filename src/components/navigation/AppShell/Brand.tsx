@@ -16,16 +16,18 @@ import styles from './styles.module.scss';
  *  `pair="leaf"`: the two are leaves turned toward each other: the square as in `sharp` with its top left rounder,
  *  the bar sharp at its top left and bottom right, round at the other two.
  *  `pair="soft"`: the leaf with its square's top right and bottom left rounder, between sharp and round.
+ *  In both the bar is exactly half the square's width, the square exactly half the bar's height, and the two stand
+ *  with more room at the frame's sides than over and under them.
  *  `pair="step"`: the leaf with its square's corners stepping down round it from the top left: 3, 2.5, 2, 1.5 of
  *  the pin's 24, so no two are alike and the top's two fill its side.
  *  `pair="cross"`: the same four sizes with the larger two across from each other: 3, 2, 2.5, 1.5.
  *  `pair="cut"`: the frame is cut at its foot, from its right side as far as the square's near side and as high as
  *  leaves the square its room, so the frame is a p: the bar stands in its stem, the square in its bowl. */
 export type ShellPinPair = boolean | 'sharp' | 'leaf' | 'soft' | 'step' | 'cross' | 'cut';
-const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22, step: [3, 2.5, 2, 1.5], cross: [3, 2, 2.5, 1.5] };
+const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, gap: 1.5, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22, step: [3, 2.5, 2, 1.5], cross: [3, 2, 2.5, 1.5] };
 /** A box from its top left corner, each corner by its own radius: top left, top right, bottom right, bottom left. */
 const box = (x: number, y: number, w: number, h: number, corner: number[]) => {
-  const n = (v: number) => Math.round(v * 100) / 100; const [a, b, c, d] = corner.map(n);
+  const n = (v: number) => Math.round(v * 1000) / 1000; const [a, b, c, d] = corner.map(n);
   return `M${n(x + a)} ${y}H${n(x + w - b)}A${b} ${b} 0 0 1 ${n(x + w)} ${n(y + b)}V${n(y + h - c)}A${c} ${c} 0 0 1 ${n(x + w - c)} ${n(y + h)}H${n(x + d)}A${d} ${d} 0 0 1 ${x} ${n(y + h - d)}V${n(y + a)}A${a} ${a} 0 0 1 ${n(x + a)} ${y}Z`;
 };
 /** The frame as a p: whole to `foot` down its right side, then in to `stem` and down to its own foot. No corner is
@@ -38,10 +40,15 @@ const cutFrame = (stem: number, foot: number) => {
 export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ open, pair }) => {
   const cut = pair === 'cut'; const soft = pair === 'soft'; const own = pair === 'step' || pair === 'cross' ? PIN[pair] : null; const leaf = pair === 'leaf' || soft || !!own;
   const alone = open ? PIN.wide : PIN.thin;
-  const wide = pair ? (cut ? PIN.stem : PIN.beside) : alone;
-  const side = PIN.high / 2; const at = PIN.box - PIN.from - side; const room = PIN.from - PIN.edge;
+  const side = PIN.high / 2; const room = PIN.from - PIN.edge;
+  // A leaf's and a soft's bar is half as wide as the square, as the square is half as high as the bar; the two then
+  // stand in the middle of the frame, with more room left at its sides than over and under them.
+  const slim = pair === 'leaf' || soft;
+  const wide = pair ? (cut ? PIN.stem : slim ? side / 2 : PIN.beside) : alone;
+  const left = slim ? (PIN.box - (wide + PIN.gap + side)) / 2 : PIN.from;
+  const at = slim ? left + wide + PIN.gap : PIN.box - PIN.from - side;
   // In the p the bar stands in the middle of the stem; otherwise it starts where the frame's room ends.
-  const x = cut ? (PIN.edge + at - wide) / 2 : PIN.from;
+  const x = cut ? (PIN.edge + at - wide) / 2 : left;
   const half = wide / 2; const r = side * PIN.round;
   // Each part's corners, top left first. A sharp one is never a point: it keeps the least radius.
   const s = side * PIN.least;

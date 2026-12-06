@@ -64,16 +64,36 @@ describe('ShellPin', () => {
     expect(radii(bar(container))).toEqual(barLeaf);
   });
 
-  it('step and cross: the square takes its four own sizes, the bar as in the leaf', () => {
-    const { container, rerender } = render(<ShellPin open pair="leaf" />);
-    const barLeaf = radii(bar(container));
-    rerender(<ShellPin open pair="step" />);
+  it('step and cross: the square takes its four own sizes, the bar sharp at two corners', () => {
+    const { container, rerender } = render(<ShellPin open pair="step" />);
     // Written top right, bottom right, bottom left, top left.
     expect(radii(square(container)!)).toEqual([2.5, 2, 1.5, 3]);
-    expect(radii(bar(container))).toEqual(barLeaf);
+    expect(sharp(bar(container))).toBe(2);
     rerender(<ShellPin open pair="cross" />);
     expect(radii(square(container)!)).toEqual([2, 2.5, 1.5, 3]);
-    expect(radii(bar(container))).toEqual(barLeaf);
+    expect(sharp(bar(container))).toBe(2);
+  });
+
+  it('leaf and soft: the bar is half the square in width, the square half the bar in height, the sides roomier', () => {
+    /** A drawn box's sides: left, top, right, bottom. */
+    const sides = (el: Element) => {
+      const d = el.getAttribute('d') ?? ''; const xs: number[] = []; const ys: number[] = [];
+      for (const [, op, rest] of d.matchAll(/([MHVA])([^MHVAZ]*)/g)) {
+        const v = rest.trim().split(/[ ,]+/).map(Number);
+        if (op === 'H') xs.push(v[0]); else if (op === 'V') ys.push(v[0]); else { xs.push(v[v.length - 2]); ys.push(v[v.length - 1]); }
+      }
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    };
+    for (const pair of ['leaf', 'soft'] as const) {
+      const { container, unmount } = render(<ShellPin open pair={pair} />);
+      const b = sides(bar(container)); const q = sides(square(container)!);
+      expect(b[2] - b[0]).toBeCloseTo((q[2] - q[0]) / 2, 5);
+      expect(q[3] - q[1]).toBeCloseTo((b[3] - b[1]) / 2, 5);
+      // The room left in the frame: as much at the left as at the right, and more than over and under.
+      expect(b[0]).toBeCloseTo(24 - q[2], 5);
+      expect(b[0]).toBeGreaterThan(b[1]); expect(24 - q[2]).toBeGreaterThan(24 - b[3]);
+      unmount();
+    }
   });
 
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
