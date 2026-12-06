@@ -12,6 +12,7 @@ import { useMe } from './auth';
 import type { Poll } from './poll';
 import type { Member, People, Presence } from './people';
 import type { Message } from './blocks/RoomStream';
+import type { Carried } from './media';
 import { dayOf, hourOf } from './time';
 import limit from './limit.json';
 import talk from './talk.json';
@@ -30,7 +31,7 @@ export type HostCard = { id: string; label: string; kind: 'open' | 'catalogue' |
 /** Someone with an account, as others see them. */
 export type Person = { id: string; name: string; handle?: string | null; presence?: Presence; state?: string };
 /** A message as Phiora keeps it: its id in the room, who said it (their account) and when (ms). */
-export type Said = { id: string; by: string; at: number; text?: string; image?: string[]; reply?: string; poll?: Poll };
+export type Said = { id: string; by: string; at: number; text?: string; image?: string[]; media?: Carried[]; reply?: string; poll?: Poll };
 /** What people did to one message: pinned or not, each mark with how many and whether the viewer gave it, the votes. */
 export type Marked = { pin?: boolean; mark: Record<string, { n: number; mine: boolean }>; vote: { count: number[]; mine: number[] } };
 export type Live = { key: string; kind: 'host' | 'direct' | 'own'; can: Verb[]; stamp: string; host?: HostCard; member?: string[]; message: Said[]; mark: Record<string, Marked>; people: Person[] };
@@ -86,8 +87,9 @@ export const useRoom = (app: string, room: string) => {
     live: shown, refused,
     /** Read the room again now (after the viewer's rights changed). */
     refresh: () => { stamp.current = ''; return ask.current(); },
-    /** Say something: words, a poll, answering a message. It shows at once, and as Phiora has it once it answers. */
-    send: (said: { text?: string; poll?: Poll; reply?: string }) => {
+    /** Say something: words, a poll, the files sent to the room (`media.ts`), answering a message. It shows at once,
+     *  and as Phiora has it once it answers. */
+    send: (said: { text?: string; poll?: Poll; reply?: string; media?: Carried[] }) => {
       const ref = 'm' + Date.now();
       if (live && me) setLive({ ...live, message: [...live.message, { ...said, id: ref, by: me.id, at: Date.now() }] });
       return post('', { ref, ...said });
@@ -113,7 +115,7 @@ export const useNews = (app: string): News => {
 export const markedOf = (live: Live | null, id: string): Marked => live?.mark[id] ?? NONE;
 
 /** A message of the room's people as a stream reads it: the day and the hour it was said. */
-export const spoken = (x: Said): Message => ({ id: x.id, by: x.by, day: dayOf(x.at), at: hourOf(x.at), ...(x.text ? { text: x.text } : {}), ...(x.image ? { image: x.image } : {}), ...(x.reply ? { reply: x.reply } : {}), ...(x.poll ? { poll: x.poll } : {}) });
+export const spoken = (x: Said): Message => ({ id: x.id, by: x.by, day: dayOf(x.at), at: hourOf(x.at), ...(x.text ? { text: x.text } : {}), ...(x.image ? { image: x.image } : {}), ...(x.media ? { media: x.media } : {}), ...(x.reply ? { reply: x.reply } : {}), ...(x.poll ? { poll: x.poll } : {}) });
 /** A room's messages: the app's own, then what its people wrote, never those of someone the viewer muted. */
 export const messagesOf = (own: Message[], live: Live | null, quiet: Record<string, boolean>): Message[] =>
   [...own, ...(live?.message ?? []).map(spoken)].filter((x) => !quiet[x.by]);

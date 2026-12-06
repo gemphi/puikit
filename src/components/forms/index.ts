@@ -13,3 +13,4 @@ export * from './Facets';
 export * from './ChoiceRow';
 export * from './StepForm';
 export * from './RelationPicker';
+export * from './FilePick';

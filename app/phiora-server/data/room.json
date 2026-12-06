@@ -8,7 +8,8 @@
     "invite",
     "bond",
     "follow",
-    "seen"
+    "seen",
+    "media"
   ],
   "direct": {
     "prefix": "dm-",

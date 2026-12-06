@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ArrowRight, Download, ExternalLink, Share2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Play, Share2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { Box } from '../../layout/Box';
 import { Pressable } from '../../primitives/Pressable';
@@ -10,8 +10,10 @@ import { Text } from '../../primitives/Text';
 import { usePortalTarget } from '../usePortalTarget';
 import styles from './styles.module.scss';
 
-/** One picture to look at: the file, and who posted it and when (their face, their name, the day and hour). */
-export type LightboxItem = { src: string; alt?: string; name?: string; when?: string; face?: React.ReactNode };
+/** One picture or video to look at: the file, and who posted it and when (their face, their name, the day and hour).
+ *  A video (`video`) plays with its own controls, its `poster` standing for it in the strip; `file` is the name it is
+ *  downloaded as, and `download` where the download is (the file itself where not said). */
+export type LightboxItem = { src: string; alt?: string; name?: string; when?: string; face?: React.ReactNode; video?: boolean; poster?: string; file?: string; download?: string };
 
 /** Words the viewer says; English by default. */
 export type LightboxLabels = { close: string; prev: string; next: string; zoom: string; fit: string; share: string; shared: string; download: string; open: string; strip: string };
@@ -29,7 +31,7 @@ export type LightboxProps = {
 };
 
 /**
- * A picture opened from where it was posted, over the whole app, which stays dimmed behind it: who posted it and when
+ * A picture or a video opened from where it was posted, over the whole app, which stays dimmed behind it: who posted it and when
  * at the top left; its tools at the top right (larger and back, share, download, open in a new tab) and the way out
  * beside them; the picture whole in the middle; the one before and the one after at the sides (and with the arrow
  * keys); and at the foot a strip of every picture there is to step through, the one shown marked. Escape or a press
@@ -67,13 +69,15 @@ export const Lightbox: React.FC<LightboxProps> = ({ list, index, onIndex, onClos
     const done = navigator.share ? navigator.share({ url }) : navigator.clipboard?.writeText(url).then(() => setTold(true));
     done?.catch(() => undefined);
   };
-  const file = shown.src.split(/[?#]/)[0].split('/').pop() || 'picture';
+  const file = shown.file ?? (shown.src.split(/[?#]/)[0].split('/').pop() || 'picture');
 
   const view = (
     <Box className={styles.root} role="dialog" aria-modal="true" aria-label={label}>
       <Box className={styles.veil} onClick={onClose} aria-hidden="true" />
       <Box className={cn(styles.stage, large && styles.large)} onClick={(e: React.MouseEvent) => { if (e.target === e.currentTarget) onClose(); }}>
-        <img className={styles.picture} src={shown.src} alt={shown.alt ?? ''} onClick={() => setLarge(!large)} />
+        {shown.video
+          ? <video key={shown.src} className={styles.picture} src={shown.src} poster={shown.poster} aria-label={shown.alt} controls autoPlay playsInline preload="metadata" />
+          : <img className={styles.picture} src={shown.src} alt={shown.alt ?? ''} onClick={() => setLarge(!large)} />}
       </Box>
       {(shown.name || shown.when) && (
         <Box className={styles.who}>
@@ -86,9 +90,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ list, index, onIndex, onClos
       )}
       <Box className={styles.top}>
         <Box className={styles.tools} role="toolbar" aria-label={label}>
-          <Pressable className={styles.tool} onClick={() => setLarge(!large)} aria-pressed={large} aria-label={large ? W.fit : W.zoom} title={large ? W.fit : W.zoom}>{large ? <ZoomOut size={18} /> : <ZoomIn size={18} />}</Pressable>
+          {!shown.video && <Pressable className={styles.tool} onClick={() => setLarge(!large)} aria-pressed={large} aria-label={large ? W.fit : W.zoom} title={large ? W.fit : W.zoom}>{large ? <ZoomOut size={18} /> : <ZoomIn size={18} />}</Pressable>}
           <Pressable className={styles.tool} onClick={share} aria-label={told ? W.shared : W.share} title={told ? W.shared : W.share}><Share2 size={18} /></Pressable>
-          <Pressable className={styles.tool} href={shown.src} {...({ download: file } as object)} aria-label={W.download} title={W.download}><Download size={18} /></Pressable>
+          <Pressable className={styles.tool} href={shown.download ?? shown.src} {...({ download: file } as object)} aria-label={W.download} title={W.download}><Download size={18} /></Pressable>
           <Pressable className={styles.tool} href={shown.src} {...({ target: '_blank', rel: 'noreferrer' } as object)} aria-label={W.open} title={W.open}><ExternalLink size={18} /></Pressable>
         </Box>
         <Pressable className={styles.round} onClick={onClose} aria-label={W.close} title={W.close}><X size={20} /></Pressable>
@@ -100,7 +104,10 @@ export const Lightbox: React.FC<LightboxProps> = ({ list, index, onIndex, onClos
         <Box ref={strip} className={styles.strip} role="tablist" aria-label={W.strip}>
           {list.map((it, i) => (
             <Pressable key={it.src + i} className={cn(styles.thumb, i === at && styles.on)} role="tab" aria-selected={i === at} current={i === at} onClick={() => go(i)} aria-label={[it.name, it.when].filter(Boolean).join(', ') || String(i + 1)}>
-              <img src={it.src} alt="" loading="lazy" decoding="async" />
+              {!it.video ? <img src={it.src} alt="" loading="lazy" decoding="async" />
+                : it.poster ? <img src={it.poster} alt="" loading="lazy" decoding="async" />
+                : <video src={it.src} preload="metadata" muted playsInline aria-hidden="true" />}
+              {it.video && <Box as="span" className={styles.play} aria-hidden="true"><Play size={14} /></Box>}
             </Pressable>
           ))}
         </Box>

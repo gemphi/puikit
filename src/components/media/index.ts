@@ -11,3 +11,4 @@ export * from './PhiSvg';
 export * from './FocusBand';
 export * from './CardStage';
 export * from './Screen';
+export * from './Clip';

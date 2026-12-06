@@ -9,7 +9,9 @@
 //
 //   GET  /room/<app>/<room>?seen=<stamp>  { key, kind, can, stamp, host?, member?, message, mark, people } — or
 //                                         { same, stamp } when nothing changed since that stamp (pages ask often)
-//   POST /room/<app>/<room>               { ref, text?, image?, reply?, poll? } → 201 { message }   (write)
+//   POST /room/<app>/<room>               { ref, text?, image?, media?, reply?, poll? } → 201 { message }   (write)
+//                                         `media`: the ids of files the writer sent to the room (media.mjs), each
+//                                         carried as the server keeps it: { id, kind, type, name, size, w?, h?, ms? }
 //   POST /room/<app>/<room>/mark          { message, icon, on } → { mark }   (see)
 //   POST /room/<app>/<room>/pin           { message, on } → { mark }         (pin)
 //   POST /room/<app>/<room>/vote          { message, pick: [i] } → { mark }  (see)
@@ -68,7 +70,7 @@ const pollOf = (p) => {
   return { question, answer, many: !!p.many, made: Date.now(), minutes };
 };
 /** A message as the apps read it: its id in the room, who said it and when (ms), and what. */
-const said = (x) => ({ id: x.ref, by: x.ownerId, at: x.at, ...Object.fromEntries(['text', 'image', 'reply', 'poll'].filter((k) => x[k] != null).map((k) => [k, x[k]])) });
+const said = (x) => ({ id: x.ref, by: x.ownerId, at: x.at, ...Object.fromEntries(['text', 'image', 'media', 'reply', 'poll'].filter((k) => x[k] != null).map((k) => [k, x[k]])) });
 
 /** Rooms and the hosts they are in, for the routes of rooms, hosts and bonds. */
 export function createRooms({ store, appsDir, editors }) {
@@ -77,6 +79,8 @@ export function createRooms({ store, appsDir, editors }) {
   const boot = Date.now(); const stamps = new Map(); const seen = new Map(); const hits = new Map(); let rules = 0;
   /** Who hears that a room was read (news.mjs marks it read). */
   const readers = [];
+  /** What tells a message which files it carries (media.mjs); none until it is set. */
+  let carry = async () => [];
   const bump = (key) => stamps.set(key, (stamps.get(key) ?? boot) + 1);
   /** A room's stamp: what was said and done in it, what any host's rule became (what one may do changes with it),
    *  and the minute, so people's status and presence are answered afresh at least that often. */
@@ -177,7 +181,8 @@ export function createRooms({ store, appsDir, editors }) {
     if (text.length > MOST.text) no(413, 'too_long');
     const image = Array.isArray(body.image) ? body.image.filter((x) => typeof x === 'string' && x.length <= 512).slice(0, MOST.image) : [];
     const poll = body.poll ? pollOf(body.poll) : null;
-    if (!text && !image.length && !poll) no(400, 'empty');
+    const media = await carry(u, r, body.media);
+    if (!text && !image.length && !media.length && !poll) no(400, 'empty');
     const reply = typeof body.reply === 'string' && REF.test(body.reply) ? body.reply : null;
     const id = idOf('message', r.key + ':' + ref);
     return lock(id, async () => {
@@ -185,7 +190,7 @@ export function createRooms({ store, appsDir, editors }) {
       if (had) return had.doc.ownerId === u.id ? said(had.doc) : no(409, 'bad_ref');
       const to = await addressed(u, r, text, reply);
       const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, byName: u.name ?? '', byHandle: u.handle ?? null, at: Date.now(),
-        ...(text ? { text } : {}), ...(image.length ? { image } : {}), ...(reply ? { reply } : {}), ...(poll ? { poll } : {}), ...to };
+        ...(text ? { text } : {}), ...(image.length ? { image } : {}), ...(media.length ? { media } : {}), ...(reply ? { reply } : {}), ...(poll ? { poll } : {}), ...to };
       await save('message', doc, u, 'create', Object.keys(doc));
       if (r.kind === 'direct') await meet(r, u, doc.at);
       bump(r.key); return said(doc);
@@ -243,7 +248,9 @@ export function createRooms({ store, appsDir, editors }) {
 
   return { places, lock, save, guard, rate, editor, hostOf, inHost, whoIn, ruleFor, verbsIn, verbsOf, roomOf, read, write, mark, directs, direct, personOf, peopleOf, bump, idOf,
     /** Be told each time someone reads a room, and up to when. */
-    onRead: (f) => readers.push(f) };
+    onRead: (f) => readers.push(f),
+    /** Be the one that tells a message the files it carries. */
+    onCarry: (f) => { carry = f; } };
 }
 
 /** Answer `route` when it is a room's; otherwise leave the response open for the next routes. */
