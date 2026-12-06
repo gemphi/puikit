@@ -408,4 +408,45 @@
   .phi-screens .row, .phi-screens .group, .phi-screens .media, .phi-screens .reel { border-bottom-left-radius: 8px; }
   
   .phi-screens .panel, .phi-screens .tabs, .phi-screens .compartment { border-bottom-left-radius: 11px; }
+  /* The flutes on the box's short walls: six, thick and round, soft, fading away from the edge
+     (down from the top edge, up from the bottom one). They replace the thin lines. */
+  .phi-screens { --flutes: 6; --flute-wide: 6px; --flute-long: 15px; }
+  
+  .phi-screens .tray, .phi-screens.dark .tray, .phi-screens .tray.landscape, .phi-screens.dark .tray.landscape { --flute: linear-gradient(transparent, transparent); position: relative; }
+  
+  .phi-screens .tray:not(.landscape) { padding-top: 20px; padding-bottom: 20px; }
+  
+  .phi-screens .tray.landscape { padding-left: 22px; padding-right: 22px; }
+  
+  .phi-screens .flutes { position: absolute; display: flex; justify-content: space-around; pointer-events: none; }
+  
+  .phi-screens .flutes i { display: block; border-radius: 999px; }
+  
+  .phi-screens .tray:not(.landscape) > .flutes { left: 34px; right: 34px; height: var(--flute-long); }
+  
+  .phi-screens .tray:not(.landscape) > .flutes.a { top: 3px; }  .phi-screens .tray:not(.landscape) > .flutes.b { bottom: 3px; }
+  
+  .phi-screens .tray:not(.landscape) > .flutes i { width: var(--flute-wide); height: 100%; }
+  
+  .phi-screens .tray:not(.landscape) > .flutes.a i { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)); }
+  
+  .phi-screens .tray:not(.landscape) > .flutes.b i { background: linear-gradient(0deg, rgba(255,255,255,.95), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)); }
+  
+  .phi-screens .tray.landscape > .flutes { top: 34px; bottom: 34px; width: var(--flute-long); flex-direction: column; }
+  
+  .phi-screens .tray.landscape > .flutes.a { left: 3px; }  .phi-screens .tray.landscape > .flutes.b { right: 3px; }
+  
+  .phi-screens .tray.landscape > .flutes i { height: var(--flute-wide); width: 100%; }
+  
+  .phi-screens .tray.landscape > .flutes.a i { background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)); }
+  
+  .phi-screens .tray.landscape > .flutes.b i { background: linear-gradient(270deg, rgba(255,255,255,.95), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)); }
+  
+  .phi-screens.dark .tray:not(.landscape) > .flutes.a i { background: linear-gradient(180deg, rgba(140,175,255,.45), rgba(140,175,255,.16) 45%, rgba(140,175,255,0)); }
+  
+  .phi-screens.dark .tray:not(.landscape) > .flutes.b i { background: linear-gradient(0deg, rgba(140,175,255,.45), rgba(140,175,255,.16) 45%, rgba(140,175,255,0)); }
+  
+  .phi-screens.dark .tray.landscape > .flutes.a i { background: linear-gradient(90deg, rgba(140,175,255,.45), rgba(140,175,255,.16) 45%, rgba(140,175,255,0)); }
+  
+  .phi-screens.dark .tray.landscape > .flutes.b i { background: linear-gradient(270deg, rgba(140,175,255,.45), rgba(140,175,255,.16) 45%, rgba(140,175,255,0)); }
 

@@ -107,12 +107,26 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     </div>);
 };
 
+/** The box's short walls are fluted, as the lunch box's are: a few thick, round ridges at each end, gone before they
+ *  reach the compartments. How many is the look's (`--flutes`), read once the box is drawn. */
+const Flutes: React.FC = () => {
+  const at = React.useRef<HTMLDivElement>(null);
+  const [count, setCount] = React.useState(6);
+  React.useLayoutEffect(() => {
+    const n = Number(getComputedStyle(at.current?.closest('.phi-screens') ?? document.documentElement).getPropertyValue('--flutes'));
+    if (n > 0) setCount(n);
+  }, []);
+  const ridges = Array.from({ length: count }, (_, i) => <i key={i} />);
+  return <><div ref={at} className="flutes a">{ridges}</div><div className="flutes b">{ridges}</div></>;
+};
+
 /** The lunch box, shut for a cover and open for any other screen; open, what is between its top and its foot scrolls. */
 const Box: React.FC<{ h: Hand; screen: string }> = ({ h, screen }) => {
   if (isCover(h.s, screen)) return (
     <div className="tray shut">
       <div className="panel"><Rows h={h} screen={screen} skip={(n) => n.startsWith('foot')} /></div>
       <div className="tabs"><Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} /></div>
+      <Flutes />
     </div>);
   const top = partsOf(h.s, screen).some((p) => p.row === 'top');
   return (
@@ -122,6 +136,7 @@ const Box: React.FC<{ h: Hand; screen: string }> = ({ h, screen }) => {
         <div className="scroll"><Rows h={h} screen={screen} skip={(n) => n === 'top' || n.startsWith('foot')} /></div>
         <Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} />
       </div>
+      <Flutes />
     </div>);
 };
 
@@ -139,4 +154,5 @@ const OpenBox: React.FC<{ h: Hand; screen: string; flow: string }> = ({ h, scree
       <div className="basemid"><Rows h={h} screen={screen} skip={(n, parts) => n === 'top' || n.startsWith('foot') || parts.some((p) => p.part === 'space')} /></div>
       <div className="basefoot"><Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} /></div>
     </div>
+    <Flutes />
   </div>);
