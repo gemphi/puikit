@@ -380,4 +380,23 @@
   .phi-screens .frame .screen { height: 760px; min-height: 0; background: var(--ground-light), var(--ground); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
   
   .phi-screens .frame > .name { text-align: center; color: var(--quiet); font-size: 14px; margin-top: 8px; }
+  /* Later rules of the day: these come last so they hold. */
+  /* A radio is grey until it is picked. */
+  .phi-screens .radio input:not(:checked) { box-shadow: inset 0 0 0 2px #c2cad8; }
+  
+  .phi-screens.dark .radio input:not(:checked) { box-shadow: inset 0 0 0 2px #46536f; }
+  /* Small buttons are grounds too, lit against the row that holds them. */
+  .phi-screens .small { background: linear-gradient(var(--dir), rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 30%, rgba(255,255,255,0) 64%), rgba(47, 107, 255, .08); }
+  
+  .phi-screens.dark .small { background: linear-gradient(var(--dir), rgba(140,175,255,.28) 0%, rgba(140,175,255,.1) 30%, rgba(140,175,255,0) 64%), rgba(140,175,255,.06); }
+  /* The beak: a person's picture is cut like a chat message at its bottom left -
+     straight down its left side to a point, its bottom edge curving slightly up
+     from the point. Only on these icons. */
+  .phi-screens .picture, .phi-screens .photo { border-radius: 0;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50A50 50 0 0 1 100 50A50 50 0 0 1 50 100Q24 92 0 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50A50 50 0 0 1 100 50A50 50 0 0 1 50 100Q24 92 0 100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  /* A block's ground keeps less of its corner at the bottom left (a share of .35). */
+  .phi-screens .row, .phi-screens .group, .phi-screens .media, .phi-screens .reel { border-bottom-left-radius: 8px; }
+  
+  .phi-screens .panel, .phi-screens .tabs, .phi-screens .compartment { border-bottom-left-radius: 11px; }
 

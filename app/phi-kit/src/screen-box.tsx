@@ -29,7 +29,7 @@ const walk = (at: string) => {
 /** LIGHT: every ground runs opposite to the ground it sits on. The screen is lit from the left; the lid's panel from
  *  below and its foot from above; under them each child turns the other way. The board's rule, by the same walk. */
 const OPPOSITE: Record<string, string> = { l: 'r', r: 'l', u: 'd', d: 'u' };
-const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel';
+const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small';
 const light = (node: Element, side: string) => {
   for (const child of Array.from(node.children)) {
     let mine = side;
