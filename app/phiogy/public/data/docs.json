@@ -113,7 +113,7 @@
       "Open the Phiogy folder and double-click phiogy.exe.",
       "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway.",
       "After Run anyway, the window opens in front of your other windows within a few seconds, at the sign-in page.",
-      "The sign-in page covers the window until you sign in: choose Join or Sign in, type your email, then the six digits mailed to you. There is no password.",
+      "The sign-in page covers the window until you sign in: type your username or email, then the six digits mailed to you. There is no password.",
       "To update, download the new zip and put its Phiogy folder in place of the old one. Your choices stay, because they are kept in your own user folders."
      ],
      "part": [
@@ -227,11 +227,11 @@
      "lead": "One account opens every Phi app and site: Phiogy, Phiegg, Phipad, Phisum, the world sites and the rest. You sign in on phiogy.com, and every other site is handed the sign-in.",
      "step": [
       "Press Sign in on any Phi site. On phiogy.com the account window opens where you are. On another site you go to phiogy.com, sign in, and come straight back, signed in there too.",
-      "To join, choose Join, type your email and the six digits mailed to you, then the name and handle you go by, and an invitation code if you have one. Without a code you are on the list until you are let in.",
+      "To join, type your email and the six digits mailed to you: the code makes your account. Then give the name and handle you go by, and an invitation code if you have one. Without a code you are on the list until you are let in.",
       "A handle is 3 to 30 characters: letters, digits, dots and underscores, starting with a letter or a digit. It is kept in lowercase, and nobody else can have it.",
       "A name is 1 to 60 characters.",
-      "There is no password: each sign-in is a six-digit code mailed to your email. Phone numbers come once codes can be sent by text.",
-      "To sign in, choose Sign in and type your email, or your handle: the code goes to the account's email. After many tries in 15 minutes, sign-in waits a few minutes."
+      "There is no password: each sign-in is a six-digit code mailed to your email.",
+      "To sign in, type your username or email: the code goes to the account's email. After many tries in 15 minutes, sign-in waits a few minutes."
      ],
      "part": [
       {
@@ -362,7 +362,7 @@
       {
        "head": "The account routes",
        "list": [
-        "POST /auth/code { login } and POST /auth/code/take { login, code }: a six-digit code mailed to the email (or to the handle's email), and signing in with it; the first code of an address makes the account, keeping the guest's state. A phone number answers 501 until codes can be texted.",
+        "POST /auth/code { login } and POST /auth/code/take { login, code }: a six-digit code mailed to the email (or to the handle's email), and signing in with it; the first code of an address makes the account, keeping the guest's state.",
         "POST /auth/profile { name, handle }: the name and handle a joining account goes by; a handle taken answers 409.",
         "POST /auth/logout: ends the session; the next request starts a new guest.",
         "POST /auth/email { email }, then POST /auth/verify { token } or { code }: confirm an email with the mailed link or six-digit code, good once, for 24 hours.",
@@ -682,7 +682,7 @@
       "Open the downloaded phiogy.apk. Android asks whether the browser may install apps: allow it for this once.",
       "Press Install. If the phone warns about an app from outside the store, choose to install it anyway.",
       "Open Phiogy. It shows its blue start screen, then Sign in to Phiogy.",
-      "Sign in as on phiogy.com: Join or Sign in, your email, and the six digits mailed to you."
+      "Sign in as on phiogy.com: your username or email, and the six digits mailed to you."
      ],
      "part": [
       {

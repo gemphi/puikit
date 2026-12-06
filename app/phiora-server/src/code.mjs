@@ -2,8 +2,7 @@
 // it to the address (Phiora never sees it); the person types it back, Phione says whether it is the one, and Phiora
 // signs in the account that address belongs to, or, the first time, makes one: the guest becomes it, the address
 // proven, a handle made from it, no password. Joining, the person then says the name and handle it goes by. A handle
-// with no address on it gets no code, but is answered as if it did, so nobody can learn which handles have one. Phione
-// only mails: a phone number is refused in words that say so (data/code.json `phone`), until it can text a code.
+// with no address on it gets no code, but is answered as if it did, so nobody can learn which handles have one.
 //
 //   POST /auth/code        { login, app? }   a code to the address of that email or handle
 //   POST /auth/code/take   { login, code }   the code: signed in, or the account made ({ new: true })
@@ -17,7 +16,6 @@ import { phioneFromEnv } from './phione.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 export const CODE_DATA = JSON.parse(readFileSync(join(here, '..', 'data', 'code.json'), 'utf8'));
 const WORD = CODE_DATA.refuse;
-const PHONE = new RegExp(CODE_DATA.phone);
 
 /** A free handle made from an address: its first part (before any +), letters, digits, dots and underscores, a number after it when taken. */
 export async function handleFrom(email, taken) {
@@ -66,7 +64,6 @@ export function createCode({ env = process.env, fetchImpl = fetch }) {
     const body = (await readBody(req)) || {};
     const login = String(body.login || '').trim().replace(/^@/, '').toLowerCase();
     if (!login) return refuse(send, res, 400, 'login');
-    if (PHONE.test(login)) return refuse(send, res, 501, 'phone');
     if (!phione.at) return refuse(send, res, 503, 'phione');
     const to = await addressOf(login, accountOf);
 

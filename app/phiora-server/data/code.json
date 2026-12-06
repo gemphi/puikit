@@ -1,14 +1,12 @@
 {
-  "_": "Signing in, or making an account, by a code mailed (src/code.mjs). Phione makes, mails and checks the codes (its data/code.tsv: digits, how long a code works, tries, the letter); Phiora decides who the code signs in, and makes the account the first time. How many asks one place may make, the app a code is for, what a phone number looks like (Phione cannot text a code yet, so one is refused in words that say so), and every word said, the name and handle a joining person gives included. Read once at start.",
+  "_": "Signing in, or making an account, by a code mailed (src/code.mjs). Phione makes, mails and checks the codes (its data/code.tsv: digits, how long a code works, tries, the letter); Phiora decides who the code signs in, and makes the account the first time. How many asks one place may make, the app a code is for, and every word said, the name and handle a joining person gives included. Read once at start.",
   "app": "Phiogy",
-  "phone": "^[+]?[0-9][0-9 ().-]{5,}$",
   "limit": { "max": 12, "windowMinutes": 15 },
   "refuse": {
     "throttled": "Too many tries - wait a few minutes.",
     "login": "Give your email, or your handle.",
     "code": "That code is wrong or has run out.",
     "phione": "Codes cannot be sent just now - try again soon.",
-    "phone": "Codes by text are not here yet - choose Email for now.",
     "signed_in": "Sign out first to make another account.",
     "sign_in": "Sign in first.",
     "bad_handle": "Handle: 3-30 characters, letters, numbers, dots or underscores.",

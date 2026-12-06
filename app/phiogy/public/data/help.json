@@ -85,9 +85,8 @@
      "lead": "Phiogy runs on Phiace: one account for every Phi app. On the web you can look round without one, but an account keeps what you write, save and buy in every browser where you sign in.",
      "step": [
       "Press Sign in at the top right. On phiogy.com the Your Phi One account window opens; from another Phi site, Phiogy takes you to phiogy.com and brings you back after.",
-      "Choose Join at the top of the window, and Email under it.",
       "Type your email and press Send me a code.",
-      "Type the six digits from the mail. It goes on by itself once all six are in.",
+      "Type the six digits from the mail. It goes on by itself once all six are in, and the code makes your account.",
       "Under What should we call you?, type your name as others will see it, up to 60 characters, and your handle: 3 to 30 letters, numbers, dots or underscores. Capitals become small letters.",
       "Type an invitation code if you have one, then press Join. With a code you are in at once; without one you are on the list until you are let in."
      ],
@@ -102,8 +101,7 @@
        "head": "If it does not work",
        "list": [
         "That handle is taken: somebody has it already. Try another.",
-        "That code is wrong or has run out: press Send again for a new one.",
-        "Codes by text are not here yet: choose Email for now."
+        "That code is wrong or has run out: press Send again for a new one."
        ]
       },
       {
@@ -116,7 +114,7 @@
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "The window opens on Join Phiogy, with the same tabs, the same code and the same name and handle page as the web."
+        "The window opens on Sign in to Phiogy: the same screen, the same code and the same name and handle page as the web and the phone."
        ]
       }
      ],
@@ -128,11 +126,11 @@
     {
      "id": "signin",
      "title": "Sign in and out",
-     "lead": "Sign in with your email, or your handle, and the six digits mailed to you. Every Phi app signs in at phiogy.com, so the one account opens them all.",
+     "lead": "Sign in with your username or email, and the six digits mailed to you. Every Phi app signs in at phiogy.com, so the one account opens them all.",
      "step": [
       "Press Sign in at the top right.",
       "On phiogy.com the Your Phi One account window opens. On another Phi site, Phiogy takes you to phiogy.com first; if you are signed in there already, it sends you straight back with nothing to type.",
-      "Choose Sign in at the top of the window, type your email or your handle, and press Send me a code, or Enter.",
+      "Type your username or email, and press Send me a code, or Enter.",
       "Type the six digits from the mail: you are signed in once all six are in.",
       "If you came from another Phi site, Phiogy sends you back to the page you were on, signed in.",
       "To sign out, press your face at the top right and press Sign out, under your name."
@@ -157,7 +155,7 @@
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "The window stays covered by the sign-in page until you sign in: Sign in, your email, and the six digits. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, check your connection and press Try again."
+        "The window stays covered by the sign-in page until you sign in: your username or email, and the six digits. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, check your connection and press Try again."
        ]
       }
      ],
@@ -1971,10 +1969,9 @@
      "title": "Sign in with a code",
      "lead": "Phiogy has no password. Each time you sign in, a six-digit code is mailed to your email, and the code signs you in.",
      "step": [
-      "On the sign-in page, choose Sign in (or Join, the first time), and Email under it.",
-      "Type your email, or your handle, and press Send me a code.",
+      "On the sign-in page, type your username or email, and press Send me a code.",
       "Check your mail: type the six digits. It goes on by itself once all six are in.",
-      "No mail? Press Send again. Typed the wrong address? Press Change email."
+      "No mail? Press Send again. Typed it wrong? Press Change."
      ],
      "part": [
       {
@@ -1988,7 +1985,6 @@
        "list": [
         "A code works once and runs out after a few minutes. Asking again makes the earlier code stop working.",
         "A code to a handle goes only to that account's email. The page says the same either way, so nobody can tell which handles have one.",
-        "Phone numbers are not here yet: codes go by email until they can be sent by text.",
         "After many tries, Phiogy makes you wait a few minutes.",
         "Signing in for every Phi app happens at phiogy.com. From another Phi site, Sign in takes you there and brings you back."
        ]
@@ -2052,7 +2048,7 @@
       "Keep the Phiogy folder wherever you like. Leave the asset folder beside phiogy.exe: the program needs it.",
       "Open phiogy.exe.",
       "If Windows shows Windows protected your PC, press More info, then Run anyway. Windows says the publisher is unknown because the program is not signed.",
-      "Sign in on the page that covers the window: Join or Sign in, your email, and the six digits mailed to you.",
+      "Sign in on the page that covers the window: your username or email, and the six digits mailed to you.",
       "If Windows Firewall asks about Phiogy, allow it on private networks."
      ],
      "part": [

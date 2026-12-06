@@ -101,18 +101,6 @@ test('a handle is made from an address', async () => {
   assert.equal(await handleFrom('_sam@example.com', taken(new Set(['sam', 'sam2']))), 'sam3');
 });
 
-test('a phone number is refused in words that say codes by text are not here yet, and Phione is not asked', async () => {
-  const phione = await fakePhione();
-  const { phiora, client } = await start({ PHI_AUTH: phione.at, PHI_MAIL_KEY: 'shared-word' });
-  try {
-    const c = await client();
-    const said = await c('POST', '/auth/code', { login: '+27 82 555 0100' });
-    assert.deepEqual([said.status, said.body.error], [501, 'phone']);
-    assert.match(said.body.message, /Email/);
-    assert.equal(phione.heard.length, 0, 'nothing went to Phione');
-  } finally { phiora.server.close(); phione.server.close(); }
-});
-
 test('joining: the account a code made takes the name and handle the person gives; a taken handle is refused', async () => {
   const phione = await fakePhione();
   const { phiora, client } = await start({ PHI_AUTH: phione.at, PHI_MAIL_KEY: 'shared-word' });
