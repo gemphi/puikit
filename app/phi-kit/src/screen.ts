@@ -98,8 +98,11 @@ export const stepsOf = (s: Screens, flow: string) => s.records.filter((r) => r.k
 export const stepAt = (s: Screens, flow: string, screen: string) => stepsOf(s, flow).findIndex((r) => r.go === screen.split('@')[0]);
 /** A flow's heading: the name of the `flow` record whose go is the flow's kind. */
 export const flowHead = (s: Screens, flow: string) => s.records.find((r) => r.kind === 'flow' && r.go === flow)?.name ?? '';
-/** A record's fields put into words: `{name}` becomes the record's name. Without a record the words stand. */
-export const fill = (words: string, rec?: Rec) => (rec ? words.replace(/\{(\w+)\}/g, (_, k: string) => rec[k] ?? '') : words);
+/** A record's fields put into words: `{name}` is the row's own record's (a list's), and `{kind.field}` is the record
+ *  the screen is about (`about`: the one open, `me` the person signed in). Without a record a `{name}` stands. */
+export const fill = (words: string, rec?: Rec, about?: (kind: string) => Rec | undefined) => words
+  .replace(/\{(\w+)\.(\w+)\}/g, (_, kind: string, k: string) => about?.(kind)?.[k] ?? '')
+  .replace(/\{(\w+)\}/g, (m, k: string) => (rec ? rec[k] ?? '' : m));
 /** A screen's parts by row, the rows in the order they are first named: parts that share a row name are one region. */
 export const rowsOf = (parts: Part[]) => [...new Set(parts.map((p) => p.row))].map((name) => ({ name, parts: parts.filter((p) => p.row === name) }));
 export const partsOf = (s: Screens, screen: string) => s.parts.filter((p) => p.screen === screen);

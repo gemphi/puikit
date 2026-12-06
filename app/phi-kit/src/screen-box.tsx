@@ -1,7 +1,8 @@
 import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
 import { apiUrl } from './api';
-import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Screens } from './screen';
+import { useMe } from './auth';
+import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Rec, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
 import words from './words.json';
@@ -30,7 +31,7 @@ const walk = (at: string) => {
 /** LIGHT: every ground runs opposite to the ground it sits on. The screen is lit from the left; the lid's panel from
  *  below and its foot from above; under them each child turns the other way. The board's rule, by the same walk. */
 const OPPOSITE: Record<string, string> = { l: 'r', r: 'l', u: 'd', d: 'u' };
-const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small';
+const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small, .mark';
 const light = (node: Element, side: string) => {
   for (const child of Array.from(node.children)) {
     let mine = side;
@@ -47,6 +48,14 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   const [surface, setSurface] = useLayout('screen-surface', SURFACES[0]);
   const { isDark } = usePuiTheme();
   const [held, setHeld] = React.useState<Record<string, string>>({});
+  // The records the screens are about: each kind's one opened from a list, `me` the person signed in; with none open,
+  // the kind's first record stands in, as on the board.
+  const [open, setOpen] = React.useState<Record<string, Rec>>({});
+  const me = useMe();
+  const about = (kind: string): Rec | undefined => {
+    if (kind === 'me' && me && !me.guest) return { kind, name: me.name, note: me.handle ? '@' + me.handle : '', go: '-', initial: me.name.slice(0, 1).toUpperCase() };
+    return open[kind] ?? s.records.find((r) => r.kind === kind);
+  };
   const [fault, setFault] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const back = React.useMemo(() => walk(at), [at]);
@@ -55,8 +64,10 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   React.useLayoutEffect(() => { for (const id of ['screen', 'trail', 'flow']) { const e = root.current?.querySelector('#' + id); if (e) light(e, 'l'); } });
 
   const keep = (screen: string, value: string) => setHeld((h) => ({ ...h, [screen]: value }));
-  const press = (to: string, from: string): void => {
+  const press = (to: string, from: string, rec?: Rec): void => {
     if (busy) return;
+    // A list's item pressed opens its record: the screen it goes to is about it.
+    if (rec && goOf(to).to === 'screen') setOpen((o) => ({ ...o, [rec.kind]: rec }));
     // Enter in a field is the screen's own button.
     if (to === 'enter') { const b = s.parts.find((p) => p.screen === version(s, from, mode) && p.part === 'button'); if (b) press(b.go, from); return; }
     const g = goOf(to);
@@ -77,7 +88,7 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
       go(g.value);
     });
   };
-  const hand: Hand = { s, held, keep, press, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
+  const hand: Hand = { s, held, keep, press, about, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
 
   const drawn = version(s, at, mode);
   const flow = flowOf(s, drawn);
