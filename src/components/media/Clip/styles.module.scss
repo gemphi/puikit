@@ -9,5 +9,5 @@
 .play {
   position: absolute; inset: 0; margin: auto; width: 2.75rem; height: 2.75rem; border-radius: 50%;
   display: grid; place-items: center; pointer-events: none; color: var(--phi-color-text);
-  background-image: var(--phi-glass-to-across); backdrop-filter: var(--phi-glass-blur); -webkit-backdrop-filter: var(--phi-glass-blur);
+  background-image: var(--phi-label-strong);
 }

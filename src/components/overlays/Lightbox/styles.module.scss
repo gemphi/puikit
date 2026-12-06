@@ -69,7 +69,7 @@
 .play {
   position: absolute; inset: 0; margin: auto; width: 1.5rem; height: 1.5rem; border-radius: 50%;
   display: grid; place-items: center; pointer-events: none;
-  background-image: var(--phi-glass-to-across); backdrop-filter: var(--phi-glass-blur); color: var(--phi-color-text);
+  background-image: var(--phi-label-strong); color: var(--phi-color-text);
 }
 .on { opacity: 1; outline: 2px solid var(--phi-color-text); outline-offset: -2px; }
 
