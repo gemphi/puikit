@@ -84,8 +84,8 @@ describe('ShellPin', () => {
       }
       return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     };
-    for (const pair of ['leaf', 'soft'] as const) {
-      const { container, unmount } = render(<ShellPin open pair={pair} />);
+    for (const pair of ['leaf', 'soft', [3, 1.4, 1.5, 1.3]] as const) {
+      const { container, unmount } = render(<ShellPin open pair={pair as 'leaf' | 'soft' | number[]} />);
       const b = sides(bar(container)); const q = sides(square(container)!);
       expect(b[2] - b[0]).toBeCloseTo((q[2] - q[0]) / 2, 5);
       expect(q[3] - q[1]).toBeCloseTo((b[3] - b[1]) / 2, 5);
@@ -94,6 +94,15 @@ describe('ShellPin', () => {
       expect(b[0]).toBeGreaterThan(b[1]); expect(24 - q[2]).toBeGreaterThan(24 - b[3]);
       unmount();
     }
+  });
+
+  it('given four corners: the square takes them, top left first, scaled down together where they cannot fit', () => {
+    const { container, rerender } = render(<ShellPin open pair={[3, 1.4, 1.7, 1.3]} />);
+    // Written top right, bottom right, bottom left, top left.
+    expect(radii(square(container)!)).toEqual([1.4, 1.7, 1.3, 3]);
+    expect(sharp(bar(container))).toBe(2);
+    rerender(<ShellPin open pair={[11, 11, 0, 0]} />);
+    expect(radii(square(container)!)).toEqual([2.75, 0, 0, 2.75]);
   });
 
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {

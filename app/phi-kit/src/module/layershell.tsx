@@ -19,12 +19,13 @@ const PALE = 66; const DEEP = 20;
 // The kit's pin, by the names an address or the data may say: the bar alone, with its square, the square sharp at
 // two corners, both parts leaves, the frame cut to a p.
 type Pin = React.ComponentProps<typeof ShellPin>['pair'];
+const CORNERS = /^\d+(\.\d+)?(,\d+(\.\d+)?){3}$/;
 const PINS: Record<string, Pin> = { bar: false, pair: true, sharp: 'sharp', leaf: 'leaf', soft: 'soft', step: 'step', cross: 'cross', cut: 'cut' };
 type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
 
 /**
- * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short: true | "letter", pair: true | "sharp" | "leaf" | "soft" | "step" | "cross" | "cut"}, "nav": [{id, label, icon, place,
+ * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short: true | "letter", pair: true | "sharp" | "leaf" | "soft" | "step" | "cross" | "cut" | [four corners]}, "nav": [{id, label, icon, place,
  *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
  *  "layers", "per", "row", "tab", "part", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
  *
@@ -61,8 +62,8 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // In accordions the first row is open; a press on a row's name opens and shuts it.
   const [shut, setShut] = React.useState<Record<number, boolean>>({});
   const said = React.useMemo(() => queryOf(), []);
-  // The address may try another pin (`?pin=bar|pair|sharp|leaf|soft|step|cross|cut`) and the word's own p (`?letter=1`).
-  const pin = said.pin ? PINS[said.pin] : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
+  // The address may try another pin (`?pin=bar|pair|sharp|leaf|soft|step|cross|cut`, or the square's four corners, `?pin=3,1.4,1.5,1.3`) and the word's own p (`?letter=1`).
+  const pin = said.pin ? (CORNERS.test(said.pin) ? said.pin.split(',').map(Number) : PINS[said.pin]) : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
   const [on, setOn] = React.useState<string>(said.wear ?? b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
   const [open, setOpen] = React.useState(said.open === '1');
   // The path: which section a phone shows, the card that is open in the side (none: no side), and the sheet.
