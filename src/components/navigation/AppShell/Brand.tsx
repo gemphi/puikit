@@ -12,15 +12,18 @@ import styles from './styles.module.scss';
  *  its sidebar. The bar is then narrower, so the two stand side by side with room between them, and it does not
  *  fold to a line: a pair has no thin bar.
  *  `pair="sharp"`: that square's top right and bottom left corners are sharp, the other two round, a leaf.
+ *  Sharp is never a point: such a corner keeps a least radius.
  *  `pair="leaf"`: the two are leaves turned toward each other: the square as in `sharp` with its top left rounder,
  *  the bar sharp at its top left and bottom right, round at the other two.
  *  `pair="cut"`: the frame is cut at its foot, from its right side as far as the square's near side and as high as
  *  leaves the square its room, so the frame is a p: the bar stands in its stem, the square in its bowl. */
 export type ShellPinPair = boolean | 'sharp' | 'leaf' | 'cut';
-const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3, rounder: 0.6 };
+const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3, rounder: 0.6, least: 0.12 };
 /** A box from its top left corner, each corner by its own radius: top left, top right, bottom right, bottom left. */
-const box = (x: number, y: number, w: number, h: number, [a, b, c, d]: number[]) =>
-  `M${x + a} ${y}H${x + w - b}A${b} ${b} 0 0 1 ${x + w} ${y + b}V${y + h - c}A${c} ${c} 0 0 1 ${x + w - c} ${y + h}H${x + d}A${d} ${d} 0 0 1 ${x} ${y + h - d}V${y + a}A${a} ${a} 0 0 1 ${x + a} ${y}Z`;
+const box = (x: number, y: number, w: number, h: number, corner: number[]) => {
+  const n = (v: number) => Math.round(v * 100) / 100; const [a, b, c, d] = corner.map(n);
+  return `M${n(x + a)} ${y}H${n(x + w - b)}A${b} ${b} 0 0 1 ${n(x + w)} ${n(y + b)}V${n(y + h - c)}A${c} ${c} 0 0 1 ${n(x + w - c)} ${n(y + h)}H${n(x + d)}A${d} ${d} 0 0 1 ${x} ${n(y + h - d)}V${n(y + a)}A${a} ${a} 0 0 1 ${n(x + a)} ${y}Z`;
+};
 /** The frame as a p: whole to `foot` down its right side, then in to `stem` and down to its own foot. No corner is
  *  sharp: the bowl's and the stem's are a little less round than the frame's, the inner one least. */
 const cutFrame = (stem: number, foot: number) => {
@@ -36,9 +39,10 @@ export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ ope
   // In the p the bar stands in the middle of the stem; otherwise it starts where the frame's room ends.
   const x = cut ? (PIN.edge + at - wide) / 2 : PIN.from;
   const half = wide / 2; const r = side * PIN.round;
-  // Each part's corners, top left first: a leaf's sharp ones are nought.
-  const bar = leaf ? [0, half, 0, half] : [half, half, half, half];
-  const square = leaf ? [side * PIN.rounder, 0, r, 0] : pair === 'sharp' ? [r, 0, r, 0] : [r, r, r, r];
+  // Each part's corners, top left first. A sharp one is never a point: it keeps the least radius.
+  const s = side * PIN.least;
+  const bar = leaf ? [s, half, s, half] : [half, half, half, half];
+  const square = leaf ? [side * PIN.rounder, s, r, s] : pair === 'sharp' ? [r, s, r, s] : [r, r, r, r];
   return (
     <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-pin={pair === true ? 'pair' : pair || undefined}>
       {cut ? <path d={cutFrame(at, PIN.from + side + room)} /> : <rect x={PIN.edge} y={PIN.edge} width={PIN.box - 2 * PIN.edge} height={PIN.box - 2 * PIN.edge} rx={PIN.corner} />}

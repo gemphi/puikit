@@ -8,8 +8,10 @@ const square = (node: HTMLElement) => node.querySelector('[data-pin-pair]');
 const num = (el: Element, name: string) => Number(el.getAttribute(name));
 /** A drawn box's numbers, in the order they are written. */
 const nums = (el: Element) => (el.getAttribute('d') ?? '').match(/-?\d+(\.\d+)?/g)!.map(Number);
-/** How many of a drawn box's four corners are round (an arc of some radius). */
-const round = (el: Element) => ((el.getAttribute('d') ?? '').match(/A(?!0 0 )/g) ?? []).length;
+/** A drawn box's four corner radii, top right first as they are written. */
+const radii = (el: Element) => [...(el.getAttribute('d') ?? '').matchAll(/A(-?[\d.]+) /g)].map((m) => Number(m[1]));
+/** How many of them are the box's sharp ones: its least, where it has more than one size. */
+const sharp = (el: Element) => { const r = radii(el); const least = Math.min(...r); return new Set(r).size > 1 ? r.filter((x) => x === least).length : 0; };
 
 describe('ShellPin', () => {
   it('is the bar alone unless a pair is asked for, a line while folded', () => {
@@ -27,7 +29,7 @@ describe('ShellPin', () => {
     expect(x).toBeGreaterThan(num(b, 'x') + num(b, 'width'));
     // Its right side is as far from the frame's right as the bar is from its left.
     expect(right).toBeLessThanOrEqual(24 - num(b, 'x'));
-    expect(round(square(container)!)).toBe(4);
+    expect(sharp(square(container)!)).toBe(0);
   });
 
   it('as a pair, the bar does not fold to a line', () => {
@@ -37,16 +39,18 @@ describe('ShellPin', () => {
     expect(num(bar(container), 'width')).toBe(wide);
   });
 
-  it('sharp: the square is round at two corners only', () => {
+  it('sharp: the square is sharp at two corners, and no corner is a point', () => {
     const { container } = render(<ShellPin open pair="sharp" />);
-    expect(round(square(container)!)).toBe(2);
+    expect(sharp(square(container)!)).toBe(2);
+    expect(Math.min(...radii(square(container)!))).toBeGreaterThan(0);
     expect(bar(container).tagName.toLowerCase()).toBe('rect');
   });
 
-  it('leaf: bar and square are both round at two corners only', () => {
+  it('leaf: bar and square are both sharp at two corners, and no corner is a point', () => {
     const { container } = render(<ShellPin open pair="leaf" />);
-    expect(round(square(container)!)).toBe(2);
-    expect(round(bar(container))).toBe(2);
+    expect(sharp(square(container)!)).toBe(2);
+    expect(sharp(bar(container))).toBe(2);
+    expect(Math.min(...radii(square(container)!), ...radii(bar(container)))).toBeGreaterThan(0);
   });
 
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
