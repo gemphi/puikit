@@ -26,6 +26,21 @@ named by step.
 | 15 | set a status | a press on one's own face, Set a status: Here, Away, Do not disturb, Unseen, words, when they clear; saved, the profile shows "Fitting the Saturday set" and the red dot |
 | 16 | save a message, be reminded | a message's menu: Pin, Save, Remind me in 20 minutes, 1 hour, 3 hours, 1 day; Saved messages lists it with "Reminds you at 04:59 AM", Done and Unsave; when the moment comes a toast says "Reminder: You in lobby: Which set for Saturday?" (checked by moving the moment into the past) |
 
+## Screens from data: the way in (6 December 2026)
+
+Phiogy wears one look (registry `lock`, `phi-kit/src/plain.ts`) and draws its way in, and Layout and Surface, from
+`public/data/screen.tsv`, `screen-record.tsv` and `screen-deed.tsv` (`phi-kit/src/screen.ts`), the plain-blue board's
+rules. Walked in a headless Edge against a local Phiora with a stand-in Phione that shows its codes:
+
+| Step | What a person does | Seen |
+|---|---|---|
+| 1 | open Phiogy, not signed in | `/phiogy/` is the welcome: the box shut, the panel twice the foot, Join Phiogy and I have an account in the foot |
+| 2 | Join Phiogy | `/phiogy/signin`, Step 1 of 5: Username, Email, Handle; the field reads Your username, and Your email once Email is picked |
+| 3 | an email, Send me a code | `/phiogy/code`, Step 2 of 5, the six digits handed back on this machine |
+| 4 | Continue, a name, Continue, a username, Continue | `/phiogy/name`, `/phiogy/username` (the name and handle saved), `/phiogy/invite` |
+| 5 | I don't have one | `/phiogy/waiting`: You're on the list; the browser's back is the invitation step again |
+| 6 | Layout: Desktop, then Spatial | a step of the way in is the box on its side with the steps in the thin third; Spatial stands the screen in a room with the path walked to its left and the steps to its right |
+
 ## Typing, over the line
 
 The room's line carries `typing` (Phiora `call.mjs`): a page that writes

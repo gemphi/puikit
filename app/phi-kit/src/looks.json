@@ -124,6 +124,21 @@
         "#2f6bff",
         "#1fb5e8"
       ]
+    },
+    {
+      "id": "plain",
+      "label": "Plain blue",
+      "style": "flat",
+      "brand": "phiogy",
+      "palette": "plain",
+      "gradient": "soft",
+      "radius": "large",
+      "note": "The plain-blue board: a light-blue ground lit from one side and gone by 64%, one blue, white fields; dark is the same turned down. An app that locks to it (registry `lock`) wears nothing else",
+      "swatch": [
+        "#e4eeff",
+        "#2f6bff",
+        "#ffffff"
+      ]
     }
   ]
 }

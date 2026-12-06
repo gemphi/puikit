@@ -1,0 +1,178 @@
+/* The screens (screen-box.tsx), in the one plain-blue look: a light-blue ground lit from one side and gone by 64%, one
+   blue, white fields; dark is the same look turned down, the ground darker than anything on it. Every light here is the
+   kit's (--phi-surface, --phi-label and their strengths), worn with this look's shades; the look's own colours are the
+   few named at the top, once. Mode, surface and dark are the root's attributes (data-mode, data-surface, data-dark). */
+.screens {
+  /* The look. */
+  --ground: #e4eeff; --ink: #0f1a2e; --quiet: #5b6b85; --line: #e2e8f2;
+  --blue: #2f6bff; --blue-ink: #ffffff; --blue-soft: #ffffff; --accent-ink: var(--blue);
+  --well: rgba(214, 228, 255, .45); --tray: var(--ground);
+  --shadow: rgba(20, 50, 120, .12); --rim: rgba(255, 255, 255, .85); --rim-soft: rgba(255, 255, 255, .3); --flute-line: rgba(255, 255, 255, .6);
+  /* The kit's lights in this look: from the lit side to nothing by 64%. */
+  --phi-shade-1: rgba(255, 255, 255, .92); --phi-shade-2: rgba(255, 255, 255, .85); --phi-shade-3: rgba(255, 255, 255, .45);
+  --phi-light-from: 0%; --phi-light-mid: 30%; --phi-light-to: 64%;
+  /* The kit's lights as tokens.scss writes them, bound again here: a custom property is worked out where it is
+     written, so the ones on the root would keep the root's shades and stops. Same formulas, this look's values. */
+  --phi-surface: linear-gradient(90deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-surface-soft: linear-gradient(90deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-surface-strong: linear-gradient(90deg, var(--phi-shade-1) var(--phi-light-from), var(--phi-shade-3) var(--phi-light-mid), transparent var(--phi-light-to));
+  --phi-label-back: linear-gradient(270deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-label-back-soft: linear-gradient(270deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-pane-head: linear-gradient(180deg, var(--phi-shade-1) var(--phi-light-from), var(--phi-shade-3) var(--phi-light-mid), transparent var(--phi-light-to));
+  --phi-pane-foot: linear-gradient(0deg, var(--phi-shade-1) var(--phi-light-from), var(--phi-shade-3) var(--phi-light-mid), transparent var(--phi-light-to));
+  --gap: 12px; --round: 999px; --field: 14px;
+
+  &[data-dark] {
+    --ground: #0a1430; --ink: #eef3ff; --quiet: #9fb2d9; --line: rgba(255, 255, 255, .08);
+    --blue-soft: #16244a; --accent-ink: #8fb0ff;
+    --well: rgba(4, 10, 28, .45); --tray: #0d1a3d;
+    --shadow: rgba(0, 0, 0, .4); --rim: rgba(140, 175, 255, .14); --rim-soft: rgba(140, 175, 255, .05); --flute-line: rgba(140, 175, 255, .16);
+    --phi-shade-1: rgba(140, 175, 255, .2); --phi-shade-2: rgba(140, 175, 255, .16); --phi-shade-3: rgba(140, 175, 255, .07);
+  }
+
+  min-height: 100vh; box-sizing: border-box; color: var(--ink);
+  background: var(--phi-surface-strong), var(--ground);
+  font: 300 16px/1.4 var(--phi-font-family, "Phi-Pill Open"), system-ui, sans-serif;
+
+  :global {
+    * { box-sizing: border-box; }
+    .screen { max-width: 390px; min-height: 100vh; margin: 0 auto; padding: 10px; display: flex; flex-direction: column; gap: var(--gap); }
+    .screen.from-next { animation: screen-next .26s cubic-bezier(.2, .8, .2, 1); }
+    .screen.from-back { animation: screen-back .26s cubic-bezier(.2, .8, .2, 1); }
+    @media (prefers-reduced-motion: reduce) { .screen.from-next, .screen.from-back { animation: none; } }
+
+    /* A row: three places, on its own soft ground lit from the right, against the screen's from the left. */
+    .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap); min-height: 44px;
+      padding: 12px 14px; border-radius: 22px; background: var(--phi-label-back); }
+    .row.wide { grid-template-columns: auto 1fr auto; }
+    .start { justify-self: start; display: flex; gap: var(--gap); align-items: center; }
+    .middle { justify-self: center; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+    .end { justify-self: end; display: flex; gap: var(--gap); align-items: center; }
+    .row.wide .middle { justify-self: stretch; text-align: left; }
+    .row.full { grid-template-columns: 1fr; }
+    .row.full .middle { justify-self: stretch; align-items: center; }
+    .row.full .middle > * { max-width: 100%; }
+    .grow { flex: 1; }
+    .title { font-size: 17px; }
+    .logo { font-size: 44px; color: var(--accent-ink); }
+    .row .middle > .logo { align-self: center; }
+    .heading { font-size: 26px; text-align: center; }
+    .text { color: var(--quiet); text-align: center; }
+    .note, .step { color: var(--quiet); font-size: 13px; }
+    .name { font-size: 16px; }
+    .fault { color: var(--ink); font-size: 14px; text-align: center; padding: 0 12px; }
+    input:not([type='radio']) { width: 100%; font: inherit; color: var(--ink); background: var(--blue-soft); border: 1px solid transparent;
+      border-radius: var(--field); padding: 14px 16px; outline: none; }
+    input:not([type='radio']):focus { border-color: var(--blue); }
+    /* The kit rounds every button by --phi-radius-md (and insists): here that measure is the pill's. */
+    button { font: inherit; border: 0; cursor: pointer; --phi-radius-md: var(--round); }
+    button:disabled { opacity: .6; cursor: default; }
+    .button { width: 100%; padding: 15px; background: var(--blue); color: var(--blue-ink); font-size: 17px; }
+    .quiet { background: none; color: var(--accent-ink); padding: 10px; }
+    .small { padding: 8px 16px; background: var(--blue-soft); color: var(--accent-ink); }
+    .back { width: 40px; height: 40px; background: var(--blue-soft); color: var(--accent-ink); font-size: 20px; line-height: 1; }
+    .picture { width: 44px; height: 44px; border-radius: 50%; background: var(--blue-soft); color: var(--accent-ink); display: grid; place-items: center; }
+    .photo { width: 104px; height: 104px; border-radius: 50%; background: var(--blue-soft); color: var(--accent-ink); display: grid; place-items: center; font-size: 40px; }
+    .radio { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 16px; }
+    .radio input { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 50%; background: var(--blue-soft);
+      box-shadow: inset 0 0 0 2px rgba(47, 107, 255, .35); cursor: pointer; }
+    .radio input:checked { box-shadow: inset 0 0 0 2px var(--blue), inset 0 0 0 6px var(--blue-soft), inset 0 0 0 12px var(--blue); }
+    .qr { width: 200px; height: 200px; border-radius: 28px; background: var(--blue-soft); color: var(--quiet); display: grid; place-items: center;
+      font-size: 15px; border: 2px dashed var(--line); text-align: center; padding: 20px; }
+
+    /* THE LUNCH BOX. Shut: one raised panel in a rim. Open: a rim, a thin compartment, a ridge, a double one.
+       Rounded rectangles each set in from the last, the short walls fluted, the light from above. */
+    .tray { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 42px;
+      --flute: repeating-linear-gradient(90deg, transparent 0 9px, var(--flute-line) 9px 12px, transparent 12px 16px);
+      background: var(--flute) top / 100% 12px no-repeat, var(--flute) bottom / 100% 12px no-repeat, var(--phi-surface-strong), var(--tray);
+      box-shadow: 0 18px 44px var(--shadow), inset 0 0 0 1px var(--rim), inset 0 0 0 5px var(--rim-soft); }
+    .tray.landscape { flex-direction: row;
+      --flute: repeating-linear-gradient(0deg, transparent 0 9px, var(--flute-line) 9px 12px, transparent 12px 16px);
+      background: var(--flute) left / 12px 100% no-repeat, var(--flute) right / 12px 100% no-repeat, var(--phi-surface-strong), var(--tray); }
+    .compartment { display: flex; flex-direction: column; gap: var(--gap); padding: 12px; border-radius: 32px; min-height: 0;
+      background: var(--phi-label-back-soft), var(--well);
+      box-shadow: inset 0 10px 16px -10px var(--shadow), inset 0 0 0 4px var(--rim-soft), inset 0 0 0 8px var(--rim-soft); }
+    .compartment.thin { flex: none; max-height: 33%; }
+    .compartment.double { flex: 1; }
+    .tray.landscape .compartment { padding: 30px; }
+    .tray.landscape .compartment.thin { max-height: none; flex: 1; }
+    .tray.landscape .compartment.double { flex: 2; }
+    .ridge { flex: none; height: 8px; margin: 0 22px; border-radius: 999px; background: linear-gradient(180deg, var(--phi-shade-1), var(--phi-shade-3)); box-shadow: 0 3px 6px var(--shadow); }
+    .tray.landscape .ridge { width: 8px; height: auto; margin: 22px 0; background: linear-gradient(90deg, var(--phi-shade-1), var(--phi-shade-3)); }
+    /* The lid: the panel twice the foot, the foot holding the actions. Their grounds face each other, the panel lit
+       from its bottom and the foot from its top, so the light meets at the seam; light only, gone by 64%, no fill
+       and no edge. Every row in them keeps its own block, as everywhere. */
+    .panel { flex: 2 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); padding: 12px; margin: 6px; border-radius: 32px; background: var(--phi-pane-foot); }
+    .tabs { flex: 1 1 0; min-height: 0; justify-content: center; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 6px 6px; border-radius: 32px; background: var(--phi-pane-head); }
+
+    /* A flow's steps: done, here, and the ones to come shaded out. */
+    .steps { display: flex; flex-direction: column; gap: 10px; }
+    .stepitem { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; }
+    .stepitem .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: var(--blue-soft); color: var(--accent-ink); flex: none; }
+    .stepitem.here { background: var(--phi-label-back); }
+    .stepitem.here .dot { background: var(--blue); color: var(--blue-ink); }
+    .stepitem.later { opacity: .38; }
+    .lidhead { font-size: 22px; padding: 0 6px; }
+    .compartment .logo { font-size: 34px; padding: 0 6px; }
+    .basemid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); max-width: 460px; width: 100%; margin: 0 auto; }
+    .basemid .heading { font-size: 34px; }
+    .basefoot { max-width: 460px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap); }
+
+    /* A screen drawn small inside another (a shot): the phone's screen at its own size, scaled down. */
+    .shot { width: 194px; height: 420px; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px var(--shadow); flex: none; }
+    .shot .mini { width: 390px; height: 844px; padding: 10px; display: flex; flex-direction: column; transform: scale(.4975); transform-origin: top left; background: var(--phi-surface-strong), var(--ground); }
+
+    /* A desk version of a screen spreads across the window; a card row is a card of its own. */
+    .screen.wide-page { max-width: 1240px; padding: 16px 32px 32px; gap: 20px; }
+    .row.card { grid-template-columns: 1fr 1fr; gap: 48px; padding: 56px 64px; border-radius: 32px; align-items: center; }
+    .row.card > .start, .row.card > .end { flex-direction: column; align-items: flex-start; gap: 18px; justify-self: stretch; }
+    .row.card > * > .shot, .row.card > * > .qr { align-self: center; }
+    .row.card > .middle { display: none; }
+    .row.card > * > .heading { font-size: 48px; line-height: 1.1; text-align: left; }
+    .row.card > * > .text { text-align: left; font-size: 18px; max-width: 460px; }
+    .row.card > * > .button { width: auto; padding: 14px 34px; }
+
+    /* Spatial: windows standing in a room, turned toward the person. */
+    .window { display: none; }
+    .crumb { color: var(--quiet); font-size: 15px; padding: 8px 12px; border-radius: 999px; }
+    .crumb.here { color: var(--accent-ink); background: var(--blue-soft); }
+    .wintitle { font-size: 15px; color: var(--quiet); padding: 4px 10px 8px; }
+
+    /* The board: every screen side by side. */
+    .board { display: flex; flex-flow: row wrap; gap: 28px; padding: 28px; align-items: flex-start; }
+    .frame { flex: none; width: 390px; }
+    .frame .screen { height: 760px; min-height: 0; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--phi-surface-strong), var(--ground); }
+    .frame > .name { text-align: center; color: var(--quiet); font-size: 14px; margin-top: 8px; }
+  }
+
+  /* Filled: one soft fill on every section instead of the side light (Mobile and Desktop). */
+  &[data-surface='filled']:not([data-mode='spatial']) :global(.row) { background: var(--phi-shade-3); }
+
+  /* Desktop, a step of a flow: the base laid on its side, in the middle of the window. */
+  &[data-boxed] :global {
+    .screen { max-width: 1120px; justify-content: center; padding: 40px; }
+    .tray { flex: none; height: min(680px, calc(100vh - 80px)); padding: 16px; }
+  }
+
+  /* Spatial: the screen in front, the windows beside it turned toward the person; every section many layers of light. */
+  &[data-mode='spatial'] {
+    padding-top: 70px; perspective: 1600px; overflow: hidden; height: 100vh;
+    background: radial-gradient(120% 90% at 0% 0%, var(--phi-shade-1), transparent 64%), linear-gradient(180deg, #d6e4ff 0%, #c4d8ff 50%, #b6ccfb 72%, #c6d9fd 100%);
+    :global {
+      .screen, .window { background: var(--phi-surface-strong), var(--phi-label-back-soft), rgba(240, 246, 255, .45); backdrop-filter: blur(30px);
+        box-shadow: 0 50px 90px var(--shadow), inset 0 0 0 6px var(--rim-soft), inset 0 0 0 12px var(--rim-soft), inset 0 0 0 18px var(--rim-soft); }
+      .screen { height: 740px; min-height: 0; border-radius: 44px; transform: translateZ(40px); }
+      .window { display: flex; flex-direction: column; gap: 8px; position: fixed; top: 110px; width: 260px; padding: 20px; border-radius: 34px; }
+      .trail { left: calc(50% - 195px - 310px); transform: rotateY(28deg) translateZ(-60px); transform-origin: right center; }
+      .flow { left: calc(50% + 195px + 50px); transform: rotateY(-28deg) translateZ(-60px); transform-origin: left center; }
+      .row { background: var(--phi-label-back), var(--phi-surface-soft); box-shadow: inset 0 0 0 3px var(--rim-soft), inset 0 0 0 6px var(--rim-soft); }
+    }
+  }
+  &[data-mode='spatial'][data-dark] {
+    background: radial-gradient(120% 90% at 0% 0%, var(--phi-shade-1), transparent 64%), linear-gradient(180deg, #0a1330 0%, #070e26 50%, #040a1a 72%, #070f28 100%);
+    :global(.screen), :global(.window) { background: var(--phi-surface-strong), var(--phi-label-back-soft), rgba(20, 30, 60, .5); }
+  }
+}
+
+@keyframes screen-next { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes screen-back { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }

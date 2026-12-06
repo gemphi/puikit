@@ -1,5 +1,6 @@
 import { RADIUS_PRESETS, useLayout, usePuiTheme, type GradientLevel, type RadiusPreset, type ThemeStyle } from '@pui/providers';
 import LOOK_DATA from './looks.json';
+import { locked, unlessLocked } from './plain';
 
 /** A look = a puikit theme style + the brand that voices it + the seeded palette that colours it ('none' = brand
  *  colours), its gradient level and corner preset; picking the look applies all of them, and the Gradients and
@@ -31,7 +32,7 @@ export function useLook(): [Look, (id: string) => void] {
   const [, setGround] = useLayout('ground');
   const cur = LOOKS.find((l) => l.style === themeStyle && l.brand === brandId) ?? LOOKS.find((l) => l.style === themeStyle) ?? DEFAULT_LOOK;
   const set = (id: string) => {
-    const l = LOOKS.find((x) => x.id === id); if (!l) return;
+    const l = LOOKS.find((x) => x.id === id); if (!l || locked()) return;
     setThemeStyle(l.style); setBrandId(l.brand); setPaletteId(l.palette); setGradientLevel(l.gradient); setBorderRadius(RADIUS_PRESETS[l.radius]);
     // The look's own mode and ground: Apple opens dark on its night; a look with none leaves the page's own.
     if (l.mode) setTheme(l.mode);
@@ -50,7 +51,8 @@ export function useWear() {
   const [ground, setGround] = useLayout('ground');
   return {
     on: (w?: Wear) => (!!w?.palette && w.palette === paletteId) || (!!w?.ground && w.ground === ground),
-    put: (w?: Wear) => { if (w?.palette) setPaletteId(w.palette); if (w?.ground) setGround(w.ground); },
-    off: () => { setPaletteId(look.palette); setGround(look.ground ?? ''); },
+    // A locked app (plain.ts) wears its one look: a worn thing changes nothing there.
+    put: unlessLocked((w?: Wear) => { if (w?.palette) setPaletteId(w.palette); if (w?.ground) setGround(w.ground); }),
+    off: unlessLocked(() => { setPaletteId(look.palette); setGround(look.ground ?? ''); }),
   };
 }

@@ -5,6 +5,16 @@
     "close": "Make your move in {app}",
     "signIn": "Sign in to {app}"
   },
+  "screen": {
+    "path": "Your path",
+    "step": "Step {n} of {of}",
+    "layout": "Layout",
+    "surface": "Surface",
+    "login": "Type what you sign in with.",
+    "code": "Type the six digits.",
+    "invite": "Type the invitation code you were given.",
+    "unanswered": "Phiora, which signs you in, did not answer. Try again."
+  },
   "profile": {
     "note": "Note, only you see it",
     "notePh": "Add a note",

@@ -1,0 +1,101 @@
+# Every screen of Phiogy, as data (phi-kit screen.ts draws them; the plain-blue board is the contract). One line is one part:
+# screen, row, place (start | middle | end), part, value (its words; - for none), go (a screen, back, mode:<mobile|spatial|desktop>, surface:<gradient|filled>; - for none).
+# A screen named <screen>@<mode> is its version for a layout mode; list:<kind> repeats the screen row:<kind> once per record of the kind;
+# a row named foot... sits at the bottom, card... is a card; a shot names a screen drawn small, or a picture file; a field valued @<kind> follows what is picked in that kind's radios (it shows the picked record's note).
+welcome	top	end	quiet	English	-
+welcome	space	middle	space	-	-
+welcome	brand	middle	logo	phiogy	-
+welcome	brand	middle	text	Talk, call and meet in every world you belong to.	-
+welcome	space2	middle	space	-	-
+welcome	foot	middle	button	Join Phiogy	signin
+welcome	foot2	middle	quiet	I have an account	signin
+signin	top	start	back	‹	back
+signin	top	middle	step	join	-
+signin	ask	middle	heading	How would you like to sign in?	-
+signin	pick	middle	list:receive	-	-
+signin	space	middle	space	-	-
+signin	field	middle	field	@receive	-
+row:receive	item	start	radio	{name}	-
+signin	foot	middle	button	Send me a code	code
+code	top	start	back	‹	back
+code	top	middle	step	join	-
+code	ask	middle	heading	Enter the code	-
+code	ask	middle	text	Six digits are on their way to your email.	-
+code	field	middle	field	Six digits	-
+code	again	middle	quiet	Send it again	-
+code	space	middle	space	-	-
+code	foot	middle	button	Continue	name
+name	top	start	back	‹	back
+name	top	middle	step	join	-
+name	ask	middle	heading	What should we call you?	-
+name	field	middle	field	Your name	-
+name	space	middle	space	-	-
+name	foot	middle	button	Continue	username
+username	top	start	back	‹	back
+username	top	middle	step	join	-
+username	ask	middle	heading	Pick a username	-
+username	ask	middle	text	People find you by it. You can change it later.	-
+username	field	middle	field	Username	-
+username	space	middle	space	-	-
+username	foot	middle	button	Continue	invite
+invite	top	start	back	‹	back
+invite	top	middle	step	join	-
+invite	ask	middle	heading	Have an invitation code?	-
+invite	ask	middle	text	A friend can give you one. Without it you join the list.	-
+invite	field	middle	field	Invitation code	-
+invite	space	middle	space	-	-
+invite	foot	middle	button	Join	home
+invite	foot2	middle	quiet	I don't have one	waiting
+waiting	top	start	back	‹	back
+waiting	space	middle	space	-	-
+waiting	ask	middle	heading	You're on the list	-
+waiting	ask	middle	text	We let new people in every week. We'll email you when it's your turn.	-
+waiting	space2	middle	space	-	-
+waiting	foot	middle	button	Done	welcome
+home	top	start	title	Rooms	-
+home	top	end	picture	B	profile
+home	search	middle	field	Search	-
+home	rooms	middle	list:room	-	-
+row:room	item	start	picture	#	-
+row:room	item	middle	name	{name}	-
+row:room	item	middle	note	{note}	-
+row:room	item	end	small	Join	room
+room	top	start	back	‹	back
+room	top	middle	title	Lobby	-
+room	who	middle	text	3 people are here	-
+room	space	middle	space	-	-
+room	foot	middle	button	Join the call	-
+profile	top	start	back	‹	back
+profile	top	middle	title	You	-
+profile	face	middle	photo	B	-
+profile	face	middle	name	Your name	-
+profile	face	middle	note	@username	-
+profile	links	middle	list:setting	-	-
+row:setting	item	start	name	{name}	-
+row:setting	item	end	quiet	›	{go}
+welcome@desktop	top	start	logo	phiogy	-
+welcome@desktop	top	end	quiet	I have an account	signin
+welcome@desktop	top	end	small	Join Phiogy	signin
+welcome@desktop	card	start	heading	Phiogy on your desk	-
+welcome@desktop	card	start	text	The same app as on your phone, in a window. Talk, call and meet in every world you belong to.	-
+welcome@desktop	card	start	button	Join Phiogy	signin
+welcome@desktop	card	end	shot	home	-
+welcome@desktop	card2	start	qr	QR code to the app	-
+welcome@desktop	card2	end	heading	Get Phiogy on your phone	-
+welcome@desktop	card2	end	text	Scan the code to get the app.	-
+welcome@desktop	card2	end	small	App Store	-
+welcome@desktop	card2	end	small	Google Play	-
+layout	top	start	back	‹	back
+layout	top	middle	title	Layout	-
+layout	ask	middle	text	How Phiogy lays itself out, on any screen.	-
+layout	links	middle	list:layout	-	-
+row:layout	item	start	name	{name}	-
+row:layout	item	middle	note	{note}	-
+row:layout	item	end	small	Use	{go}
+surface	top	start	back	‹	back
+surface	top	middle	title	Surface	-
+surface	ask	middle	text	How every section is lit. One choice, the same everywhere.	-
+surface	links	middle	list:surface	-	-
+row:surface	item	start	name	{name}	-
+row:surface	item	middle	note	{note}	-
+row:surface	item	end	small	Use	{go}

@@ -2,6 +2,7 @@ import { usePuiTheme, type GradientLevel, type ThemeStyle } from '@pui/providers
 import { PALETTES, type SeedPalette } from '@pui/providers/palette';
 import THEME_DATA from './theme.json';
 import SURFACE_DATA from './surface.json';
+import { unlessLocked } from './plain';
 
 /** How a person has every app look, by four choices made apart (Settings): the theme (colours, theme.json), the mode
  *  (dark, light, auto), the surface (surface.json) and the corners and spacing (the kit's own). A theme or surface
@@ -32,12 +33,12 @@ const choose = () => { try { window.localStorage.setItem(CHOSEN, '1'); } catch {
 export function useThemeChoice(): [ThemeChoice | undefined, (id: string) => void] {
   const { paletteId, setPaletteId, setTheme, setGradientLevel } = usePuiTheme();
   const id = typeof paletteId === 'string' ? paletteId : (paletteId as SeedPalette | undefined)?.id;
-  return [THEMES.find((t) => t.id === id), (next: string) => { choose(); setPaletteId(next); setTheme('dark'); setGradientLevel('vivid'); }];
+  return [THEMES.find((t) => t.id === id), unlessLocked((next: string) => { choose(); setPaletteId(next); setTheme('dark'); setGradientLevel('vivid'); })];
 }
 
 /** The surface a person wears (by its style) and the way to pick one: its style and its gradient level together. */
 export function useSurface(): [SurfaceChoice | undefined, (id: string) => void] {
   const { themeStyle, setThemeStyle, setGradientLevel } = usePuiTheme();
-  const set = (next: string) => { const s = SURFACES.find((x) => x.id === next); if (!s) return; choose(); setThemeStyle(s.style); setGradientLevel(s.gradient); };
+  const set = unlessLocked((next: string) => { const s = SURFACES.find((x) => x.id === next); if (!s) return; choose(); setThemeStyle(s.style); setGradientLevel(s.gradient); });
   return [SURFACES.find((s) => s.style === themeStyle), set];
 }

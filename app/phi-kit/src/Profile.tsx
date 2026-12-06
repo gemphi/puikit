@@ -4,7 +4,8 @@ import { BadgeCheck, ExternalLink, UserRound } from 'lucide-react';
 import { apiGet, hasApi } from './api';
 import { useMe } from './auth';
 import { AccountPanel } from './AccountDialog';
-import { appUrl } from './data';
+import { appMeta, appUrl, currentAppKey } from './data';
+import { OwnLayout } from './settings';
 import { Block, type GridItem } from './blocks';
 import { useWallet, fmt, LABEL, USD, type Coin } from './wallet';
 import { ProfileView } from './ProfileView';
@@ -138,10 +139,11 @@ export const Profile: React.FC<{ spec?: ProfileSpec; section?: string; mine?: Mi
   const one = section ? sections.find((s) => s.kind === section) : undefined;
   if (one) return <Stack direction="column" gap={4}><Identity compact /><SectionView s={one} mine={mine} onOpen={onOpen} /></Stack>;
 
-  // Overview
+  // Overview: in an app with screens of its own, its Layout and Surface first (You, Layout).
   return (
     <Stack direction="column" gap={4}>
       <Identity />
+      {appMeta(currentAppKey())?.screens ? <OwnLayout /> : null}
       {spec?.totals?.length ? (
         <Block b={{ kind: 'stats', items: spec.totals.map((t) => ({ label: t.label, value: Math.round(mine.totals[t.label] ?? 0).toLocaleString('en-US'), sub: t.sub ?? '' })) }} onOpen={onOpen} />
       ) : null}

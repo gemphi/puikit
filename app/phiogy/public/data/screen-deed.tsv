@@ -1,0 +1,10 @@
+# What a press does before it moves on (phi-kit screen-deed.ts): screen, the go of the press, the deed. A deed that
+# fails keeps the screen and says why under its field; one that lets the person in leaves the screens for the app.
+#   code.ask   ask Phione for a code to the screen's field (an email or a username)
+#   code.take  sign in with the code; an account it made goes on, a member is in
+#   profile    the name and username the account goes by (the name screen's field and this one's)
+#   invite.use the invitation code, if one was typed; without one, on to where the rows go
+signin	code	code.ask
+code	name	code.take
+username	invite	profile
+invite	home	invite.use

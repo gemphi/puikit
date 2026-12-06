@@ -13,6 +13,7 @@ import { applySavedFont } from './fonts';
 // The themes (theme.json) join the kit's palettes before the first paint, so a saved theme is there when it is read.
 import './appearance';
 import { DEFAULT_GRADIENT, DEFAULT_LOOK, LOOKS, migrateLook } from './looks';
+import { forgetLooks } from './plain';
 
 /** Boot a Phi app: the one look every app opens in (looks.json `default`, Muse), in the system's light or dark, and
  *  the look's own face unless the app names a font (an id from fonts.ts). No app names a look or a mode of its own;
@@ -21,6 +22,8 @@ import { DEFAULT_GRADIENT, DEFAULT_LOOK, LOOKS, migrateLook } from './looks';
  *  AccountLinks finishes emailed account links (?phi_verify / ?phi_reset) in whichever app they land on. */
 export const mountWith = (node: React.ReactNode, lookId?: string, mode: 'light' | 'dark' | 'system' = 'system', fontId?: string, heading?: string, logo?: string) => {
   migrateLook();
+  // A locked app (plain.ts) starts from its own look, whatever was kept.
+  forgetLooks();
   applySavedFont(fontId, heading, logo);
   const look = LOOKS.find((l) => l.id === lookId);
   ReactDOM.createRoot(document.getElementById('root')!).render(

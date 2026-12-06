@@ -507,7 +507,10 @@
     ],
     "config": true,
     "font": "pill-open",
-    "domain": "phiogy.com"
+    "domain": "phiogy.com",
+    "look": "plain",
+    "lock": true,
+    "screens": { "start": "welcome", "kept": "waiting", "app": { "home": "", "room": "", "profile": "_you" } }
   },
   {
     "key": "boldpups",
