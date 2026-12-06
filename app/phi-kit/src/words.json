@@ -77,7 +77,19 @@
     "voicefault": "The call service did not answer, or the room is full, so nobody hears you.",
     "deafen": "Sound off",
     "undeafen": "Sound on",
-    "connected": "In a voice room"
+    "connected": "In a voice room",
+    "attach": "Share a picture, a video or a file",
+    "sending": "Sending {name}",
+    "unsent": "{name} was not sent: {why}",
+    "unsentWhy": "the room did not take it",
+    "download": "Download",
+    "play": "Play the video {name} posted",
+    "size": [
+      "B",
+      "KB",
+      "MB",
+      "GB"
+    ]
   },
   "account": {
     "title": "You",
@@ -249,7 +261,7 @@
   "view": {
     "see": "Open the picture {name} posted",
     "of": "Pictures {name} posted",
-    "room": "Pictures in {room}",
+    "room": "Pictures and videos in {room}",
     "close": "Close",
     "prev": "Previous",
     "next": "Next",
@@ -259,7 +271,7 @@
     "shared": "Link copied",
     "download": "Download",
     "open": "Open in a new tab",
-    "strip": "Pictures"
+    "strip": "Pictures and videos"
   },
   "item": {
     "back": "Back",

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, ChatBubble, ChatComposer, Divider, Input, Link, Pressable, Stack, Tag, Text } from '@pui/components';
-import { Heart, Pin, PinOff, Reply, Search } from 'lucide-react';
+import { Button, ChatBubble, ChatComposer, Divider, FilePick, Input, Link, Pressable, ProgressBar, Stack, Tag, Text } from '@pui/components';
+import { Heart, Paperclip, Pin, PinOff, Reply, Search } from 'lucide-react';
 import type { ChatSuggestion } from '@pui/components';
 import { Said } from '../mention';
 import { PollMaker, PollView, type Poll } from '../poll';
@@ -9,7 +9,8 @@ import { useTyping } from '../typing';
 import { iconOf } from '../icons';
 import { Face, QUIET, isMe, type Member, type People } from '../people';
 import { markedOf, marksOf, messagesOf, type RoomLive } from '../room';
-import { Shot, type Seen } from './RoomShot';
+import { Carry, Shot, seenOf, type Seen } from './RoomShot';
+import { sendAll, type Carried } from '../media';
 import words from '../words.json';
 import talk from '../talk.json';
 
@@ -20,7 +21,7 @@ export const say = (s: string, k: string, v: string) => s.replace('{' + k + '}',
 type Mark = { icon: string; n: number };
 /** One message. `day` is the day it was said, as the stream's line reads it; `reply` the id of the one it answers;
  *  `pin` keeps it among the room's pinned. */
-export type Message = { id: string; by: string; day?: string; at: string; text?: string; image?: string[]; mark?: Mark[]; reply?: string; pin?: boolean; poll?: Poll };
+export type Message = { id: string; by: string; day?: string; at: string; text?: string; image?: string[]; media?: Carried[]; mark?: Mark[]; reply?: string; pin?: boolean; poll?: Poll };
 
 
 /** The element a message is, so a quote or a pin can lead to it. */
@@ -78,8 +79,20 @@ export const RoomStream: React.FC<{
   React.useEffect(() => setAnswer(null), [store]);
   const member = (id: string): Member | undefined => file.member.find((m) => m.id === id);
   const nameOf = (id: string) => (isMe(file, id) ? mine : member(id)?.name ?? '');
-  // Every picture posted in the room, in order: what the viewer steps through when one is opened.
-  const seen: Seen[] = all.flatMap((x) => (x.image ?? []).map((src) => ({ src, name: nameOf(x.by), when: [x.day, x.at].filter(Boolean).join(' '), face: <Face file={file} m={member(x.by)} /> })));
+  // Every picture and video posted in the room, in order: what the viewer steps through when one is opened.
+  const seen: Seen[] = all.flatMap((x) => {
+    const who = { name: nameOf(x.by), when: [x.day, x.at].filter(Boolean).join(' '), face: <Face file={file} m={member(x.by)} /> };
+    return [...(x.image ?? []).map((src) => ({ src, ...who })), ...seenOf(store, x.media ?? [], who)];
+  });
+  // What the person is sending to the room, how far each has gone, and what the room did not take.
+  const [going, setGoing] = React.useState<Record<string, number>>({});
+  const [unsent, setUnsent] = React.useState<string[]>([]);
+  const share = async (files: File[]) => {
+    setUnsent([]); setGoing(Object.fromEntries(files.map((f) => [f.name, 0])));
+    const sent = await sendAll(store, files, (name, part) => setGoing((g) => ({ ...g, [name]: part })));
+    setGoing({}); setUnsent(sent.refused);
+    if (sent.media.length) { void live.send({ media: sent.media, ...(answer ? { reply: answer } : {}) }); setAnswer(null); }
+  };
   const send = (text: string, poll?: Poll) => {
     void live.send({ ...(text ? { text } : {}), ...(poll ? { poll } : {}), ...(answer ? { reply: answer } : {}) });
     setAnswer(null); typing.stop();
@@ -108,6 +121,7 @@ export const RoomStream: React.FC<{
           {x.text && <Said text={x.text} file={file} onWho={onWho} />}
           {x.poll && <PollView poll={x.poll} vote={markedOf(live.live, x.id).vote} onPick={(pick) => void live.vote(x.id, pick)} />}
           {x.image?.length ? <Shot list={x.image} alt={nameOf(x.by)} all={seen} label={say(words.view.room, 'room', label)} /> : null}
+          {x.media?.length ? <Carry store={store} list={x.media} alt={nameOf(x.by)} all={seen} label={say(words.view.room, 'room', label)} /> : null}
           {marks.length ? (
             <Stack direction="row" gap={1} wrap>
               {marks.map((k) => <Button key={k.icon} variant="glass" iconLeft={iconOf(k.icon)} aria-pressed={k.on} onClick={() => give(x.id, k.icon)}>{k.n}</Button>)}
@@ -137,10 +151,13 @@ export const RoomStream: React.FC<{
       <Stack direction="column" gap={1}>
         {answered && <Stack direction="row"><Tag icon={<Reply size={12} />} onRemove={() => setAnswer(null)}>{say(W.answer, 'name', nameOf(answered.by))}</Tag></Stack>}
         {typing.said && <Text size="xs" intent="muted" role="status">{typing.said}</Text>}
+        {Object.entries(going).map(([name, part]) => (
+          <Stack key={name} direction="column" gap={1}><Text size="xs" intent="muted" role="status">{say(W.sending, 'name', name)}</Text><ProgressBar value={part} /></Stack>))}
+        {unsent.map((why) => <Text key={why} size="xs" intent="danger" role="status">{why}</Text>)}
         {live.refused && <Text size="xs" intent="danger" role="status">{talk.room.refused.replace('{why}', live.refused)}</Text>}
         {signIn ? <Text size="sm" intent="muted" role="status">{talk.room.signIn.replace('{room}', label)}</Text> : canWrite
           ? <ChatComposer onSend={(text) => send(text)} placeholder={say(W.write, 'room', label)} onDraft={typing.poke} suggest={suggest} suggestLabel={talk.mention.list}
-              tools={<PollMaker onPost={(poll) => send('', poll)} />} />
+              tools={<><FilePick multiple onPick={(files) => void share(files)} label={W.attach} icon={Paperclip} disabled={Object.keys(going).length > 0} /><PollMaker onPost={(poll) => send('', poll)} /></>} />
           : <Text size="sm" intent="muted" role="status">{talk.role.readOnly.replace('{room}', label)}</Text>}
       </Stack>
     </Stack>

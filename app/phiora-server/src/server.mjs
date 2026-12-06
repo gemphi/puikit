@@ -26,6 +26,7 @@ import { signRoute } from './sign.mjs';
 import { memberRoute } from './member.mjs';
 import { callRoute, createCalls } from './call.mjs';
 import { PRIVATE, RoomError, createRooms, roomRoute } from './room.mjs';
+import { createMedia, mediaRoute } from './media.mjs';
 import { createHosts, hostRoute } from './host.mjs';
 import { createBonds, bondRoute } from './bond.mjs';
 import { createNews, newsRoute } from './news.mjs';
@@ -164,6 +165,8 @@ export function createPhiora({
   const hosts = createHosts(rooms, store);
   const bonds = createBonds(rooms, store);
   const news = createNews(rooms, store);
+  // Pictures, videos and files shared in rooms (media.mjs): sent and read under each room's own rule.
+  const media = createMedia({ rooms, store, env, dataDir }); rooms.onCarry(media.ofMessage);
   const open = (kind) => !PRIVATE.has(kind);
   // Work machines (machine.mjs): enrolled by an admin, consented to by the person at each, kept in sync.
   const machines = createMachines({ dataDir, env });
@@ -243,6 +246,8 @@ export function createPhiora({
       await crash.route(route, { req, res, send, readBody, searchParams, u });
       if (res.writableEnded || res.headersSent) return;
       // Rooms, hosts, invites and friends shared by their people; one that answered has ended the response.
+      await mediaRoute(route, { media, rooms, pathname, req, res, searchParams, send, u });
+      if (res.headersSent) return;
       await roomRoute(route, { rooms, pathname, readBody, req, res, searchParams, send, u });
       if (res.writableEnded) return;
       await hostRoute(route, { hosts, pathname, readBody, req, res, send, u });

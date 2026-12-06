@@ -61,8 +61,15 @@
 .thumb {
   flex: none; width: var(--pui-lb-thumb); height: var(--pui-lb-thumb); border-radius: var(--phi-radius-sm); overflow: hidden; opacity: 0.6;
   transition: opacity var(--phi-duration-fast, 0.15s) linear;
-  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  position: relative;
+  img, video { width: 100%; height: 100%; object-fit: cover; display: block; }
   &:hover { opacity: 1; }
+}
+/* A video in the strip: its poster (or first frame) with the play mark over its middle. */
+.play {
+  position: absolute; inset: 0; margin: auto; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center; pointer-events: none;
+  background-image: var(--phi-glass-to-across); backdrop-filter: var(--phi-glass-blur); color: var(--phi-color-text);
 }
 .on { opacity: 1; outline: 2px solid var(--phi-color-text); outline-offset: -2px; }
 

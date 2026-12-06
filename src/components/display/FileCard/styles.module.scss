@@ -1,0 +1,11 @@
+/* A file in a message: the surface's light, its mark on the label's tile, its name and size, the download at the end. */
+.card {
+  display: flex; align-items: center; gap: var(--phi-space-3, 0.75rem); width: min(20rem, 100%);
+  padding: var(--phi-space-2, 0.5rem) var(--phi-space-3, 0.75rem); border-radius: var(--phi-radius-md);
+  background-image: var(--phi-surface);
+}
+.tile {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--phi-radius-sm);
+  background-image: var(--phi-label-strong); color: var(--phi-color-text);
+}
+.said { display: flex; flex-direction: column; min-width: 0; flex: 1; }

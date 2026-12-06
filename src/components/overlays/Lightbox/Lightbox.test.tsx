@@ -61,4 +61,17 @@ describe('Lightbox', () => {
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
     expect(screen.queryByLabelText('Next')).toBeNull();
   });
+
+  it('plays a video with its own controls, its poster in the strip, and downloads it under its own name', async () => {
+    const list: LightboxItem[] = [...LIST, { src: '/room/a/media/v', video: true, poster: '/room/a/media/p', file: 'trip.mp4', download: '/room/a/media/v?download', name: 'Lora Vale' }];
+    render(<Lightbox list={list} index={3} onIndex={vi.fn()} onClose={vi.fn()} label="Pictures and videos" />);
+    const view = await screen.findByRole('dialog', { name: 'Pictures and videos' });
+    const video = view.querySelector('video[controls]');
+    expect(video?.getAttribute('src')).toBe('/room/a/media/v');
+    expect(screen.queryByRole('button', { name: 'Zoom in' })).toBeNull();
+    const save = screen.getByRole('link', { name: 'Download' });
+    expect(save.getAttribute('href')).toBe('/room/a/media/v?download');
+    expect(save.getAttribute('download')).toBe('trip.mp4');
+    expect(screen.getAllByRole('tab')[3].querySelector('img')?.getAttribute('src')).toBe('/room/a/media/p');
+  });
 });
