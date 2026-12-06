@@ -1,0 +1,79 @@
+/* ------------------------------------------------ the feed on a narrow stage */
+
+/* The snap feed is a container, so it lays itself out by the room it has, whatever app or page holds it. A wide stage
+   has the width for the 9:16 frame with the rail beside it. A narrow one (a phone) does not: the frame is 9:16 of
+   the stage's height, wider than the stage, and the rail fell off its end. */
+.snapFeed {
+  container: post-feed / size;
+}
+
+/* Narrower than the frame and the rail side by side (9:16 of the height, and the rail's own width): the frame fills
+   the stage and the rail rides over its end edge. A photo deck keeps its own row. */
+@container post-feed (max-aspect-ratio: 7 / 10) {
+  .snapSlide > :not(.spotlightSlide) {
+    position: relative;
+    width: 100%;
+    gap: 0;
+
+    > .frame {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+    }
+
+    /* The caption stops short of the rail, and its lines have the whole of what is left. */
+    > .frame > .caption {
+      inset-inline-end: calc(var(--phi-control-height-md) + var(--phi-space-8));
+    }
+
+    > .frame > .caption > .sound {
+      max-width: 100%;
+    }
+
+    /* The rail takes no press between its tiles: the frame under it does. */
+    > .rail {
+      position: absolute;
+      z-index: 3;
+      inset-inline-end: var(--phi-space-2);
+      bottom: var(--phi-space-4);
+      gap: var(--phi-space-2);
+      padding: 0;
+      pointer-events: none;
+    }
+
+    > .rail > * {
+      pointer-events: auto;
+    }
+
+    /* Each action and its count stand on one tile, a ground of the theme's own shade: whole behind the icon and the
+       number, so they read over any picture in the dark and in the light, and fading to nothing at its top. */
+    > .rail > .railGroup:not(.railAvatar) {
+      --rail-tile: color-mix(in srgb, var(--phi-color-background) 80%, transparent);
+      padding: var(--phi-space-2) calc(var(--phi-space-1) / 2) var(--phi-space-1);
+      border-radius: var(--phi-radius-full);
+      background-image: var(--phi-social-rail-tile, linear-gradient(to top, var(--rail-tile) 0%, var(--rail-tile) 68%, transparent 100%));
+
+      /* The tile is the ground: the button in it has none of its own, or the two would stack. */
+      > .railButton {
+        background-image: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      > span {
+        color: var(--phi-color-text-primary);
+        font-weight: var(--phi-font-weight-semibold, 600);
+      }
+    }
+  }
+
+  /* The pager, where it shows: side by side in the frame's top end corner, clear of the rail. */
+  .snapFeed > .pager {
+    top: var(--phi-space-3);
+    inset-inline-end: var(--phi-space-3);
+    transform: none;
+    flex-direction: row;
+    z-index: 4;
+  }
+}

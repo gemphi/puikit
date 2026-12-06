@@ -4,7 +4,6 @@ import { assetUrl, type Block } from '../data';
 import { useMe } from '../auth';
 import { fetchRows, type Pull } from '../pulls';
 import type { GridItem } from '../blocks/Grid';
-import s from './feed.module.scss';
 
 type Row = Record<string, unknown> & { id: string };
 /** Which record field fills which part of a post. Paths may go through a join: `club.name`. The counts, the sound and
@@ -76,16 +75,18 @@ export const Feed: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
   const [talk, setTalk] = React.useState<string | null>(null);
   const me = useMe();
   // The snap feed is as tall as the page it is on: the room of the page's own scroll box (the shell's content under
-  // its bar), measured, so one post fills one screen on a phone and on a desk alike.
+  // its bar), measured, so one post fills one screen on a phone and on a desk alike. How it lays itself out in that
+  // room (the rail beside the frame, or over it on a phone) is the library's own. The feed is drawn once its height
+  // is known and never before: drawn at a guessed height and then resized, a browser can keep the guess.
   const stage = React.useRef<HTMLDivElement>(null);
   const [tall, setTall] = React.useState<number | null>(null);
   React.useLayoutEffect(() => {
     if (!immersive) return;
     let page = stage.current?.parentElement ?? null;
     // The nearest box that clips what is in it: the page's scroll box, which is locked (hidden) while a menu is open.
+    // A page with no such box (a bare one) has the window.
     while (page && !/auto|scroll|hidden|clip/.test(getComputedStyle(page).overflowY)) page = page.parentElement;
-    if (!page) return;
-    const box = page;
+    const box = page ?? document.documentElement;
     const fit = () => { const c = getComputedStyle(box); setTall(Math.max(0, box.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom))); };
     fit();
     const seen = new ResizeObserver(fit); seen.observe(box);
@@ -130,8 +131,8 @@ export const Feed: React.FC<{ b: Block; onOpen: (it: GridItem) => void }> = ({ b
   });
   const told = rows?.find((r) => r.id === talk);
   return (
-    <Box ref={stage} className={s.stage} style={{ height: tall ?? 'calc(100dvh - 8rem)' }}>
-      <PostList variant="immersive" loading={rows === null} posts={posts} empty={{ title: b.emptyTitle ?? 'Nothing here yet' }} />
+    <Box ref={stage} style={{ height: tall ?? 0, flex: 'none' }}>
+      {tall === null ? null : <PostList variant="immersive" loading={rows === null} posts={posts} empty={{ title: b.emptyTitle ?? 'Nothing here yet' }} />}
       <CommentsDrawer
         isOpen={!!told}
         onClose={() => setTalk(null)}
