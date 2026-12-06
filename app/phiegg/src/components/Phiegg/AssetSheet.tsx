@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button, DataTable, Input, ItemCard, SpriteImage, Stack, Swatch, Tag, Text, Title } from '@pui/components';
 import { EntityPage } from './EntityPage';
 import { useStore } from '@pui/store';
-import { useWallet } from '@phi-kit/wallet';
+import { useWallet } from '@puiapp/wallet';
 import { D, cityOf, jewelSprite, ridePrice, rideSprite, eggUsd, fmt, person, t, usd, rideKind, rideMode, itemOf, trailOfItem } from '../../lib/data';
 import { buyAsset, deposit, sumYield, useHoldings } from '../../lib/holdings';
 import { useNow } from '../../lib/market';

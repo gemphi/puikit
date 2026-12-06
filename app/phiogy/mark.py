@@ -9,7 +9,7 @@ for the mark it replaced, and running it does not give the mark in use.
 The body is the font's letter o as it is drawn (tall, heavy at its sides, light at its head and foot): a voice. The
 tail is a stroke as thick as the font's stem, leaving the bowl's foot at the left and reaching down by the share of
 the o's height that the font gives its descender (g's tail against its bowl), so the letter becomes a speech mark.
-Prints the `icon` entry for app/phi-kit/src/registry.json (a 100 by 100 box).
+Prints the `icon` entry for puiapp/src/registry.json (a 100 by 100 box).
 """
 import json
 from pathlib import Path

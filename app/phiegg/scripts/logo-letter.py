@@ -1,7 +1,7 @@
 """Cut the first letter (the p) out of the phiegg wordmark: the brand's icon is the letter already in the logo, set in
 the shape site.json brand.icon gives it.
 
-    python scripts/logo-letter.py public/logo/phiegg-3d.svg public/logo/phiegg-p.svg src/data/site.json ../phi-kit/src/registry.json
+    python scripts/logo-letter.py public/logo/phiegg-3d.svg public/logo/phiegg-p.svg src/data/site.json ../../puiapp/src/registry.json
 
 The wordmark draws each letter as five side layers stepping down and right, then the face; the first six paths are
 the p. brand.icon shapes it:

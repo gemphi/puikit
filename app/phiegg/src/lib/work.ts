@@ -1,4 +1,4 @@
-import { apiGet, apiPost, apiUrl } from '@phi-kit/api';
+import { apiGet, apiPost, apiUrl } from '@puiapp/api';
 import work from '../data/work.json';
 
 /** The work machines Phiora keeps (phiora-server/src/machine.mjs, machine-view.mjs, machine-peek.mjs), as the admin routes answer. */

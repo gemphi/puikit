@@ -6,7 +6,7 @@
 // (src/words.json, talk.json); the room is the app's first room of a host, unless one is named. Pictures of Ben's page
 // go to the folder given (default: a temporary one). Everything stops at the end.
 //
-//   node app/phi-kit/dev/room-check.mjs [--app phiogy] [--room lobby] [picture folder]
+//   node app/puiapp/dev/room-check.mjs [--app phiogy] [--room lobby] [picture folder]
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

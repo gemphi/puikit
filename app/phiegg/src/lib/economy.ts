@@ -1,7 +1,7 @@
-// Quests entered, pool stakes and club-coin holdings. Money moves through the phi-kit wallet (Phiora /wallet/* when
+// Quests entered, pool stakes and club-coin holdings. Money moves through the puiapp wallet (Phiora /wallet/* when
 // VITE_PHI_API is set), so balances stay server-owned; positions persist as the user's `/state/economy` document.
-import { persisted } from '@phi-kit/api';
-import { balance, earn, spend } from '@phi-kit/wallet';
+import { persisted } from '@puiapp/api';
+import { balance, earn, spend } from '@puiapp/wallet';
 import { D } from './data';
 import type { ID } from '../types/phiegg';
 import { record } from './activity';

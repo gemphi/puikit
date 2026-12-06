@@ -1,7 +1,7 @@
 # Phiora server (`app/phiora-server`, port 4300)
 
 The one API and the one database behind every Phiace product system — the contract the client side already speaks
-(`app/phi-kit/src/api.ts`). All records live in Phiora's `items` table (md5 ids, slugs, a change log) and every
+(`puiapp/src/api.ts`). All records live in Phiora's `items` table (md5 ids, slugs, a change log) and every
 system reads and writes them through this API; the data files only seed the database.
 Storage: **Postgres in production** (set `DATABASE_URL`, or `PHI_PG_URL`; needs `npm install` for the `pg` driver),
 SQLite through the built-in `node:sqlite` locally, or JSON files as the last fallback.
@@ -48,7 +48,7 @@ The API uses singular names: `/app/<key>`, `/item/theme`, `/item/<id>/theme`, `/
 | `POST /shop/buy {lookIds}` | prices come from `app/phiegg/src/data/ls.json` + `stores.json`, never from the client; one USD spend; records `owned`, clears those looks from the cart |
 | `POST /shop/offer {lookId,usd}` | at/above floor → paid and owned now; below → pending |
 | `POST /shop/sell {lookId}` | sell an owned look back at floor |
-| `GET /tree` · `GET /tree?kind=a,b` · `GET /tree/info` | every record of every kind (or only those kinds); the kinds about people, members, profiles and rooms (the kit's `gate.json` `kind`) only to people who have signed in (a visitor gets the rest, and 401 `sign_in` when it asks only for those), plus Phiora's live records (designer themes): `{ at, loadedAt, live, sources: [{ kind, rows, live? }] }`; the counts. Clients build the items model and the relations index with phi-kit (`kinds.ts`, `relations.ts`) |
+| `GET /tree` · `GET /tree?kind=a,b` · `GET /tree/info` | every record of every kind (or only those kinds); the kinds about people, members, profiles and rooms (the kit's `gate.json` `kind`) only to people who have signed in (a visitor gets the rest, and 401 `sign_in` when it asks only for those), plus Phiora's live records (designer themes): `{ at, loadedAt, live, sources: [{ kind, rows, live? }] }`; the counts. Clients build the items model and the relations index with puiapp (`kinds.ts`, `relations.ts`) |
 | `GET /tree?kind=a&where=field:value&limit=N` | the same, narrowed: only the rows whose field is that value (give `where` more than once and all must hold), and only the last N rows of each kind (at most 5000). A client asks for one room's messages (`kind=message&where=room:app/lobby&limit=200`), the requests that name a person, or one record by its `ref`, not for every record |
 | `GET /tree/item/<kind>/<id>` | (a kind about people: signed in) one record with where it came from (files or the API), whether it was edited, its owner, whether **you** may change it, and its last 20 changes |
 | `POST /tree/item {kind,fields}` | create a record (signed in; you own it). The id is made for you: md5, always; the `slug` comes from the name |
@@ -64,7 +64,7 @@ The API uses singular names: `/app/<key>`, `/item/theme`, `/item/<id>/theme`, `/
 | `GET /bond/<app>` · `PUT /bond/<app>/<id> {to}` · `GET /people/<app>?find=<handle>` or `?id=a,b` | friend requests between accounts, and one step from where two stand (src/bond.mjs); an account by its whole handle, or accounts by id, as others see them (name, handle, status) |
 | `GET /call/<app>/<room>?peer=<id>` · `POST /call/<app>/<room> {peer, join?, send?: [{to, signal}]}` | a room's call line (src/call.mjs): an event stream that says who is in the room's call and brings the WebRTC offers, answers and ICE candidates other callers send this page; the post joins, leaves and sends. Phiora carries no sound or picture, only these introductions; a call holds 8; nothing is stored |
 
-Rooms are shared by their people and private to them: their records (kinds `message`, `mark`, `direct`, `hostState`, `invite`, `bond`, `follow`, `seen`; `data/room.json` names them, with the words and bounds of these routes) are never served by a `/tree` read, and the plain record routes refuse them. Apps poll `GET /room/…` every few seconds while a room is open (phi-kit `room.ts`, Phiogy for Windows `kept/room.rs`).
+Rooms are shared by their people and private to them: their records (kinds `message`, `mark`, `direct`, `hostState`, `invite`, `bond`, `follow`, `seen`; `data/room.json` names them, with the words and bounds of these routes) are never served by a `/tree` read, and the plain record routes refuse them. Apps poll `GET /room/…` every few seconds while a room is open (puiapp `room.ts`, Phiogy for Windows `kept/room.rs`).
 
 Every money route answers with `{ wallet, history, owned, cartOffers? }`; the client applies that answer (`settle()` in `wallet.ts`).
 

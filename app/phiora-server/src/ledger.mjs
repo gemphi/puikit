@@ -1,4 +1,4 @@
-// Server-owned wallet. Same coins, rates and fee as app/phi-kit/src/wallet.ts so the client's
+// Server-owned wallet. Same coins, rates and fee as puiapp/src/wallet.ts so the client's
 // optimistic update and the server's answer agree; the server's answer always wins.
 // OGY is Phiogy's coin: earned (quests, what a person does), spent (themes, grounds, effects), never swapped or bought.
 export const COINS = ['usd', 'egg', 'sum', 'eth', 'ogy'];

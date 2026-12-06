@@ -1,5 +1,5 @@
 {
- "_": "phiogy.com's docs centre (phi-kit module/help.tsx, the help centre's shape): how Phiogy is set up and run, and the server underneath.",
+ "_": "phiogy.com's docs centre (puiapp module/help.tsx, the help centre's shape): how Phiogy is set up and run, and the server underneath.",
  "title": "Phiogy docs",
  "lead": "How Phiogy is set up and run: the Windows app, Phiogy in your browser, and the server underneath. Search, or pick an area.",
  "find": "Search the docs",
@@ -375,7 +375,7 @@
       {
        "head": "On your own copy",
        "text": [
-        "app/phi-kit/src/sign.json names the site that keeps the sign-in (home, a registry key with a domain), the place it opens at, and the back and pass parameters.",
+        "puiapp/src/sign.json names the site that keeps the sign-in (home, a registry key with a domain), the place it opens at, and the back and pass parameters.",
         "Set PHI_DELEGATION_SECRET. Without it Phiora makes a new key at every start, and a pass issued before a restart no longer checks."
        ]
       }
@@ -477,7 +477,7 @@
      "title": "Add a site",
      "lead": "A new site is an entry in the kit's registry and one data file. The one app, app/phi, runs every config site at /<key>/, or at the root of its own domain.",
      "step": [
-      "Add an entry to app/phi-kit/src/registry.json with its key, name, tagline, desc, color, port, icon, built and config: true.",
+      "Add an entry to puiapp/src/registry.json with its key, name, tagline, desc, color, port, icon, built and config: true.",
       "Write the site's file at app/<key>/public/data/<key>.json, with its own pictures and files beside it in app/<key>/public.",
       "Give it a domain in the registry, such as phiogy.com, if it has one. There the site is the domain's root, and its places have no /<key>/.",
       "Run it: in app/phi, npm run dev serves every config site on port 3100 at /<key>/, and the media store at /cdn.",

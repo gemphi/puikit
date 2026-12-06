@@ -1,11 +1,11 @@
 
 import React from 'react';
 import { Spinner, Text, Tag } from '@pui/components';
-import { PhiShell } from '@phi-kit/PhiShell';
-import { appMeta } from '@phi-kit/data';
-import { Block, registerModule, type GridItem } from '@phi-kit/blocks';
-import { Head, ItemPanel } from '@phi-kit/views';
-import { SettingsView } from '@phi-kit/settings';
+import { PhiShell } from '@puiapp/PhiShell';
+import { appMeta } from '@puiapp/data';
+import { Block, registerModule, type GridItem } from '@puiapp/blocks';
+import { Head, ItemPanel } from '@puiapp/views';
+import { SettingsView } from '@puiapp/settings';
 import { useDB, useVotes } from './data';
 import { PAGE, detail } from './pages';
 import { Vote } from './vote';

@@ -1,10 +1,10 @@
-// The kit's shared rooms (phi-kit/src/room.ts): a room's messages are the app's own then its people's, marks add to
+// The kit's shared rooms (puiapp/src/room.ts): a room's messages are the app's own then its people's, marks add to
 // the app's counts, a muted person is hidden, accounts join the people as members, and without Phiora a stand-in
 // keeps what the page does.
 import { describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { marksOf, memberOf, messagesOf, markedOf, spoken, useRoom, withPeople, type Live } from '../../phi-kit/src/room';
-import type { People } from '../../phi-kit/src/people';
+import { marksOf, memberOf, messagesOf, markedOf, spoken, useRoom, withPeople, type Live } from '../../../puiapp/src/room';
+import type { People } from '../../../puiapp/src/people';
 
 const NOW = Date.now();
 const live: Live = {

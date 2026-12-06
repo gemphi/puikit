@@ -64,7 +64,7 @@ export type ListViewProps<T> = {
 const CONTROL = 'button, a, input, select, textarea, label, [role="button"], [role="radio"], [role="checkbox"], [role="tab"]';
 
 /**
- * Every list in a phi-kit app. Its header (the kit's ViewToolbar, drawn in the section's or block's header above it)
+ * Every list in a puiapp app. Its header (the kit's ViewToolbar, drawn in the section's or block's header above it)
  * carries, at the left, the total and the layout (list, deck or grid, picked from one icon); in the centre the list's
  * tabs and its search; at the right Filter and Sort, two icons and two drawers (Filter is the rows' own fields, Sort
  * the sorts and their order). Then the cards or a sortable table. The same as Phiegg's lists, without a store, so any

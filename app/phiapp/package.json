@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phiapp: the shared app every Phi app is configured on, its landing and demo, and the home of its tests. Built on puikit + phi-kit.",
+  "description": "Phiapp: the shared app every Phi app is configured on, its landing and demo, and the home of its tests. Built on puikit + puiapp.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

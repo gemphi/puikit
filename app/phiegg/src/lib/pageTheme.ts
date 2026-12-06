@@ -6,7 +6,7 @@
 import { useEffect } from 'react';
 import { usePuiTheme } from '@pui/hooks';
 import { paletteFromHex, type GradientLevel, type SeedPalette } from '@pui/providers';
-import { chosenAppearance } from '@phi-kit/appearance';
+import { chosenAppearance } from '@puiapp/appearance';
 
 type Entry = { key: symbol; palette: SeedPalette; level: GradientLevel };
 const stack: Entry[] = [];

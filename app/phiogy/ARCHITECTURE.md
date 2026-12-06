@@ -2,7 +2,7 @@
 
 Phiogy is the app that carries the calls. Solid boxes and lines exist today. Dashed boxes and lines are **suggested**,
 not decided and not built. As of 2026-11-22 no Rust crate for Phiogy or for calls exists in the workspace (its place is settled, see the end): calls run
-on the Node Phiora (`app/phiora-server/src/call.mjs`) and WebRTC in the browser (`app/phi-kit/src/peer.ts`).
+on the Node Phiora (`app/phiora-server/src/call.mjs`) and WebRTC in the browser (`puiapp/src/peer.ts`).
 
 ## 1. The whole system
 
@@ -15,8 +15,8 @@ flowchart TB
   end
   files["app/phiogy/public/data - all Phiogy owns<br/>phiogy.json - menu, pages, hosts joined<br/>room.json - people, rooms, friends<br/>host.json - catalogue, templates<br/>link.json - who is linked to whom"]
   subgraph page["A browser page"]
-    host["app/phi - main.tsx<br/>one host for<br/>every config app"]
-    layer["app/phi-kit/src<br/>PhiApp, PhiShell<br/>blocks"]
+    host["puiapp - main.tsx<br/>one host for<br/>every config app"]
+    layer["puiapp/src<br/>PhiApp, PhiShell<br/>blocks"]
     kit["puikit src<br/>components<br/>providers, tokens"]
     doc[("localStorage<br/>phi.NAME<br/>user documents")]
     rtc["call.ts, peer.ts<br/>voice.tsx, mic.ts"]

@@ -3,7 +3,7 @@ import { Button, Figure, FigureRow, Frame, Image, Input, Ladder, Popover, Progre
 import { useStore } from '@pui/store';
 import { phieggStore } from '../../state/phieggStore';
 import { describe, fill } from '../../lib/fields';
-import { useWallet } from '@phi-kit/wallet';
+import { useWallet } from '@puiapp/wallet';
 import { D, itemOf, showLookOf, site, t, unitName, usd, valueAt, worldImage, type ItemRow } from '../../lib/data';
 import { buyCoin, enterQuest, leaveQuest, sellCoin, useEconomy } from '../../lib/economy';
 import { buyLot, quote } from '../../lib/market';

@@ -16,7 +16,7 @@ export default defineConfig({
       '@pui/providers': path.resolve(__dirname, '../../src/providers'),
       '@pui/styles': path.resolve(__dirname, '../../src/styles'),
       '@pui/tokens': path.resolve(__dirname, '../../src/tokens'),
-      '@phi-kit': path.resolve(__dirname, '../phi-kit/src'),
+      '@puiapp': path.resolve(__dirname, '../../puiapp/src'),
       '@pui': path.resolve(__dirname, '../../src'),
       'puikit': path.resolve(__dirname, '../../src'),
       'next/link': path.resolve(__dirname, '../pui-book/src/mocks/Link.tsx'),

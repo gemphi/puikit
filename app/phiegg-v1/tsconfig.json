@@ -17,8 +17,8 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@phi-kit/*": [
-        "../phi-kit/src/*"
+      "@puiapp/*": [
+        "../../puiapp/src/*"
       ],
       "@pui": [
         "../../src"
@@ -30,7 +30,7 @@
   },
   "include": [
     "src",
-    "../phi-kit/src"
+    "../../puiapp/src"
   ],
-  "exclude": ["../phi-kit/src/**/*.test.ts", "../phi-kit/src/**/*.test.tsx"]
+  "exclude": ["../../puiapp/src/**/*.test.ts", "../../puiapp/src/**/*.test.tsx", "../../puiapp/src/main.tsx", "../../puiapp/src/module/near.tsx"]
 }

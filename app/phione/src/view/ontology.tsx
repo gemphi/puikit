@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Badge, Button, Tag, type DataTableColumn } from '@pui/components';
 import { useStore } from '@pui/store';
-import type { GridItem } from '@phi-kit/blocks';
+import type { GridItem } from '@puiapp/blocks';
 import { ontologyStore, type OntologyStoreState } from '../state/ontologyStore';
 import { loadInstances } from '../state/phiadk';
 import type { ObjectTypeDef } from '../types/ontology';

@@ -1,7 +1,7 @@
 # Phisum: user flows, as tested
 
 Every step below was run in a headless browser against this machine's Phiora on Postgres (4 December 2026), with the
-pictures read after each run. Phisum is on invitation (phi-kit `gate.json`): a visitor sees its welcome and nothing
+pictures read after each run. Phisum is on invitation (puiapp `gate.json`): a visitor sees its welcome and nothing
 else, and a person who is let in sees the site.
 
 ## 1. A visitor
@@ -13,7 +13,7 @@ else, and a person who is let in sees the site.
 
 ## 2. A member starts a form, leaves, comes back
 
-Every step form in the kit keeps a draft (`phi-kit/src/blocks/Form.tsx`), so this holds for Phisum's own forms
+Every step form in the kit keeps a draft (`puiapp/src/blocks/Form.tsx`), so this holds for Phisum's own forms
 (Make: create a pool, open a round, open a nest, add a zone or an area; Back: back a round, stake a pool) as for the
 application.
 

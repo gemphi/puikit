@@ -11,7 +11,7 @@ import { pictureId } from '../../lib/picturePost';
 import { stageCards } from '../../components/Phiegg/stageCards';
 import { phieggStore } from '../../state/phieggStore';
 import { AgentChat } from '../../components/Phiegg/AgentChat';
-import { isVisitor, useMe } from '@phi-kit/auth';
+import { isVisitor, useMe } from '@puiapp/auth';
 import type { RideKind, World } from '../../types/phiegg';
 import styles from './WelcomePage.module.scss';
 

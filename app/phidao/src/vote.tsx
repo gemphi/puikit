@@ -1,6 +1,6 @@
 
 import { Button, Stack, Text } from '@pui/components';
-import type { ModuleView } from '@phi-kit/module';
+import type { ModuleView } from '@puiapp/module';
 import { castVote } from './data';
 
 /**

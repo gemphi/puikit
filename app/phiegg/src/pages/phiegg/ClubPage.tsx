@@ -12,7 +12,7 @@ import { useRelationTabs } from '../../components/Phiegg/Connected';
 import { EntityAvatar } from '../../components/Phiegg/EntityAvatar';
 import { EntityPage } from '../../components/Phiegg/EntityPage';
 import { PageSections } from '../../components/Phiegg/PageSections';
-import { StatGrid } from '@phi-kit/blocks/Stats';
+import { StatGrid } from '@puiapp/blocks/Stats';
 
 const KIND = (site as unknown as { placeKinds: Record<string, string> }).placeKinds;
 /** The relations a club's tabs open on first: its own items, then where it lives and what it posts. */

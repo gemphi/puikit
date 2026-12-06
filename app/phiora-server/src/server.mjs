@@ -1,4 +1,4 @@
-// Phiora — the API behind the Phiace apps (contract in app/phi-kit/src/api.ts).
+// Phiora — the API behind the Phiace apps (contract in puiapp/src/api.ts).
 // Zero dependencies: node:http + JSON files on disk. Start with `npm start` in app/phiora-server.
 import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
@@ -52,8 +52,8 @@ export function createPhiora({
   shopDataDir = env.PHI_SHOP_DATA || join(APPS, 'phiegg', 'src', 'data'),
   // The one data folder that seeds the database (a tree.json manifest and its files).
   itemsDir = env.PHI_ITEMS_DIR || join(appsDir, 'phiegg', 'src', 'data'),
-  // What a visitor may have before signing in: the kit's rule (gate.mjs), wherever the apps are read from.
-  gateFile = join(APPS, 'phi-kit', 'src', 'gate.json'),
+  // What a visitor may have before signing in: the one app's rule (gate.mjs), beside the apps (compose mounts it).
+  gateFile = join(APPS, '..', 'puiapp', 'src', 'gate.json'),
   fetchImpl = fetch,
   mailFetch = fetch,
 } = {}) {

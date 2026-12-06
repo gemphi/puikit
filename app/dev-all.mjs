@@ -13,14 +13,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const registry = JSON.parse(readFileSync(join(here, 'phi-kit', 'src', 'registry.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(join(here, '..', 'puiapp', 'src', 'registry.json'), 'utf8'));
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const python = process.argv.includes('--python');
 const PHI_API = python ? 'http://localhost:8000/api/v1' : 'http://localhost:4300';
 
 const buildable = registry.filter((a) => existsSync(join(here, a.key, 'package.json')) && existsSync(join(here, a.key, 'vite.config.ts')));
 const want = process.argv.slice(2).filter((a) => a !== '--python');
-// Config apps all run inside the one host (app/phi, :3100); apps with their own code keep their own server.
+// Config apps all run inside the one host (puiapp, :3100); apps with their own code keep their own server.
 const chosen = want.length ? buildable.filter((a) => want.includes(a.key)) : buildable;
 const apps = chosen.filter((a) => !a.config);
 const hosted = chosen.some((a) => a.config);
@@ -45,7 +45,7 @@ console.log('Starting ' + (python ? 'apps against ' + PHI_API + ': ' : 'Phiora o
 if (!python) run('phiora', join(here, 'phiora-server'), ['start'], { PHI_SEED: process.env.PHI_SEED ?? '' });
 // Give Phiora a moment to bind before the apps start calling it.
 setTimeout(() => {
-  if (hosted) run('phi', join(here, 'phi'), ['run', 'dev'], { VITE_PHI_API: PHI_API });
+  if (hosted) run('puiapp', join(here, '..', 'puiapp'), ['run', 'dev'], { VITE_PHI_API: PHI_API });
   for (const a of apps) run(a.key, join(here, a.key), ['run', 'dev'], { VITE_PHI_API: PHI_API });
   setTimeout(() => {
     console.log('\n— Open http://localhost:' + (apps.find((a) => a.key === 'phiegg')?.port ?? apps[0]?.port) + '/  (then use the app switcher to hop between apps)');

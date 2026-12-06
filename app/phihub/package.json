@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phihub — The code home of Phiace. Built on puikit (Organic) + phi-kit.",
+  "description": "Phihub — The code home of Phiace. Built on puikit (Organic) + puiapp.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

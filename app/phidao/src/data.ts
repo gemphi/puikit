@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { apiSend, hasApi, persisted } from '@phi-kit/api';
+import { apiSend, hasApi, persisted } from '@puiapp/api';
 
 export type Proposal = { id: string; n: number; title: string; status: 'open' | 'passed' | 'rejected'; closes: string; stake: number; summary: string; body: string; for: number; against: number; quorum: number; category: string; proposer: string };
 export type Holding = { asset: string; amount: string; usd: number; pct: number; change: string };

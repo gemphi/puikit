@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const registry = JSON.parse(readFileSync(join(here, 'phi-kit', 'src', 'registry.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(join(here, '..', 'puiapp', 'src', 'registry.json'), 'utf8'));
 const DIST = join(here, 'dist-all');
 
 // The apps we can build from source here: a registry key with its own package.json + vite build.
@@ -47,7 +47,7 @@ const first = served.includes('phiapp') ? 'phiapp' : served[0];
 // app (`members: true` in its config) to people who are in: nginx asks Phiora (/access/in/<key>, with the visitor's
 // cookie) before it serves one, as Phiora refuses the app's document. Only the files the welcome reads are anyone's
 // (gate.json `file`), the same rule the page draws by and Phiora answers by. Any other app's files are anyone's.
-const gate = JSON.parse(readFileSync(join(here, 'phi-kit', 'src', 'gate.json'), 'utf8'));
+const gate = JSON.parse(readFileSync(join(here, '..', 'puiapp', 'src', 'gate.json'), 'utf8'));
 const members = served.filter((k) => { try { return JSON.parse(readFileSync(join(DIST, k, 'data', k + '.json'), 'utf8')).members === true; } catch { return false; } });
 const locked = served.filter((k) => gate.app.includes(k) || members.includes(k)).map((k) => [
   ...gate.file.map((f) => `  location = /${k}/data/${f} { add_header Cache-Control "no-cache"; try_files $uri =404; }`),

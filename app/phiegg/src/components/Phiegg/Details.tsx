@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Box, Button, ChatBubble, ChatComposer, Grid, Input, ItemCard as RowCard, Stack, TabList, Tag, Text, Title } from '@pui/components';
 import { useStore } from '@pui/store';
-import { StatGrid } from '@phi-kit/blocks/Stats';
+import { StatGrid } from '@puiapp/blocks/Stats';
 import { D, STORES, castsOfHost, fmt, itemImage, person, salesOfItem, usd, itemOf, t } from '../../lib/data';
 import type { SaleEvent } from '../../types/phiegg';
 import { phieggStore, type DetailRef } from '../../state/phieggStore';
 import { PersonAvatar } from './PersonAvatar';
 import { PersonLine } from './PersonLine';
 import { PersonProfile } from './PersonProfile';
-import { ProfileView } from '@phi-kit/ProfileView';
+import { ProfileView } from '@puiapp/ProfileView';
 import { EntityAvatar } from './EntityAvatar';
 import { Connected } from './Connected';
 import { Tile } from './Tile';

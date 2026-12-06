@@ -1,6 +1,6 @@
 import { Box } from '@pui/components';
 import React from 'react';
-import k from '@phi-kit/kit.module.scss';
+import k from '@puiapp/kit.module.scss';
 import s from '../app.module.scss';
 import { initials, num, tone, type Club } from '../data';
 

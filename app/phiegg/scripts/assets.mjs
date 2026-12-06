@@ -19,7 +19,7 @@ const between = (a, b, ...seed) => a + (hash(seed.join(':')) % (b - a + 1));
 
 const core = read('core.json'); const hosts = read('hosts.json'); const pools = read('pools.json'); const series = read('series.json');
 const roleIndex = existsSync(join(DATA, 'roleIndex.json')) ? read('roleIndex.json') : {};
-const EGG_USD = 0.25; // USD per EGG, the phi-kit wallet rate
+const EGG_USD = 0.25; // USD per EGG, the puiapp wallet rate
 const worldOf = (id) => core.worlds.find((w) => w.id === id);
 const clubPool = (clubId) => pools.pools.find((p) => p.clubId === clubId && p.kind !== 'pft') ?? pools.pools.find((p) => p.clubId === clubId);
 const titlesOf = (personId) => [...new Set((roleIndex[personId] ?? []).map(([sid]) => sid))];

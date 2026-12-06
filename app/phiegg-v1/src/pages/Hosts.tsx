@@ -1,8 +1,8 @@
 
 import React from 'react';
 import { Box, Button, Input, Spinner, Tag } from '@pui/components';
-import { NavIcon } from '@phi-kit/icons';
-import k from '@phi-kit/kit.module.scss';
+import { NavIcon } from '@puiapp/icons';
+import k from '@puiapp/kit.module.scss';
 import s from '../app.module.scss';
 import { byId, num, tone, useStored, type DB, type Msg } from '../data';
 import type { Open } from '../panels';

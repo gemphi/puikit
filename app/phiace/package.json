@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phiace — Personal assistants and personas. Built on puikit (Organic) + phi-kit.",
+  "description": "Phiace — Personal assistants and personas. Built on puikit (Organic) + puiapp.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,10 +1,10 @@
 // Market: moving prices, pool stats (each linked to a quest), and fungible swaps, Phiegg's side of
-// @phi-kit/pricing. Prices are found by the pricing function at render time; nothing here stores a price.
+// @puiapp/pricing. Prices are found by the pricing function at render time; nothing here stores a price.
 import { useEffect, useState } from 'react';
-import { persisted } from '@phi-kit/api';
-import { OWNED, balance, earn, spend } from '@phi-kit/wallet';
-import { purchase } from '@phi-kit/shop';
-import { DEFAULT_SWAP_RULES, quoteLot, quoteSwap, soldAt, soloLot, unitPrice, type Lot, type LotQuote, type SwapPayout, type SwapQuote, type SwapRules } from '@phi-kit/pricing';
+import { persisted } from '@puiapp/api';
+import { OWNED, balance, earn, spend } from '@puiapp/wallet';
+import { purchase } from '@puiapp/shop';
+import { DEFAULT_SWAP_RULES, quoteLot, quoteSwap, soldAt, soloLot, unitPrice, type Lot, type LotQuote, type SwapPayout, type SwapQuote, type SwapRules } from '@puiapp/pricing';
 import { D, fmt, liquidityOf, lotsOfPool, salesOfItem, showLookOf, site, unitName, usd, itemOf } from './data';
 import type { ID, Pool, PoolLot, PoolMetric, ShopLook } from '../types/phiegg';
 import { record } from './activity';

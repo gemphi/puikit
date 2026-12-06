@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Box, Button, Input } from '@pui/components';
-import k from '@phi-kit/kit.module.scss';
+import k from '@puiapp/kit.module.scss';
 import { byId, useStored, type DB } from './data';
 
 type C = { id: string; parentId: string | null; authorId: string; text: string; at: number; likes: number };

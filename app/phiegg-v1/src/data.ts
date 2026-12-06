@@ -1,5 +1,5 @@
 import React from 'react';
-import { persisted, type Persisted } from '@phi-kit/api';
+import { persisted, type Persisted } from '@puiapp/api';
 
 export type User = { id: string; handle: string; name: string; tone: string; bio?: string; verified?: boolean; followers?: number; clubIds?: string[] };
 export type Club = { id: string; name: string; ticker: string; tone: string; supply: number; floor: number; holders: number; chain: string; status: string; tagline: string; description: string; tags: string[]; founderId: string };
@@ -46,7 +46,7 @@ const TONE: Record<string, [string, string]> = {
 export const tone = (t: string) => TONE[t] || TONE.sand;
 
 /** Owned items, profile edits and the small keyed maps below are Phiora user-state documents
- *  (`/state/<name>`) when VITE_PHI_API is set, localStorage otherwise — see @phi-kit/api. */
+ *  (`/state/<name>`) when VITE_PHI_API is set, localStorage otherwise — see @puiapp/api. */
 /** Server-owned with VITE_PHI_API (Phiora changes it through /shop); local otherwise. */
 const OWNED = persisted<Record<string, number>>('owned', {}, undefined, { serverOwned: true });
 export const owned = (): Record<string, number> => ({ ...OWNED.get() });

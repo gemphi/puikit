@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Button, Stack, Text } from '@pui/components';
-import { apiGet } from '@phi-kit/api';
-import { useMe } from '@phi-kit/auth';
+import { apiGet } from '@puiapp/api';
+import { useMe } from '@puiapp/auth';
 import words from './crash.json';
 import { usePoll, type ConsoleView } from './part';
 

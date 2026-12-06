@@ -15,7 +15,7 @@ const statusOf = (out: unknown, evalStatus?: string) => {
 /**
  * A Phient platform agent inside an app: what it is, its verbs (the app's presets first), the parameters, a run, the
  * output, and the runs so far (sortable). Block data: { kind: "agent", agent: "phigit", intro?, presets?: [{ verb,
- * label?, params?, note? }], verb?, autorun? }. Without presets it uses the shared ones (phi-kit/presets). `verb` picks
+ * label?, params?, note? }], verb?, autorun? }. Without presets it uses the shared ones (puiapp/presets). `verb` picks
  * the verb to start on and `autorun` runs it once on mount (Phione's agent cards). Runs are kept per agent for the
  * session, so switching agents and back keeps them. Needs VITE_PHIADK_API; with Phiora on, each run carries the
  * signed-in user's delegation.

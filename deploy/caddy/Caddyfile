@@ -48,7 +48,7 @@
 }
 # An app at its own domain's root, the same for every app: each of its places is a path of the domain
 # (phipad.com/club/<id>, phiogy.com/help/safety), never under a /<key>/ of its own. Behind, nginx still serves the app
-# at /<key>/: every place is handed to it there, and the page reads where it is from the domain (phi-kit address.ts,
+# at /<key>/: every place is handed to it there, and the page reads where it is from the domain (puiapp address.ts,
 # registry `domain`; Phiegg's lib/place.ts). Its own files (/<key>/...), the API, the media and the calls keep their
 # paths, and so does any file by its ending (the desktop Phiogy reads phiegg.com/phiogy/data/phiogy.json); a place's
 # id may hold a dot (profile/noor.hale), so only these endings are files. Use: import site <key>
@@ -109,7 +109,7 @@ phiecs.com, www.phiecs.com {
 }
 
 # One app: Phiogy's welcome (app/phiogy/public/data/welcome.json) for visitors, the app for members. /signin is every
-# app's one sign-in (phi-kit signin.tsx, sign.json): phiegg.com and the others send people here.
+# app's one sign-in (puiapp signin.tsx, sign.json): phiegg.com and the others send people here.
 phiogy.com {
 	import site phiogy
 }

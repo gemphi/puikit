@@ -4,7 +4,7 @@
 //   3. Phione sends it to Phient as Authorization: Bearer; GET /v2/identity/me checks it and looks the identity up.
 //   4. The link (email, node id, when) is kept on Phiora (/state/phione-link) so every device sees it.
 import { createStore } from '@pui/store';
-import { apiGet, apiPut, apiSend, hasApi } from '@phi-kit/api';
+import { apiGet, apiPut, apiSend, hasApi } from '@puiapp/api';
 import { executeVerb, hasPhiadk, lastRefusal, phiGetResult, setDelegation } from './phiadkClient';
 
 export type DelegationClaims = { iss: string; aud: string; sub: string; name: string; handle: string | null; email: string | null; email_verified: boolean; guest: boolean; sid: string; iat: number; exp: number };

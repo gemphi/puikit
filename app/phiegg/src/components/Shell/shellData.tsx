@@ -4,8 +4,8 @@ import {
   Bot, CalendarDays, Camera, ChevronDown, ChevronUp, Circle, Clapperboard, Clock, Film, Coins, Compass, Droplets, Flag, Gamepad2, Gem, Gift, Globe, Hash, Home, Info, LayoutGrid, MessageCircle, Palette, Plus, Radio, Rocket, Search, Server, ShoppingBag, Sparkles, Tv, User, UserPlus,
   type LucideIcon,
 } from 'lucide-react';
-import { appMeta, appUrl, APPS } from '@phi-kit/data';
-import { AppGlyph } from '@phi-kit/icons';
+import { appMeta, appUrl, APPS } from '@puiapp/data';
+import { AppGlyph } from '@puiapp/icons';
 import * as Lucide from 'lucide-react';
 import { itemOf, site, storeOf, t } from '../../lib/data';
 import { PARAM_OF, PATH_OF, routeOf, rowsOf } from '../../lib/route';

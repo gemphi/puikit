@@ -1,6 +1,6 @@
 
-import type { Block } from '@phi-kit/data';
-import type { GridItem } from '@phi-kit/blocks';
+import type { Block } from '@puiapp/data';
+import type { GridItem } from '@puiapp/blocks';
 import { num, pctOf, met, STATUS, initials, type DB, type Proposal } from './data';
 
 /** A page is data: a head and the shared blocks that draw it. Nothing here is a component. */

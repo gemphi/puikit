@@ -1,7 +1,7 @@
 # Phipad: user flows, as tested
 
 Every step below was run in a headless browser against this machine's Phiora on Postgres (4 December 2026), with the
-pictures read after each run. Phipad is on invitation (phi-kit `gate.json`): a visitor sees its welcome and nothing
+pictures read after each run. Phipad is on invitation (puiapp `gate.json`): a visitor sees its welcome and nothing
 else, and a person who is let in sees the site.
 
 ## 1. A visitor
