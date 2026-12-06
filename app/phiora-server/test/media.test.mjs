@@ -147,3 +147,39 @@ test('with S3, the bytes go to the access point signed and a read is a link that
     assert.deepEqual(Buffer.from(await (await fetch(link)).arrayBuffer()), MP4);
   } finally { q.close(); s3.close(); }
 });
+
+test('a person\'s drive lists the files they sent, newest first, never a poster and never another\'s', async () => {
+  const mine = Buffer.concat([PDF, Buffer.from('% ana\'s plan\n')]);
+  const plan = await ana.send('/room/club/lobby/media?name=plan.pdf', mine);
+  const poster = await ana.send('/room/club/lobby/media?name=trip-poster.png&poster=1', Buffer.concat([PNG, Buffer.from('poster')]));
+  const clip = await ana.send('/room/club/lobby/media?name=trip.mp4&w=1280&h=720&ms=4000', Buffer.concat([MP4, Buffer.from('ana')]));
+  await ben.send('/room/club/lobby/media?name=ben.pdf', Buffer.concat([PDF, Buffer.from('% ben\n')]));
+  assert.equal(poster.status, 201);
+  const drive = await ana.get('/media/mine');
+  assert.equal(drive.status, 200);
+  const ids = drive.body.rows.map((x) => x.id);
+  // Newest first: the video, then the plan; the poster stands for the video only; Ben's file is his.
+  assert.ok(ids.indexOf(clip.body.media.id) < ids.indexOf(plan.body.media.id), ids.join(' '));
+  assert.ok(!ids.includes(poster.body.media.id) && !drive.body.rows.some((x) => x.name === 'ben.pdf'));
+  const row = drive.body.rows.find((x) => x.id === plan.body.media.id);
+  assert.deepEqual({ ...row, at: undefined }, { id: plan.body.media.id, kind: 'file', type: 'application/pdf', name: 'plan.pdf', size: mine.length, at: undefined, app: 'club', room: 'lobby', where: 'lobby',
+    open: '/room/club/lobby/media/' + plan.body.media.id, download: '/room/club/lobby/media/' + plan.body.media.id + '?download' });
+  // What it lists is read where it says, as a download.
+  const got = await ana.raw(row.download);
+  assert.equal(got.status, 200); assert.match(got.headers.get('content-disposition'), /^attachment/);
+  // As many as asked; a guest has no drive.
+  assert.equal((await ana.get('/media/mine?n=1')).body.rows.length, 1);
+  const guest = p.client(); await guest.get('/me');
+  assert.equal((await guest.get('/media/mine')).status, 401);
+});
+
+test('the same file sent by two people is one file and in both drives, and each may carry it', async () => {
+  const both = Buffer.concat([PDF, Buffer.from('% the same for both\n')]);
+  const a = await ana.send('/room/club/lobby/media?name=minutes.pdf', both);
+  const b = await ben.send('/room/club/lobby/media?name=' + encodeURIComponent('Minutes (Ben).pdf'), both);
+  assert.equal(a.body.media.id, b.body.media.id);
+  // Each says it under the name they sent it by.
+  assert.equal((await ana.get('/media/mine')).body.rows.find((x) => x.id === a.body.media.id)?.name, 'minutes.pdf');
+  assert.equal((await ben.get('/media/mine')).body.rows.find((x) => x.id === b.body.media.id)?.name, 'Minutes (Ben).pdf');
+  assert.equal((await ben.post('/room/club/lobby', { ref: 'mb9', media: [b.body.media.id] })).status, 201);
+});

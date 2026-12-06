@@ -104,6 +104,14 @@ surface	links	middle	list:surface	-	-
 row:surface	item	start	name	{name}	-
 row:surface	item	middle	note	{note}	-
 row:surface	item	end	small	Use	{go}
+files	top	start	back	‹	back
+files	top	middle	title	Your files	-
+files	ask	middle	text	Everything you shared in a room, newest first.	-
+files	all	middle	list:file	-	-
+row:file	item	start	picture	{initial}	-
+row:file	item	middle	name	{name}	-
+row:file	item	middle	note	{note}	-
+row:file	item	end	small	Open	{open}
 home	foot	middle	nav:nav	-	-
 feed	top	start	title	Feed	-
 feed	top	end	small	New post	compose

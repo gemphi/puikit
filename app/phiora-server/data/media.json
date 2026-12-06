@@ -1,5 +1,5 @@
 {
-  "_": "What people share in a room besides words (src/media.mjs, media-store.mjs): the three kinds a posted file is, the endings each takes with the type it is served as, the most bytes each may be; the first bytes each ending must begin with (a file is what its bytes say, never only what its name says; an ending with no row here is taken as text and served only as a download); the measures a client may tell of a video; how many files a message carries; how long a link to the media store is good for; and every word said when something is refused. Read once at start.",
+  "_": "What people share in a room besides words (src/media.mjs, media-store.mjs): the three kinds a posted file is, the endings each takes with the type it is served as, the most bytes each may be; the first bytes each ending must begin with (a file is what its bytes say, never only what its name says; an ending with no row here is taken as text and served only as a download); the measures a client may tell of a video; how many files a message carries; how many of their own files a person's drive lists at most; how long a link to the media store is good for; and every word said when something is refused. Read once at start.",
   "kind": {
     "picture": {
       "most": 26214400,
@@ -41,6 +41,7 @@
   "measure": { "side": 16384, "ms": 86400000 },
   "name": 120,
   "most": 8,
+  "mine": 256,
   "folder": "media",
   "link": 300,
   "age": 3600,

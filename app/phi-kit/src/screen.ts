@@ -1,6 +1,7 @@
 import React from 'react';
 import { apiGet, hasApi } from './api';
 import { appBase } from './data';
+import { sizeOf } from './media';
 
 /**
  * Screens as data: an app that has them (registry `screens`) draws them from files of its own, read here and nowhere
@@ -9,8 +10,9 @@ import { appBase } from './data';
  *   data/screen-record.tsv  the records its lists show and its flows step through: kind, name, note, go, then any more
  *                           fields as key=value
  *   data/screen-deed.tsv    what a press does before it moves on: screen, go, deed (screen-deed.ts)
- *   data/screen-source.tsv  the kinds whose records, for one signed in, are Phiora's: kind, Phiora's kind, how many,
- *                           go, then each field as key=<words with {field} filled from Phiora's record>
+ *   data/screen-source.tsv  the kinds whose records, for one signed in, are Phiora's: kind, Phiora's kind (or a path
+ *                           of Phiora's that answers { rows }, for what is the person's own), how many, go, then each
+ *                           field as key=<words with {field} filled from Phiora's record>
  * The rules are the plain-blue board's (its README): a list repeats `row:<kind>` once a record, `{field}` is filled from
  * the record, a `step` part names a flow (a kind whose records are its steps, in order), `<screen>@<mode>` is a screen's
  * version for a layout mode, a go is a screen, `back`, `mode:<mode>` or `surface:<surface>`, and parts that share a row
@@ -38,9 +40,11 @@ export const readScreens = (screen: string, record: string, deed: string): Scree
 });
 const readSources = (text: string): Source[] => lines(text).map(([kind, tree, n, go, ...more]) => ({ kind, tree, n, go, fields: keyed(more) }));
 
-/** Words with `{field}` filled from a record; `{field:1}` is the field's first letter. A field it lacks is empty. */
-const filled = (words: string, from: Record<string, unknown>) => words.replace(/\{(\w+)(?::(\d+))?\}/g, (_, k: string, n?: string) => {
+/** Words with `{field}` filled from a record; `{field:1}` is the field's first letter, `{field:size}` a number of
+ *  bytes as words (2.4 MB). A field it lacks is empty. */
+export const filled = (words: string, from: Record<string, unknown>) => words.replace(/\{(\w+)(?::(\w+))?\}/g, (_, k: string, n?: string) => {
   const v = from[k] == null ? '' : String(from[k]);
+  if (n === 'size') return v && sizeOf(Number(v));
   return n ? v.slice(0, Number(n)).toUpperCase() : v;
 });
 
@@ -55,7 +59,8 @@ const fromPhiora = async (s: Screens): Promise<Screens> => {
   if (!hasApi) return s;
   const sources = readSources(await text('screen-source.tsv'));
   const got = await Promise.all(sources.map(async (src) => {
-    const rows = (await apiGet<{ rows: Record<string, unknown>[] }>(`/tree/rows?kind=${encodeURIComponent(src.tree)}&n=${src.n}`).catch(() => null))?.rows ?? [];
+    const path = src.tree.startsWith('/') ? `${src.tree}?n=${src.n}` : `/tree/rows?kind=${encodeURIComponent(src.tree)}&n=${src.n}`;
+    const rows = (await apiGet<{ rows: Record<string, unknown>[] }>(path).catch(() => null))?.rows ?? [];
     const records = rows.map((row) => ({ kind: src.kind, name: '', note: '', go: src.go, id: String(row.id ?? ''), ...Object.fromEntries(Object.entries(src.fields).map(([k, w]) => [k, filled(w, row)])) }) as Rec);
     return { kind: src.kind, records };
   }));
@@ -101,12 +106,13 @@ export const partsOf = (s: Screens, screen: string) => s.parts.filter((p) => p.s
 /** A screen with the brand on it is a cover: the lunch box shut. */
 export const isCover = (s: Screens, screen: string) => s.parts.some((p) => p.screen === screen && p.part === 'logo');
 
-/** What a go is: nothing, back, a mode or a surface picked, or a screen. */
-export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode'; value: string } | { to: 'surface'; value: string } | { to: 'screen'; value: string };
+/** What a go is: nothing, back, a mode or a surface picked, a file to open (`link:` and where it is: a path of
+ *  Phiora's, or an address), or a screen. */
+export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode'; value: string } | { to: 'surface'; value: string } | { to: 'link'; value: string } | { to: 'screen'; value: string };
 export const goOf = (go: string): Go => {
   if (!go || go === '-') return { to: 'none' };
   if (go === 'back') return { to: 'back' };
-  const [form, value] = go.split(':');
-  if (value !== undefined && (form === 'mode' || form === 'surface')) return { to: form, value };
+  const at = go.indexOf(':'); const form = go.slice(0, at); const value = go.slice(at + 1);
+  if (at > 0 && (form === 'mode' || form === 'surface' || form === 'link')) return value ? { to: form, value } : { to: 'none' };
   return { to: 'screen', value: go };
 };

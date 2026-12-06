@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
+import { apiUrl } from './api';
 import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
@@ -62,6 +63,8 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (g.to === 'back') { if (walked.length > 1) window.history.back(); else go(start); return; }
     if (g.to === 'mode') return setMode(g.value);
     if (g.to === 'surface') return setSurface(g.value);
+    // A file opens beside the app: Phiora's under the person's session, as a page reads it.
+    if (g.to === 'link') { window.open(g.value.startsWith('/') ? apiUrl(g.value) : g.value, '_blank', 'noopener'); return; }
     if (g.to !== 'screen') return;
     const deed = s.deeds.find((d) => d.screen === from.split('@')[0] && d.go === g.value);
     if (!deed) return go(g.value);

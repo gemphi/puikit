@@ -6,6 +6,12 @@
 //
 //   POST /room/<app>/<room>/media?name=<file name>[&w=&h=&ms=]   the file as the body → 201 { media }   (write)
 //   GET  /room/<app>/<room>/media/<id>[?download]                the file, or a short-lived link to it (see)
+//   GET  /media/mine[?n=]                                         { rows } the files the person sent, in every room
+//                                                                 they may still see, newest first: their drive
+// A picture sent as a video's poster (`&poster`) is kept as one, and stands for its video rather than in the drive.
+// Each person who sends a file to a room keeps a private record of kind `share` (who, which room, which file, under
+// what name, when): the same bytes sent by two people are one file and two shares, so each has it in their drive and
+// may carry it in a message.
 // A file's id is the hash of its bytes with its ending (`<sha256 32>.<ending>`): the same file sent again to a room is
 // the same file. Its key in the store is `media/<the room's id>/<id>`.
 import { createWriteStream, mkdirSync, openSync, readSync, closeSync, unlinkSync, createReadStream } from 'node:fs';
@@ -39,6 +45,13 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
   const kept = createMediaStore({ env, dataDir, seconds: MEDIA.link });
   mkdirSync(kept.scratch, { recursive: true });
   const recordId = (r, id) => rooms.idOf('media', r.key + ':' + id);
+  const shareId = (u, r, id) => rooms.idOf('share', u.id + ':' + r.key + ':' + id);
+  /** The person's share of a file they sent to a room: kept again each time they send it, so it is as new as that. */
+  const shared = async (u, r, doc, name, q) => {
+    const share = { id: shareId(u, r, doc.ref), ref: doc.ref, app: r.app, room: r.key, ownerId: u.id, at: Date.now(), name, ...(doc.kind === 'picture' && q.has('poster') ? { poster: true } : {}) };
+    await rooms.save('share', share, u, 'create', Object.keys(share));
+    return doc;
+  };
   const keyOf = (r, id) => MEDIA.folder + '/' + rooms.idOf('room', r.key) + '/' + id;
 
   /** Take a file someone sends to a room they may write in. */
@@ -59,12 +72,13 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
     const ref = got.hash.slice(0, 32) + '.' + ending; const id = recordId(r, ref);
     return rooms.lock(id, async () => {
       const had = (await store.getItem('media', id))?.doc;
-      if (had) { drop(); return carried(had); }
+      if (had) { drop(); return carried(await shared(u, r, had, name, q)); }
       const measure = claim.kind === 'picture' ? measureOf(ending, head) ?? {} : claim.kind === 'video' ? toldOf(q) : {};
-      const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, at: Date.now(), kind: claim.kind, type: claim.type, name, size: got.size, key: keyOf(r, ref), ...measure };
+      const poster = claim.kind === 'picture' && q.has('poster') ? { poster: true } : {};
+      const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, at: Date.now(), kind: claim.kind, type: claim.type, name, size: got.size, key: keyOf(r, ref), ...measure, ...poster };
       try { await kept.put(doc.key, at, { type: claim.type, hash: got.hash }); } catch (e) { drop(); console.error('media store', e.message); no(502, 'no_store'); }
       await rooms.save('media', doc, u, 'create', Object.keys(doc));
-      return carried(doc);
+      return carried(await shared(u, r, doc, name, q));
     });
   }
 
@@ -75,7 +89,7 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
     const one = async (x) => {
       const ref = typeof x === 'string' ? x : String(x?.id ?? '');
       const doc = ID.test(ref) ? (await store.getItem('media', recordId(r, ref)))?.doc : null;
-      if (!doc || doc.ownerId !== u.id) no(400, 'not_yours');
+      if (!doc || !(await store.getItem('share', shareId(u, r, ref)))) no(400, 'not_yours');
       const poster = typeof x === 'object' && x.poster ? (await ofMessage(u, r, [x.poster]))[0] : null;
       return { ...carried(doc), ...(poster && doc.kind === 'video' && poster.kind === 'picture' ? { poster: poster.id } : {}) };
     };
@@ -109,11 +123,37 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
     return createReadStream(found.file).pipe(res);
   }
 
-  return { kind: kept.kind, take, ofMessage, give };
+  /** The person's own files, as a drive lists them: each one they sent (never a video's poster), in a room they may
+   *  still see, newest first, with where it was shared (a direct room by who it is with) and where it is read. */
+  async function mine(u, q) {
+    rooms.guard(u);
+    const n = Math.max(1, Math.min(MEDIA.mine, Math.round(Number(q.get('n'))) || MEDIA.mine));
+    // The store lists them oldest first: turned round before the sort, two sent in the same moment stay newest first.
+    const own = (await store.itemsWhere('share', 'ownerId', u.id)).filter((x) => !x.poster).reverse().sort((a, b) => b.at - a.at);
+    const place = new Map(); const rows = [];
+    for (const s of own) {
+      if (rows.length >= n) break;
+      const room = s.room.slice(s.app.length + 1);
+      if (!place.has(s.room)) {
+        const r = await rooms.roomOf(s.app, room).catch(() => null);
+        const seen = r && rooms.verbsOf(u, r).includes('see');
+        const other = seen && r.kind === 'direct' ? await rooms.personOf(r.member.find((m) => m !== u.id)) : null;
+        place.set(s.room, seen ? (other?.name ?? room) : null);
+      }
+      const where = place.get(s.room); if (!where) continue;
+      const x = (await store.getItem('media', rooms.idOf('media', s.room + ':' + s.ref)))?.doc; if (!x) continue;
+      const path = '/room/' + s.app + '/' + room + '/media/' + s.ref;
+      rows.push({ ...carried(x), name: s.name, at: s.at, app: s.app, room, where, open: path, download: path + '?download' });
+    }
+    return rows;
+  }
+
+  return { kind: kept.kind, take, ofMessage, give, mine };
 }
 
 /** Answer `route` when it is a room's file; otherwise leave the response open for the next routes. */
 export async function mediaRoute(route, { media, rooms, pathname, req, res, searchParams, send, u }) {
+  if (pathname === '/media/mine' && req.method === 'GET') return send(res, 200, { rows: await media.mine(u, searchParams) });
   const m = pathname.match(/^\/room\/([^/]+)\/([^/]+)\/media(?:\/([^/]+))?$/); if (!m) return;
   const r = await rooms.roomOf(m[1], m[2]);
   if (req.method === 'POST' && !m[3]) return send(res, 201, { media: await media.take(u, r, req, searchParams) });

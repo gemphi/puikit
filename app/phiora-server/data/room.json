@@ -9,7 +9,8 @@
     "bond",
     "follow",
     "seen",
-    "media"
+    "media",
+    "share"
   ],
   "direct": {
     "prefix": "dm-",

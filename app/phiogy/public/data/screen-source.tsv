@@ -1,7 +1,9 @@
-# For one signed in, the lists whose records are Phiora's (phi-kit screen.ts): kind, Phiora's kind, how many, go, then
+# For one signed in, the lists whose records are Phiora's (phi-kit screen.ts): kind, Phiora's kind (or a path of
+# Phiora's that answers the person's own, as /media/mine their files across their rooms), how many, go, then
 # each field the rows fill, as key=<words>, {field} filled from Phiora's record and {field:1} its first letter.
 # The rest stay the file's own: posts and comments until Phiora's posts carry their author's name; messages, chats,
 # callers, notices and the profile's details until their lists read Phiora's room line, direct, call and notices.
 room	room	64	room	name={title}	note={listeners} listening	initial={title:1}
 host	host	64	host	name={name}	note={members} members	initial={name:1}
 person	person	64	-	name={name}	note=@{handle}	initial={name:1}
+file	/media/mine	64	-	name={name}	note={size:size} - {where}	initial={kind:1}	open=link:{open}

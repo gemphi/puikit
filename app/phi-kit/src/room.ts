@@ -54,6 +54,9 @@ const stand = (key: string, me: string, tail: string, body: Record<string, unkno
 };
 
 /** A room, read now and again every few seconds while it is open, and what the viewer does in it. */
+/** The moment the last message this page said was named by: the next is named by a later one. */
+let lastSaid = 0;
+
 export const useRoom = (app: string, room: string) => {
   const key = app + '/' + room; const path = '/room/' + encodeURIComponent(app) + '/' + encodeURIComponent(room);
   const me = useMe(); const stood = STAND.use();
@@ -90,7 +93,9 @@ export const useRoom = (app: string, room: string) => {
     /** Say something: words, a poll, the files sent to the room (`media.ts`), answering a message. It shows at once,
      *  and as Phiora has it once it answers. */
     send: (said: { text?: string; poll?: Poll; reply?: string; media?: Carried[] }) => {
-      const ref = 'm' + Date.now();
+      // Its own id, the moment it was said: two said in the same moment (several files at once) take the next one, so
+      // they are two messages and the id still reads as a time (as the desk's Phiogy reads it).
+      const ref = 'm' + (lastSaid = Math.max(Date.now(), lastSaid + 1));
       if (live && me) setLive({ ...live, message: [...live.message, { ...said, id: ref, by: me.id, at: Date.now() }] });
       return post('', { ref, ...said });
     },

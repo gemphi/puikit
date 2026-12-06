@@ -13,6 +13,7 @@ import { Carry, Shot, seenOf, type Seen } from './RoomShot';
 import { sendAll, type Carried } from '../media';
 import words from '../words.json';
 import talk from '../talk.json';
+import limit from '../limit.json';
 
 const W = words.room;
 export const say = (s: string, k: string, v: string) => s.replace('{' + k + '}', v);
@@ -91,7 +92,11 @@ export const RoomStream: React.FC<{
     setUnsent([]); setGoing(Object.fromEntries(files.map((f) => [f.name, 0])));
     const sent = await sendAll(store, files, (name, part) => setGoing((g) => ({ ...g, [name]: part })));
     setGoing({}); setUnsent(sent.refused);
-    if (sent.media.length) { void live.send({ media: sent.media, ...(answer ? { reply: answer } : {}) }); setAnswer(null); }
+    // A message carries as many files as a room takes at once (`limit.json` `room.carry`); more go in the next ones.
+    for (let at = 0; at < sent.media.length; at += limit.room.carry) {
+      void live.send({ media: sent.media.slice(at, at + limit.room.carry), ...(answer && !at ? { reply: answer } : {}) });
+    }
+    if (sent.media.length) setAnswer(null);
   };
   const send = (text: string, poll?: Poll) => {
     void live.send({ ...(text ? { text } : {}), ...(poll ? { poll } : {}), ...(answer ? { reply: answer } : {}) });

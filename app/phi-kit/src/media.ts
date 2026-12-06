@@ -71,7 +71,7 @@ export const sendAll = async (store: string, files: File[], onPart: (name: strin
   const media: Carried[] = []; const refused: string[] = [];
   for (const f of files) {
     const frame = kindOf(f) === 'video' ? await frameOf(f) : null;
-    const poster = frame?.poster ? await sendFile(store, frame.poster, f.name.replace(/\.[^.]+$/, '') + '-poster.jpg') : null;
+    const poster = frame?.poster ? await sendFile(store, frame.poster, f.name.replace(/\.[^.]+$/, '') + '-poster.jpg', { poster: 1 }) : null;
     const sent = await sendFile(store, f, f.name, frame ? { w: frame.w, h: frame.h, ms: frame.ms } : {}, (part) => onPart(f.name, part));
     // Phiora reads only each one's id and poster; the rest shows it at once, before the room is read again.
     if (sent.ok) media.push({ ...sent.media, ...(poster?.ok && hasApi ? { poster: poster.media.id } : {}) });

@@ -65,6 +65,7 @@
   },
   "room": {
     "every": 3,
-    "list": 30
+    "list": 30,
+    "carry": 8
   }
 }
