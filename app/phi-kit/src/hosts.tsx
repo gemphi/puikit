@@ -1,10 +1,12 @@
 import React from 'react';
 import { Avatar, Box, Button, Input, Label, Pressable, Stack, Text, Title } from '@pui/components';
-import { Search } from 'lucide-react';
 import { assetUrl, type AppData, type NavItem } from './data';
 import { apiSend, hasApi, served } from './api';
-import { NavIcon } from './icons';
+import { NavIcon, iconOf, FaceMark } from './icons';
 import words from './words.json';
+
+/** The house marks this part draws (icons.tsx). */
+const Search = iconOf('search');
 
 const W = words.host;
 const say = (s: string, k: string, v: string) => s.replace('{' + k + '}', v);
@@ -73,7 +75,7 @@ export const useHosts = (data: AppData | null) => {
 
 const mark = (h: Host) => (h.mark
   ? <Avatar size="sm" deck={0} alt={h.label} sprite={{ src: assetUrl(h.mark.sheet), cols: h.mark.cols, index: h.mark.index }} />
-  : <Avatar size="sm" deck={0} alt={h.label} seed={h.id} initials={h.label.slice(0, 1)} />);
+  : <Avatar size="sm" deck={0} alt={h.label} seed={h.id} icon={<FaceMark name={h.label} />} />);
 
 /**
  * The page a person adds a host from: make one of their own (a name, then how it starts, from the catalogue's

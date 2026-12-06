@@ -8,13 +8,16 @@
  */
 import React, { useSyncExternalStore } from 'react';
 import { Box, Button, Label, Stack, Stream } from '@pui/components';
-import { Mic, MicOff, PhoneOff, Volume2, VolumeX } from 'lucide-react';
 import { hasApi } from './api';
 import { useLine, type Caller } from './call';
 import { useLevel, useMic } from './mic';
 import { usePeers, type Far } from './peer';
 import { JOINED } from './people';
 import words from './words.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Mic = iconOf('mic'), MicOff = iconOf('mic-off'), PhoneOff = iconOf('phone-off'), Volume2 = iconOf('volume'), VolumeX = iconOf('volume-x');
 
 const W = words.room;
 

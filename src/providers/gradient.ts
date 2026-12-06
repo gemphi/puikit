@@ -30,7 +30,9 @@ export interface GradientTreatment {
  * value still yields a usable treatment.
  */
 function extractBrandColor(gradient: string): string {
-  const source = gradient.trim();
+  // A ground drawn as SVG (phisvg) arrives as a data URI: read it as the document it is, whose first colour is its hue.
+  const raw = gradient.trim();
+  const source = raw.startsWith('url("data:') ? decodeURIComponent(raw) : raw;
   // Prefer the first hex color (#rgb, #rrggbb, #rrggbbaa).
   const hex = source.match(/#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/);
   if (hex) {

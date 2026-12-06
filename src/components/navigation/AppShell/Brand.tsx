@@ -40,6 +40,10 @@ export type ShellBrandProps = {
   closeLabel: string;
 };
 
+/** A name set in a logo is in one case: all capitals as an app writes it (BOLDPUPS), else all lowercase (phiogy),
+ *  never mixed. Only the drawn name; its label for assistive tech keeps the name as written. */
+export const oneCase = (name: string) => (name === name.toUpperCase() ? name : name.toLowerCase());
+
 /**
  * The header's first cell, exactly as wide as the sidebar under it. Open: the logo (glyph and name) and the pin at the
  * cell's end. Closed: the glyph alone over the rail; under the pointer it gives way to the pin that opens the panel.
@@ -48,7 +52,7 @@ export const ShellBrand: React.FC<ShellBrandProps> = ({ brand, open, onHome, onT
   <Box className={cn(styles.brandCell, open ? styles.brandOpen : styles.brandClosed, brand.glyph && brand.wordmark && styles.brandLead)}>
     <Pressable className={styles.brand} onClick={onHome} aria-label={brand.name}>
       {brand.glyph && !(open && brand.wordmark) && <Box className={styles.brandGlyph}>{brand.glyph}</Box>}
-      {open && (brand.wordmark ?? <Text as="span" className={styles.brandName}>{brand.name}</Text>)}
+      {open && (brand.wordmark ?? <Text as="span" className={styles.brandName}>{oneCase(brand.name)}</Text>)}
     </Pressable>
     <Pressable className={styles.pin} onClick={onToggle} aria-expanded={open} aria-label={open ? closeLabel : openLabel} title={open ? closeLabel : openLabel}>
       <ShellPin open={open} />

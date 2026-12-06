@@ -8,7 +8,6 @@
  */
 import React from 'react';
 import { Avatar, Box, Button, Input, Select, Stack, Switch, Text, Title } from '@pui/components';
-import { Copy, Link2, Trash2 } from 'lucide-react';
 import { assetUrl } from './data';
 import { apiGet, apiSend } from './api';
 import { useMe } from './auth';
@@ -18,6 +17,10 @@ import { clock, span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
 import { pathOf } from './address';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Copy = iconOf('copy'), Link2 = iconOf('link'), Trash2 = iconOf('trash-2');
 
 const W = words.invite;
 const L = limit.invite;

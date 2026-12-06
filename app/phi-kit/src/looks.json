@@ -87,11 +87,11 @@
       "palette": "none",
       "gradient": "vivid",
       "radius": "medium",
-      "note": "every surface and label wears the brand's two colours (_theme-styles.scss); Phiogy's own look",
+      "note": "the whole window stands on the brand's one colour to nothing under white light (phisvg hue.ts), the kit's plain light on everything over it",
       "swatch": [
-        "#5b2fd6",
-        "#e0457b",
-        "#ffb14a"
+        "#0f2a66",
+        "#2f6bff",
+        "#a9c3ff"
       ]
     },
     {
@@ -118,11 +118,11 @@
       "gradient": "flat",
       "radius": "medium",
       "mode": "dark",
-      "note": "Phiogy blue: one sweep of its blues under the whole window, the kit's plain light over it",
+      "note": "Phiogy blue: its one blue to nothing under the whole window, white light over it (phisvg hue.ts), the kit's plain light on everything over that",
       "swatch": [
         "#0f1e46",
         "#2f6bff",
-        "#1fb5e8"
+        "#a9c3ff"
       ]
     }
   ]

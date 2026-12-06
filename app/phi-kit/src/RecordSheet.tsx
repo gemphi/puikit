@@ -1,17 +1,19 @@
 import React from 'react';
 import { Avatar, Box, Button, Card, DataTable, Drawer, Frame, Image, Input, ItemCard, Panes, Rows, Spinner, Stack, Tag, Text, Textarea, Title, type DataTableColumn, type Pane } from '@pui/components';
-import { Gavel, Heart, MessageCircle, Send, Share2, ShoppingBag } from 'lucide-react';
 import { apiGet, apiSend, refreshAll } from './api';
 import { useMe } from './auth';
 import { assetUrl } from './data';
 import { kindSpecs, referrers, type FieldSpec, type KindSpec } from './kindspecs';
+import { iconOf, FaceMark } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Gavel = iconOf('coin'), Heart = iconOf('heart'), MessageCircle = iconOf('message-circle'), Send = iconOf('send'), Share2 = iconOf('share-2'), ShoppingBag = iconOf('bag');
 
 type Row = Record<string, unknown> & { id: string };
 const text = (v: unknown) => (v == null || typeof v === 'object' ? '' : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v));
 const human = (k: string) => k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
 const when = (v: unknown) => { const s = text(v); return /^\d{4}-\d\d-\d\dT/.test(s) ? new Date(s).toLocaleString('en-US', { dateStyle: 'medium' }) : s; };
 const nameOf = (r?: Row) => (r ? text(r.name) || text(r.title) || text(r.label) || r.id : '');
-const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const titleOf = (spec: KindSpec | undefined, r?: Row) => (!r ? '' : spec?.title ? spec.title.replace(/\{(\w+)\}/g, (_, k) => text(r[k])) : nameOf(r));
 const fieldsOf = (spec?: KindSpec) => (Array.isArray(spec?.fields) ? spec!.fields : []);
 const SKIP = new Set(['id', 'slug', 'srcId', 'created_at', 'ownerId', 'name', 'title', 'label', 'image']);
@@ -40,7 +42,7 @@ export const CommentsPanel: React.FC<{ kind: string; id: string; title: string; 
       <Box padding={4} flex="1" minWidth="0" scroll="y">
         <Stack direction="column" gap={3}>
           <Stack direction="row" gap={2} align="start">
-            <Avatar size="sm" initials={initials(me?.name ?? 'You')} seed={me?.id} alt="" />
+            <Avatar size="sm" icon={<FaceMark name={me?.name} />} seed={me?.id} alt="" />
             <Stack direction="column" gap={2} flex="1" minWidth="0">
               <Textarea value={draft} onChange={(e) => setDraft((e.target as HTMLTextAreaElement).value)} placeholder="Add a comment…" rows={2} />
               <Box><Button variant="glass" iconLeft={Send} onClick={post} disabled={busy || !draft.trim()}>Post</Button></Box>
@@ -51,7 +53,7 @@ export const CommentsPanel: React.FC<{ kind: string; id: string; title: string; 
             : rows.length === 0 ? <Text size="sm" intent="muted">No comments yet — be the first.</Text>
             : rows.map((c) => (
               <Stack key={c.id} direction="row" gap={2} align="start" surface="card">
-                <Avatar size="sm" initials={initials(text(c.authorName) || 'A')} seed={text(c.ownerId) || c.id} alt="" />
+                <Avatar size="sm" icon={<FaceMark name={text(c.authorName)} />} seed={text(c.ownerId) || c.id} alt="" />
                 <Stack direction="column" gap={1} flex="1" minWidth="0">
                   <Stack direction="row" gap={2} align="baseline" wrap>
                     <Text as="span" size="sm" weight="medium">{text(c.authorName) || 'Someone'}</Text>
@@ -125,7 +127,7 @@ export const RecordSheet: React.FC<{ kind: string; id: string; onClose: () => vo
   ];
   const recordCard = (r: Row, k: string, meta?: React.ReactNode) => (
     <ItemCard key={k + r.id} layout="auto" mediaSize="sm" onClick={() => go(k + '/' + r.id)}
-      media={<Avatar size="sm" src={assetUrl(text(r.image))} alt="" initials={initials(nameOf(r))} seed={r.id} />}
+      media={<Avatar size="sm" src={assetUrl(text(r.image))} alt="" icon={<FaceMark name={nameOf(r)} />} seed={r.id} />}
       title={nameOf(r)} meta={meta} />
   );
 

@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Badge, Box, Button, DataTable, Icon, Stack, TabList, Tag, Text, Textarea, Title, type DataTableColumn } from '@pui/components';
-import { Lock, Play } from 'lucide-react';
+import { Badge, Box, Button, DataTable, Stack, TabList, Tag, Text, Textarea, Title, type DataTableColumn } from '@pui/components';
 import type { Block } from '../data';
 import { hasPhient, needsSignIn, phientAgents, phientPolicy, runVerb, type PhientActor, type PhientAgent, type PhientPolicy } from '../phient';
 import { useMe } from '../auth';
 import { presetsFor, type Preset } from '../presets';
+import { Mark } from '../icons';
 type Run = { n: number; at: number; verb: string; ok: boolean; status: string; confidence?: number; ms?: number; output: unknown; actor?: PhientActor };
 
 const statusOf = (out: unknown, evalStatus?: string) => {
@@ -77,13 +77,13 @@ export const Agent: React.FC<{ b: Block }> = ({ b }) => {
 
       <Stack direction="column" gap={2} surface="card">
         <TabList size="sm" variant="pills" aria-label="Verbs" activeId={verb} onChange={pick} items={verbs.map((v) => ({ id: v, label: (presets.find((p) => p.verb === v)?.label ?? v) + (needsSignIn(pol, b.agent, v) ? ' ·' : '') }))} />
-        {needsSignIn(pol, b.agent, verb) && <Stack direction="row" gap={1} align="center"><Icon icon={Lock} size="xs" />
+        {needsSignIn(pol, b.agent, verb) && <Stack direction="row" gap={1} align="center"><Mark name="lock" size={12} />
           <Text as="span" size="xs" intent={me && !me.guest ? 'secondary' : 'warning'}>{me && !me.guest ? `Changes the platform: runs as @${me.handle ?? me.id}, recorded in the audit trail.` : 'Changes the platform: sign in with a Phiora account to run it.'}</Text></Stack>}
         {preset?.note && <Text size="xs" intent="secondary">{preset.note}</Text>}
         <Stack as="label" direction="column" gap={1}><Text as="span" size="xs" intent="muted">Parameters (JSON)</Text>
           <Textarea value={params} onChange={(e) => setParams(e.target.value)} minRows={3} aria-label="Parameters" /></Stack>
         <Stack direction="row" gap={2} align="center">
-          <Button variant="glass" disabled={!hasPhient || !verb} loading={busy} onClick={() => void run()} icon={<Icon icon={Play} size="xs" />}>Run {verb}</Button>
+          <Button variant="glass" disabled={!hasPhient || !verb} loading={busy} onClick={() => void run()} icon={<Mark name="play" size={12} />}>Run {verb}</Button>
           {err && <Text as="span" size="sm" intent="danger" role="alert">{err}</Text>}
         </Stack>
         {last && <Stack direction="column" gap={1} surface="sunken" maxHeight="20rem" scroll="y">

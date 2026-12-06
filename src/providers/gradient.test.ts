@@ -86,7 +86,9 @@ describe('deriveGradientTreatment (property-based)', () => {
         // mode-appropriate source gradient (dark => gradientDark, else
         // gradient). Hex colors are embedded as `rgba(r, g, b, alpha)` tints,
         // so compare the leading hex of the source with the tint's triplet.
-        const source = isDark ? brand.gradientDark : brand.gradient;
+        // A ground drawn as SVG (phisvg) is a data URI: its colours are read from the document it is.
+        const raw = isDark ? brand.gradientDark : brand.gradient;
+        const source = raw.startsWith('url("data:') ? decodeURIComponent(raw) : raw;
         const sourceHex = source.match(
           /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/,
         );

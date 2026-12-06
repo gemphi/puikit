@@ -2,6 +2,7 @@ import React from 'react';
 import { Avatar } from '@pui/components';
 import { assetUrl } from './data';
 import { persisted } from './api';
+import { FaceMark } from './icons';
 
 /** Whether a person is about, as the kit's avatar shows it. */
 export type Presence = 'here' | 'away' | 'busy' | 'off';
@@ -80,5 +81,5 @@ export const Face: React.FC<{ file: Pick<People, 'sheet'>; m?: Member; size?: 'x
   const presence = dot && m?.presence ? { presence: m.presence, presenceLabel: m.state } : {};
   return file.sheet && m?.face != null
     ? <Avatar size={size} alt={m.name} deck={0} sprite={{ src: assetUrl(m.sheet ?? file.sheet.src), cols: file.sheet.cols, index: m.face }} {...presence} />
-    : <Avatar size={size} alt={m?.name ?? ''} seed={m?.id} deck={0} initials={(m?.name ?? '?').slice(0, 1)} {...presence} />;
+    : <Avatar size={size} alt={m?.name ?? ''} seed={m?.id} deck={0} icon={<FaceMark name={m?.name} />} {...presence} />;
 };

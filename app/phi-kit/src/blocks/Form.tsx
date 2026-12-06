@@ -1,16 +1,18 @@
 import React from 'react';
 import { Button, Checkbox, Input, Select, Stack, StepForm, type StepFormStep, TabList, Text, Textarea } from '@pui/components';
-import { CheckCircle2 } from 'lucide-react';
 import type { Block } from '../data';
 import { apiSend, hasApi, persisted } from '../api';
 import { currentAppKey } from '../data';
 import words from '../words.json';
 import { useMe } from '../auth';
 import { AccountPanel } from '../AccountDialog';
-import { NavIcon } from '../icons';
+import { NavIcon, iconOf } from '../icons';
 import { pullItems, type Pull } from '../pulls';
 // Values handed in the address (/back-round?fundingId=…): a card's "Back this round" opens the form filled in.
 import { pathOf, queryOf } from '../address';
+
+/** The house marks this part draws (icons.tsx). */
+const CheckCircle2 = iconOf('check-circle');
 
 /**
  * One field of a data-driven form. Controls: text · textarea · select · radio · number · date · link (pick a record

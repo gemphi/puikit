@@ -6,7 +6,6 @@
  */
 import React from 'react';
 import { Box, Button, Input, Pressable, Stack, TabList, Text, Title } from '@pui/components';
-import { Check, MessageCircle, Search, UserPlus, X } from 'lucide-react';
 import { apiSend, persisted, served } from './api';
 import type { NavItem } from './data';
 import { openDirect, useAccounts } from './direct';
@@ -14,6 +13,10 @@ import { Face, seekPeople, type Member, type People } from './people';
 import { memberOf, type Person } from './room';
 import words from './words.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Check = iconOf('check'), MessageCircle = iconOf('message-circle'), Search = iconOf('search'), UserPlus = iconOf('user-plus'), X = iconOf('x');
 
 const W = words.friend;
 

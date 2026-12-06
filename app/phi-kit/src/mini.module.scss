@@ -4,11 +4,12 @@
   --mini-ink: color-mix(in srgb, var(--phi-color-text-primary) 22%, transparent);
   --mini-ink-soft: color-mix(in srgb, var(--phi-color-text-primary) 12%, transparent);
   position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6%; padding: 7%;
-  /* With no theme picked, the colours of the look that is on, side to side as a theme's card lays its swatch. */
-  background: var(--mini-ground, linear-gradient(90deg, var(--phi-color-background), var(--phi-color-primary), var(--phi-color-accent-2, var(--phi-color-primary))));
+  /* With no theme picked, the look that is on: its one colour to nothing under white light (PhiSvg's one-hue ground). */
+  background: var(--mini-ground, var(--phi-hue-ground));
 }
 .dark { --mini-ink: rgba(255, 255, 255, 0.26); --mini-ink-soft: rgba(255, 255, 255, 0.12); }
-.light { --mini-ink: rgba(0, 0, 0, 0.18); --mini-ink-soft: rgba(0, 0, 0, 0.08); }
+/* On a light ground the parts are the ground's own colour, deeper: never black. */
+.light { --mini-ink: color-mix(in srgb, var(--mini-hue, var(--phi-color-primary)) 46%, transparent); --mini-ink-soft: color-mix(in srgb, var(--mini-hue, var(--phi-color-primary)) 22%, transparent); }
 .bar { flex: none; height: 6%; width: 38%; border-radius: 999px; background: var(--mini-ink); }
 .body { flex: 1; min-height: 0; display: flex; gap: 6%; }
 .side .body { flex-direction: row; }

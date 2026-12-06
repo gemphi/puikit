@@ -1,12 +1,15 @@
 import React from 'react';
 import { Box, Input, Pressable, Stack, Text, Title } from '@pui/components';
-import { Search } from 'lucide-react';
 import { apiGet, apiSend, hasApi, persisted, served } from './api';
 import type { NavItem } from './data';
 import { Face, seekPeople, type Member, type People } from './people';
 import { memberOf, type Person } from './room';
 import words from './words.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Search = iconOf('search');
 
 const W = words.direct;
 

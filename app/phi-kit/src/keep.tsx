@@ -6,12 +6,15 @@
  */
 import React from 'react';
 import { Box, Button, Pressable, Stack, Text, Title, Toast } from '@pui/components';
-import { Bookmark, BookmarkCheck, Clock } from 'lucide-react';
 import { persisted } from './api';
 import { Robot } from './drawing';
 import { clock, span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Bookmark = iconOf('bookmark'), BookmarkCheck = iconOf('bookmark-check'), Clock = iconOf('clock');
 
 const W = words.keep;
 const say = (s: string, k: Record<string, string>) => Object.entries(k).reduce((t, [a, b]) => t.replace('{' + a + '}', b), s);

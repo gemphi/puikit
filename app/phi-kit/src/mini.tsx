@@ -1,12 +1,15 @@
 import React from 'react';
 import { Box } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
-import { Search } from 'lucide-react';
 import { useThemeChoice } from './appearance';
 import { appMeta, assetUrl } from './data';
-import { AppGlyph } from './icons';
+import { AppGlyph, iconOf } from './icons';
 import type { Mini as MiniSpec, MiniRow } from './prefs';
 import css from './mini.module.scss';
+import { HUE, hueGround, mix } from '@pui/phisvg';
+
+/** The house marks this part draws (icons.tsx). */
+const Search = iconOf('search');
 
 const span = (className: string, children?: React.ReactNode, style?: React.CSSProperties, key?: React.Key) => <Box as="span" key={key} className={className} style={style}>{children}</Box>;
 
@@ -77,7 +80,7 @@ const appFrame = (mini: MiniSpec, rows: MiniRow[]) => {
     <Box as="span" className={css.app}>
       <Box as="span" className={css.head}>
         {app ? <Box as="span" className={css.mark}><AppGlyph paths={app.icon} size={14} />{span(css.appName, app.name)}</Box> : null}
-        <Box as="span" className={css.search}><Search size={10} strokeWidth={2.5} />{span(css.searchWord, mini.search ?? 'Search')}</Box>
+        <Box as="span" className={css.search}><Search size={10} />{span(css.searchWord, mini.search ?? 'Search')}</Box>
         {pic(mini, mini.me, css.me)}
       </Box>
       <Box as="span" className={css.frame}>
@@ -123,13 +126,17 @@ const plain = (mini: MiniSpec) => {
  * A small window drawn as a choice lays it (its tabs on top or at the side, its feed), or an app's screen with its
  * real words where the data gives them (`title`, `side`, `field`, `rows`, faces from `sheet`, `tags`). In its own
  * colours where the choice has them (a look, a mode), else in the theme that is on, drawn exactly as that theme's
- * card is (its swatch side to side), so it changes the moment the theme does.
+ * card is (its one colour side to side), so it changes the moment the theme does.
  */
 export const Mini: React.FC<{ mini?: MiniSpec }> = ({ mini = {} }) => {
   const [pick] = useThemeChoice();
   const { isDark } = usePuiTheme();
   const swatch = mini.swatch ?? pick?.swatch;
-  const ground = swatch && (mini.split ? `linear-gradient(90deg, ${swatch[0]} 50%, ${swatch[1]} 50%)` : `linear-gradient(90deg, ${swatch.join(', ')})`);
+  // The swatch's one colour (its second) whole at the left and gone by the right over itself let half into the
+  // swatch's ground (its first, the deep end), white light over it: phisvg's one-hue ground, as the window wears it; never a sweep of colours.
+  const hue = swatch?.[1] ?? swatch?.[0];
+  const ground = swatch && hue && (mini.split ? `linear-gradient(90deg, ${swatch[0]} 50%, ${swatch[1]} 50%)`
+    : hueGround(hue, mix(hue, swatch[0], 0.5), { light: darkGround(swatch) ? HUE.light.dark : HUE.light.light }));
   // On the theme's swatch (which keeps its colours in either mode) the ground decides, not the mode: a dark ground
   // (Phiogy's navy-to-blue) takes light inks for its parts and light words, so its shapes show; a dark shade on it
   // made them vanish. A choice's own colours, or a ground that cannot be read, follow the mode.
@@ -138,7 +145,7 @@ export const Mini: React.FC<{ mini?: MiniSpec }> = ({ mini = {} }) => {
   const words = lightWords == null ? '' : lightWords ? css.wordsLight : css.wordsDark;
   const rich = !!mini.rows?.length;
   return (
-    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, words, rich ? css.rich : ''].join(' ')} style={ground ? ({ '--mini-ground': ground } as React.CSSProperties) : undefined}>
+    <Box as="span" className={[css.mini, mini.tabs === 'side' ? css.side : css.top, tone, words, rich ? css.rich : ''].join(' ')} style={ground ? ({ '--mini-ground': ground, '--mini-hue': hue } as React.CSSProperties) : undefined}>
       {rich ? appFrame(mini, mini.rows!) : <>
         {span(css.bar)}
         <Box as="span" className={css.body}>

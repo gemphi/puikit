@@ -1,10 +1,12 @@
 import React from 'react';
-import { type LucideIcon } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { EggRun } from '../../feedback/Spinner/egg';
 import { useBusy, useWork } from '../../shared/busy';
 import { BUTTON_SIZES, BUTTON_VARIANTS, type ButtonSize, type ButtonVariant } from './constants';
 import styles from './styles.module.scss';
+
+/** A glyph a button draws beside its words: any component that takes a size (the kit's house marks, `iconOf`). */
+export type ButtonGlyph = React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
 
 type ButtonBaseProps = {
   variant?: ButtonVariant;
@@ -19,8 +21,8 @@ type ButtonBaseProps = {
   loading?: boolean;
   loadingText?: string;
   icon?: React.ReactNode;
-  iconLeft?: LucideIcon;
-  iconRight?: LucideIcon;
+  iconLeft?: ButtonGlyph;
+  iconRight?: ButtonGlyph;
   className?: string;
   children?: React.ReactNode;
 };

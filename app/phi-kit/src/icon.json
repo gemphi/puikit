@@ -1,5 +1,5 @@
 {
-  "_": "The house mark a web icon name stands for, where the names differ (icons.tsx): the web says cube, the house draws box. A name not here and not drawn keeps the old set until the house draws it.",
+  "_": "The house mark a web icon name stands for, where the names differ (icons.tsx): the web says cube, the house draws box. Every other name is the house's own; a name the house does not draw shows its plain round until the mark is drawn into the table (phikit crates/appkit/asset/icon*.tsv).",
   "cube": "box",
   "chart": "bar-chart",
   "network": "globe",

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Accordion, AccordionItem, Box, Columns, Frame, Label, Picture, Pressable, Spinner, Stack, Text } from '@pui/components';
-import { BellOff, Circle, Clock, MessageCircle, Smile, Star, UserCheck, UserPlus } from 'lucide-react';
 import { assetUrl, type Block } from '../data';
 import { hasApi, persisted } from '../api';
 import { useMe } from '../auth';
-import { NavIcon } from '../icons';
+import { NavIcon, iconOf } from '../icons';
 import { Face, PRESENCE, QUIET, READ, isMe, linkedTo, loadPeople, spaceOf, type Member, type People } from '../people';
 import { ProfileView, type ProfileRecord } from '../ProfileView';
 import { madeRoom } from '../hosts';
@@ -26,6 +25,9 @@ import { Loading } from '../loading';
 import words from '../words.json';
 import talk from '../talk.json';
 import { go as goTo } from '../address';
+
+/** The house marks this part draws (icons.tsx). */
+const BellOff = iconOf('bell-off'), Circle = iconOf('circle'), Clock = iconOf('clock'), MessageCircle = iconOf('message-circle'), Smile = iconOf('smile'), Star = iconOf('star'), UserCheck = iconOf('user-check'), UserPlus = iconOf('user-plus');
 
 const W = words.room;
 

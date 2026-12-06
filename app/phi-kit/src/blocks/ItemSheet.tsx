@@ -1,6 +1,5 @@
 import React from 'react';
 import { Accordion, AccordionItem, Box, Button, Carousel, Drawer, Frame, Image, Pressable, Stack } from '@pui/components';
-import { ChevronLeft, ChevronRight, GalleryHorizontal, GalleryVertical, Gavel, Heart, MessageCircle, Share2, ShoppingBag } from 'lucide-react';
 import { assetUrl, currentAppKey, type Block } from '../data';
 import { toggleBag, useBag } from '../bag';
 import { CommentsPanel } from '../RecordSheet';
@@ -9,6 +8,10 @@ import s from '../kit.module.scss';
 import { Grid, type GridItem } from './Grid';
 import { FieldList } from './GridExtra';
 import { StatGrid } from './Stats';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const ChevronLeft = iconOf('chevron-left'), ChevronRight = iconOf('chevron-right'), GalleryHorizontal = iconOf('panel-bottom'), GalleryVertical = iconOf('panel-right'), Gavel = iconOf('coin'), Heart = iconOf('heart'), MessageCircle = iconOf('message-circle'), Share2 = iconOf('share-2'), ShoppingBag = iconOf('bag');
 
 /**
  * One card of a grid opened over the page it is on, never a page of its own (#/<kind>/<id> draws it over the grid's

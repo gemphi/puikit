@@ -1,9 +1,8 @@
 import { AppShell, type AppShellGroup, type AppShellLeaf, Avatar, columnStore, useColumnEntries } from '@pui/components';
 import React from 'react';
-import { Columns3, Eye, EyeOff, User, Settings } from 'lucide-react';
 import { APPS, appUrl, assetUrl, type AppMeta, type NavItem } from './data';
 import type { GridItem } from './blocks/Grid';
-import { AppGlyph, NavIcon } from './icons';
+import { AppGlyph, NavIcon, iconOf } from './icons';
 import { Face, READ, crowdOf, waitingIn, type People } from './people';
 import { useNews, type News } from './room';
 import { VoiceBar, VoiceLine, useInside } from './voice';
@@ -11,6 +10,9 @@ import { counted, useNotice } from './notice';
 import { Reminder } from './keep';
 import { AccountDrawer } from './AccountDrawer';
 import { HeadTools } from './head';
+
+/** The house marks this part draws (icons.tsx). */
+const Columns3 = iconOf('columns'), Eye = iconOf('eye'), EyeOff = iconOf('eye-off'), User = iconOf('user'), Settings = iconOf('settings');
 
 export type AccountItem = { id: string; label: string; previews?: { id: string; label: string; sub?: string }[] };
 export type ShellProps = {

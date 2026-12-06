@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Accordion, AccordionItem, Avatar, Button, Drawer, Pressable, Stack, Text } from '@pui/components';
-import { LogIn, LogOut, User, UserCog } from 'lucide-react';
 import { openSignIn } from './signin';
 import { accountsEnabled, signOut, useMe } from './auth';
 import { appUrl } from './data';
@@ -10,6 +9,10 @@ import { LABEL, USD, useWallet, type Coin } from './wallet';
 import { ProfileView } from './ProfileView';
 import words from './words.json';
 import kit from './kit.module.scss';
+import { iconOf, FaceMark } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const LogIn = iconOf('log-in'), LogOut = iconOf('log-out'), User = iconOf('user'), UserCog = iconOf('settings');
 
 const W = words.account;
 const COINS: Coin[] = ['usd', 'egg', 'sum', 'eth'];
@@ -28,13 +31,12 @@ export const AccountDrawer: React.FC<{ onProfile?: () => void }> = ({ onProfile 
   const [shown, setShown] = useState<Record<string, boolean>>({ appearance: true });
   const fold = (k: string) => setShown((s) => ({ ...s, [k]: !s[k] }));
   const name = me && !me.guest ? me.name : W.guest;
-  const initials = name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
   const total = COINS.reduce((a, c) => a + (w[c] ?? 0) * USD[c], 0);
   const go = (f: () => void) => () => { setOpen(false); f(); };
   // Signed in is a person; anyone else is simply not signed in, never shown as a guest.
   const signedIn = !!me && !me.guest;
   const canSignOut = accountsEnabled && signedIn;
-  const face = (size: 'sm' | 'md') => (signedIn ? <Avatar initials={initials} seed={me?.id} size={size} className={size === 'md' ? kit.fill : undefined} /> : <User size={size === 'md' ? 18 : 16} />);
+  const face = (size: 'sm' | 'md') => (signedIn ? <Avatar icon={<FaceMark name={name} />} alt={name} seed={me?.id} size={size} className={size === 'md' ? kit.fill : undefined} /> : <User size={size === 'md' ? 18 : 16} />);
   return (
     <>
       {/* Not signed in: Sign in stands in the header itself, one press from anywhere. */}

@@ -1,0 +1,18 @@
+{
+  "_": "The one-hue ground (hue.ts): the house's law for a coloured ground. One colour, whole at the lit side and eased to nothing, over the same colour deeper; over that only white light, a soft blurred glow from the lit side. Never a second hue, never black. `hue`: the theme colour's share in the page ground where it is whole (the window's old sweep mixed it so); `under`: its share in what lies beneath, where it has gone, by mode: always the same hue DEEPER than where it is whole (more of the colour on a light page, less on a dark one), so the ground only ever deepens away from its light; `light`: how strong the white glow is, by mode; `from` and `to`: the kit's marks (tokens.scss --phi-light-from / -to), the colour most of it still there at the first, all but gone by the second, landing level half as far again; `window`: the looks whose whole window stands on it (--phi-gradient-main), drawn by PhiSvg from the theme's colours.",
+  "hue": 0.62,
+  "under": {
+    "light": 0.72,
+    "dark": 0.3
+  },
+  "light": {
+    "light": 0.34,
+    "dark": 0.12
+  },
+  "from": 0.3,
+  "to": 0.64,
+  "window": [
+    "gradient",
+    "jingle"
+  ]
+}

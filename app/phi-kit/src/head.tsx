@@ -1,8 +1,11 @@
 import React from 'react';
 import { Button, Stack } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
-import { Moon, Search, Settings, Sun } from 'lucide-react';
 import W from './head.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Moon = iconOf('moon'), Search = iconOf('search'), Settings = iconOf('settings'), Sun = iconOf('sun');
 
 /** The tools at the header's right end of every app, before the account: light or dark at a press, Settings, and
  *  the search, which stands last so it is beside the person - a press opens finding people, and nobody is left with

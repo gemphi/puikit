@@ -11,8 +11,9 @@ on the font's:
     foot            the mark's own foot at the left; a pill as high as it at the right, so it stands
     eyes            the two pills, open as the mark has them, or squashed (happy), shut (a thin pill), or slid a
                     quarter stem (up, side, down)
-Colours are Phiogy's palette (src/providers/palette.ts): the mark in its blue, the eyes in its light, the antenna's
-tip in its sky. What neither says (which mark, how wide a picture is, each pose) is robot.tsv. Writes
+Colours are Phiogy's one blue (src/providers/palette.ts), never a second hue: the figure is lit as one body, its blue
+whole at the left and eased into the same blue deeper at the right, white light over its lit side (the house's ground,
+as phisvg's hue.ts draws it); the eyes in the palette's light, the antenna's tip and sparks the blue's own light tone. What neither says (which mark, how wide a picture is, each pose) is robot.tsv. Writes
 media/phi-media/phiogy/robot/robot-<pose>.svg: the pictures are media (`cdn:phiogy/robot/...`), never committed.
     python robot.py
 """
@@ -47,7 +48,33 @@ def palette():
         h, s, l = (float(v) for v in re.search(name + r': \[([\d., ]+)\]', line).group(1).split(','))
         r, g, b = colorsys.hls_to_rgb(h / 360, l / 100, s / 100)
         return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
-    return {'light': hex_of('lightSeed'), 'blue': hsl('accent'), 'sky': hsl('accent2')}
+    h, s, l = (float(v) for v in re.search(r'accent: \[([\d., ]+)\]', line).group(1).split(','))
+    tone = lambda lightness: '#%02x%02x%02x' % tuple(round(v * 255) for v in colorsys.hls_to_rgb(h / 360, lightness / 100, s / 100))
+    # One hue: the blue, the same blue deeper (what it eases into), and its light tone (the lit tip).
+    return {'light': hex_of('lightSeed'), 'blue': hsl('accent'), 'deep': tone(l - 18), 'sky': tone(min(92, l + 24))}
+
+
+def ease(t):
+    """The house's smootherstep: level where it leaves and where it lands, so no place shows where the light turns."""
+    return t * t * t * (t * (6 * t - 15) + 10)
+
+
+def body(c, x0, x1, light=0.34, steps=16, start=0.0, end=0.81):
+    """The figure's one ground, across its whole width: the blue whole at the left, eased into the same blue deeper by
+    `end` (the kit's 30% / 64% marks, landing half as far again), and white light over the lit side falling away as
+    (1-t)^2.2. Each stop is the three laid over one another, so the body stays whole wherever it stands."""
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    blue, deep = rgb(c['blue']), rgb(c['deep'])
+    stops = []
+    for i in range(steps + 1):
+        at = i / steps
+        k = ease(min(1.0, max(0.0, (at - start) / (end - start))))
+        base = [b * (1 - k) + d * k for b, d in zip(blue, deep)]
+        w = light * (1 - at) ** 2.2
+        col = '#%02x%02x%02x' % tuple(round(v * (1 - w) + 255 * w) for v in base)
+        stops.append(f'<stop offset="{at * 100:.2f}%" stop-color="{col}"/>')
+    return (f'<defs><linearGradient id="body" gradientUnits="userSpaceOnUse" x1="{x0:.1f}" y1="0" x2="{x1:.1f}" y2="0">'
+            + ''.join(stops) + '</linearGradient></defs>')
 
 
 def mark(name):
@@ -92,19 +119,19 @@ def figure(t, c, pose):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.1f} {vy:.1f} {vw:.1f} {vh:.1f}" width="{width:g}" height="{width * vh / vw:.0f}" role="img">',
            f'<title>phiogy robot, {pose}</title>',
            '<desc>The phiogy robot: the phiogy mark, a rounded p with its foot, standing on two feet, its two cut pills its '
-           f'eyes, with pill arms and a pill antenna lit at the tip. Pose: {pose}.</desc>']
+           f'eyes, with pill arms and a pill antenna lit at the tip. Pose: {pose}.</desc>', body(c, vx, vx + vw)]
     middle, eye_mid = (ox0 + ox1) / 2, (bar[1] + bar[3]) / 2
     # The arms from the sides at the eyes' middle, behind the mark.
-    out.append(limb(ox0 + stem / 2, eye_mid, tall * 2, float(left), -1, stem, c['blue']))
-    out.append(limb(ox1 - stem / 2, eye_mid, tall * 2, float(right), 1, stem, c['blue']))
+    out.append(limb(ox0 + stem / 2, eye_mid, tall * 2, float(left), -1, stem, 'url(#body)'))
+    out.append(limb(ox1 - stem / 2, eye_mid, tall * 2, float(right), 1, stem, 'url(#body)'))
     # The antenna: half a stem wide, half the small eye high, on the top, and its lit tip.
-    out.append(pill(middle - stem / 4, oy0 - tall, middle + stem / 4, oy0 + stem, c['blue']))
+    out.append(pill(middle - stem / 4, oy0 - tall, middle + stem / 4, oy0 + stem, 'url(#body)'))
     out.append(f'<circle cx="{middle:.1f}" cy="{oy0 - tall:.1f}" r="{stem / 2:.1f}" fill="{c["sky"]}"/>')
     # The second foot at the right: as high as the mark's own foot, which is the mark's height under its bowl.
     foot = oy1 - bar[3]
-    out.append(pill(middle + stem / 2, oy1 - foot * 0.6, ox1 - stem * 0.6, oy1, c['blue']))
+    out.append(pill(middle + stem / 2, oy1 - foot * 0.6, ox1 - stem * 0.6, oy1, 'url(#body)'))
     # The mark, filled whole; the eyes over it.
-    out.append(f'<path d="{outline}" fill="{c["blue"]}"/>')
+    out.append(f'<path d="{outline}" fill="url(#body)"/>')
     for (x0, y0, x1, y1) in (bar, dot):
         h = y1 - y0
         match eyes:

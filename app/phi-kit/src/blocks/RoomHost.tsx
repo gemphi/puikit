@@ -1,11 +1,14 @@
 import React from 'react';
 import { Button, Modal, Stack, TabList } from '@pui/components';
-import { Settings } from 'lucide-react';
 import type { People } from '../people';
 import { Members, RoleList, RoomRights, type Host } from '../role';
 import { Invites } from '../invite';
 import { NoticeTab } from '../notice';
 import words from '../talk.json';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Settings = iconOf('settings');
 
 const W = words.role;
 type Tab = 'members' | 'roles' | 'rights' | 'invite' | 'notice';

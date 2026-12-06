@@ -1,10 +1,13 @@
 import React from 'react';
 import { Button, Popover, Stack, Text, columnStore, useColumnEntries } from '@pui/components';
-import { Phone, Pin, Search, Users, Video } from 'lucide-react';
 import { useLine } from '../call';
 import type { People } from '../people';
 import { Line, say, seek, type Message } from './RoomStream';
 import words from '../words.json';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Phone = iconOf('phone'), Pin = iconOf('pin'), Search = iconOf('search'), Users = iconOf('users'), Video = iconOf('video');
 
 const W = words.room;
 

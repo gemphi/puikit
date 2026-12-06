@@ -9,13 +9,16 @@
  */
 import React from 'react';
 import { Box, Button, Checkbox, Input, Popover, Stack, Tag, Text } from '@pui/components';
-import { Crown, Search } from 'lucide-react';
 import { assetUrl } from './data';
 import { apiGet, apiSend, hasApi, type ApiResult } from './api';
 import { Face, spaceOf, type Member, type People } from './people';
 import { ROOM_VERB, VERB, memberOf, type HostCard, type Person, type Role, type Rule, type Verb } from './room';
 import words from './talk.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Crown = iconOf('crown'), Search = iconOf('search');
 
 const W = words.role;
 const say = (s: string, k: Record<string, string>) => Object.entries(k).reduce((t, [a, b]) => t.replace('{' + a + '}', b), s);

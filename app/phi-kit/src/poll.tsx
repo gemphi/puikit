@@ -7,10 +7,13 @@
  */
 import React from 'react';
 import { Button, Checkbox, Input, Popover, Pressable, ProgressBar, Select, Stack, Text } from '@pui/components';
-import { BarChart3, Check, Plus, X } from 'lucide-react';
 import { span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const BarChart3 = iconOf('bar-chart'), Check = iconOf('check'), Plus = iconOf('plus'), X = iconOf('x');
 
 const W = words.poll;
 const L = limit.poll;

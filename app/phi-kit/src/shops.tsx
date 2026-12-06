@@ -9,14 +9,16 @@
  */
 import React from 'react';
 import { Box, Button, Input, Label, Stack, Text, Title } from '@pui/components';
-import { Search } from 'lucide-react';
 import { persisted } from './api';
 import { toggleBag, useBag, type Line } from './bag';
 import { assetUrl, type AppData, type Block, type NavItem, type View } from './data';
 import type { GridItem } from './blocks/Grid';
-import { NavIcon } from './icons';
+import { NavIcon, iconOf } from './icons';
 import { useWear } from './looks';
 import words from './words.json';
+
+/** The house marks this part draws (icons.tsx). */
+const Search = iconOf('search');
 
 const W = words.shop;
 const say = (s: string, n: number) => s.replace('{n}', n.toLocaleString('en-US'));

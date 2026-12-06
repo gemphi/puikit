@@ -1,12 +1,15 @@
 import React from 'react';
 import { Box, Button, Frame, Label, ProgressBar, Stack, Stream, Text } from '@pui/components';
-import { Mic, MicOff, MonitorUp, Phone, PhoneOff, Video, VideoOff } from 'lucide-react';
 import { useLine, type Caller } from '../call';
 import { usePeers, type Far } from '../peer';
 import { useLevel } from '../mic';
 import { Face, memberFor, type Member, type People } from '../people';
 import { say } from './RoomStream';
 import words from '../words.json';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Mic = iconOf('mic'), MicOff = iconOf('mic-off'), MonitorUp = iconOf('screen-share'), Phone = iconOf('phone'), PhoneOff = iconOf('phone-off'), Video = iconOf('video'), VideoOff = iconOf('video-off');
 
 const W = words.room;
 const clock = (s: number) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');

@@ -1,11 +1,14 @@
 import React from 'react';
 import { Box, Button, Frame, Input, Label, Picture, Pressable, Stack, Tag, Text, Title } from '@pui/components';
 import { usePuiTheme } from '@pui/providers';
-import { Search } from 'lucide-react';
 import { assetUrl, type Block } from '../data';
 import { go, onAddress, readAddress } from '../address';
 import { Drawing, Robot } from '../drawing';
 import { Loading } from '../loading';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Search = iconOf('search');
 
 /** A part of an article after its steps: a heading over paragraphs, a list, or both (what it does, good to know,
  *  when it does not work), and the files or pages it points to, each a button that opens its address. */

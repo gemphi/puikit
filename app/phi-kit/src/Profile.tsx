@@ -1,6 +1,5 @@
 import React from 'react';
 import { Avatar, Box, Button, Stack, Tag, Text, Title } from '@pui/components';
-import { BadgeCheck, ExternalLink, UserRound } from 'lucide-react';
 import { apiGet, hasApi } from './api';
 import { useMe } from './auth';
 import { AccountPanel } from './AccountDialog';
@@ -10,6 +9,10 @@ import { useWallet, fmt, LABEL, USD, type Coin } from './wallet';
 import { ProfileView } from './ProfileView';
 import words from './words.json';
 import { pathOf } from './address';
+import { iconOf, FaceMark } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const BadgeCheck = iconOf('check-circle'), ExternalLink = iconOf('external-link'), UserRound = iconOf('user');
 
 const W = words.profile;
 
@@ -75,9 +78,8 @@ const Identity: React.FC<{ compact?: boolean }> = ({ compact }) => {
   const me = useMe();
   const signedIn = !!me && !me.guest;
   const name = signedIn ? me!.name : words.account.guest;
-  const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return <ProfileView variant="line" record={{
-    id: me?.id ?? 'guest', name, handle: me?.handle ?? undefined, avatar: <Avatar size={compact ? 'md' : 'lg'} initials={initials} seed={me?.id} alt={name} />,
+    id: me?.id ?? 'guest', name, handle: me?.handle ?? undefined, avatar: <Avatar size={compact ? 'md' : 'lg'} icon={<FaceMark name={name} />} seed={me?.id} alt={name} />,
     status: { icon: signedIn ? <BadgeCheck size={16} /> : <UserRound size={16} />, label: signedIn ? W.identity : W.guest },
     bio: compact ? undefined : signedIn ? 'One identity across every Phiace app. Everything you hold here is kept under it.' : 'Sign in to keep what you submit under one Phione identity.',
     actions: [{ id: 'manage', label: W.manage, icon: ExternalLink, primary: true, onClick: () => { window.location.href = appUrl('phione'); } }],

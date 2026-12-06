@@ -79,22 +79,14 @@
    colours, mixed and turned from parent to child; a mix of colours inside the grounds read badly, so it is gone. The
    look's colour is its window's ground, below. */
 
-/* THE WINDOW'S GROUND IN THE COLOURED LOOKS (Gradient, Jingle). The whole window, the gaps between its panels and its
-   edges included, stands on one sweep of the theme's own colours from its left edge to its right: its first colour
-   (cool), its third or second (hot), its second accent (hotter still). The page's dark or light ground is only what
-   each is mixed into, never a colour of its own, so no part of the window is left black. The provider writes a
-   page ground on the root itself from the gradient level; in these looks the ground is the look, so it is said over
-   that. Whatever colour a person picks (a palette) is the colour of the window. */
-:root:is([data-theme-style='gradient'], [data-theme-style='jingle']) {
-  --phi-gradient-main: linear-gradient(90deg,
-      color-mix(in srgb, var(--phi-color-primary) 62%, var(--phi-color-background)) 0%,
-      color-mix(in srgb, var(--phi-color-accent-3, var(--phi-color-secondary, var(--phi-color-primary))) 48%, var(--phi-color-background)) 50%,
-      color-mix(in srgb, var(--phi-color-accent-2, var(--phi-color-warning)) 46%, var(--phi-color-background)) 100%) !important;
-}
+/* THE WINDOW'S GROUND IN THE COLOURED LOOKS (Gradient, Jingle): the theme's ONE colour, whole at the window's left
+   edge and eased to nothing, over the same colour let further into the page's ground, with white light over it. It
+   once swept three of the theme's colours; a gradient is one colour to nothing, never a second hue. It is drawn as
+   SVG (phisvg hue.ts, numbers in hue.json) by PhiSvg from the theme's colours as they are, and written on the root
+   over the provider's own; whatever colour a person picks (a palette) is the colour of the window. */
 
-/* Jingle: the whole window stands on ONE gradient from its left edge to its right, made of the theme's own colours
-   (its first colour, its third or second, its second accent), each let into the page's ground. So whatever colour a
-   person picks (a palette: Boldland's Sunrise, Grape, Phantom Gold) is the colour of the window. Nothing else in
+/* Jingle: the whole window stands on the one-hue ground above, the theme's own colour. So whatever colour a person
+   picks (a palette: Boldland's Sunrise, Grape, Phantom Gold) is the colour of the window. Nothing else in
    the look is a colour: the rail, the menu, every column and card wear the kit's plain light (tokens.scss) over that
    one ground, so the page reads as a single sweep of colour with its parts laid on it. */
 :root[data-theme-style='jingle'] {

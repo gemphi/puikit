@@ -1,12 +1,15 @@
 import React from 'react';
 import { Button, Pressable, ProgressBar, Stack, Text } from '@pui/components';
-import { Mic, MicOff, Phone, PhoneOff, Volume2, VolumeX } from 'lucide-react';
 import { hasApi } from '../api';
 import { useLine } from '../call';
 import { Face, crowdOf, memberFor, type People } from '../people';
 import { LIVE, VOICE, enterVoice, leaveVoice, setVoice, useInside } from '../voice';
 import { say } from './RoomStream';
 import words from '../words.json';
+import { iconOf } from '../icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Mic = iconOf('mic'), MicOff = iconOf('mic-off'), Phone = iconOf('phone'), PhoneOff = iconOf('phone-off'), Volume2 = iconOf('volume'), VolumeX = iconOf('volume-x');
 
 const W = words.room;
 

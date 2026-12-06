@@ -7,7 +7,6 @@
  */
 import React from 'react';
 import { Box, Button, Popover, Pressable, Select, Stack, Switch, TabList, Text, Title } from '@pui/components';
-import { Bell, BellOff } from 'lucide-react';
 import { persisted } from './api';
 import { mentions } from './mention';
 import { Face, type People } from './people';
@@ -17,6 +16,10 @@ import { useNews, type News } from './room';
 import { clock, dayOf, hourOf, span } from './time';
 import words from './talk.json';
 import limit from './limit.json';
+import { iconOf } from './icons';
+
+/** The house marks this part draws (icons.tsx). */
+const Bell = iconOf('bell'), BellOff = iconOf('bell-off');
 
 const W = words.notice;
 const say = (s: string, k: Record<string, string>) => Object.entries(k).reduce((t, [a, b]) => t.replace('{' + a + '}', b), s);

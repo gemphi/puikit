@@ -1,16 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Box, Button, Label, Stack, StatusRail, TabRail, Tag, Text, Textarea, Title } from '@pui/components';
-import type { LucideIcon } from 'lucide-react';
 import { persisted } from './api';
 import words from './words.json';
 import css from './profile.module.scss';
+import type { Glyph } from './icons';
 
 const W = words.profile;
 /** The width, in rem, from which the identity and the relations sit side by side. */
 const ROOM = 46;
 
 /** Something the viewer can do with the profile. The first `primary` ones are named buttons; the rest are icons. */
-export type ProfileAction = { id: string; label: string; icon: LucideIcon; primary?: boolean; on?: boolean; onClick: () => void };
+export type ProfileAction = { id: string; label: string; icon: Glyph; primary?: boolean; on?: boolean; onClick: () => void };
 /** A record the profile belongs to (a club, a team): its mark and name, opening it. */
 export type ProfileMark = { id: string; label: string; media: React.ReactNode; onClick?: () => void };
 /** One relation of the profile: a tab with its count, and the records it holds. */
