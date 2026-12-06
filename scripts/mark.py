@@ -1,6 +1,6 @@
 """An app's mark, made of a letter of the face its logo is set in.
 
-    python scripts/mark.py <app key> <letter> [turned] [pair|double|stem|square|full] [as=<field>]   # writes the app's `icon` in app/phi-kit/src/registry.json
+    python scripts/mark.py <app key> <letter> [turned] [pair|double|stem|square|full] [stemless] [as=<field>]   # writes the app's `icon` in app/phi-kit/src/registry.json
 
 The letter is taken from Phi-Pill Bold (src/tokens/fonts/phi/Phi-Pill), as it is: its body's outline, hole and all.
 `turned` turns it upside down, so a b stands as a p whose tail is as short and as flat as a b's head. Phi-Pill is a
@@ -13,6 +13,9 @@ right and level with its head, a square half as high; `double`: the same with a 
 moved onto the stem's axis and run along the stem to twice its length, or as far as its wall lets it. `square`: a square alone, in the middle,
 three quarters as high as the hole; `full`: as high as the hole. A square alone keeps the face's own build: the
 letter stays thicker at the square's sides than over and under it. Each is cut through the letter as the hole is.
+
+`stemless` leaves out the light that runs down the letter's stem (a plain middle keeps the face's lights), so the
+stem is whole and the letter keeps its hole and its other light.
 
 `as=letter` writes the drawing as the app's `letter` in place of its `icon`: the mark as it stands in the app's name.
 
@@ -75,7 +78,7 @@ def signed(poly):
     return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) / 2
 
 
-def mark(letter, turned=False, middle='plain'):
+def mark(letter, turned=False, middle='plain', stemless=False):
     font = TTFont(FONT)
     glyphs = font.getGlyphSet()
     name = font.getBestCmap()[ord(letter)]
@@ -86,6 +89,10 @@ def mark(letter, turned=False, middle='plain'):
     right, down = sx1 - bx1, by0 - sy0                     # how far the face's side lies to the right and below
     light = contours(glyphs, layer['pill']) if 'pill' in layer else []
     pill = light if middle == 'plain' else []
+    if stemless and len(pill) > 1:
+        # Without the stem's own light: the letter's lights but the tallest, which runs down the stem.
+        tall = max(pill, key=lambda poly: bounds([poly])[3] - bounds([poly])[1])
+        pill = [poly for poly in pill if poly is not tall]
     if turned:
         body = [[(x, by0 + by1 - y) for x, y in poly] for poly in body]
         pill = [[(x, by0 + by1 - y) for x, y in poly] for poly in pill]
@@ -162,7 +169,7 @@ def mark(letter, turned=False, middle='plain'):
 
 if __name__ == '__main__':
     key, letter = sys.argv[1], sys.argv[2]
-    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'stem', 'square', 'full') if m in sys.argv[3:]), 'plain'))
+    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'stem', 'square', 'full') if m in sys.argv[3:]), 'plain'), 'stemless' in sys.argv[3:])
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     field = next((a[3:] for a in sys.argv[3:] if a.startswith('as=')), 'icon')
     next(a for a in registry if a['key'] == key)[field] = parts

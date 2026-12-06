@@ -32,7 +32,7 @@
       "name": "Phiace",
       "open": "Open the menu",
       "shut": "Close the menu",
-      "short": true,
+      "short": "letter",
       "pair": {
        "corner": [
         2.4,
@@ -322,15 +322,15 @@
      },
      "cover": {
       "logo": "phiace",
-      "short": true
+      "short": "letter"
      },
      "lid": {
       "logo": "phiace",
       "text": "A digital computer",
-      "short": true
+      "short": "letter"
      },
      "logo": "phiace",
-     "short": true
+     "short": "letter"
     }
    ]
   },
@@ -421,7 +421,7 @@
      "wide": {
       "logo": "phiace",
       "text": "A digital computer",
-      "short": true
+      "short": "letter"
      },
      "place": {
       "label": "Where the themes stand",
