@@ -17,14 +17,14 @@ type Worn = { id: string; label: string; colour?: HSL };
 const toneOf = (c?: HSL): 'pale' | 'deep' | undefined => (!c ? undefined : c[2] >= PALE ? 'pale' : c[2] <= DEEP ? 'deep' : undefined);
 const PALE = 66; const DEEP = 20;
 // The kit's pin, by the names an address or the data may say: the bar alone, with its square, the square sharp at
-// two corners, the frame cut to a p.
+// two corners, both parts leaves, the frame cut to a p.
 type Pin = React.ComponentProps<typeof ShellPin>['pair'];
-const PINS: Record<string, Pin> = { bar: false, pair: true, sharp: 'sharp', cut: 'cut' };
+const PINS: Record<string, Pin> = { bar: false, pair: true, sharp: 'sharp', leaf: 'leaf', cut: 'cut' };
 type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
 
 /**
- * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short: true | "letter", pair: true | "sharp" | "cut"}, "nav": [{id, label, icon, place,
+ * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short: true | "letter", pair: true | "sharp" | "leaf" | "cut"}, "nav": [{id, label, icon, place,
  *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
  *  "layers", "per", "row", "tab", "part", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
  *
@@ -61,7 +61,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // In accordions the first row is open; a press on a row's name opens and shuts it.
   const [shut, setShut] = React.useState<Record<number, boolean>>({});
   const said = React.useMemo(() => queryOf(), []);
-  // The address may try another pin (`?pin=bar|pair|sharp|cut`) and the word's own p (`?letter=1`).
+  // The address may try another pin (`?pin=bar|pair|sharp|leaf|cut`) and the word's own p (`?letter=1`).
   const pin = said.pin ? PINS[said.pin] : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
   const [on, setOn] = React.useState<string>(said.wear ?? b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
   const [open, setOpen] = React.useState(said.open === '1');
