@@ -1,31 +1,29 @@
-// Account email + password recovery against Phiora (/auth/email, /auth/verify, /auth/forgot, /auth/reset, /auth/password),
-// and signing in, or making an account, by a code mailed (/auth/code, /auth/code/take: Phione makes and checks it).
-// The emailed links land on the app as ?phi_verify=<token> or ?phi_reset=<token>; readAccountLink() picks them up once.
+// The account against Phiora: its email (/auth/email, /auth/verify), and signing in, or joining, by a code mailed
+// (/auth/code, /auth/code/take: Phione makes and checks it). No password is set or asked here. The emailed links land on
+// the app as ?phi_verify=<token> (a ?phi_reset=<token> of before is read and dropped); readAccountLink() picks them up once.
 import { apiGet, apiSend, refreshAll } from './api';
 import { loadMe, type Me } from './auth';
 
 /** Me plus the account email fields Phiora returns. */
-export type Account = Me & { email?: string | null; emailVerified?: boolean; /** False for an account made by a code, until it sets one. */ hasPassword?: boolean };
+export type Account = Me & { email?: string | null; emailVerified?: boolean; /** Only an account made before codes has one. */ hasPassword?: boolean };
 /** Dev only: with no mail transport configured, Phiora hands the emailed link back to requests from the same machine. */
 export type DevLinked = { devLink?: string };
 
 const refreshMe = async <R extends { ok: boolean }>(r: R) => { if (r.ok) await loadMe(); return r; };
 const switched = async <R extends { ok: boolean }>(r: R) => { if (r.ok) { await loadMe(); await refreshAll(); } return r; };
 
-export const registerAccount = (handle: string, name: string, password: string, email?: string) =>
-  apiSend<Account & DevLinked>('POST', '/auth/register', { handle, name, password, ...(email ? { email } : {}) }).then(switched);
 export const setEmail = (email: string) => apiSend<Account & DevLinked>('POST', '/auth/email', { email }).then(refreshMe);
 export const verifyEmail = (token: string) => apiSend<{ ok: true; email: string }>('POST', '/auth/verify', { token }).then(refreshMe);
-export const forgotPassword = (login: string) => apiSend<{ ok: true } & DevLinked>('POST', '/auth/forgot', { login });
-export const resetPassword = (token: string, password: string) => apiSend<Account>('POST', '/auth/reset', { token, password }).then(switched);
-export const changePassword = (current: string, password: string) => apiSend<Account>('POST', '/auth/password', { current, password });
 
 /** Dev only: on this machine, a Phione set to show codes hands the code back. */
 export type DevCoded = { devCode?: string };
 /** A code mailed to the address of that email or handle. */
 export const sendCode = (login: string) => apiSend<{ ok: true; wait?: number; life?: number } & DevCoded>('POST', '/auth/code', { login });
-/** The code typed: signed in, or, the first time, the account made (`new`). */
-export const takeCode = (login: string, code: string) => apiSend<Account & { new?: boolean }>('POST', '/auth/code/take', { login, code }).then(switched);
+/** The code typed: signed in, or, the first time, the account made (`new`). Who is signed in is read again by the
+ *  caller (`switchedTo`), once it has said what comes next, so a page joining keeps its place. */
+export const takeCode = (login: string, code: string) => apiSend<Account & { new?: boolean }>('POST', '/auth/code/take', { login, code });
+/** Read again who is signed in, and their documents. */
+export const switchedTo = () => switched({ ok: true });
 
 export type AccountLink = { kind: 'verify' | 'reset'; token: string };
 /** Read ?phi_verify / ?phi_reset from the address bar and remove it (so a reload doesn't reuse a spent token). */

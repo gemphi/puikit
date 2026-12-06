@@ -1,11 +1,13 @@
-// Signing in, or making an account, by a code mailed. The person gives their email or their handle; Phione makes a code
-// and mails it to the address (Phiora never sees it); the person types it back, Phione says whether it is the one, and
-// Phiora signs in the account that address belongs to, or, the first time, makes one: the guest becomes it, the address
-// proven, a handle made from it, no password (one can be set later). A handle with no address on it gets no code, but
-// is answered as if it did, so nobody can learn which handles have one.
+// Signing in, or joining, by a code mailed. The person gives their email or their handle; Phione makes a code and mails
+// it to the address (Phiora never sees it); the person types it back, Phione says whether it is the one, and Phiora
+// signs in the account that address belongs to, or, the first time, makes one: the guest becomes it, the address
+// proven, a handle made from it, no password. Joining, the person then says the name and handle it goes by. A handle
+// with no address on it gets no code, but is answered as if it did, so nobody can learn which handles have one. Phione
+// only mails: a phone number is refused in words that say so (data/code.json `phone`), until it can text a code.
 //
 //   POST /auth/code        { login, app? }   a code to the address of that email or handle
 //   POST /auth/code/take   { login, code }   the code: signed in, or the account made ({ new: true })
+//   POST /auth/profile     { name, handle }  signed in: the name and handle the account goes by
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +17,7 @@ import { phioneFromEnv } from './phione.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 export const CODE_DATA = JSON.parse(readFileSync(join(here, '..', 'data', 'code.json'), 'utf8'));
 const WORD = CODE_DATA.refuse;
+const PHONE = new RegExp(CODE_DATA.phone);
 
 /** A free handle made from an address: its first part (before any +), letters, digits, dots and underscores, a number after it when taken. */
 export async function handleFrom(email, taken) {
@@ -39,7 +42,23 @@ export function createCode({ env = process.env, fetchImpl = fetch }) {
     return (await accountOf(login))?.email ?? null;
   };
 
+  /** The name and handle the account goes by: a handle another has (or a seeded member's) is refused. The handle it
+   *  had stays the account's own, so no one else takes it over. */
+  async function profile({ me, readBody, req, res, seedHandles, send, store, u }) {
+    if (!u || u.guest) return refuse(send, res, 401, 'sign_in');
+    const body = (await readBody(req)) || {};
+    const name = String(body.name ?? u.name ?? '').trim(); const handle = String(body.handle ?? u.handle ?? '').trim().replace(/^@/, '').toLowerCase();
+    if (name.length < 1 || name.length > 60) return refuse(send, res, 400, 'bad_name');
+    if (!HANDLE.test(handle)) return refuse(send, res, 400, 'bad_handle');
+    const owner = await store.handleOwner(handle);
+    if ((owner && owner !== u.id) || (!owner && seedHandles.has(handle))) return refuse(send, res, 409, 'handle_taken');
+    if (!owner) await store.claimHandle(handle, u.id);
+    Object.assign(u, { name, handle }); await store.saveUser(u);
+    return send(res, 200, me(u));
+  }
+
   async function route(route, { accountOf, me, readBody, req, res, seedHandles, send, sid, store, u }) {
+    if (route === 'POST /auth/profile') return profile({ me, readBody, req, res, seedHandles, send, store, u });
     if (route !== 'POST /auth/code' && route !== 'POST /auth/code/take') return;
     const place = req.socket.remoteAddress || '';
     if (tries.blocked(place)) return refuse(send, res, 429, 'throttled');
@@ -47,6 +66,7 @@ export function createCode({ env = process.env, fetchImpl = fetch }) {
     const body = (await readBody(req)) || {};
     const login = String(body.login || '').trim().replace(/^@/, '').toLowerCase();
     if (!login) return refuse(send, res, 400, 'login');
+    if (PHONE.test(login)) return refuse(send, res, 501, 'phone');
     if (!phione.at) return refuse(send, res, 503, 'phione');
     const to = await addressOf(login, accountOf);
 

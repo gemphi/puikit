@@ -698,7 +698,7 @@
       },
       {
        "title": "Your account",
-       "body": "Keep your password to yourself. One account opens every Phi app."
+       "body": "Keep your email to yourself: sign-in codes go to it. One account opens every Phi app."
       },
       {
        "title": "Joining",
@@ -733,7 +733,7 @@
      "sections": [
       {
        "title": "Your account",
-       "body": "Your handle, your name and your password. An email only if you add one: it is how a forgotten password comes back."
+       "body": "Your handle, your name and your email, where your sign-in codes go. There is no password."
       },
       {
        "title": "Messages",

@@ -74,7 +74,7 @@ with rooms.
 |---|---|---|---|---|
 | Account management | Usernames, display names | `AccountDialog.tsx`: handle and name on sign-up | partial: no rename after | read (the drawer is another session's work in progress) |
 | Account management | Email change | `AccountDialog.tsx` New email | built | read |
-| Account management | Password reset | `AccountDialog.tsx` reset | built | read |
+| Account management | Sign in by a code (Join / Sign in, Email / Phone, no password) | phi-kit `SignInFlow.tsx`, Phiora `code.mjs` | built (Phone: Phione mails only) | read |
 | Account management | Language filter | - | missing | read |
 | Account security | Age group | - | left out: regional age rules, not Phiogy's to keep | - |
 | Notifications | Inbox | `notice.tsx` `Inbox`: mentions and replies to the viewer, read and unread | **new** built | FLOW 12 |

@@ -24,8 +24,6 @@ export const accountsEnabled = hasApi;
 export const isVisitor = (who: Me | undefined) => accountsEnabled && (!who || who.guest);
 
 const switched = async <T>(r: ApiResult<T>) => { if (r.ok) { await loadMe(); await refreshAll(); } return r; };
-export const register = (handle: string, name: string, password: string) => apiSend<Me>('POST', '/auth/register', { handle, name, password }).then(switched);
-export const signIn = (handle: string, password: string) => apiSend<Me>('POST', '/auth/signin', { handle, password }).then(switched);
 export const demoSignIn = (userId: string) => apiSend<Me>('POST', '/auth/demo', { userId }).then(switched);
 export const signOut = () => apiSend<{ ok: boolean }>('POST', '/auth/logout').then(switched);
 export const demoUsers = () => apiGet<DemoUser[]>('/auth/demo-user').then((v) => v ?? []);

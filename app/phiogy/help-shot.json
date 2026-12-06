@@ -16,14 +16,6 @@
         [
           "wait",
           900
-        ],
-        [
-          "clicktext",
-          "Create account"
-        ],
-        [
-          "wait",
-          500
         ]
       ],
       "crop": [
@@ -720,7 +712,7 @@
         "[role=dialog] article"
       ]
     },
-    "account-password": {
+    "account-code": {
       "place": "lobby",
       "do": [
         [
@@ -730,30 +722,6 @@
         [
           "wait",
           900
-        ],
-        [
-          "clicktext",
-          "Demo members"
-        ],
-        [
-          "wait",
-          900
-        ],
-        [
-          "clickfrom",
-          "Noor Hale"
-        ],
-        [
-          "wait",
-          1500
-        ],
-        [
-          "clicktext",
-          "Change password"
-        ],
-        [
-          "wait",
-          500
         ]
       ],
       "crop": [

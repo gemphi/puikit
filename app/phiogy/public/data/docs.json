@@ -113,7 +113,7 @@
       "Open the Phiogy folder and double-click phiogy.exe.",
       "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway.",
       "After Run anyway, the window opens in front of your other windows within a few seconds, at the sign-in page.",
-      "Press the user button at the foot of the bar on the left. Account opens as a drawer at the right: sign in with your Phi handle and password, or make an account. Until then you are a guest.",
+      "The sign-in page covers the window until you sign in: choose Join or Sign in, type your email, then the six digits mailed to you. There is no password.",
       "To update, download the new zip and put its Phiogy folder in place of the old one. Your choices stay, because they are kept in your own user folders."
      ],
      "part": [
@@ -165,7 +165,7 @@
       {
        "head": "One account, a session each",
        "text": [
-        "The window gets a session of its own from Phiora, as a browser does. Sign in with the same handle and password as on the web. Your account lists every session, the window's too, and the Account drawer signs the others out."
+        "The window gets a session of its own from Phiora, as a browser does. Sign in with the same email as on the web: a six-digit code is mailed to it. Your account lists every session, the window's too, and the Account drawer signs the others out."
        ]
       },
       {
@@ -227,11 +227,11 @@
      "lead": "One account opens every Phi app and site: Phiogy, Phiegg, Phipad, Phisum, the world sites and the rest. You sign in on phiogy.com, and every other site is handed the sign-in.",
      "step": [
       "Press Sign in on any Phi site. On phiogy.com the account window opens where you are. On another site you go to phiogy.com, sign in, and come straight back, signed in there too.",
-      "To make an account, choose a handle, a name and a password.",
+      "To join, choose Join, type your email and the six digits mailed to you, then the name and handle you go by, and an invitation code if you have one. Without a code you are on the list until you are let in.",
       "A handle is 3 to 30 characters: letters, digits, dots and underscores, starting with a letter or a digit. It is kept in lowercase, and nobody else can have it.",
-      "A name is 1 to 60 characters. A password is at least 8 characters.",
-      "An email is optional. Without one, a forgotten password cannot be reset, so keep your password safe.",
-      "Sign in with your handle or your email, and your password. After 8 wrong tries in 10 minutes, sign-in waits a few minutes."
+      "A name is 1 to 60 characters.",
+      "There is no password: each sign-in is a six-digit code mailed to your email. Phone numbers come once codes can be sent by text.",
+      "To sign in, choose Sign in and type your email, or your handle: the code goes to the account's email. After many tries in 15 minutes, sign-in waits a few minutes."
      ],
      "part": [
       {
@@ -244,14 +244,14 @@
        "head": "Sessions",
        "text": [
         "Each browser or window you sign in on is a session. Your account lists them with the browser and system, when each began and when it was last used, and signs one out, or all the others.",
-        "A session left unused for 30 days signs itself out. Changing or resetting your password signs out every other session."
+        "A session left unused for 30 days signs itself out."
        ]
       },
       {
        "head": "Your data",
        "list": [
-        "Download everything kept about you as one file. Your password is never in it.",
-        "Delete the account with your password, and your handle typed to confirm. The handle and the email become free again.",
+        "Download everything kept about you as one file.",
+        "Delete the account with your handle typed to confirm. The handle and the email become free again.",
         "Sign out ends this session, and you are a guest again."
        ]
       }
@@ -362,14 +362,12 @@
       {
        "head": "The account routes",
        "list": [
-        "POST /auth/register { handle, name, password, email? }: turns the current guest into an account, keeping its state.",
-        "POST /auth/signin { handle, password }: the handle may be the email. 8 wrong tries in 10 minutes answer 429.",
+        "POST /auth/code { login } and POST /auth/code/take { login, code }: a six-digit code mailed to the email (or to the handle's email), and signing in with it; the first code of an address makes the account, keeping the guest's state. A phone number answers 501 until codes can be texted.",
+        "POST /auth/profile { name, handle }: the name and handle a joining account goes by; a handle taken answers 409.",
         "POST /auth/logout: ends the session; the next request starts a new guest.",
         "POST /auth/email { email }, then POST /auth/verify { token } or { code }: confirm an email with the mailed link or six-digit code, good once, for 24 hours.",
-        "POST /auth/forgot { login } and POST /auth/reset { token, password }: forgot always answers ok, so nobody can probe for accounts; the link lasts 30 minutes.",
-        "POST /auth/password { current, password }: other sessions are signed out.",
         "GET /auth/session and POST /auth/session/revoke { id } or { others: true }: the sessions, and signing them out.",
-        "GET /me/export and POST /auth/delete { password, confirm }: everything kept about you, and deleting the account (confirm is the handle)."
+        "GET /me/export and POST /auth/delete { confirm }: everything kept about you, and deleting the account (confirm is the handle)."
        ]
       },
       {
@@ -684,7 +682,7 @@
       "Open the downloaded phiogy.apk. Android asks whether the browser may install apps: allow it for this once.",
       "Press Install. If the phone warns about an app from outside the store, choose to install it anyway.",
       "Open Phiogy. It shows its blue start screen, then Sign in to Phiogy.",
-      "Sign in with your handle and password, as on phiogy.com."
+      "Sign in as on phiogy.com: Join or Sign in, your email, and the six digits mailed to you."
      ],
      "part": [
       {

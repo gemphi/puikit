@@ -84,14 +84,12 @@
      "title": "Make an account",
      "lead": "Phiogy runs on Phiace: one account for every Phi app. On the web you can look round without one, but an account keeps what you write, save and buy in every browser where you sign in.",
      "step": [
-      "Press Sign in at the top right. On phiogy.com the Your Phiace account window opens; from another Phi site, Phiogy takes you to phiogy.com and brings you back after.",
-      "Pick Create account at the top of the window.",
-      "Type a handle: 3 to 30 letters, numbers, dots or underscores, starting with a letter or a number. Capitals become small letters.",
-      "Type your name as others will see it, up to 60 characters.",
-      "Add an email if you like. It is optional, but it is the only way to reset a password you forget.",
-      "Choose a password of at least 8 characters.",
-      "Press Create account. You are signed in at once.",
-      "If you gave an email, press the link in the mail Phiogy sends to confirm it."
+      "Press Sign in at the top right. On phiogy.com the Your Phi One account window opens; from another Phi site, Phiogy takes you to phiogy.com and brings you back after.",
+      "Choose Join at the top of the window, and Email under it.",
+      "Type your email and press Send me a code.",
+      "Type the six digits from the mail. It goes on by itself once all six are in.",
+      "Under What should we call you?, type your name as others will see it, up to 60 characters, and your handle: 3 to 30 letters, numbers, dots or underscores. Capitals become small letters.",
+      "Type an invitation code if you have one, then press Join. With a code you are in at once; without one you are on the list until you are let in."
      ],
      "part": [
       {
@@ -104,21 +102,21 @@
        "head": "If it does not work",
        "list": [
         "That handle is taken: somebody has it already. Try another.",
-        "That email is already on an account: sign in with it instead.",
-        "A confirmation link lasts a day. If it ran out, open your account and press Resend link beside your email."
+        "That code is wrong or has run out: press Send again for a new one.",
+        "Codes by text are not here yet: choose Email for now."
        ]
       },
       {
        "head": "Good to know",
        "list": [
-        "Phiogy has no way to change your handle or name once the account is made, so choose them with care.",
-        "To add an email later, press your face at the top right, open Account, press Account, then Add email."
+        "There is no password to choose or keep: every sign-in is a code mailed to you.",
+        "Choose your handle with care: it is how people find you."
        ]
       },
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "The window opens on Sign in to Phiogy. Type a handle, a password and, in Your name (to make an account), your name, then press Make an account. There is no email box there: add one later from Phiogy on the web."
+        "The window opens on Join Phiogy, with the same tabs, the same code and the same name and handle page as the web."
        ]
       }
      ],
@@ -130,22 +128,16 @@
     {
      "id": "signin",
      "title": "Sign in and out",
-     "lead": "Sign in with your handle or your email and your password. Every Phi app signs in at phiogy.com, so the one account opens them all.",
+     "lead": "Sign in with your email, or your handle, and the six digits mailed to you. Every Phi app signs in at phiogy.com, so the one account opens them all.",
      "step": [
       "Press Sign in at the top right.",
-      "On phiogy.com the Your Phiace account window opens. On another Phi site, Phiogy takes you to phiogy.com first; if you are signed in there already, it sends you straight back with nothing to type.",
-      "Type your handle or your email in Handle or email.",
-      "Type your password, then press Sign in, or Enter.",
+      "On phiogy.com the Your Phi One account window opens. On another Phi site, Phiogy takes you to phiogy.com first; if you are signed in there already, it sends you straight back with nothing to type.",
+      "Choose Sign in at the top of the window, type your email or your handle, and press Send me a code, or Enter.",
+      "Type the six digits from the mail: you are signed in once all six are in.",
       "If you came from another Phi site, Phiogy sends you back to the page you were on, signed in.",
       "To sign out, press your face at the top right and press Sign out, under your name."
      ],
      "part": [
-      {
-       "head": "Forgot your password?",
-       "text": [
-        "Press Forgot password? beside Sign in, type your handle or email, and press Send reset link. If the account has an email, a link comes to it; it works for 30 minutes. It opens Choose a new password: type at least 8 characters and press Save and sign in. An account with no email cannot be reset this way."
-       ]
-      },
       {
        "head": "Good to know",
        "list": [
@@ -157,14 +149,15 @@
       {
        "head": "If it does not work",
        "list": [
-        "Handle or password is wrong: check both. Capitals in a handle do not matter.",
-        "After 8 wrong tries in 10 minutes, Phiogy asks you to wait a few minutes."
+        "That code is wrong or has run out: press Send again for a new one. Capitals in a handle do not matter.",
+        "After many tries in 15 minutes, Phiogy asks you to wait a few minutes.",
+        "Phiora did not answer: Phiogy cannot reach its server. Check your connection and press Try again."
        ]
       },
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "The window opens on Sign in to Phiogy and stays covered until you sign in. Type your handle or email and your password, then press Sign in or Enter. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, Phiogy cannot reach its server: check your connection and try again."
+        "The window stays covered by the sign-in page until you sign in: Sign in, your email, and the six digits. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, check your connection and press Try again."
        ]
       }
      ],
@@ -262,7 +255,7 @@
       "Escape puts away what is offered after @, and you go on typing.",
       "In the picture viewer, Left and Right show the picture before or after.",
       "Escape closes the picture viewer, and any window, drawer or menu that is open.",
-      "In the sign-in window, on the Sign in tab, Enter in the password box signs you in."
+      "On the sign-in page, Enter sends the code to the address typed, and the six digits go on by themselves."
      ],
      "part": [
       {
@@ -1921,12 +1914,12 @@
    "id": "account",
    "label": "Account and settings",
    "icon": "cdn:phiogy/icon/key.svg",
-   "lead": "Your one Phiace account: its email, its password, the browsers signed in to it, and how Phiogy looks.",
+   "lead": "Your one Phi One account: its email, the browsers signed in to it, and how Phiogy looks.",
    "article": [
     {
      "id": "email",
      "title": "Change your email",
-     "lead": "Your email is where a reset link goes when you forget your password, and you can sign in with it in place of your handle. Add one, change it or confirm it in your account window.",
+     "lead": "Your email is where your sign-in codes go. Change it or confirm it in your account window.",
      "step": [
       "Press your picture at the top right. The You panel opens.",
       "Open Account and press Account. The Your Phiace account window opens.",
@@ -1940,7 +1933,7 @@
       {
        "head": "What happens",
        "text": [
-        "The new email takes the old one's place at once. Signing in by email and every reset link use the new address; the old one gets nothing more.",
+        "The new email takes the old one's place at once. Every sign-in code goes to the new address; the old one gets nothing more.",
         "Until you press the link, your email shows Not confirmed. Resend link sends a fresh one, and only the newest link works. A link works once and runs out after 24 hours."
        ]
       },
@@ -1958,7 +1951,7 @@
        "list": [
         "One Phiace account opens every Phi app, so your email is the same in all of them.",
         "The email also holds a six-digit code. Phiogy has no place to type it yet, so press the link instead.",
-        "An account can be made without an email, but then a forgotten password cannot be reset. Add one while you can still sign in."
+        "Your email is how you sign in: keep it one you can read."
        ]
       },
       {
@@ -1974,26 +1967,16 @@
      }
     },
     {
-     "id": "password",
-     "title": "Change or reset your password",
-     "lead": "Change your password when you know it, or reset it by email when you do not. Either way, every other browser signed in to your account is signed out.",
+     "id": "code",
+     "title": "Sign in with a code",
+     "lead": "Phiogy has no password. Each time you sign in, a six-digit code is mailed to your email, and the code signs you in.",
      "step": [
-      "To change it, press your picture at the top right, open Account and press Account.",
-      "Beside Password, press Change password.",
-      "Type your Current password, then a New password of at least 8 characters, and press Save password.",
-      "To reset it, open the account window while signed out and press Forgot password? under Sign in.",
-      "Type your handle or email and press Send reset link.",
-      "Open the email Reset your Phiogy password and press its link.",
-      "Under Choose a new password, type the new one and press Save and sign in."
+      "On the sign-in page, choose Sign in (or Join, the first time), and Email under it.",
+      "Type your email, or your handle, and press Send me a code.",
+      "Check your mail: type the six digits. It goes on by itself once all six are in.",
+      "No mail? Press Send again. Typed the wrong address? Press Change email."
      ],
      "part": [
-      {
-       "head": "What happens",
-       "text": [
-        "After a change the window says Password changed, and you stay signed in here. Every other browser, and Phiogy for Windows, is signed out.",
-        "After a reset every browser is signed out and this one is signed in with the new password. The reset also confirms the email it went to."
-       ]
-      },
       {
        "head": "Signed-in browsers",
        "text": [
@@ -2003,23 +1986,20 @@
       {
        "head": "Good to know",
        "list": [
-        "A reset link works once and runs out after 30 minutes. Asking again makes the earlier link stop working.",
-        "A link is sent only if your account has an email. The window says the same either way, so nobody can tell which accounts have one.",
-        "After several wrong tries, or many reset requests, Phiogy makes you wait a few minutes.",
+        "A code works once and runs out after a few minutes. Asking again makes the earlier code stop working.",
+        "A code to a handle goes only to that account's email. The page says the same either way, so nobody can tell which handles have one.",
+        "Phone numbers are not here yet: codes go by email until they can be sent by text.",
+        "After many tries, Phiogy makes you wait a few minutes.",
         "Signing in for every Phi app happens at phiogy.com. From another Phi site, Sign in takes you there and brings you back."
        ]
       },
       {
        "head": "In Phiogy for Windows",
        "text": [
-        "Phiogy for Windows signs in with your handle or email and password, but cannot change or reset a password: do that on the web, then sign in again. Its Account panel lists your Sessions and has Sign out the others."
+        "Phiogy for Windows and the phone sign in the same way, on the page that covers the window. Its Account panel lists your Sessions and has Sign out the others."
        ]
       }
-     ],
-     "shot": {
-      "dark": "cdn:phiogy/help/shot/account-password-dark.png",
-      "light": "cdn:phiogy/help/shot/account-password-light.png"
-     }
+     ]
     },
     {
      "id": "look",
@@ -2072,7 +2052,7 @@
       "Keep the Phiogy folder wherever you like. Leave the asset folder beside phiogy.exe: the program needs it.",
       "Open phiogy.exe.",
       "If Windows shows Windows protected your PC, press More info, then Run anyway. Windows says the publisher is unknown because the program is not signed.",
-      "Sign in on the page that covers the window, with your handle or email and your password. New to Phiogy? Fill in Your name too, and press Make an account.",
+      "Sign in on the page that covers the window: Join or Sign in, your email, and the six digits mailed to you.",
       "If Windows Firewall asks about Phiogy, allow it on private networks."
      ],
      "part": [
@@ -2110,7 +2090,7 @@
      "title": "The same rooms everywhere",
      "lead": "Phiogy for Windows and Phiogy on the web meet on one server. Sign in with the same account, and your hosts, rooms and calls are the same in both.",
      "step": [
-      "Sign in to Phiogy for Windows with the handle or email and the password you use on the web. One account opens every Phi app.",
+      "Sign in to Phiogy for Windows with the email you use on the web: the same six-digit code signs you in. One account opens every Phi app.",
       "Your hosts and their rooms are the ones the web shows.",
       "A call is one call wherever you are: open the same room on the web and in Phiogy for Windows, and a call started in one shows Join in the other.",
       "What you keep with your account, such as the hosts you joined, your friends, whom you follow, your direct rooms and your pins, is read by both.",
@@ -2156,7 +2136,7 @@
       "Press your picture at the top right, open Account and press Account.",
       "Press Download my data. A file of everything your account keeps is saved.",
       "Press Show beside Signed-in browsers to see where you are signed in, and Sign out beside any you do not know.",
-      "To delete it all, press Delete account, type your handle and password, and press Delete my account."
+      "To delete it all, press Delete account, type your handle, and press Delete my account."
      ],
      "part": [
       {
@@ -2170,7 +2150,7 @@
       {
        "head": "What your account keeps",
        "list": [
-        "Your handle and name, and your password, scrambled so it cannot be read back.",
+        "Your handle and name.",
         "Your email, only if you add one.",
         "What you do: what you write, likes, pins, friends, hosts you join or make, mutes, notification choices, your status, notes, saved messages, bag and wallet.",
         "Which browsers are signed in and when each was last seen. One unused for 30 days is signed out, and a guest's things go with it."
