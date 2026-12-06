@@ -1,3 +1,5 @@
+@use 'sass:list';
+@use 'sass:math';
 @use './phi-fonts';
 @use './variables';
 @use './theme-styles';
@@ -6,6 +8,22 @@
 @use './muse';
 @use './glass';
 @use './ground';
+
+/* A LIGHT IS ONE LONG CURVE. Whole at the side it is lit from, most of it still there at the first mark, all but gone
+   by the second, and ending level a little beyond it (--phi-light-end). It is never a level stretch and then a slope:
+   the place where a slope begins shows as a line, and a gradient is one in which the eye finds no place where it
+   changes. The curve is level where it leaves and where it lands, drawn in so many steps. */
+$light-steps: 16;
+@function light($way, $shade) {
+  $stops: ();
+  @for $i from 0 through $light-steps {
+    $t: math.div($i, $light-steps);
+    $gone: $t * $t * $t * ($t * (6 * $t - 15) + 10);
+    $lit: math.div(math.round((1 - $gone) * 1000), 10) * 1%;
+    $stops: list.append($stops, color-mix(in srgb, $shade $lit, transparent) calc(var(--phi-light-end) * #{$t}), comma);
+  }
+  @return linear-gradient($way, $stops);
+}
 
 /* Phifing is short, so every look sets a size up to read at the same height. */
 html { font-size: 112.5%; }
@@ -80,27 +98,30 @@ a.button,
   --phi-shade-1: color-mix(in srgb, var(--phi-card-light) var(--phi-glass-pct, 58%), transparent);
   --phi-shade-2: color-mix(in srgb, var(--phi-card-light) calc(var(--phi-glass-pct, 58%) * 0.72), transparent);
   --phi-shade-3: color-mix(in srgb, var(--phi-card-light) calc(var(--phi-glass-pct, 58%) * 0.48), transparent);
-  /* WHERE THE LIGHT ENDS. Every light in the kit is whole up to the first mark and gone by the second: the light
-     holds the first 30% of a ground, fades across, and from 64% on the ground is clear: no light stretches to the far side. One pair of
-     numbers for every surface and label in every look; a light with a second colour changes over at the mid mark. */
+  /* WHERE THE LIGHT ENDS. Every light in the kit is one long curve from the side it is lit from (`light()` above):
+     most of it is still there at the first mark, it is all but gone by the second, and it lands level a little
+     beyond: no light stretches to the far side, and none shows the place where it begins to fade. One pair of
+     numbers for every surface and label in every look. */
   --phi-light-from: 30%;
   --phi-light-to: 64%;
   --phi-light-mid: calc(var(--phi-light-from) + (var(--phi-light-to) - var(--phi-light-from)) * 0.6);
+  /* Where a light's curve lands: half as far again beyond the second mark as the two marks are apart. */
+  --phi-light-end: calc(var(--phi-light-to) + (var(--phi-light-to) - var(--phi-light-from)) / 2);
   /* THE surface: every card (whatever its variant), row, fact, region, tile, picture frame, avatar, tab bar, drawer,
      column and field wears this one gradient. EVERY LIGHT IN THE KIT RUNS SIDE TO SIDE: none runs from a top or a foot. A ground on the page
      is lit from its left; a ground inside a ground runs against it, from the right, and the next from the left
      again (the depth rules below), so no side of a card is left bare. Never a theme colour, so no two surfaces on a page can
      differ. A look changes every surface at once by changing this line (the glass tokens in _glass.scss are it). */
-  --phi-surface: linear-gradient(90deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-surface: #{light(90deg, var(--phi-shade-2))};
   /* Its two other strengths, as the label has: a quiet rest and the light a choice brings up (a tab at rest, the tab
      that is on). Lit from the left to nothing at the right, like the surface itself. */
-  --phi-surface-soft: linear-gradient(90deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-surface-strong: linear-gradient(90deg, var(--phi-shade-1) var(--phi-light-from), var(--phi-shade-3) var(--phi-light-mid), transparent var(--phi-light-to));
+  --phi-surface-soft: #{light(90deg, var(--phi-shade-3))};
+  --phi-surface-strong: #{light(90deg, var(--phi-shade-1))};
   /* PANES RUN UP AND DOWN (only panes: content stays side to side). The same light turned: a page's header is lit
      from its top and fades down into the body, its footer from its foot and fades up into it, so neither has an edge
      or a card of its own; each sinks into the page. Every site's bar, menu and footer wear these, never a colour. */
-  --phi-pane-top: linear-gradient(180deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-pane-foot: linear-gradient(0deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-pane-top: #{light(180deg, var(--phi-shade-2))};
+  --phi-pane-foot: #{light(0deg, var(--phi-shade-2))};
   /* Once the surface turned over (from the top, when the surface was lit from its foot). Now the surface itself: the
      names stay so nothing that reads them has to change. */
   --phi-surface-down: var(--phi-surface);
@@ -108,25 +129,25 @@ a.button,
   --phi-surface-down-strong: var(--phi-surface-strong);
   /* THE label: an icon never sits bare on a page: it sits in a chip of this light, which runs from the icon's left
      towards its words and is gone before them. The same light fills controls and rows. Change it here, once. */
-  --phi-label: linear-gradient(90deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-label: #{light(90deg, var(--phi-shade-2))};
   /* Its two other strengths (a quiet rest, and the light a pointer, a press or a choice brings up) and their mirrors,
      for what sits at the right and runs the other way (my side of a chat, a right-hand rail). Every control fill,
      hover and chosen state in the kit is one of these six or the surface: no component writes a gradient of its own. */
-  --phi-label-soft: linear-gradient(90deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-label-strong: linear-gradient(90deg, var(--phi-shade-1) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-label-soft: #{light(90deg, var(--phi-shade-3))};
+  --phi-label-strong: #{light(90deg, var(--phi-shade-1))};
   /* THE MIRRORS: the same light from the right. A GROUND INSIDE A GROUND RUNS AGAINST IT (the depth rules below):
      lit from the left, then from the right, then from the left again. Two grounds lit from the same side leave the
      far side of both bare, which in a dark look is a black half. */
-  --phi-label-end: linear-gradient(270deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-label-end-soft: linear-gradient(270deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-label-end-strong: linear-gradient(270deg, var(--phi-shade-1) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-label-end: #{light(270deg, var(--phi-shade-2))};
+  --phi-label-end-soft: #{light(270deg, var(--phi-shade-3))};
+  --phi-label-end-strong: #{light(270deg, var(--phi-shade-1))};
   /* THE ONE LIGHT THAT RUNS BACK: a ROW (a picture, then its words: a message, a person in a list, a record) is lit
      from its right, under its words, and is clear at its left, where its picture stands in a holder lit from the
      left as everything else is. So a row runs against the ground that holds it and the two lights meet in its
      middle. Only rows wear it (--phi-row-ground below, and a message); no card, region or control does. */
-  --phi-label-back: linear-gradient(270deg, var(--phi-shade-2) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-label-back-soft: linear-gradient(270deg, var(--phi-shade-3) var(--phi-light-from), transparent var(--phi-light-to));
-  --phi-label-back-strong: linear-gradient(270deg, var(--phi-shade-1) var(--phi-light-from), transparent var(--phi-light-to));
+  --phi-label-back: #{light(270deg, var(--phi-shade-2))};
+  --phi-label-back-soft: #{light(270deg, var(--phi-shade-3))};
+  --phi-label-back-strong: #{light(270deg, var(--phi-shade-1))};
 }
 /* An icon with its words (the kit's Label, a section's heading, a relation's): the icon sits in a chip of the label's
    light, which fades from the icon's left towards the words; the words themselves sit on nothing. The chip is only
