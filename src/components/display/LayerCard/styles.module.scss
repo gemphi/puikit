@@ -145,12 +145,18 @@
    edge is never seen, and where the light ends the ground carries on. */
 .stack {
   position: absolute; inset: 0; pointer-events: none; transform: translateZ(calc(var(--i) * var(--pui-layer-rise)));
-  /* The fade is an SVG mask drawn by phisvg, eased between the two marks; the CSS one stands only until it is drawn. */
+  /* The fade is an SVG mask drawn by phisvg, one long eased curve from the lit edge; the CSS one stands only until it
+     is drawn. A section's stacks lie over one another, so they share one curve between them, each its own turn
+     of it (`--pui-layer-turn-*`, which the stack itself is given). */
   --lit-from: var(--pui-layer-with); --lit: var(--pui-layer-fade-own, linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%)));
   -webkit-mask: var(--lit) center / 100% 100% no-repeat;
   mask: var(--lit) center / 100% 100% no-repeat;
 }
-.section > .stack { --lit-from: var(--pui-layer-against); --lit: var(--pui-layer-fade-child, linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%))); }
+.section > .stack { --lit-from: var(--pui-layer-against); --lit-turn: var(--pui-layer-turn-against); --lit: var(--lit-turn, var(--pui-layer-fade-child, linear-gradient(var(--lit-from), #000 var(--phi-light-from, 30%), transparent var(--phi-light-to, 64%)))); }
+/* Which way a section's stack takes its turn of the fade follows the card it stands in, as the card's own does. */
+.heart .card .section > .stack { --lit-turn: var(--pui-layer-turn-with); }
+.heart .heart .card .section > .stack { --lit-turn: var(--pui-layer-turn-against); }
+.heart .heart .heart .card .section > .stack { --lit-turn: var(--pui-layer-turn-with); }
 
 /* A box. Its room is the open box's: the base at the foot, the lid's own height above it, the hinge's gap between
    (a share of the short side). --pui-layer-open is 0 shut and 1 open. */

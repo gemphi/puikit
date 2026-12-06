@@ -26,8 +26,13 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
  * A ground as an SVG document. It has no size of its own, so it takes the size of whatever it is the ground of. Its
  * colours run left to right through the stops, blended in linear light; a mask of two fades (sides, then top and
  * foot) lets it out toward every edge. `colour` gives each role its colour; `strength` scales every stop.
+ * `grain`: a fine noise taken from the ground, so much of it at most (a share of full strength) and of that seed. A
+ * faint ground laid over another has few shades to step through, and its steps show as lines; the noise breaks each
+ * step into grain finer than a shade. The noise is one small tile laid side by side, so it costs little to draw.
  */
-export function groundSvg(g: Ground, colour: Record<string, string>, strength = 1): string {
+export type Grain = { amount: number; seed?: number };
+const TILE = 64;
+export function groundSvg(g: Ground, colour: Record<string, string>, strength = 1, grain?: Grain): string {
   const stops = g.stop.map(([role, at, alpha]) => `<stop offset="${pct(at)}" stop-color="${colour[role] ?? '#000'}" stop-opacity="${+clamp(alpha * strength).toFixed(3)}"/>`).join('');
   const [fx, fy] = g.feather;
   const fade = (id: string, f: number, down: boolean) => `<linearGradient id="${id}" x1="0" y1="0" x2="${down ? 0 : 1}" y2="${down ? 1 : 0}">`
@@ -35,8 +40,11 @@ export function groundSvg(g: Ground, colour: Record<string, string>, strength = 
   return `<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><defs>`
     + `<linearGradient id="g" x1="0" y1="0" x2="1" y2="0" color-interpolation="linearRGB">${stops}</linearGradient>`
     + fade('x', fx, false) + fade('y', fy, true)
+    + (grain ? `<filter id="n" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+      + `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="${Math.round(grain.seed ?? 0)}" stitchTiles="stitch" x="0" y="0" width="${TILE}" height="${TILE}" result="n"/>`
+      + `<feTile in="n" result="t"/><feComposite in="SourceGraphic" in2="t" operator="arithmetic" k1="0" k2="1" k3="${-+clamp(grain.amount).toFixed(3)}" k4="0"/></filter>` : '')
     + `<mask id="mx"><rect width="100%" height="100%" fill="url(#x)"/></mask><mask id="my"><rect width="100%" height="100%" fill="url(#y)"/></mask></defs>`
-    + `<g mask="url(#my)"><rect width="100%" height="100%" fill="url(#g)" mask="url(#mx)"/></g></svg>`;
+    + `<g mask="url(#my)"><rect width="100%" height="100%" fill="url(#g)"${grain ? ' filter="url(#n)"' : ''} mask="url(#mx)"/></g></svg>`;
 }
 
 /** An SVG document as a CSS image value. */

@@ -89,13 +89,14 @@ type Var = React.CSSProperties & Record<`--${string}`, string | number>;
 /** `count` layers, the first of them the `from`-th of the whole card, `per` to a tier, each tier in its own stack. A
  *  layer is told where it stands: `--i` in the whole card (its shade, its corner), `--k` in its own section (how far
  *  it steps in) and `--p` how far through its tier it is, from 0 at the crest. A stack stands as near the eye as its
- *  first layer, and fades as one from its lit side to nothing: no layer ends in a line of its own. */
+ *  first layer, and fades as one from its lit side to nothing: no layer ends in a line of its own. A section's
+ *  stacks lie over one another, so each takes its own turn of the fade the card draws for them (ground.ts). */
 const LayerStack = ({ from, count, per }: { from: number; count: number; per: number }) => {
   const tiers: number[][] = [];
   for (let k = 0; k < count; k += 1) (tiers[Math.floor((from + k) / per) - Math.floor(from / per)] ??= []).push(k);
   return (<>
     {tiers.map((ks, t) => (
-      <Box key={t} className={styles.stack} data-stack="" aria-hidden="true" style={{ '--i': from + ks[0] } as Var}>
+      <Box key={t} className={styles.stack} data-stack="" aria-hidden="true" style={{ '--i': from + ks[0], '--pui-layer-turn-with': `var(--pui-layer-fades-with-${t})`, '--pui-layer-turn-against': `var(--pui-layer-fades-against-${t})` } as Var}>
         {ks.map((k) => <Box as="span" key={k} className={styles.layer} style={{ '--i': from + k, '--k': k, '--p': ((from + k) % per) / per } as Var} />)}
       </Box>
     ))}
@@ -177,7 +178,7 @@ export const LayerCard = ({ layers = 64, tiers = 4, look = 'smooth', contrast, w
   // colour or glass changes.
   const { isDark, paletteId, brandId, themeStyle } = usePuiTheme();
   useEffect(() => {
-    if (el.current) drawGrounds(el.current, 'pui-layer', GROUND_NEAR, GROUND_FAR, ['--phi-light-from', '--phi-light-to']);
+    if (el.current) drawGrounds(el.current, 'pui-layer', GROUND_NEAR, GROUND_FAR, ['--phi-light-from', '--phi-light-to'], Math.max(1, Math.ceil((n - own) / per)));
   }, [color, tone, glass, ground, isDark, paletteId, brandId, themeStyle]);
   const settle = () => { el.current?.style.removeProperty('--pui-layer-x'); el.current?.style.removeProperty('--pui-layer-y'); };
   const base: [Part, React.ReactNode][] = [...(lead === 'thin' ? [['thin', thin], ['wide', wide]] : [['wide', wide], ['thin', thin]]) as [Part, React.ReactNode][], ...(side !== undefined ? [['side', side] as [Part, React.ReactNode]] : [])];

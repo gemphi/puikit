@@ -22,6 +22,14 @@ describe('phisvg grounds', () => {
     expect(groundSvg({ stop: [['cool', 0, 0.4]], feather: [0, 0] }, colour, 0.5)).toContain('stop-opacity="0.2"');
     expect(groundSvg({ stop: [['cool', 0, 0.8]], feather: [0, 0] }, colour, 2)).toContain('stop-opacity="1"');
   });
+
+  it('takes a fine noise from a ground when told to, one small tile laid side by side, and none otherwise', () => {
+    const plain = groundSvg({ stop: [['cool', 0, 0.4]], feather: [0, 0] }, colour);
+    expect(plain).not.toContain('feTurbulence');
+    const grainy = groundSvg({ stop: [['cool', 0, 0.4]], feather: [0, 0] }, colour, 1, { amount: 0.05, seed: 3 });
+    expect(grainy).toContain('<feTurbulence type="fractalNoise"'); expect(grainy).toContain('seed="3"');
+    expect(grainy).toContain('<feTile'); expect(grainy).toContain('k3="-0.05"'); expect(grainy).toContain('filter="url(#n)"');
+  });
   it('gives every ground of the base set at every strength, as an image a component can wear', () => {
     const tokens = groundTokens(GROUND_SET, colour);
     expect(Object.keys(tokens)).toHaveLength(Object.keys(GROUND_SET.ground).length * Object.keys(GROUND_SET.strength).length);
