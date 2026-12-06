@@ -105,6 +105,19 @@ describe('ShellPin', () => {
     expect(radii(square(container)!)).toEqual([2.75, 0, 0, 2.75]);
   });
 
+  it('given its sizes too: the right shape stands twice as high as wide, the two in the middle, corners made to fit', () => {
+    const edge = (el: Element) => { const d = el.getAttribute('d') ?? ''; const xs = [...d.matchAll(/[HM](-?[\d.]+)/g)].map((m) => Number(m[1])); const ys = [...d.matchAll(/V(-?[\d.]+)/g)].map((m) => Number(m[1])); return { xs, ys }; };
+    const { container, rerender } = render(<ShellPin open pair={{ corner: [3, 2.5, 2, 1.5], bar: 4, wide: 5.5, high: 11 }} />);
+    expect(radii(square(container)!)).toEqual([2.5, 2, 1.5, 3]);
+    const d = square(container)!.getAttribute('d') ?? '';
+    // From 12 to 17.5 across, from 6.5 to 17.5 down: 5.5 by 11.
+    expect(d.startsWith('M15 6.5H15A')).toBe(true); expect(d).toContain(' 17.5 9V15.5A'); expect(d).toContain('H13.5A');
+    expect(Math.min(...edge(bar(container)).xs)).toBeGreaterThanOrEqual(6.5);
+    rerender(<ShellPin open pair={{ corner: [3, 2.5, 2, 1.5], bar: 4, wide: 2.75, high: 5.5 }} />);
+    // 3 and 2.5 cannot share a side of 2.75: all four shrink by the same share.
+    expect(radii(square(container)!)).toEqual([1.25, 1, 0.75, 1.5]);
+  });
+
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
     const { container } = render(<ShellPin open pair="cut" />);
     expect(container.querySelector('svg > path:not([data-pin-pair]):not([data-pin-bar])')).not.toBeNull();
