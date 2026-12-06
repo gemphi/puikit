@@ -9,7 +9,7 @@ import { appMeta } from './data';
 import { PhiApp } from './PhiApp';
 import { AccountLinks } from './AccountDialog';
 import { SignInHost } from './signin';
-import { applySavedFont } from './fonts';
+import { applySavedFont } from '@pui/providers';
 // The themes (theme.json) join the kit's palettes before the first paint, so a saved theme is there when it is read.
 import './appearance';
 import { DEFAULT_GRADIENT, DEFAULT_LOOK, LOOKS, migrateLook } from './looks';

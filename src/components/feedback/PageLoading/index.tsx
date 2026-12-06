@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Spinner } from '@pui/components';
+import { Box } from '../../layout/Box';
+import { Spinner } from '../Spinner';
 
 /**
  * WAITING LOOKS THE SAME EVERYWHERE.

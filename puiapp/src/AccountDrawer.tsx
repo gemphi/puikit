@@ -4,7 +4,7 @@ import { LogIn, LogOut, User, UserCog } from 'lucide-react';
 import { openSignIn } from './signin';
 import { accountsEnabled, signOut, useMe } from './auth';
 import { appUrl } from './data';
-import { FONTS, useFont } from './fonts';
+import { FONTS, useFont } from '@pui/providers';
 import { SettingsView } from './settings';
 import { LABEL, USD, useWallet, type Coin } from './wallet';
 import { ProfileView } from './ProfileView';

@@ -22,7 +22,7 @@ import { MuteMenu } from '../notice';
 import { suggestOf } from '../mention';
 import { StatusDialog, useStatus } from '../status';
 import { HostButton, RoomHost } from './RoomHost';
-import { Loading } from '../loading';
+import { Loading } from '@pui/components';
 import words from '../words.json';
 import talk from '../talk.json';
 import { go as goTo } from '../address';

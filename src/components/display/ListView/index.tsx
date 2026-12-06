@@ -1,5 +1,16 @@
 import React from 'react';
-import { Box, Button, DataTable, Deck, FacetFilters, FilterLayout, Gallery, Rows, Stack, StageSlider, Text, VIEW_MODES, ViewToolbar, facetsOf, matchFacets, type DataTableColumn, type ViewMode } from '@pui/components';
+import { Box } from '../../layout/Box';
+import { Button } from '../../primitives/Button';
+import { DataTable, type DataTableColumn } from '../Table/DataTable';
+import { Deck } from '../../layout/Deck';
+import { FacetFilters, facetsOf, matchFacets } from '../../forms/Facets';
+import { FilterLayout } from '../../layout/FilterLayout';
+import { Gallery } from '../../layout/Gallery';
+import { Rows } from '../../layout/Rows';
+import { Stack } from '../../layout/Stack';
+import { StageSlider } from '../../layout/StageSlider';
+import { Text } from '../../primitives/Text';
+import { VIEW_MODES, ViewToolbar, type ViewMode } from '../../navigation/ViewToolbar';
 
 export type ListFacet<T> = { id: string; label: string; get: (r: T) => string | undefined };
 export type ListSort<T> = { id: string; label: string; by: (a: T, b: T) => number };

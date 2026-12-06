@@ -20,7 +20,7 @@ import { Saved } from './keep';
 import { InvitePage } from './invite';
 import { useRoles } from './role';
 import { useStatus } from './status';
-import { Loading, Moving, startMoving, stopMoving } from './loading';
+import { Loading, Moving, startMoving, stopMoving } from '@pui/components';
 import words from './words.json';
 import talk from './talk.json';
 import { PhiShell } from './PhiShell';
