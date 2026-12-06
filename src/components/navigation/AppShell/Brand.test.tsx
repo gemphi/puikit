@@ -118,6 +118,20 @@ describe('ShellPin', () => {
     expect(radii(square(container)!)).toEqual([1.25, 1, 0.75, 1.5]);
   });
 
+  it('given its edge: the frame is a body of that thickness at each side, and the parts stand in its room', () => {
+    const { container } = render(<ShellPin open pair={{ corner: [2.4, 1.6, 1.8, 1.2], edge: [1, 2, 1.5, 2.5] }} />);
+    const frame = container.querySelector('[data-pin-edge]')!;
+    expect(frame.getAttribute('fill-rule')).toBe('evenodd');
+    expect(container.querySelector('rect:not([fill="currentColor"])')).toBeNull();
+    // The frame's outer edge runs from 2.125 to 21.875; the room starts 2.5 in from the left and 1 down from the top.
+    const [, room] = (frame.getAttribute('d') ?? '').split('Z');
+    expect(room.startsWith('M' + (2.125 + 2.5 + (5.875 - 2.5)) + ' ' + (2.125 + 1) + 'H')).toBe(true);
+    // The room is 19.875 - 4.625 across and 20.375 - 3.125 down; the two parts stand in its middle.
+    const xs = (el: Element) => [...(el.getAttribute('d') ?? '').matchAll(/(?:[HM]|0 0 1 )(-?[\d.]+)/g)].map((m) => Number(m[1]));
+    const from = Math.min(...xs(bar(container))); const to = 16.875 + (2.5 - 2) / 2;
+    expect(from - 4.625).toBeCloseTo(19.875 - to, 5);
+  });
+
   it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
     const { container } = render(<ShellPin open pair="cut" />);
     expect(container.querySelector('svg > path:not([data-pin-pair]):not([data-pin-bar])')).not.toBeNull();

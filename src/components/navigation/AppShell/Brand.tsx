@@ -26,11 +26,14 @@ import styles from './styles.module.scss';
  *  `pair={{ corner: [3, 2.5, 2, 1.5], bar: 4, wide: 5.5, high: 11 }}`: the same with the bar's width and the right
  *  shape's width and height given too, so the shape may stand twice as high as it is wide, as the face's own hole
  *  does. The two stand in the middle of the frame.
+ *  `edge: [1, 2, 1.5, 2.5]` beside them: the frame's own thickness at its top, right, foot and left, in place of
+ *  the one even line, as the face's letters are thicker at their sides than over and under; the two parts then
+ *  stand in the middle of the room the frame leaves.
  *  `pair="cut"`: the frame is cut at its foot, from its right side as far as the square's near side and as high as
  *  leaves the square its room, so the frame is a p: the bar stands in its stem, the square in its bowl. */
-export type ShellPinShape = { corner: number[]; bar?: number; wide?: number; high?: number };
+export type ShellPinShape = { corner: number[]; bar?: number; wide?: number; high?: number; edge?: number[] };
 export type ShellPinPair = boolean | 'sharp' | 'leaf' | 'soft' | 'step' | 'cross' | 'cut' | number[] | ShellPinShape;
-const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, gap: 1.5, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22, step: [3, 2.5, 2, 1.5], cross: [3, 2, 2.5, 1.5] };
+const PIN = { box: 24, edge: 3, corner: 5, line: 1.75, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, gap: 1.5, stem: 3, round: 0.3, rounder: 0.6, least: 0.12, soft: 0.22, step: [3, 2.5, 2, 1.5], cross: [3, 2, 2.5, 1.5] };
 /** A box from its top left corner, each corner by its own radius: top left, top right, bottom right, bottom left. */
 const box = (x: number, y: number, w: number, h: number, corner: number[]) => {
   const n = (v: number) => Math.round(v * 1000) / 1000; const [a, b, c, d] = corner.map(n);
@@ -41,6 +44,17 @@ const fit = (corner: number[], w: number, h: number) => {
   const c = [0, 1, 2, 3].map((i) => Math.max(0, Number(corner[i]) || 0));
   const most = Math.max((c[0] + c[1]) / w, (c[2] + c[3]) / w, (c[1] + c[2]) / h, (c[3] + c[0]) / h);
   return most > 1 ? c.map((r) => r / most) : c;
+};
+/** The frame as a body of its own thickness at each side (top, right, foot, left): the frame's outer edge, and the
+ *  room inside it cut out, each of the room's corners as round as the frame's less the two sides that meet there. */
+const edged = ([t, r, b, l]: number[]) => {
+  const n = (v: number) => Math.round(v * 1000) / 1000; const half = PIN.line / 2;
+  const o = PIN.edge - half; const far = PIN.box - o; const R = PIN.corner + half;
+  const x0 = o + l; const x1 = far - r; const y0 = o + t; const y1 = far - b; const in_ = (side: number) => Math.max(0, R - side);
+  const arc = (rx: number, ry: number, x: number, y: number) => `A${n(rx)} ${n(ry)} 0 0 1 ${n(x)} ${n(y)}`;
+  const outer = `M${n(o + R)} ${n(o)}H${n(far - R)}${arc(R, R, far, o + R)}V${n(far - R)}${arc(R, R, far - R, far)}H${n(o + R)}${arc(R, R, o, far - R)}V${n(o + R)}${arc(R, R, o + R, o)}Z`;
+  const inner = `M${n(x0 + in_(l))} ${n(y0)}H${n(x1 - in_(r))}${arc(in_(r), in_(t), x1, y0 + in_(t))}V${n(y1 - in_(b))}${arc(in_(r), in_(b), x1 - in_(r), y1)}H${n(x0 + in_(l))}${arc(in_(l), in_(b), x0, y1 - in_(b))}V${n(y0 + in_(t))}${arc(in_(l), in_(t), x0 + in_(l), y0)}Z`;
+  return outer + inner;
 };
 /** The frame as a p: whole to `foot` down its right side, then in to `stem` and down to its own foot. No corner is
  *  sharp: the bowl's and the stem's are a little less round than the frame's, the inner one least. */
@@ -59,8 +73,11 @@ export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ ope
   // The right shape: a square half the bar's height, unless its width and height are given (never higher than the bar).
   const across = given?.wide ?? side; const down = Math.min(given?.high ?? given?.wide ?? side, PIN.high);
   const wide = pair ? (cut ? PIN.stem : given?.bar ?? (slim ? side / 2 : PIN.beside)) : alone;
-  const left = slim ? (PIN.box - (wide + PIN.gap + across)) / 2 : PIN.from;
-  const at = slim ? left + wide + PIN.gap : PIN.box - PIN.from - side;
+  // A frame of uneven thickness leaves its room off the middle: the parts move with the room.
+  const edge = !cut && given?.edge?.length === 4 ? given.edge.map((v) => Math.max(0, Number(v) || 0)) : null;
+  const over = edge ? (edge[3] - edge[1]) / 2 : 0; const under = edge ? (edge[0] - edge[2]) / 2 : 0; const top = PIN.from + under;
+  const left = (slim ? (PIN.box - (wide + PIN.gap + across)) / 2 : PIN.from) + over;
+  const at = slim ? left + wide + PIN.gap : PIN.box - PIN.from - side + over;
   // In the p the bar stands in the middle of the stem; otherwise it starts where the frame's room ends.
   const x = cut ? (PIN.edge + at - wide) / 2 : left;
   const half = wide / 2; const r = side * PIN.round;
@@ -70,12 +87,12 @@ export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ ope
   const t = side * (soft ? PIN.soft : PIN.least);
   const square = own ? fit(own, across, down) : leaf ? [side * PIN.rounder, t, r, t] : pair === 'sharp' ? [r, s, r, s] : [r, r, r, r];
   return (
-    <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-pin={pair === true ? 'pair' : given ? 'given' : pair || undefined}>
-      {cut ? <path d={cutFrame(at, PIN.from + side + room)} /> : <rect x={PIN.edge} y={PIN.edge} width={PIN.box - 2 * PIN.edge} height={PIN.box - 2 * PIN.edge} rx={PIN.corner} />}
+    <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={PIN.line} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-pin={pair === true ? 'pair' : given ? 'given' : pair || undefined}>
+      {edge ? <path d={edged(edge)} fill="currentColor" stroke="none" fillRule="evenodd" data-pin-edge="" /> : cut ? <path d={cutFrame(at, PIN.from + side + room)} /> : <rect x={PIN.edge} y={PIN.edge} width={PIN.box - 2 * PIN.edge} height={PIN.box - 2 * PIN.edge} rx={PIN.corner} />}
       {leaf
-        ? <path d={box(x, PIN.from, wide, PIN.high, bar)} fill="currentColor" stroke="none" data-pin-bar="" />
-        : <rect x={x} y={PIN.from} height={PIN.high} width={wide} rx={half} fill="currentColor" stroke="none" className={styles.pinPill} data-pin-bar="" />}
-      {pair ? <path d={box(at, PIN.from, across, down, square)} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
+        ? <path d={box(x, top, wide, PIN.high, bar)} fill="currentColor" stroke="none" data-pin-bar="" />
+        : <rect x={x} y={top} height={PIN.high} width={wide} rx={half} fill="currentColor" stroke="none" className={styles.pinPill} data-pin-bar="" />}
+      {pair ? <path d={box(at, top, across, down, square)} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
     </svg>
   );
 };

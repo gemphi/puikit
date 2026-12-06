@@ -21,7 +21,7 @@ const PALE = 66; const DEEP = 20;
 type Pin = React.ComponentProps<typeof ShellPin>['pair'];
 const CORNERS = /^\d+(\.\d+)?(,\d+(\.\d+)?){3,6}$/;
 /** A pin said in numbers: the right shape's four corners, then the bar's width and the shape's width and height. */
-const shaped = (said: string): Pin => { const [a, b, c, d, bar, wide, high] = said.split(',').map(Number); return { corner: [a, b, c, d], bar, wide, high }; };
+const shaped = (said: string, edge?: string): Pin => { const [a, b, c, d, bar, wide, high] = said.split(',').map(Number); return { corner: [a, b, c, d], bar, wide, high, edge: edge && CORNERS.test(edge) ? edge.split(',').map(Number) : undefined }; };
 const PINS: Record<string, Pin> = { bar: false, pair: true, sharp: 'sharp', leaf: 'leaf', soft: 'soft', step: 'step', cross: 'cross', cut: 'cut' };
 type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
@@ -64,8 +64,8 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // In accordions the first row is open; a press on a row's name opens and shuts it.
   const [shut, setShut] = React.useState<Record<number, boolean>>({});
   const said = React.useMemo(() => queryOf(), []);
-  // The address may try another pin (`?pin=bar|pair|sharp|leaf|soft|step|cross|cut`, or the right shape's four corners, then the bar's width and the shape's width and height, `?pin=3,2.5,2,1.5,4,5.5,11`) and the word's own p (`?letter=1`).
-  const pin = said.pin ? (CORNERS.test(said.pin) ? shaped(said.pin) : PINS[said.pin]) : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
+  // The address may try another pin (`?pin=bar|pair|sharp|leaf|soft|step|cross|cut`, or the right shape's four corners, then the bar's width and the shape's width and height, `?pin=3,2.5,2,1.5,4,5.5,11`, and with them the frame's thickness at its top, right, foot and left, `&edge=1,2,1.5,2.5`) and the word's own p (`?letter=1`).
+  const pin = said.pin ? (CORNERS.test(said.pin) ? shaped(said.pin, said.edge) : PINS[said.pin]) : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
   const [on, setOn] = React.useState<string>(said.wear ?? b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
   const [open, setOpen] = React.useState(said.open === '1');
   // The path: which section a phone shows, the card that is open in the side (none: no side), and the sheet.
