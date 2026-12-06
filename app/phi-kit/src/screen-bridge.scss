@@ -1,0 +1,29 @@
+/* The web screens' own few rules over the board's (screen-board.scss, generated from the board): what a page in the
+   kit needs that the board, a page of its own, does not. */
+.phi-screens {
+  min-height: 100vh;
+  /* The phone's column is the window's height, as the board's frame is the phone's: between its header and its foot
+     it scrolls, and the foot stays. */
+  &:not(.board):not(.mode-spatial) > #screen:not(.wide-page) { height: 100vh; min-height: 0; }
+  /* The kit rounds every button by --phi-radius-md and insists: here that measure is the pill's. */
+  button { --phi-radius-md: 999px; }
+  /* A step slides in from the right, and back slides it in from the left. */
+  #screen.from-next > * { animation: phi-screen-next .26s cubic-bezier(.2, .8, .2, 1); }
+  #screen.from-back > * { animation: phi-screen-back .26s cubic-bezier(.2, .8, .2, 1); }
+  @media (prefers-reduced-motion: reduce) { #screen.from-next > *, #screen.from-back > * { animation: none; } }
+  /* What a deed said, under the field it was about. */
+  .fault { color: var(--ink); font-size: 14px; text-align: center; padding: 0 12px; }
+  /* A shot that names a screen: that screen at a phone's size, drawn small, so no picture file is kept. */
+  .shot { overflow: hidden; flex: none; width: 194px; }
+  .shot .mini { width: 390px; height: 760px; padding: 10px; display: flex; flex-direction: column; transform: scale(.5526); transform-origin: top left;
+    background: var(--ground-light), var(--ground); }
+  /* A card's rules are for the card's own places, not for a screen drawn small inside it. */
+  .row.card .mini .middle { display: flex; }
+  .row.card .mini .start, .row.card .mini .end { flex-direction: row; align-items: center; gap: var(--gap); justify-self: auto; }
+  .row.card .mini .start { justify-self: start; } .row.card .mini .end { justify-self: end; }
+  .row.card .mini .heading { font-size: 26px; line-height: inherit; text-align: center; }
+  .row.card .mini .text { text-align: center; font-size: inherit; max-width: none; }
+  .row.card .mini .button { width: 100%; padding: 15px; }
+}
+@keyframes phi-screen-next { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes phi-screen-back { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }

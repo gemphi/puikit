@@ -12,7 +12,7 @@
     "surface": "Surface",
     "login": "Type what you sign in with.",
     "code": "Type the six digits.",
-    "invite": "Type the invitation code you were given.",
+    "name": "Type the name we call you by.",
     "unanswered": "Phiora, which signs you in, did not answer. Try again."
   },
   "profile": {

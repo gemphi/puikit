@@ -28,18 +28,20 @@ named by step.
 
 ## Screens from data: the way in (6 December 2026)
 
-Phiogy wears one look (registry `lock`, `phi-kit/src/plain.ts`) and draws its way in, and Layout and Surface, from
-`public/data/screen.tsv`, `screen-record.tsv` and `screen-deed.tsv` (`phi-kit/src/screen.ts`), the plain-blue board's
-rules. Walked in a headless Edge against a local Phiora with a stand-in Phione that shows its codes:
+phiogy wears one look (registry `lock`, `phi-kit/src/plain.ts`) and is drawn from `public/data/screen.tsv`,
+`screen-record.tsv`, `screen-deed.tsv` and `screen-source.tsv` (`phi-kit/src/screen.ts`), by the plain-blue board's
+rules (`_review/plain-blue/README.md`); the look is the board's stylesheet, generated (`phi-kit/src/screen-board.scss`).
+Walked in a headless Edge against a local Phiora with a stand-in Phione that shows its codes:
 
 | Step | What a person does | Seen |
 |---|---|---|
-| 1 | open Phiogy, not signed in | `/phiogy/` is the welcome: the box shut, the panel twice the foot, Join Phiogy and I have an account in the foot |
-| 2 | Join Phiogy | `/phiogy/signin`, Step 1 of 5: Username, Email, Handle; the field reads Your username, and Your email once Email is picked |
-| 3 | an email, Send me a code | `/phiogy/code`, Step 2 of 5, the six digits handed back on this machine |
-| 4 | Continue, a name, Continue, a username, Continue | `/phiogy/name`, `/phiogy/username` (the name and handle saved), `/phiogy/invite` |
-| 5 | I don't have one | `/phiogy/waiting`: You're on the list; the browser's back is the invitation step again |
-| 6 | Layout: Desktop, then Spatial | a step of the way in is the box on its side with the steps in the thin third; Spatial stands the screen in a room with the path walked to its left and the steps to its right |
+| 1 | open phiogy, not signed in | `/phiogy/` is the welcome: the box shut, the panel twice the foot, Join phiogy and I have an account in the foot |
+| 2 | Join phiogy | `/phiogy/signin`, Let's go, Step 1 of 5: Username, Email, Handle in the question's own region; the field under it reads Your username, and Your email once Email is picked |
+| 3 | an email, Send me a code | `/phiogy/code`, Access Code, the six digits handed back on this machine |
+| 4 | Continue, a name, Continue | `/phiogy/name` (the name saved), `/phiogy/preview` |
+| 5 | Looks good, Open phiogy | `/phiogy/confirm`, then, not let in yet, You're on the list |
+| 6 | a member: I have an account, the code | in, on Rooms: Phiora's rooms; Hosts lists Phiora's hosts; the middle scrolls, the foot's places stay, the one you are in filled |
+| 7 | Layout: Desktop, then Spatial | a step of the way in is the box on its side with Join phiogy and the steps in the thin third; Spatial stands the screen in a room with the path walked to its left and the steps to its right |
 
 ## Typing, over the line
 

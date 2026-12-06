@@ -1,18 +1,20 @@
 import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
-import { flowOf, goOf, isCover, MODES, rowsOf, screenNames, SURFACES, version, type Screens } from './screen';
+import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
 import words from './words.json';
-import css from './screen.module.scss';
+import './screen-board.scss';
+import './screen-bridge.scss';
 
 /**
- * The one way an app's screens are drawn (screen.ts reads them): every screen is its own address, back is the
- * browser's back, and every screen is the lunch box. Shut (a cover, a screen with the brand on it) it is one raised
- * panel in a rim, its foot rows on the rim; open it is a rim and two compartments with a ridge between, the top row in
- * the thin one and the rest in the double. At a desk a step of a flow is the base laid on its side, the flow's steps in
- * the thin third. In a room (Spatial) the screen stands in front, the path walked to its left and the flow's steps to
- * its right. Mode and surface are the person's (You, Layout and Surface), light or dark the system's.
+ * The one way an app's screens are drawn (screen.ts reads them), as the plain-blue board draws them: every screen is its
+ * own address, back is the browser's back, and every screen is the lunch box. Shut (a cover, a screen with the brand on
+ * it) it is a panel twice its foot, the foot holding the actions; open it is a rim and two compartments with a ridge
+ * between, the top row in the thin one, the rest scrolling in the double and its foot staying. At a desk a step of a
+ * flow is the base laid on its side, the flow's steps in the thin third. In a room (Spatial) the screen stands in front,
+ * the path walked to its left and the flow's steps to its right. Mode and surface are the person's (You, Layout and
+ * Surface); light or dark is the system's. The look is the board's stylesheet (screen-board.scss, generated from it).
  */
 type Props = { s: Screens; at: string; go: (to: string) => void; start: string; onIn: () => void };
 
@@ -24,6 +26,21 @@ const walk = (at: string) => {
   return back;
 };
 
+/** LIGHT: every ground runs opposite to the ground it sits on. The screen is lit from the left; the lid's panel from
+ *  below and its foot from above; under them each child turns the other way. The board's rule, by the same walk. */
+const OPPOSITE: Record<string, string> = { l: 'r', r: 'l', u: 'd', d: 'u' };
+const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel';
+const light = (node: Element, side: string) => {
+  for (const child of Array.from(node.children)) {
+    let mine = side;
+    if (child.matches('.panel')) mine = 'u';
+    else if (child.matches('.tabs')) mine = 'd';
+    else if (child.matches(GROUND) && !child.matches('.group > .row:not(.item)')) mine = OPPOSITE[side];
+    if (mine !== side) (child as HTMLElement).dataset.side = mine; else delete (child as HTMLElement).dataset.side;
+    light(child, mine);
+  }
+};
+
 export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   const [mode, setMode] = useLayout('screen-mode', MODES[0]);
   const [surface, setSurface] = useLayout('screen-surface', SURFACES[0]);
@@ -32,7 +49,9 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   const [fault, setFault] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const back = React.useMemo(() => walk(at), [at]);
+  const root = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => setFault(''), [at]);
+  React.useLayoutEffect(() => { for (const id of ['screen', 'trail', 'flow']) { const e = root.current?.querySelector('#' + id); if (e) light(e, 'l'); } });
 
   const keep = (screen: string, value: string) => setHeld((h) => ({ ...h, [screen]: value }));
   const press = (to: string, from: string): void => {
@@ -55,70 +74,54 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
       go(g.value);
     });
   };
-  const hand: Hand = { s, at, held, keep, press, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
+  const hand: Hand = { s, held, keep, press, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
 
   const drawn = version(s, at, mode);
   const flow = flowOf(s, drawn);
   const desk = mode === 'desktop' && !!flow;
-  const wide = drawn.includes('@');
-  const attrs = { 'data-mode': mode, 'data-surface': surface, 'data-dark': isDark ? '' : undefined, 'data-boxed': desk ? '' : undefined };
-
-  if (at === 'board') return (
-    <div className={css.screens} {...attrs} data-board="">
-      <div className="board">{screenNames(s).map((n) => <div key={n} className="frame"><div className="screen"><Box h={{ ...hand, fault: '' }} screen={n} /></div><div className="name">/{n}</div></div>)}</div>
-    </div>);
-
+  const board = at === 'board';
+  const cls = ['phi-screens', isDark ? 'dark' : '', surface === 'filled' ? 'filled' : '', 'mode-' + mode, desk ? 'boxed' : '', board ? 'board' : ''].filter(Boolean).join(' ');
   return (
-    <div className={css.screens} {...attrs}>
-      {mode === 'spatial' ? <Room s={s} at={at} flow={flow} /> : null}
-      <div key={at} className={'screen' + (wide ? ' wide-page' : '') + (back ? ' from-back' : ' from-next')}>
-        {desk ? <OpenBox h={hand} screen={drawn} flow={flow!} /> : wide ? <Rows h={hand} screen={drawn} /> : <Box h={hand} screen={drawn} />}
+    <div ref={root} className={cls}>
+      <div id="trail" className="window">{mode === 'spatial' && !board ? <><div className="wintitle">{words.screen.path}</div>{walked.map((n, i) => <div key={i} className={'crumb' + (i === walked.length - 1 ? ' here' : '')}>{n}</div>)}</> : null}</div>
+      <div id="flow" className={'window' + (flow ? '' : ' empty')}>{flow && mode === 'spatial' && !board ? <><div className="wintitle">{flowHead(s, flow)}</div><StepList s={s} flow={flow} screen={at} /></> : null}</div>
+      <div id="screen" key={board ? 'board' : at} className={'screen' + (drawn.includes('@') ? ' wide-page' : '') + (board ? '' : back ? ' from-back' : ' from-next')}>
+        {board ? screenNames(s).map((n) => <div key={n} className="frame"><div className="screen"><Box h={{ ...hand, fault: '' }} screen={n} /></div><div className="name">/{n}</div></div>)
+          : desk ? <OpenBox h={hand} screen={drawn} flow={flow!} /> : drawn.includes('@') ? <Rows h={hand} screen={drawn} /> : <Box h={hand} screen={drawn} />}
       </div>
     </div>);
 };
 
-/** The lunch box, shut for a cover and open for any other screen. */
+/** The lunch box, shut for a cover and open for any other screen; open, what is between its top and its foot scrolls. */
 const Box: React.FC<{ h: Hand; screen: string }> = ({ h, screen }) => {
   if (isCover(h.s, screen)) return (
     <div className="tray shut">
       <div className="panel"><Rows h={h} screen={screen} skip={(n) => n.startsWith('foot')} /></div>
       <div className="tabs"><Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} /></div>
     </div>);
-  const top = rowsOf(h.s, screen).some((r) => r.name === 'top');
+  const top = partsOf(h.s, screen).some((p) => p.row === 'top');
   return (
     <div className="tray open">
       {top ? <><div className="compartment thin"><Rows h={h} screen={screen} skip={(n) => n !== 'top'} /></div><div className="ridge" /></> : null}
-      <div className="compartment double"><Rows h={h} screen={screen} skip={(n) => n === 'top'} /></div>
-    </div>);
-};
-
-/** The brand and a flow's heading: the cover's logo, and the name of the `flow` record whose go is the flow's kind. */
-const lidOf = (h: Hand, flow: string) => ({
-  logo: h.s.parts.find((p) => p.part === 'logo')?.value ?? '',
-  head: h.s.records.find((r) => r.kind === 'flow' && r.go === flow)?.name ?? '',
-});
-
-/** At a desk, a step of a flow: the base on its side, the steps in the thin third, this step in the double. */
-const OpenBox: React.FC<{ h: Hand; screen: string; flow: string }> = ({ h, screen, flow }) => {
-  const lid = lidOf(h, flow);
-  return (
-    <div className="tray open landscape">
-      <div className="compartment thin"><div className="logo">{lid.logo}</div><div className="lidhead">{lid.head}</div><StepList s={h.s} flow={flow} screen={screen} /></div>
-      <div className="ridge" />
       <div className="compartment double">
-        <div className="basetop"><Rows h={h} screen={screen} skip={(n) => n !== 'top'} /></div>
-        <div className="basemid"><Rows h={h} screen={screen} skip={(n, parts) => n === 'top' || n.startsWith('foot') || parts.some((p) => p.part === 'space')} /></div>
-        <div className="basefoot"><Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} /></div>
+        <div className="scroll"><Rows h={h} screen={screen} skip={(n) => n === 'top' || n.startsWith('foot')} /></div>
+        <Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} />
       </div>
     </div>);
 };
 
-/** In a room: the path walked to the left of the screen, and in a flow its steps to the right. Glass is for windows. */
-const Room: React.FC<{ s: Screens; at: string; flow?: string }> = ({ s, at, flow }) => {
-  const lid = flow ? lidOf({ s } as Hand, flow) : null;
-  return (
-    <>
-      <div className="window trail"><div className="wintitle">{words.screen.path}</div>{walked.map((n, i) => <div key={i} className={'crumb' + (i === walked.length - 1 ? ' here' : '')}>{n}</div>)}</div>
-      {flow ? <div className="window flow"><div className="wintitle">{lid?.head}</div><StepList s={s} flow={flow} screen={at} /></div> : null}
-    </>);
-};
+/** At a desk, a step of a flow: the base on its side, the flow's heading and steps in the thin third, this step in the
+ *  double - its label, field and help centred top to bottom and its button at the bottom. */
+const OpenBox: React.FC<{ h: Hand; screen: string; flow: string }> = ({ h, screen, flow }) => (
+  <div className="tray open landscape">
+    <div className="compartment thin">
+      <div className="row full lidrow"><div className="middle lidhead">{flowHead(h.s, flow)}</div></div>
+      <StepList s={h.s} flow={flow} screen={screen} />
+    </div>
+    <div className="ridge" />
+    <div className="compartment double">
+      <div className="basetop"><Rows h={h} screen={screen} skip={(n) => n !== 'top'} /></div>
+      <div className="basemid"><Rows h={h} screen={screen} skip={(n, parts) => n === 'top' || n.startsWith('foot') || parts.some((p) => p.part === 'space')} /></div>
+      <div className="basefoot"><Rows h={h} screen={screen} skip={(n) => !n.startsWith('foot')} /></div>
+    </div>
+  </div>);

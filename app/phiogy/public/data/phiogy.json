@@ -357,12 +357,12 @@
   "side": [
     {
       "id": "get",
-      "label": "Get Phiogy",
+      "label": "Get phiogy",
       "icon": "box",
       "items": [
         {
           "id": "download",
-          "label": "Phiogy for Windows",
+          "label": "phiogy for Windows",
           "icon": "box"
         }
       ]
@@ -374,7 +374,7 @@
       "items": [
         {
           "id": "help-centre",
-          "label": "Phiogy help",
+          "label": "phiogy help",
           "icon": "help"
         }
       ]
@@ -731,14 +731,14 @@
       ]
     },
     "download": {
-      "title": "Phiogy for Windows",
+      "title": "phiogy for Windows",
       "sub": "The app that carries the calls, on your desk.",
       "blocks": [
         {
           "kind": "hero",
-          "heading": "Phiogy for Windows",
+          "heading": "phiogy for Windows",
           "subtitle": "The same rooms, people and calls as here, in a window of its own.",
-          "body": "Phiogy on your desk is on the same server as this page: your hosts, your rooms and every call meet here and there alike. It is for approved members of Phiegg: ask an administrator for an invite, and once you are in, it is on phiogy.com/download when you are signed in. It needs Windows 10 or 11 and a graphics card with DirectX 11.",
+          "body": "phiogy on your desk is on the same server as this page: your hosts, your rooms and every call meet here and there alike. It is for approved members of Phiegg: ask an administrator for an invite, and once you are in, it is on phiogy.com/download when you are signed in. It needs Windows 10 or 11 and a graphics card with DirectX 11.",
           "actions": [
             {
               "label": "Get it on phiogy.com",

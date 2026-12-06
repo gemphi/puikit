@@ -1,5 +1,5 @@
 {
- "_": "Phiogy's welcome (phi-kit data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
+ "_": "phiogy's welcome (phi-kit data.ts loadWelcome): its public menu and pages, shown to anyone not signed in or not let in yet; a member sees the app (phiogy.json), and still reaches these pages by their address. The same blocks as any page: the welcome with its two ways in (Download; Web app, which opens the one sign-in), the cards that slide, the call to come in and the looks; download, support, docs, news, about and the policies. The drawn screens are abstract (mini `abstract`).",
  "start": "home",
  "nav": [
   {
@@ -110,7 +110,7 @@
     },
     {
      "kind": "tabs",
-     "label": "What Phiogy does",
+     "label": "What phiogy does",
      "blocks": [
       {
        "kind": "hero",
@@ -333,7 +333,7 @@
     {
      "kind": "hero",
      "variant": "card",
-     "heading": "Get Phiogy",
+     "heading": "Get phiogy",
      "actions": [
       {
        "label": "How to start it",
@@ -350,7 +350,7 @@
     {
      "kind": "access",
      "words": {
-      "title": "Phiogy for Windows",
+      "title": "phiogy for Windows",
       "guest": "Phiegg is joined by invitation, or by a request an administrator approves. Sign in to ask to join, or to download once you are in.",
       "signIn": "Sign in",
       "none": "You are not in yet. Ask to join, and an administrator of Phiegg reads your request.",
@@ -360,7 +360,7 @@
       "refused": "Your request to join was not approved.",
       "in": "You are in.",
       "download": "Download {label}",
-      "after": "Phiogy is not signed yet, so Windows asks first: press More info, then Run anyway."
+      "after": "phiogy is not signed yet, so Windows asks first: press More info, then Run anyway."
      }
     },
     {
@@ -369,15 +369,15 @@
      "sections": [
       {
        "title": "1. Download",
-       "body": "Phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder."
+       "body": "phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder."
       },
       {
        "title": "2. Unpack it",
-       "body": "Right-click the zip, choose Extract All, and pick where the Phiogy folder should live, for example Documents."
+       "body": "Right-click the zip, choose Extract All, and pick where the phiogy folder should live, for example Documents."
       },
       {
        "title": "3. Open phiogy.exe",
-       "body": "Open the Phiogy folder and double-click phiogy.exe."
+       "body": "Open the phiogy folder and double-click phiogy.exe."
       },
       {
        "title": "4. Run anyway",
@@ -391,7 +391,7 @@
     },
     {
      "kind": "prose",
-     "lead": "Phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
+     "lead": "phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
      "sections": [
       {
        "title": "Windows 10 or 11",
@@ -399,15 +399,15 @@
       },
       {
        "title": "DirectX 11",
-       "body": "A graphics card with DirectX 11: Phiogy draws its window with it."
+       "body": "A graphics card with DirectX 11: phiogy draws its window with it."
       },
       {
        "title": "Internet",
-       "body": "An internet connection. The window meets the same server as the web Phiogy, over HTTPS."
+       "body": "An internet connection. The window meets the same server as the web phiogy, over HTTPS."
       },
       {
        "title": "One folder",
-       "body": "Room for one folder. phiogy-windows.zip unpacks to a Phiogy folder with phiogy.exe, README.txt and an asset folder."
+       "body": "Room for one folder. phiogy-windows.zip unpacks to a phiogy folder with phiogy.exe, README.txt and an asset folder."
       },
       {
        "title": "No installer",
@@ -432,15 +432,15 @@
       },
       {
        "q": "Is anything installed?",
-       "a": "No. Phiogy is a folder you keep where you like, with phiogy.exe and its asset folder beside it."
+       "a": "No. phiogy is a folder you keep where you like, with phiogy.exe and its asset folder beside it."
       },
       {
        "q": "Windows says it protected my PC. What do I do?",
-       "a": "Phiogy is not signed yet, so Windows does not know its publisher. Press More info, then Run anyway. The window opens in front within a few seconds."
+       "a": "phiogy is not signed yet, so Windows does not know its publisher. Press More info, then Run anyway. The window opens in front within a few seconds."
       },
       {
        "q": "Is there a Mac app?",
-       "a": "Not yet. Open Phiogy in your browser: your hosts, rooms and calls are the same there."
+       "a": "Not yet. Open phiogy in your browser: your hosts, rooms and calls are the same there."
       }
      ]
     }
@@ -481,13 +481,13 @@
        "date": "24 November 2026",
        "tag": "Access",
        "title": "Joining by invitation",
-       "body": "Phiogy opens to approved Phiegg members. Ask, and an administrator lets you in.",
+       "body": "phiogy opens to approved Phiegg members. Ask, and an administrator lets you in.",
        "image": "phiegg:world/bozo-city/view/three-quarter-1280.webp"
       },
       {
        "date": "20 November 2026",
        "tag": "Windows",
-       "title": "Phiogy for Windows",
+       "title": "phiogy for Windows",
        "body": "The same hosts, rooms and calls, in a window of its own.",
        "image": "phiegg:home/city/city-three-quarter.webp"
       },
@@ -565,7 +565,7 @@
        "date": "8 September 2026",
        "tag": "Phiace",
        "title": "One account, every Phi app",
-       "body": "Sign in once for Phiogy, Phiegg and the rest.",
+       "body": "Sign in once for phiogy, Phiegg and the rest.",
        "image": "phiegg:home/animal/animal-pose-06-green.webp"
       },
       {
@@ -577,8 +577,8 @@
       },
       {
        "date": "12 August 2026",
-       "tag": "Phiogy",
-       "title": "Phiogy opens its doors",
+       "tag": "phiogy",
+       "title": "phiogy opens its doors",
        "body": "Rooms to write in, rooms to talk in, everyone one tap away.",
        "image": "phiegg:home/city/city-side.webp"
       }
@@ -592,7 +592,7 @@
     {
      "kind": "hero",
      "variant": "card",
-     "heading": "About Phiogy",
+     "heading": "About phiogy",
      "actions": [
       {
        "label": "Download",
@@ -608,7 +608,7 @@
     },
     {
      "kind": "carousel",
-     "label": "What Phiogy is made of",
+     "label": "What phiogy is made of",
      "prev": "Before",
      "next": "Next",
      "blocks": [
@@ -638,11 +638,11 @@
     },
     {
      "kind": "prose",
-     "lead": "Phiogy is one of Phiace's apps, and it is built the way the whole house is.",
+     "lead": "phiogy is one of Phiace's apps, and it is built the way the whole house is.",
      "sections": [
       {
        "title": "Part of Phiace",
-       "body": "Phiogy sits with Phiegg, Phipad and Phisum. One account opens all of them, and they share one look: the same shell, the same grounds and the same themes."
+       "body": "phiogy sits with Phiegg, Phipad and Phisum. One account opens all of them, and they share one look: the same shell, the same grounds and the same themes."
       },
       {
        "title": "Your look",
@@ -650,7 +650,7 @@
       },
       {
        "title": "On your desk and in your browser",
-       "body": "Phiogy for Windows and the web Phiogy are the same app: the same hosts, rooms and calls, wherever you open it."
+       "body": "phiogy for Windows and the web phiogy are the same app: the same hosts, rooms and calls, wherever you open it."
       },
       {
        "title": "One server",
@@ -658,7 +658,7 @@
       },
       {
        "title": "Joining",
-       "body": "Phiegg is joined by invitation, or by a request an administrator approves. Once you are in, Phiogy is yours too."
+       "body": "Phiegg is joined by invitation, or by a request an administrator approves. Once you are in, phiogy is yours too."
       },
       {
        "title": "Safety and privacy",
@@ -671,7 +671,7 @@
      "items": [
       {
        "q": "Do I need the Windows app?",
-       "a": "No. The web Phiogy does the same in your browser; the Windows app gives it a window of its own."
+       "a": "No. The web phiogy does the same in your browser; the Windows app gives it a window of its own."
       },
       {
        "q": "How many people can be in a call?",
@@ -690,11 +690,11 @@
    "blocks": [
     {
      "kind": "prose",
-     "lead": "The rules for using Phiogy, in plain words.",
+     "lead": "The rules for using phiogy, in plain words.",
      "sections": [
       {
-       "title": "Using Phiogy",
-       "body": "Use Phiogy lawfully, and follow the guidelines in every host and room you are in."
+       "title": "Using phiogy",
+       "body": "Use phiogy lawfully, and follow the guidelines in every host and room you are in."
       },
       {
        "title": "Your account",
@@ -702,11 +702,11 @@
       },
       {
        "title": "Joining",
-       "body": "Phiogy is for approved Phiegg members. An administrator lets you in, and can take access away."
+       "body": "phiogy is for approved Phiegg members. An administrator lets you in, and can take access away."
       },
       {
        "title": "What you share",
-       "body": "What you write, say or post stays yours. Phiogy shows it to the people of the room you share it in."
+       "body": "What you write, say or post stays yours. phiogy shows it to the people of the room you share it in."
       },
       {
        "title": "Hosts",
@@ -729,7 +729,7 @@
    "blocks": [
     {
      "kind": "prose",
-     "lead": "What Phiogy keeps, and what it does not.",
+     "lead": "What phiogy keeps, and what it does not.",
      "sections": [
       {
        "title": "Your account",
@@ -764,7 +764,7 @@
    "blocks": [
     {
      "kind": "prose",
-     "lead": "How we keep Phiogy a good place to hang out.",
+     "lead": "How we keep phiogy a good place to hang out.",
      "sections": [
       {
        "title": "Be kind",

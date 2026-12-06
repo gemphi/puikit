@@ -1,7 +1,7 @@
 {
- "_": "Phiogy's help centre (phi-kit module/help.tsx): its sections, each with its icon (the house's icons, kept as media by help.py) and its articles. An article has a lead, its steps, where in the app it is (`where`, a page of the app), and `desk` when only Phiogy for Windows has it. The robot's pictures are robot.py's.",
- "title": "Phiogy help",
- "lead": "How Phiogy works: rooms, calls, hosts, friends and the rest. Search, or pick an area.",
+ "_": "phiogy's help centre (phi-kit module/help.tsx): its sections, each with its icon (the house's icons, kept as media by help.py) and its articles. An article has a lead, its steps, where in the app it is (`where`, a page of the app), and `desk` when only phiogy for Windows has it. The robot's pictures are robot.py's.",
+ "title": "phiogy help",
+ "lead": "How phiogy works: rooms, calls, hosts, friends and the rest. Search, or pick an area.",
  "find": "Search the help",
  "unfound": "Nothing in the help holds that. Try fewer words.",
  "articles": "{n} articles",
@@ -24,8 +24,8 @@
   "Fifteen articles",
   "Sixteen articles"
  ],
- "open": "Open it in Phiogy",
- "desk": "In Phiogy for Windows",
+ "open": "Open it in phiogy",
+ "desk": "In phiogy for Windows",
  "back": "Help",
  "steps": "How",
  "related": "More in {section}",
@@ -40,8 +40,8 @@
  "category": [
   {
    "id": "basics",
-   "label": "Phiogy basics",
-   "lead": "Getting going, messages, calls, friends, and Phiogy on your desk.",
+   "label": "phiogy basics",
+   "lead": "Getting going, messages, calls, friends, and phiogy on your desk.",
    "section": [
     "start",
     "message",
@@ -77,21 +77,21 @@
    "id": "start",
    "label": "Getting started",
    "icon": "cdn:phiogy/icon/flag.svg",
-   "lead": "Make your Phiace account, sign in and out, find your way round Phiogy, and write your first message.",
+   "lead": "Make your Phiace account, sign in and out, find your way round phiogy, and write your first message.",
    "article": [
     {
      "id": "account",
      "title": "Make an account",
-     "lead": "Phiogy runs on Phiace: one account for every Phi app. On the web you can look round without one, but an account keeps what you write, save and buy in every browser where you sign in.",
+     "lead": "phiogy runs on Phiace: one account for every Phi app. On the web you can look round without one, but an account keeps what you write, save and buy in every browser where you sign in.",
      "step": [
-      "Press Sign in at the top right. On phiogy.com the Your Phiace account window opens; from another Phi site, Phiogy takes you to phiogy.com and brings you back after.",
+      "Press Sign in at the top right. On phiogy.com the Your Phiace account window opens; from another Phi site, phiogy takes you to phiogy.com and brings you back after.",
       "Pick Create account at the top of the window.",
       "Type a handle: 3 to 30 letters, numbers, dots or underscores, starting with a letter or a number. Capitals become small letters.",
       "Type your name as others will see it, up to 60 characters.",
       "Add an email if you like. It is optional, but it is the only way to reset a password you forget.",
       "Choose a password of at least 8 characters.",
       "Press Create account. You are signed in at once.",
-      "If you gave an email, press the link in the mail Phiogy sends to confirm it."
+      "If you gave an email, press the link in the mail phiogy sends to confirm it."
      ],
      "part": [
       {
@@ -111,14 +111,14 @@
       {
        "head": "Good to know",
        "list": [
-        "Phiogy has no way to change your handle or name once the account is made, so choose them with care.",
+        "phiogy has no way to change your handle or name once the account is made, so choose them with care.",
         "To add an email later, press your face at the top right, open Account, press Account, then Add email."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "The window opens on Sign in to Phiogy. Type a handle, a password and, in Your name (to make an account), your name, then press Make an account. There is no email box there: add one later from Phiogy on the web."
+        "The window opens on Sign in to phiogy. Type a handle, a password and, in Your name (to make an account), your name, then press Make an account. There is no email box there: add one later from phiogy on the web."
        ]
       }
      ],
@@ -133,10 +133,10 @@
      "lead": "Sign in with your handle or your email and your password. Every Phi app signs in at phiogy.com, so the one account opens them all.",
      "step": [
       "Press Sign in at the top right.",
-      "On phiogy.com the Your Phiace account window opens. On another Phi site, Phiogy takes you to phiogy.com first; if you are signed in there already, it sends you straight back with nothing to type.",
+      "On phiogy.com the Your Phiace account window opens. On another Phi site, phiogy takes you to phiogy.com first; if you are signed in there already, it sends you straight back with nothing to type.",
       "Type your handle or your email in Handle or email.",
       "Type your password, then press Sign in, or Enter.",
-      "If you came from another Phi site, Phiogy sends you back to the page you were on, signed in.",
+      "If you came from another Phi site, phiogy sends you back to the page you were on, signed in.",
       "To sign out, press your face at the top right and press Sign out, under your name."
      ],
      "part": [
@@ -151,20 +151,20 @@
        "list": [
         "Sign out signs you out of the site you are on. Another Phi site stays signed in until you sign out there too.",
         "What you wrote, saved and chose stays with your account, and is there again when you sign back in.",
-        "Phiogy keeps you signed in on a browser. One left unused for a long while is signed out."
+        "phiogy keeps you signed in on a browser. One left unused for a long while is signed out."
        ]
       },
       {
        "head": "If it does not work",
        "list": [
         "Handle or password is wrong: check both. Capitals in a handle do not matter.",
-        "After 8 wrong tries in 10 minutes, Phiogy asks you to wait a few minutes."
+        "After 8 wrong tries in 10 minutes, phiogy asks you to wait a few minutes."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "The window opens on Sign in to Phiogy and stays covered until you sign in. Type your handle or email and your password, then press Sign in or Enter. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, Phiogy cannot reach its server: check your connection and try again."
+        "The window opens on Sign in to phiogy and stays covered until you sign in. Type your handle or email and your password, then press Sign in or Enter. To sign out, open Menu, press Account, and press Sign out beside your name: the sign-in page comes back. If it says Phiora did not answer, phiogy cannot reach its server: check your connection and try again."
        ]
       }
      ],
@@ -176,7 +176,7 @@
     {
      "id": "around",
      "title": "Find your way around",
-     "lead": "Phiogy has four parts side by side: a rail of places at the left, the rooms of the place you picked beside it, the room you are in at the middle, and who is in it at the right.",
+     "lead": "phiogy has four parts side by side: a rail of places at the left, the rooms of the place you picked beside it, the room you are in at the middle, and who is in it at the right.",
      "step": [
       "The rail at the left holds Direct first, then a mark for each host you are in, Add a host, the shops you opened, and Shops.",
       "Press a host's mark: the menu beside the rail lists its rooms under Text and Voice. A number by a room counts the new messages in it.",
@@ -190,12 +190,12 @@
       {
        "head": "Good to know",
        "list": [
-        "At the foot of the rail are You and Settings; Apps switches to another Phi app. At the right edge, Help opens Phiogy help.",
-        "On a narrow screen Phiogy shows one column at a time, and the room's tools are behind three dots."
+        "At the foot of the rail are You and Settings; Apps switches to another Phi app. At the right edge, Help opens phiogy help.",
+        "On a narrow screen phiogy shows one column at a time, and the room's tools are behind three dots."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "list": [
         "The bar at the left has Rooms, Hosts, Shops and Library at the top, Menu in the middle, and a row for each host you are in.",
         "Beside the bar, Start goes back to the room you begin in, and Rooms lists your places and their rooms, sifted by Recent, Favorites and Older.",
@@ -232,8 +232,8 @@
       {
        "head": "Who sees it",
        "list": [
-        "On the web, a message you write while signed in goes to the room: its people read it with your name within a few seconds, on the web and in Phiogy for Windows. A conversation with one of Phiogy's own people, who have no account, is kept for you alone.",
-        "In Phiogy for Windows it is the same room: a message you write while signed in reaches its people on the web and in Phiogy for Windows within a few seconds. The field and Send work the same way as on the web."
+        "On the web, a message you write while signed in goes to the room: its people read it with your name within a few seconds, on the web and in phiogy for Windows. A conversation with one of phiogy's own people, who have no account, is kept for you alone.",
+        "In phiogy for Windows it is the same room: a message you write while signed in reaches its people on the web and in phiogy for Windows within a few seconds. The field and Send work the same way as on the web."
        ]
       },
       {
@@ -255,10 +255,10 @@
     {
      "id": "keys",
      "title": "Keys and shortcuts",
-     "lead": "A few keys do most of the work in Phiogy. These are all the keys it answers to.",
+     "lead": "A few keys do most of the work in phiogy. These are all the keys it answers to.",
      "step": [
       "Enter sends what you wrote in a room's box.",
-      "Type @ and a name: Up and Down move through the people Phiogy offers, and Enter or Tab takes the one that is lit.",
+      "Type @ and a name: Up and Down move through the people phiogy offers, and Enter or Tab takes the one that is lit.",
       "Escape puts away what is offered after @, and you go on typing.",
       "In the picture viewer, Left and Right show the picture before or after.",
       "Escape closes the picture viewer, and any window, drawer or menu that is open.",
@@ -266,19 +266,19 @@
      ],
      "part": [
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "list": [
         "Enter sends what you wrote, and signs you in on the sign-in page.",
         "Escape stops a reply you began, or leaves the search of a room.",
         "Escape closes an open drawer or window, such as your account, and the picture viewer. The sign-in page does not close: only signing in puts it away.",
         "Left and Right step through the pictures in the viewer.",
-        "Phiogy for Windows does not offer names after @."
+        "phiogy for Windows does not offer names after @."
        ]
       },
       {
        "head": "Good to know",
        "text": [
-        "Phiogy has no slash commands and no other shortcuts. The box is one line: Enter always sends, so a message has no line breaks."
+        "phiogy has no slash commands and no other shortcuts. The box is one line: Enter always sends, so a message has no line breaks."
        ]
       }
      ],
@@ -314,11 +314,11 @@
        "list": [
         "A quote shows the face and name of who wrote the message, and how it began. A message of pictures only shows Pictures.",
         "There is no picker of other marks: you give the heart, and you can add yours to any mark a message already has.",
-        "Replies and likes are the room's: its people see them, on the web and in Phiogy for Windows."
+        "Replies and likes are the room's: its people see them, on the web and in phiogy for Windows."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Point at a message, or press it, to show Reply, Like and Pin. While you reply, Answer nobody or Escape stops it. A like you give while signed in is counted for everyone in the room, on the web too, and taking it back takes it off for them too."
        ]
@@ -336,7 +336,7 @@
      "lead": "Type @ and a name to point a message at someone. The mention is lit in the message, and a mention of you is listed in your Inbox.",
      "step": [
       "In a room's box, type @ and the first letters of a name or handle.",
-      "Phiogy offers up to 8 people of the room over the box, each with their face and handle. It never offers you.",
+      "phiogy offers up to 8 people of the room over the box, each with their face and handle. It never offers you.",
       "Press one, or move with Up and Down and take it with Enter or Tab. Their @handle goes into the box, with a space after it.",
       "Press Escape to put the list away and go on typing.",
       "To name the whole room, pick @everyone (everyone in this room) or @here (everyone here now).",
@@ -355,13 +355,13 @@
        "head": "Good to know",
        "list": [
         "A handle that matches nobody in the room stays plain words.",
-        "A person with an account whom you mention gets it in their Inbox, wherever they are in Phiogy, within half a minute. Phiogy's own people have no account, so a mention of one of them reaches nobody."
+        "A person with an account whom you mention gets it in their Inbox, wherever they are in phiogy, within half a minute. phiogy's own people have no account, so a mention of one of them reaches nobody."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows does not offer names after @ and does not light mentions, but an @handle you write there still reaches that person's Inbox on the web."
+        "phiogy for Windows does not offer names after @ and does not light mentions, but an @handle you write there still reaches that person's Inbox on the web."
        ]
       }
      ],
@@ -374,7 +374,7 @@
     {
      "id": "typing",
      "title": "See who is writing",
-     "lead": "While someone else types in the room you have open, Phiogy says so over the box, so you know an answer is on its way.",
+     "lead": "While someone else types in the room you have open, phiogy says so over the box, so you know an answer is on its way.",
      "step": [
       "Open a room.",
       "When another person types in it, a line over the box says who is typing.",
@@ -386,7 +386,7 @@
       {
        "head": "What others see",
        "text": [
-        "When you type, the others who have the room open see your name in the same line. Phiogy tells them again every few seconds while you go on, and stops as soon as you send or pause."
+        "When you type, the others who have the room open see your name in the same line. phiogy tells them again every few seconds while you go on, and stops as soon as you send or pause."
        ]
       },
       {
@@ -397,9 +397,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows does not show who is typing, and does not tell others when you type."
+        "phiogy for Windows does not show who is typing, and does not tell others when you type."
        ]
       }
      ]
@@ -425,12 +425,12 @@
       {
        "head": "Good to know",
        "list": [
-        "Messages that came pinned with a room are pinned for everyone. A pin you add or take away is the room's too: its people see it, on the web and in Phiogy for Windows.",
+        "Messages that came pinned with a room are pinned for everyone. A pin you add or take away is the room's too: its people see it, on the web and in phiogy for Windows.",
         "Where nothing is pinned, the list says Nothing is pinned here yet."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Point at a message, or press it, and press Pin; Unpin takes it off. Pinned messages, in the room's title, lists them over the room, and a press on one brings it into sight. A pin you make there while signed in is the room's, as on the web."
        ]
@@ -451,7 +451,7 @@
       "Press the search (the magnifying glass) in the room's head. If the tools are hidden, move the pointer over the messages; on a phone they are behind three dots.",
       "A field opens over the messages. Type a word, or part of a name.",
       "Only the messages that hold it stay, in order, with their days. Capitals do not matter.",
-      "If no message does, Phiogy says No message here holds that.",
+      "If no message does, phiogy says No message here holds that.",
       "Press the search again to close the field and see the whole room."
      ],
      "part": [
@@ -464,9 +464,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Press Search this room in the room's title and type: only the messages that hold it show, by their words or by who wrote them. Press Escape to leave the search. The other tool, Search, looks through all of Phiogy: rooms, people, hosts, worlds, clubs and shows."
+        "Press Search this room in the room's title and type: only the messages that hold it show, by their words or by who wrote them. Press Escape to leave the search. The other tool, Search, looks through all of phiogy: rooms, people, hosts, worlds, clubs and shows."
        ]
       }
      ],
@@ -479,9 +479,9 @@
     {
      "id": "picture",
      "title": "Post a picture",
-     "lead": "In Phiogy for Windows you post a picture from your computer into a room. On the web and on Windows alike, a press on a picture opens it large, and you can step through every picture of the room.",
+     "lead": "In phiogy for Windows you post a picture from your computer into a room. On the web and on Windows alike, a press on a picture opens it large, and you can step through every picture of the room.",
      "step": [
-      "In Phiogy for Windows, open the room and press Post a picture, just before Send.",
+      "In phiogy for Windows, open the room and press Post a picture, just before Send.",
       "Choose a picture file in the window that opens. A file that is not a picture is not posted.",
       "The picture goes into the room as a message of yours, under your name.",
       "Press any picture in a room to open it over the whole window. Who posted it and when stand at the top left.",
@@ -493,15 +493,15 @@
       {
        "head": "Good to know",
        "list": [
-        "A picture you post stays on your computer: Phiogy does not upload it, so the others in the room do not see it.",
-        "Phiogy on the web shows pictures and opens them the same way, but it has no button to post one."
+        "A picture you post stays on your computer: phiogy does not upload it, so the others in the room do not see it.",
+        "phiogy on the web shows pictures and opens them the same way, but it has no button to post one."
        ]
       },
       {
        "head": "The viewer's tools",
        "list": [
         "On the web: Share hands the picture's link to your device's share sheet, or copies it and says Link copied. Download saves the picture, and Open in a new tab opens it alone.",
-        "In Phiogy for Windows: Share copies where the picture's file is and says Path copied. Save a copy asks where to keep a copy, and Open in the system's viewer opens it in your usual picture program."
+        "In phiogy for Windows: Share copies where the picture's file is and says Path copied. Save a copy asks where to keep a copy, and Open in the system's viewer opens it in your usual picture program."
        ]
       }
      ],
@@ -528,7 +528,7 @@
       {
        "head": "What happens",
        "text": [
-        "Under the question Phiogy says Pick one, or Pick one or more. Each answer shows its share in per cent and as a bar, and the foot says how many votes there are and how long is left. With one pick, a press on another answer moves your vote there.",
+        "Under the question phiogy says Pick one, or Pick one or more. Each answer shows its share in per cent and as a bar, and the foot says how many votes there are and how long is left. With one pick, a press on another answer moves your vote there.",
         "When the time is up, the foot says The poll ended. Nobody can vote any more, and the shares stand."
        ]
       },
@@ -544,7 +544,7 @@
        "head": "Good to know",
        "list": [
         "A poll is the room's: its people see it, and every vote counts for all of them. Nobody is shown who voted for what.",
-        "Phiogy for Windows has no poll button."
+        "phiogy for Windows has no poll button."
        ]
       }
      ],
@@ -557,14 +557,14 @@
     {
      "id": "save",
      "title": "Saved messages and reminders",
-     "lead": "Save a message to find it again later, or ask Phiogy to remind you of it. Your saved messages wait in one list.",
+     "lead": "Save a message to find it again later, or ask phiogy to remind you of it. Your saved messages wait in one list.",
      "step": [
       "Press More, the three dots at the right end of a message.",
       "Press Save to keep it. The button then reads Unsave.",
       "Or, under Remind me, press In 20 minutes, In 1 hour, In 3 hours or In 1 day. That saves the message too, and the menu then says when it will remind you.",
       "Open Saved messages, under Direct, to see them all: who wrote each one, in which room, and its words.",
       "Press a saved message to go to its room.",
-      "When the time comes, a note shows wherever you are in Phiogy, with who wrote it, the room and the words. It stays until you close it, and closing it takes you to the room.",
+      "When the time comes, a note shows wherever you are in phiogy, with who wrote it, the room and the words. It stays until you close it, and closing it takes you to the room.",
       "Press Done once you have dealt with it, or Unsave to take it off the list."
      ],
      "part": [
@@ -573,14 +573,14 @@
        "list": [
         "A reminder that has come stands first in the list, with its time marked; the rest follow, the newest saved first.",
         "Press another time under Remind me to set the reminder again.",
-        "A reminder comes only while Phiogy is open. If it was closed at the time, the note shows the next time you open Phiogy.",
+        "A reminder comes only while phiogy is open. If it was closed at the time, the note shows the next time you open phiogy.",
         "Saved messages and reminders are kept with your account, so they follow you to every browser where you sign in."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no saved messages or reminders. Save and set reminders in Phiogy on the web."
+        "phiogy for Windows has no saved messages or reminders. Save and set reminders in phiogy on the web."
        ]
       }
      ],
@@ -608,13 +608,13 @@
       "Allow the microphone when your browser asks. The call opens over the messages, with a clock.",
       "Your tile comes first, then one for each person who joins, saying In the call or Muted.",
       "When someone else is already calling, the room's name says who, and Join stands beside it. Press Join to go in.",
-      "Press End the call to leave. Phiogy lets go of your microphone, camera and screen."
+      "Press End the call to leave. phiogy lets go of your microphone, camera and screen."
      ],
      "part": [
       {
        "head": "What happens",
        "text": [
-        "Only people who have the room open see a call in it. Phiogy does not ring anyone elsewhere: on the web, people who have not joined show as Ringing on your side only.",
+        "Only people who have the room open see a call in it. phiogy does not ring anyone elsewhere: on the web, people who have not joined show as Ringing on your side only.",
         "You are in one call at a time. Joining one takes you out of a voice room."
        ]
       },
@@ -625,11 +625,11 @@
         "On the web, if your connection drops, the page joins the call again once it is back.",
         "On the web, a host can keep calls in a room to some roles: only they see the phone and camera there.",
         "A call holds up to 8 callers. When it is full, nobody else can join.",
-        "On one network, callers connect straight to each other. Between networks, the call goes through Phiogy's relay."
+        "On one network, callers connect straight to each other. Between networks, the call goes through phiogy's relay."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "list": [
         "Call and Call with the camera are in the room's title.",
         "The call goes on when you open another room. Go back to its room to see it.",
@@ -673,7 +673,7 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "list": [
         "Camera on uses the camera Windows gives. The arrow beside it lists your cameras.",
         "Share a screen shares your first screen at once. The arrow beside it chooses another screen or a window, how many pictures a second, and the size.",
@@ -718,11 +718,11 @@
       {
        "head": "Limits",
        "text": [
-        "A voice room holds up to 8 people at once. If it is full, or Phiogy cannot reach its call service, the room says: \"The call service did not answer, or the room is full, so nobody hears you.\""
+        "A voice room holds up to 8 people at once. If it is full, or phiogy cannot reach its call service, the room says: \"The call service did not answer, or the room is full, so nobody hears you.\""
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "The voice room stays at the foot of the menu beside the bar, on every page. Your microphone opens when you join, and is closed while you are muted."
        ]
@@ -737,7 +737,7 @@
     {
      "id": "streams",
      "title": "Watch several screens",
-     "lead": "In Phiogy for Windows, every screen shared in a call is shown at once, side by side with the cameras. You choose which to watch, and which one to see large.",
+     "lead": "In phiogy for Windows, every screen shared in a call is shown at once, side by side with the cameras. You choose which to watch, and which one to see large.",
      "step": [
       "In a call, press the three dots (More) at the right of a tile's foot.",
       "Press Focus: that tile goes first, as wide as the call, and the other tiles stand smaller in a row under it.",
@@ -772,7 +772,7 @@
     {
      "id": "volume",
      "title": "Mute someone or turn them down",
-     "lead": "In Phiogy for Windows you can mute one person in a call, or play them softer or louder. Only you hear the difference: they are not told, and nobody else hears a change.",
+     "lead": "In phiogy for Windows you can mute one person in a call, or play them softer or louder. Only you hear the difference: they are not told, and nobody else hears a change.",
      "step": [
       "In a call, press the three dots (More) at the foot of the person's tile.",
       "Press Mute to stop hearing them. It reads Unmute while they are muted for you; press it to hear them again.",
@@ -805,10 +805,10 @@
     {
      "id": "devices",
      "title": "Change your microphone, speakers or camera",
-     "lead": "In Phiogy for Windows you choose your microphone, sound out and camera during the call, with the arrow beside each of the call's buttons. A call begins with the system's own defaults.",
+     "lead": "In phiogy for Windows you choose your microphone, sound out and camera during the call, with the arrow beside each of the call's buttons. A call begins with the system's own defaults.",
      "step": [
       "In a call, press the arrow beside Mute. It lists Microphone and Sound out, each with System default first, then the ones your system has.",
-      "Press one to use it. Phiogy switches to it in the call.",
+      "Press one to use it. phiogy switches to it in the call.",
       "The same menu has Sound off, which stops you hearing everyone. It reads Sound on while your sound is off.",
       "Press the arrow beside Camera on to choose a camera.",
       "Press the arrow beside Share a screen to choose Pictures a second (15, 30 or 60 a second), Size (720p, 1080p or As the screen is), and, under Share, which screen or window to share. Choosing one shares it at once.",
@@ -839,12 +839,12 @@
     {
      "id": "nomic",
      "title": "When there is no microphone or camera",
-     "lead": "A call works without a microphone, a camera or a screen to share. Phiogy says what is missing and why, and you still see and hear the others.",
+     "lead": "A call works without a microphone, a camera or a screen to share. phiogy says what is missing and why, and you still see and hear the others.",
      "step": [
       "Read the line under the call's buttons: it says what is missing.",
       "In a browser, allow the microphone and camera when the browser asks. The microphone is asked for when the call starts, the camera when you turn it on.",
       "If you said no, allow them in your browser's settings for the site, then end the call and start it again.",
-      "In Phiogy for Windows, check that a microphone or camera is plugged in, and that Windows lets desktop apps use them, in Windows Settings under Privacy & security.",
+      "In phiogy for Windows, check that a microphone or camera is plugged in, and that Windows lets desktop apps use them, in Windows Settings under Privacy & security.",
       "Without a microphone you can still listen and watch. Mute cannot be pressed while there is none."
      ],
      "part": [
@@ -854,14 +854,14 @@
         "\"This browser gives the page no microphone or camera.\" The browser offers the page neither. Try a current browser.",
         "\"The microphone was not allowed, so nobody would hear you.\"",
         "\"The camera was not allowed.\"",
-        "In Phiogy for Windows: \"The system gave no microphone, so nobody hears you\", \"The system gave no camera\", \"The system gave no sound out, so you hear nobody\" or \"The system gave no screen to share\", each with the reason Windows gave."
+        "In phiogy for Windows: \"The system gave no microphone, so nobody hears you\", \"The system gave no camera\", \"The system gave no sound out, so you hear nobody\" or \"The system gave no screen to share\", each with the reason Windows gave."
        ]
       },
       {
        "head": "If nobody else can join",
        "text": [
-        "\"The call service did not answer, so nobody else can join this call\" means Phiogy could not reach its call service. Your own microphone and camera still work on the page. End the call and try again in a moment.",
-        "In Phiogy for Windows the room says The call could not be joined, with the reason, or The call is full."
+        "\"The call service did not answer, so nobody else can join this call\" means phiogy could not reach its call service. Your own microphone and camera still work on the page. End the call and try again in a moment.",
+        "In phiogy for Windows the room says The call could not be joined, with the reason, or The call is full."
        ]
       }
      ],
@@ -902,12 +902,12 @@
        "list": [
         "Friends has four tabs: Here now (your friends who are about), All, Pending and Add a friend.",
         "Each row in Add a friend says how you stand: their handle, Request sent, Asked to be your friend, or Friends.",
-        "Search people finds Phiogy's members by name or handle, and anyone with a Phiace account when you type their whole handle.",
-        "A request to someone with an account reaches them: it waits under Pending in their Friends until they accept or decline it. Phiogy's own people have no account to answer, so a request to one of them waits, and Pending says: \"A request to someone without an account waits here: nobody is on the other side to answer it.\""
+        "Search people finds phiogy's members by name or handle, and anyone with a Phiace account when you type their whole handle.",
+        "A request to someone with an account reaches them: it waits under Pending in their Friends until they accept or decline it. phiogy's own people have no account to answer, so a request to one of them waits, and Pending says: \"A request to someone without an account waits here: nobody is on the other side to answer it.\""
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Friends has the same four tabs, with their counts. A profile there has no friend button: add and answer friends from Friends."
        ]
@@ -956,7 +956,7 @@
     {
      "id": "direct",
      "title": "Write to anyone",
-     "lead": "A direct room is a conversation with one person, named after them. You can start one with anybody in Phiogy, friend or not.",
+     "lead": "A direct room is a conversation with one person, named after them. You can start one with anybody in phiogy, friend or not.",
      "step": [
       "Under Direct in the menu, press Find or start a conversation.",
       "Type part of their name or handle in Search people.",
@@ -977,7 +977,7 @@
        "list": [
         "The page shows how many people there are to find, and the first ones whose name or handle holds what you type.",
         "Someone with a Phiace account is found by their whole handle: type it in Search people.",
-        "A direct room with someone who has an account is one room for the two of you: only you two read it, on the web and in Phiogy for Windows. A direct room someone starts with you shows under Direct within half a minute. A conversation with one of Phiogy's own people is kept for you alone."
+        "A direct room with someone who has an account is one room for the two of you: only you two read it, on the web and in phiogy for Windows. A direct room someone starts with you shows under Direct within half a minute. A conversation with one of phiogy's own people is kept for you alone."
        ]
       }
      ],
@@ -1001,8 +1001,8 @@
       {
        "head": "What it does",
        "text": [
-        "Phiogy keeps whom you follow with your account, so it is the same on the web and in Phiogy for Windows.",
-        "In Phiogy for Windows, your direct room with someone you follow is listed under Favorites, the tab over your rooms, beside the rooms you starred."
+        "phiogy keeps whom you follow with your account, so it is the same on the web and in phiogy for Windows.",
+        "In phiogy for Windows, your direct room with someone you follow is listed under Favorites, the tab over your rooms, beside the rooms you starred."
        ]
       },
       {
@@ -1025,7 +1025,7 @@
    "id": "host",
    "label": "Hosts",
    "icon": "cdn:phiogy/icon/host.svg",
-   "lead": "Hosts are the places Phiogy is made of, each with its own rooms and people. Join them, make your own, and say who may do what in them.",
+   "lead": "Hosts are the places phiogy is made of, each with its own rooms and people. Join them, make your own, and say who may do what in them.",
    "article": [
     {
      "id": "join",
@@ -1044,12 +1044,12 @@
        "list": [
         "The list shows the first 24 hosts that match what you type. Type more of the name to narrow it; the line at the foot says how many hosts there are to join.",
         "Some hosts are in your rail from the start. If they are in the Join a host list, you can leave them like any other.",
-        "The hosts Phiogy comes with, such as Phiace and Makers, are not in the list, so they stay in your rail.",
+        "The hosts phiogy comes with, such as Phiace and Makers, are not in the list, so they stay in your rail.",
         "An invite link someone sends you can join you to a host too: see Invites."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Press Hosts in the bar. The page lists Your hosts, the hosts somebody made that you were let into under Hosts you were let into, and every host to join under Join a host. Search hosts, sort by Most members or Name, and choose how the cards are laid out.",
         "Press a host to open it in a drawer: its name and members, About, its Rooms, and Open with Join or Leave. Joining a host under Hosts you were let into puts it in your rail with its rooms and opens it. The column beside a room also has Join or Leave for its host."
@@ -1070,7 +1070,7 @@
       "Press Add a host, the plus in the rail under your hosts.",
       "Under Create your host, type its name in Name your host.",
       "Pick how it starts. Each start lists the rooms it comes with, and can be pressed once the host has a name.",
-      "Phiogy makes the host at once and opens its first room. It stands in your rail with its rooms under their headings.",
+      "phiogy makes the host at once and opens its first room. It stands in your rail with its rooms under their headings.",
       "To take it away again, open Add a host and press Remove beside it, under Create your host."
      ],
      "part": [
@@ -1088,15 +1088,15 @@
        "head": "Good to know",
        "list": [
         "You own the host, so you may do everything in it. It starts with two roles: Everyone, who may see, write, call and pin, and Moderators, who may also make invites and manage roles and rooms.",
-        "Remove takes the host and its rooms away at once. Phiogy does not ask first.",
-        "A host you make is shared: the people you let in with an invite read and write in its rooms with you, on the web and in Phiogy for Windows. Nobody else can find it under Join a host."
+        "Remove takes the host and its rooms away at once. phiogy does not ask first.",
+        "A host you make is shared: the people you let in with an invite read and write in its rooms with you, on the web and in phiogy for Windows. Nobody else can find it under Join a host."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Press Hosts in the bar, then Create a host. Type the name in Name your host, pick a start under How it starts, and press Create. You land in its first room.",
-        "When you are signed in, the host is made on Phiogy's server too, so the people you let in with an invite (made on the web) share its rooms with you. A host somebody let you into shows under Hosts you were let into, to add to your hosts. A guest's host is kept for them alone: the drawer says Kept for you only. To remove a host you made, press it on the Hosts page, then Remove."
+        "When you are signed in, the host is made on phiogy's server too, so the people you let in with an invite (made on the web) share its rooms with you. A host somebody let you into shows under Hosts you were let into, to add to your hosts. A guest's host is kept for them alone: the drawer says Kept for you only. To remove a host you made, press it on the Hosts page, then Remove."
        ]
       }
      ],
@@ -1129,7 +1129,7 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "The column beside a room is the host's own page: its name, how many members it has and how many are here now, Join or Leave, and who is on the room's line, In the call or Has the room open. Its tabs are Info, Rooms, Members and Rules, and Calls once a call was held there. Press a face under Members to put that person beside the room."
        ]
@@ -1182,9 +1182,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no Host settings yet: do this in Phiogy on the web. Its rooms follow the roles all the same, since the server keeps them: a room your role may not see shows nothing new, and what you write where your role may not write stays in your window."
+        "phiogy for Windows has no Host settings yet: do this in phiogy on the web. Its rooms follow the roles all the same, since the server keeps them: a room your role may not see shows nothing new, and what you write where your role may not write stays in your window."
        ]
       }
      ],
@@ -1224,13 +1224,13 @@
        "list": [
         "The boxes start from what each role may do on the Roles tab. Once you change a row here, this room keeps its own ticks for that row, and later changes on the Roles tab no longer reach it.",
         "This room is the room you opened Host settings from. Voice rooms have no gear, so they cannot be set here, and Call here does not stop anyone joining one.",
-        "Room rights are the host's: Phiogy's server keeps everyone to them, and a change holds for everyone at once."
+        "Room rights are the host's: phiogy's server keeps everyone to them, and a change holds for everyone at once."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no Host settings yet: do this in Phiogy on the web. Its rooms follow the roles all the same, since the server keeps them: a room your role may not see shows nothing new, and what you write where your role may not write stays in your window."
+        "phiogy for Windows has no Host settings yet: do this in phiogy on the web. Its rooms follow the roles all the same, since the server keeps them: a room your role may not see shows nothing new, and what you write where your role may not write stays in your window."
        ]
       }
      ],
@@ -1268,7 +1268,7 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "There is no members page with roles yet. The column beside a room has a Members tab of faces: press one to see that person beside the room."
        ]
@@ -1302,16 +1302,16 @@
        "head": "Good to know",
        "list": [
         "Only the owner sees Make owner.",
-        "Phiogy does not ask you to confirm, so be sure before you press.",
+        "phiogy does not ask you to confirm, so be sure before you press.",
         "You cannot take it back yourself: only the new owner can make you the owner again.",
         "The owner's own row has no Roles button. To keep managing after you hand the host on, ask the new owner to give you a role that manages.",
         "The change is the host's: everyone in it sees the new owner at once, and you are no longer the owner."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no Host settings yet. Do this in Phiogy on the web."
+        "phiogy for Windows has no Host settings yet. Do this in phiogy on the web."
        ]
       }
      ],
@@ -1335,11 +1335,11 @@
      "step": [
       "Open a text room of the host, point at the room and press the gear in its head. It is named after the host, such as Phiace settings: this is Host settings.",
       "Open Invites.",
-      "Under Make an invite, leave Your own code empty for a code Phiogy makes up, or type your own: see Your own code.",
+      "Under Make an invite, leave Your own code empty for a code phiogy makes up, or type your own: see Your own code.",
       "Choose how long it lasts: 1 day, 1 week, 30 days or Never runs out. It starts on 1 week.",
       "Choose how many times it may be used: No limit, 1, 10 or 100 uses. It starts on No limit.",
       "Press Make an invite. The link stands in the list below.",
-      "Press the copy button beside it, Copy the link. Phiogy says \"The link is copied\"."
+      "Press the copy button beside it, Copy the link. phiogy says \"The link is copied\"."
      ],
      "part": [
       {
@@ -1365,9 +1365,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no invites yet. Make them in Phiogy on the web; a host you join with one is in Phiogy for Windows too, under Hosts you were let into."
+        "phiogy for Windows has no invites yet. Make them in phiogy on the web; a host you join with one is in phiogy for Windows too, under Hosts you were let into."
        ]
       }
      ],
@@ -1393,7 +1393,7 @@
        "list": [
         "3 to 24 characters: letters, digits and -. No spaces or other signs.",
         "Capitals are made small: Phiace-Friends becomes phiace-friends. A link opens whether its code is typed in capitals or not.",
-        "Leave the box empty and Phiogy makes a code up for you."
+        "Leave the box empty and phiogy makes a code up for you."
        ]
       },
       {
@@ -1422,7 +1422,7 @@
      "step": [
       "Open a text room of the host, point at it and press the gear in its head to open Host settings.",
       "Open Invites and turn on Pause invites, the switch at the top.",
-      "Phiogy says, for example, \"Invites to Makers are paused. Nobody can join with a link until they resume.\" Each link of the host shows Paused.",
+      "phiogy says, for example, \"Invites to Makers are paused. Nobody can join with a link until they resume.\" Each link of the host shows Paused.",
       "To let the links work again, turn the switch off. While invites are paused it reads Resume invites."
      ],
      "part": [
@@ -1444,7 +1444,7 @@
       {
        "head": "Who can do this",
        "text": [
-        "Only the owner and those whose role has Manage roles and rooms. For everyone else the switch is greyed. Phiogy for Windows has no invites yet."
+        "Only the owner and those whose role has Manage roles and rooms. For everyone else the switch is greyed. phiogy for Windows has no invites yet."
        ]
       }
      ],
@@ -1518,14 +1518,14 @@
       {
        "head": "Good to know",
        "list": [
-        "Phiogy Shop is open from the start. It has themes and pictures for your profile, and a look from every shop of the village, under Women, Men, Themes and PFTs.",
+        "phiogy Shop is open from the start. It has themes and pictures for your profile, and a look from every shop of the village, under Women, Men, Themes and PFTs.",
         "The list shows the first 32 shops that match what you type. The line at its foot says how many shops there are.",
         "Open on a shop that is open already takes you to it.",
         "Closing a shop does not empty your bag."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Press Shops in the bar. Open and Close work the same, and an open shop stands in your rail with its Home, its menu and the bag.",
         "A thing's page holds its picture at the left with its views, and the tabs Info, Stats, Trail, Owners and Related. Press Like to mark it Liked, and see it In other colours where it has them."
@@ -1548,7 +1548,7 @@
       "Check each line, with its picture and price, and the Subtotal, Delivery (At once) and Total.",
       "To take a thing out, press the remove button at the end of its line.",
       "Press Pay from wallet. The total is taken from your wallet, the bag empties, and what you bought stands under Yours.",
-      "A theme you own says Put on. Press it and Phiogy wears the theme; it then reads Wearing, and a press takes it off again."
+      "A theme you own says Put on. Press it and phiogy wears the theme; it then reads Wearing, and a press takes it off again."
      ],
      "part": [
       {
@@ -1556,13 +1556,13 @@
        "list": [
         "The bag shows what your wallet holds, under the total: In your wallet and the sum.",
         "The bag pays only from your wallet's dollars. No card or bank is asked for, and nothing real is paid.",
-        "The whole bag is paid, or none of it. If your wallet holds less than the total, Phiogy says \"Not enough in your wallet for this bag.\" and takes nothing. Take something out and try again.",
+        "The whole bag is paid, or none of it. If your wallet holds less than the total, phiogy says \"Not enough in your wallet for this bag.\" and takes nothing. Take something out and try again.",
         "Something you own says Owned, and cannot go in the bag again.",
         "A theme you pay for is put on at once. A theme the house gives away says Put on without paying."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "The bag works the same. Each line has Take out of the bag at its end, and the bag shows In your wallet with the sum. On a thing's own page the bag is one of the round buttons on its picture."
        ]
@@ -1614,9 +1614,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no room or host mute yet. It can mute a person: press their face beside the room and press Mute, and what they say is no longer shown to you."
+        "phiogy for Windows has no room or host mute yet. It can mute a person: press their face beside the room and press Mute, and what they say is no longer shown to you."
        ]
       }
      ],
@@ -1642,7 +1642,7 @@
        "list": [
         "Every message: the host's rooms count what waits in them on the menu. Every host starts here.",
         "Nothing: the host's rooms count nothing on the menu, and @everyone and @here in them no longer reach your Inbox. A mention of you by name, and a reply to you, still do.",
-        "Only mentions: Phiogy keeps your choice, but for now it counts the same as Every message."
+        "Only mentions: phiogy keeps your choice, but for now it counts the same as Every message."
        ]
       },
       {
@@ -1654,9 +1654,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no notification settings yet."
+        "phiogy for Windows has no notification settings yet."
        ]
       }
      ],
@@ -1693,9 +1693,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no mentions or Inbox yet."
+        "phiogy for Windows has no mentions or Inbox yet."
        ]
       }
      ],
@@ -1736,9 +1736,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no Inbox yet."
+        "phiogy for Windows has no Inbox yet."
        ]
       }
      ],
@@ -1782,7 +1782,7 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Press a face to see that person's profile beside the room, with Message, Follow and Mute. Mute hides what they say from you until you press Unmute.",
         "Its tabs follow Phiegg's profiles, such as Info, Shots, Posts, PFTs and Items; a tab with nothing in it is not shown. Expand makes it wider, and Back to who is here returns to the list.",
@@ -1819,14 +1819,14 @@
       {
        "head": "Good to know",
        "list": [
-        "Your status is kept with your account, and Phiogy shows it wherever it draws you.",
+        "Your status is kept with your account, and phiogy shows it wherever it draws you.",
         "Others see it too: under your name in a room's list of people and on your profile, on the web."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no status yet."
+        "phiogy for Windows has no status yet."
        ]
       }
      ],
@@ -1860,14 +1860,14 @@
        "head": "Good to know",
        "list": [
         "Your choice is kept with your account until you change it.",
-        "Others see your dot as you chose it while you have Phiogy open. Unseen, or Phiogy closed for a while, shows you to them as off.",
+        "Others see your dot as you chose it while you have phiogy open. Unseen, or phiogy closed for a while, shows you to them as off.",
         "Without status words of your own, the line under your name says your choice."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no Show me as yet."
+        "phiogy for Windows has no Show me as yet."
        ]
       }
      ],
@@ -1892,7 +1892,7 @@
        "head": "What happens",
        "text": [
         "Each person has one note of yours. It is kept with your account, so it is there on every browser you sign in on.",
-        "Nobody else sees it in Phiogy: not the person, and not the host."
+        "Nobody else sees it in phiogy: not the person, and not the host."
        ]
       },
       {
@@ -1904,9 +1904,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no notes yet. A note written on the web stays with your account."
+        "phiogy for Windows has no notes yet. A note written on the web stays with your account."
        ]
       }
      ],
@@ -1921,7 +1921,7 @@
    "id": "account",
    "label": "Account and settings",
    "icon": "cdn:phiogy/icon/key.svg",
-   "lead": "Your one Phiace account: its email, its password, the browsers signed in to it, and how Phiogy looks.",
+   "lead": "Your one Phiace account: its email, its password, the browsers signed in to it, and how phiogy looks.",
    "article": [
     {
      "id": "email",
@@ -1932,7 +1932,7 @@
       "Open Account and press Account. The Your Phiace account window opens.",
       "Beside Email, press Change, or Add email if you have none yet.",
       "Type the address under New email and press Save.",
-      "Open the email Phiogy sends and press its link.",
+      "Open the email phiogy sends and press its link.",
       "The Email confirmation window says your email is confirmed. Press Continue.",
       "Back in your account window, the tag beside your email says Confirmed in place of Not confirmed."
      ],
@@ -1957,14 +1957,14 @@
        "head": "Good to know",
        "list": [
         "One Phiace account opens every Phi app, so your email is the same in all of them.",
-        "The email also holds a six-digit code. Phiogy has no place to type it yet, so press the link instead.",
+        "The email also holds a six-digit code. phiogy has no place to type it yet, so press the link instead.",
         "An account can be made without an email, but then a forgotten password cannot be reset. Add one while you can still sign in."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows has no email setting. Change your email in Phiogy on the web: it is the same account, so the Windows app needs nothing more."
+        "phiogy for Windows has no email setting. Change your email in phiogy on the web: it is the same account, so the Windows app needs nothing more."
        ]
       }
      ],
@@ -1983,14 +1983,14 @@
       "Type your Current password, then a New password of at least 8 characters, and press Save password.",
       "To reset it, open the account window while signed out and press Forgot password? under Sign in.",
       "Type your handle or email and press Send reset link.",
-      "Open the email Reset your Phiogy password and press its link.",
+      "Open the email Reset your phiogy password and press its link.",
       "Under Choose a new password, type the new one and press Save and sign in."
      ],
      "part": [
       {
        "head": "What happens",
        "text": [
-        "After a change the window says Password changed, and you stay signed in here. Every other browser, and Phiogy for Windows, is signed out.",
+        "After a change the window says Password changed, and you stay signed in here. Every other browser, and phiogy for Windows, is signed out.",
         "After a reset every browser is signed out and this one is signed in with the new password. The reset also confirms the email it went to."
        ]
       },
@@ -2005,14 +2005,14 @@
        "list": [
         "A reset link works once and runs out after 30 minutes. Asking again makes the earlier link stop working.",
         "A link is sent only if your account has an email. The window says the same either way, so nobody can tell which accounts have one.",
-        "After several wrong tries, or many reset requests, Phiogy makes you wait a few minutes.",
+        "After several wrong tries, or many reset requests, phiogy makes you wait a few minutes.",
         "Signing in for every Phi app happens at phiogy.com. From another Phi site, Sign in takes you there and brings you back."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy for Windows signs in with your handle or email and password, but cannot change or reset a password: do that on the web, then sign in again. Its Account panel lists your Sessions and has Sign out the others."
+        "phiogy for Windows signs in with your handle or email and password, but cannot change or reset a password: do that on the web, then sign in again. Its Account panel lists your Sessions and has Sign out the others."
        ]
       }
      ],
@@ -2023,11 +2023,11 @@
     },
     {
      "id": "look",
-     "title": "Change how Phiogy looks",
+     "title": "Change how phiogy looks",
      "lead": "Pick the colours, light or dark, the surface, the corners and spacing, the layout and the font. Every choice shows at once, with nothing to save.",
      "step": [
       "Press your picture at the top right. The You panel opens with Appearance open.",
-      "Under Theme, pick one, such as Phiogy, Phiegg, Discord or Slack. A theme comes in dark with its own gradient; change either after.",
+      "Under Theme, pick one, such as phiogy, Phiegg, Discord or Slack. A theme comes in dark with its own gradient; change either after.",
       "Under Mode, pick Dark, Light or Auto. Auto follows your computer's own light or dark.",
       "Under Surface, pick Solid, Gradient, Glass, Silver or Sweep.",
       "Set Corners for how round things are, and Spacing to Compact, Comfortable or Roomy.",
@@ -2043,9 +2043,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Open Account in the bar and pick a look under Look. Glass is the one Phiogy opens in; there are also Glass Light, Liquid Glass, Light, Dark, Plain, Silver and more.",
+        "Open Account in the bar and pick a look under Look. Glass is the one phiogy opens in; there are also Glass Light, Liquid Glass, Light, Dark, Plain, Silver and more.",
         "Profile, at the bottom of the bar, has Appearance: Mode (Light, Dark or Auto), Surface and Glass, and Grounds, which sets which way the light runs, how strong it is, how far it reaches and its colour."
        ]
       }
@@ -2059,21 +2059,21 @@
   },
   {
    "id": "desk",
-   "label": "Phiogy for Windows",
+   "label": "phiogy for Windows",
    "icon": "cdn:phiogy/icon/monitor.svg",
-   "lead": "Phiogy for Windows: what it needs, how to open it, and how it meets the web.",
+   "lead": "phiogy for Windows: what it needs, how to open it, and how it meets the web.",
    "article": [
     {
      "id": "needs",
      "title": "What it needs",
-     "lead": "Phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It comes as a zip: nothing is installed.",
+     "lead": "phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It comes as a zip: nothing is installed.",
      "step": [
-      "Save the Phiogy for Windows zip and unzip it: in File Explorer, right-click it and choose Extract All.",
-      "Keep the Phiogy folder wherever you like. Leave the asset folder beside phiogy.exe: the program needs it.",
+      "Save the phiogy for Windows zip and unzip it: in File Explorer, right-click it and choose Extract All.",
+      "Keep the phiogy folder wherever you like. Leave the asset folder beside phiogy.exe: the program needs it.",
       "Open phiogy.exe.",
       "If Windows shows Windows protected your PC, press More info, then Run anyway. Windows says the publisher is unknown because the program is not signed.",
-      "Sign in on the page that covers the window, with your handle or email and your password. New to Phiogy? Fill in Your name too, and press Make an account.",
-      "If Windows Firewall asks about Phiogy, allow it on private networks."
+      "Sign in on the page that covers the window, with your handle or email and your password. New to phiogy? Fill in Your name too, and press Make an account.",
+      "If Windows Firewall asks about phiogy, allow it on private networks."
      ],
      "part": [
       {
@@ -2087,16 +2087,16 @@
       {
        "head": "Good to know",
        "list": [
-        "You need an internet connection: Phiogy for Windows meets the same server as the web.",
-        "Phiogy uses your microphone and camera only while you are in a call.",
+        "You need an internet connection: phiogy for Windows meets the same server as the web.",
+        "phiogy uses your microphone and camera only while you are in a call.",
         "A microphone, a camera and speakers are not needed to open it: a call works without them."
        ]
       },
       {
        "head": "If it does not work",
        "list": [
-        "After Run anyway, Phiogy's window opens in front of your other windows within a few seconds.",
-        "If the sign-in page says Signing in needs Phiora, which did not answer, Phiogy could not reach its server. Check that you are online, then close Phiogy and open it again."
+        "After Run anyway, phiogy's window opens in front of your other windows within a few seconds.",
+        "If the sign-in page says Signing in needs Phiora, which did not answer, phiogy could not reach its server. Check that you are online, then close phiogy and open it again."
        ]
       }
      ],
@@ -2108,30 +2108,30 @@
     {
      "id": "same",
      "title": "The same rooms everywhere",
-     "lead": "Phiogy for Windows and Phiogy on the web meet on one server. Sign in with the same account, and your hosts, rooms and calls are the same in both.",
+     "lead": "phiogy for Windows and phiogy on the web meet on one server. Sign in with the same account, and your hosts, rooms and calls are the same in both.",
      "step": [
-      "Sign in to Phiogy for Windows with the handle or email and the password you use on the web. One account opens every Phi app.",
+      "Sign in to phiogy for Windows with the handle or email and the password you use on the web. One account opens every Phi app.",
       "Your hosts and their rooms are the ones the web shows.",
-      "A call is one call wherever you are: open the same room on the web and in Phiogy for Windows, and a call started in one shows Join in the other.",
+      "A call is one call wherever you are: open the same room on the web and in phiogy for Windows, and a call started in one shows Join in the other.",
       "What you keep with your account, such as the hosts you joined, your friends, whom you follow, your direct rooms and your pins, is read by both.",
-      "Signing out of Phiogy for Windows brings its sign-in page back."
+      "Signing out of phiogy for Windows brings its sign-in page back."
      ],
      "part": [
       {
        "head": "Where they differ",
        "list": [
         "Not a difference: a room's messages, likes and pins are the same in both. What you write in one shows in the other within a few seconds. Polls show only on the web.",
-        "Only Phiogy for Windows has menus on a call's tiles and buttons: Focus, Stop watching, turning one person down, and choosing your microphone, sound out, camera and screen.",
-        "Phiogy for Windows keeps a Calls tab beside each room you called in.",
-        "On the web, opening another room leaves a call. In Phiogy for Windows the call goes on.",
-        "On the web, a profile has a friend button. In Phiogy for Windows you add and answer friends from Friends.",
-        "There is no Mac app: on a Mac, use Phiogy on the web."
+        "Only phiogy for Windows has menus on a call's tiles and buttons: Focus, Stop watching, turning one person down, and choosing your microphone, sound out, camera and screen.",
+        "phiogy for Windows keeps a Calls tab beside each room you called in.",
+        "On the web, opening another room leaves a call. In phiogy for Windows the call goes on.",
+        "On the web, a profile has a friend button. In phiogy for Windows you add and answer friends from Friends.",
+        "There is no Mac app: on a Mac, use phiogy on the web."
        ]
       },
       {
        "head": "Good to know",
        "text": [
-        "In a call, people on the same network connect straight to each other. Between different networks, the call passes through Phiogy's relay on the server. A browser and Phiogy for Windows call each other like any two callers."
+        "In a call, people on the same network connect straight to each other. Between different networks, the call passes through phiogy's relay on the server. A browser and phiogy for Windows call each other like any two callers."
        ]
       }
      ],
@@ -2150,8 +2150,8 @@
    "article": [
     {
      "id": "kept",
-     "title": "What Phiogy keeps",
-     "lead": "Calls are never recorded. Phiogy keeps your account and what you do in the app, and you can take a copy of it or delete it.",
+     "title": "What phiogy keeps",
+     "lead": "Calls are never recorded. phiogy keeps your account and what you do in the app, and you can take a copy of it or delete it.",
      "step": [
       "Press your picture at the top right, open Account and press Account.",
       "Press Download my data. A file of everything your account keeps is saved.",
@@ -2163,7 +2163,7 @@
        "head": "Calls",
        "text": [
         "Nothing of a call's sound or picture is kept. It goes between the people in the call; when two cannot reach each other directly, a relay passes it on and keeps none of it.",
-        "While a call runs, Phiogy knows who is in it so others can join, and stores none of it.",
+        "While a call runs, phiogy knows who is in it so others can join, and stores none of it.",
         "Your microphone and camera are on only while you are in a call or a voice room. In a voice room the microphone stays on while you look at other pages, until you leave."
        ]
       },
@@ -2183,9 +2183,9 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "Phiogy on the web keeps no list of calls. Phiogy for Windows keeps one: the room, when, who and how long, never the sound or picture. A room's Calls tab shows them.",
+        "phiogy on the web keeps no list of calls. phiogy for Windows keeps one: the room, when, who and how long, never the sound or picture. A room's Calls tab shows them.",
         "It keeps what you do on your computer, and with your account when you are signed in. Save a copy, in Account, saves what your account keeps to a file."
        ]
       }
@@ -2210,22 +2210,22 @@
       {
        "head": "On the web",
        "text": [
-        "What you write in a room goes to the people of that room: in a host's room, everyone in the host whose role may see it; in a direct room, the two of you. They read it within a few seconds, with your name. A conversation with one of Phiogy's own people, who have no account, is kept for you alone. As a guest you read what a room has, and writing needs an account."
+        "What you write in a room goes to the people of that room: in a host's room, everyone in the host whose role may see it; in a direct room, the two of you. They read it within a few seconds, with your name. A conversation with one of phiogy's own people, who have no account, is kept for you alone. As a guest you read what a room has, and writing needs an account."
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
-        "The same rooms: when you are signed in, your words, likes and pins go to the room, and its people read them on the web and in Phiogy for Windows. Pictures you post stay on your computer, and mutes are yours. As a guest, what you write stays with you."
+        "The same rooms: when you are signed in, your words, likes and pins go to the room, and its people read them on the web and in phiogy for Windows. Pictures you post stay on your computer, and mutes are yours. As a guest, what you write stays with you."
        ]
       },
       {
        "head": "Good to know",
        "list": [
-        "Only a room's people read it. Phiogy shows a room's messages to nobody outside it, direct conversations included, and to nobody who is not signed in. Still, keep passwords and money details out of every room.",
+        "Only a room's people read it. phiogy shows a room's messages to nobody outside it, direct conversations included, and to nobody who is not signed in. Still, keep passwords and money details out of every room.",
         "If your role may not see a room, it says Yours is not one of them in place of its messages. If you may not write there, it says You can read it.",
         "Changes made in a host's settings are the host's: they change what everyone in it may do, at once.",
-        "Your notes, saved messages and mutes are yours: nobody else sees them in Phiogy.",
+        "Your notes, saved messages and mutes are yours: nobody else sees them in phiogy.",
         "In a call, your microphone, camera and screen go to everyone who joins it."
        ]
       }
@@ -2258,7 +2258,7 @@
        ]
       },
       {
-       "head": "In Phiogy for Windows",
+       "head": "In phiogy for Windows",
        "text": [
         "Press a person's face beside the room and press Mute. In place of what they said, a line says they are muted, until you press Unmute.",
         "In a call, the More button on a person's tile has Mute and Volume. They change only how you hear that person, and nobody else is told. Sound off in a voice room stops every sound."

@@ -31,7 +31,7 @@ import { SettingsView } from './settings';
 import { Profile, useMine, buildAccountNav } from './Profile';
 import { AppLanding } from './AppLanding';
 import { RecordSheet } from './RecordSheet';
-import { followLinks, go as goTo, onAddress, pathOf, readAddress } from './address';
+import { followLinks, go as goTo, onAddress, readAddress } from './address';
 import { isScreen, useScreens } from './screen';
 import { ScreenStage } from './screen-box';
 
@@ -73,15 +73,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   React.useEffect(() => { void loadWelcome(appKey).then((w) => { setWelcome(w); if (w) void resolvePulls(w).then(setWelcome, () => undefined); }, () => setWelcome(null)); }, [appKey]);
   // Accounts exist only with Phiora (VITE_PHI_API); with none there is no one to keep out, and the app shows.
   const guest = barred || visitor;
-  // SCREENS FROM DATA (registry `screens`, screen.ts): an app that has them is a path of full screens for anyone kept
-  // out, the sign-in among them, and keeps a few for its members (Layout, Surface). A screen the registry names as one
-  // of the app's own pages (`home` is its start, `profile` You) is that page for one who is in.
+  // SCREENS FROM DATA (registry `screens`, screen.ts): an app that has them is a path of full screens, the way in among
+  // them; its lists are Phiora's records for one signed in. Its older pages stay at their own addresses.
   const plan = app?.screens;
-  const screens = useScreens(appKey, !!plan);
-  const ownPage = plan?.app && route.seg0 in plan.app ? plan.app[route.seg0] : null;
-  React.useEffect(() => {
-    if (!guest && ownPage !== null) { window.history.replaceState(null, '', pathOf(ownPage)); setRoute(readAddress()); }
-  }, [guest, ownPage]);
+  const screens = useScreens(appKey, !!plan, !!me && !me.guest);
   const site = guest ? (welcome === undefined ? null : welcome ?? { app: appKey, nav: [], views: {} }) : data;
   // The address is the place (address.ts): a path, followed in the page, walked by back and forward.
   // The wait is for a change of PLACE. A value changed in the address (a look picked on a runway, setQuery) tells the
@@ -154,12 +149,12 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   const shut = guest && cur !== start && !gate.page.includes(cur);
 
   // The screens: anyone kept out stands on one on every address (where they are, else where a visitor starts or one
-  // waiting to be let in stands); one who is in, on a screen that is no page of the app's own.
+  // waiting to be let in stands); one who is in, on any screen's address, and on the app's own address its home.
   if (plan && screens) {
-    const named = (isScreen(screens, route.seg0) || route.seg0 === 'board') && ownPage === null;
+    const named = isScreen(screens, route.seg0) || route.seg0 === 'board';
     const waiting = !!me && !me.guest;
-    const at = named ? route.seg0 : waiting ? plan.kept : plan.start;
-    if (guest || named) return <ScreenStage s={screens} at={at} go={goTo} start={guest ? at : plan.start} onIn={() => goTo('')} />;
+    const at = named ? route.seg0 : guest ? (waiting ? plan.kept : plan.start) : plan.home;
+    if (guest || named || !route.seg0) return <ScreenStage s={screens} at={at} go={goTo} start={guest ? at : plan.home} onIn={() => goTo('')} />;
   }
 
   // A visitor a members' app is barred to sees nothing of it, no menu, rooms or people: only the way in.
