@@ -258,9 +258,10 @@ def main():
     app['joined'] = [h['id'] for h in chosen]
     with io.open(os.path.join(HERE, *cfg['catalogue'].split('/')), 'w', encoding='utf-8', newline='') as f:
         f.write(json.dumps({'template': cfg['template'], 'host': catalogue}, separators=(',', ':'), ensure_ascii=False) + '\n')
-    # The app's own places (Phiace, Makers) wear a mark from the portraits too, where they have none.
+    # The app's own places (Phiace, Makers) wear a mark from the portraits too, where they have none. A page that
+    # stands on the rail by itself (the feed: no rooms under it) is no place, and keeps its icon.
     for n in app['nav']:
-        if n.get('id') != app.get('direct') and not n.get('mark'):
+        if n.get('id') != app.get('direct') and n.get('items') and not n.get('mark'):
             sheet, cell = face(n['id']); n['mark'] = {'sheet': sheet, 'cols': portraits['cols'], 'index': cell}
     # What is said in every room: Phiegg's own comments (talk.py).
     made['talk'] = talk.fill(rooms, cfg, fnv, os.path.join(HERE, cfg['source']))
