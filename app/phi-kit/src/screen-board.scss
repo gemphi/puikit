@@ -381,6 +381,11 @@
   
   .phi-screens .frame > .name { text-align: center; color: var(--quiet); font-size: 14px; margin-top: 8px; }
   /* Later rules of the day: these come last so they hold. */
+  /* A mark is a thing's sign (a room's #): round, on its own ground. Only a person's or a host's picture has the beak. */
+  .phi-screens .mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--blue);
+    background: linear-gradient(var(--dir), rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 30%, rgba(255,255,255,0) 64%), rgba(47, 107, 255, .08); }
+  
+  .phi-screens.dark .mark { color: #8fb0ff; background: linear-gradient(var(--dir), rgba(140,175,255,.28) 0%, rgba(140,175,255,.1) 30%, rgba(140,175,255,0) 64%), rgba(140,175,255,.06); }
   /* A radio is a ring in the theme's one blue, nothing filled; the picked one
      holds a dot of the same blue. A state never brings a new colour. */
   .phi-screens .radio input, .phi-screens.dark .radio input { background: none; box-shadow: inset 0 0 0 2px var(--blue); }

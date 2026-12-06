@@ -12,7 +12,10 @@ export type Hand = {
   s: Screens;
   held: Record<string, string>;
   keep: (screen: string, value: string) => void;
-  press: (go: string, from: string) => void;
+  /** A press: where it goes, from which screen, and the record it stands for (a list's item, which it opens). */
+  press: (go: string, from: string, rec?: Rec) => void;
+  /** The record a screen is about, by kind: the one open, `me` the person signed in. */
+  about: (kind: string) => Rec | undefined;
   /** A fault to say under the screen's field, and whether an ask is on its way. */
   fault: string;
   busy: boolean;
@@ -43,10 +46,11 @@ const Logo: React.FC<{ name: string }> = ({ name }) => {
 
 /** One part. */
 const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p, rec, screen }) => {
-  const value = fill(p.value, rec) === '-' ? '' : fill(p.value, rec);
-  const go = fill(p.go, rec);
+  const said = fill(p.value, rec, h.about);
+  const value = said === '-' ? '' : said;
+  const go = fill(p.go, rec, h.about);
   const own = screen.split('@')[0];
-  const onPress = goOf(go).to !== 'none' ? () => h.press(go, screen) : undefined;
+  const onPress = goOf(go).to !== 'none' ? () => h.press(go, screen, rec) : undefined;
   if (PRESSED.has(p.part)) return <button type="button" className={p.part} disabled={h.busy && p.part === 'button'} onClick={onPress}>{value}</button>;
   if (p.part.startsWith('nav:')) return (
     // The app's main places, one row; the one you are in is filled.
