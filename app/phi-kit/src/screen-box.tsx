@@ -32,7 +32,7 @@ const walk = (at: string) => {
  *  below and its foot from above, which do not count in the side-to-side turns: a row on them is lit against the rim,
  *  as a compartment is in the open box. Under them each child turns the other way. The board's rule, by its walk. */
 const OPPOSITE: Record<string, string> = { l: 'r', r: 'l', u: 'd', d: 'u' };
-const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small, .mark';
+const GROUND = '.tray, .compartment, .group, .row, .back, .picture, .photo, .dot, .stepitem.here, .window, .navitem, .media, .reel, .small, .mark, input:not([type=radio])';
 const light = (node: Element, side: string) => {
   for (const child of Array.from(node.children)) {
     let mine = side;
