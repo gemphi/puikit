@@ -8,7 +8,7 @@ import { THEMES } from '../appearance';
 import { Ways } from '../blocks/Site';
 import type { Block } from '../data';
 import { NavIcon } from '../icons';
-import { colourOf, first, GLASS, Held, Logo, Mark, turn, type Turn } from './layercard';
+import { colourOf, first, GLASS, Held, Logo, Mark, turn, type Short, type Turn } from './layercard';
 import s from './layershell.module.scss';
 
 type Entry = { id: string; label: string; icon: string; place?: 'top' | 'center' | 'bottom'; view?: string; /** It brings the sheet up (a profile). */ sheet?: boolean };
@@ -16,11 +16,15 @@ type Worn = { id: string; label: string; colour?: HSL };
 /** A colour too light for white light to show on is `pale`, one nearly black `deep`; the lightness marks are the kit's. */
 const toneOf = (c?: HSL): 'pale' | 'deep' | undefined => (!c ? undefined : c[2] >= PALE ? 'pale' : c[2] <= DEEP ? 'deep' : undefined);
 const PALE = 66; const DEEP = 20;
+// The kit's pin, by the names an address or the data may say: the bar alone, with its square, the square sharp at
+// two corners, the frame cut to a p.
+type Pin = React.ComponentProps<typeof ShellPin>['pair'];
+const PINS: Record<string, Pin> = { bar: false, pair: true, sharp: 'sharp', cut: 'cut' };
 type Cell = { title?: string; text?: string; icon?: string };
 type Var = React.CSSProperties & Record<`--${string}`, string | number | undefined>;
 
 /**
- * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short, pair}, "nav": [{id, label, icon, place,
+ * `{ "kind": "layershell", "label", "room", "brand": {lead, rest, name, open, shut, short: true | "letter", pair: true | "sharp" | "cut"}, "nav": [{id, label, icon, place,
  *  view}], "heading", "subtitle", "actions", "theme": [ids], "glass": {label}, "wear", "look", "contrast", "shape",
  *  "layers", "per", "row", "tab", "part", "cell": [{title, text, icon}], "depth" }`: the kit's card of layers of light as a layout.
  *
@@ -51,12 +55,14 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
   // What it may wear: a theme of the kit by its id, or a colour of the block's own, `{id, label, colour: [h, s, l]}`.
   const themes = ((b.theme ?? []) as (string | Worn)[]).map((t) => (typeof t === 'string' ? THEMES.find((x) => x.id === t) : t)).filter((t): t is Worn => !!t);
   const glass = b.glass as { label?: string } | undefined;
-  const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string; short?: boolean; pair?: boolean };
+  const brand = (b.brand ?? {}) as { lead?: string; rest?: string; name?: string; open?: string; shut?: string; short?: Short; pair?: Pin };
   const count = turn(b.layers); const per = turn(b.per); const row = turn(b.row);
   const [rows, setRows] = React.useState(queryOf().row ?? first(row) ?? 'card');
   // In accordions the first row is open; a press on a row's name opens and shuts it.
   const [shut, setShut] = React.useState<Record<number, boolean>>({});
   const said = React.useMemo(() => queryOf(), []);
+  // The address may try another pin (`?pin=bar|pair|sharp|cut`) and the word's own p (`?letter=1`).
+  const pin = said.pin ? PINS[said.pin] : brand.pair; const short = said.letter === '1' ? 'letter' : brand.short;
   const [on, setOn] = React.useState<string>(said.wear ?? b.wear ?? (glass ? GLASS : themes[0]?.id ?? ''));
   const [open, setOpen] = React.useState(said.open === '1');
   // The path: which section a phone shows, the card that is open in the side (none: no side), and the sheet.
@@ -81,9 +87,9 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
       <Stack direction="column" gap={1} className={s.start}>
         <Stack direction="row" gap={1} align="center" justify="between" className={s.brandRow}>
           <Pressable className={s.brand} onClick={() => setOpen(true)} aria-label={open ? brand.name : brand.open} aria-expanded={open}>
-            {open ? <Logo short={brand.short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo> : <Mark />}
+            {open ? <Logo short={short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo> : <Mark />}
           </Pressable>
-          {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open pair={brand.pair} /></Pressable> : null}
+          {open ? <Pressable hover className={s.pin} onClick={() => setOpen(false)} aria-label={brand.shut} title={brand.shut}><ShellPin open pair={pin} /></Pressable> : null}
         </Stack>
         {placed('top')}
       </Stack>
@@ -103,7 +109,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
     <Stack direction="column" gap={5} className={s.content}>
       <Stack direction="row" gap={4} justify="between" align="start" wrap>
         <Stack direction="column" gap={3} className={s.words}>
-          <Title level={1} className={s.ink} aria-label={b.heading}><Logo className={s.head} short={brand.short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo></Title>
+          <Title level={1} className={s.ink} aria-label={b.heading}><Logo className={s.head} short={short}>{(brand.lead ?? '') + (brand.rest ?? '')}</Logo></Title>
           {b.subtitle ? <Text size="xl" intent="inherit">{b.subtitle}</Text> : null}
           <Ways items={b.actions} />
         </Stack>
@@ -194,7 +200,7 @@ export const LayerShell: React.FC<{ b: Block }> = ({ b }) => {
           <Stack direction="row" gap={2} align="center">
             {wears.option && wears.option.length > 1 ? <Pressable className={s.topIcon} onClick={nextWear} aria-label={wears.label} title={wears.option.find((o) => o.id === on)?.label}><LayerCard still layers={16} tiers={2} scale={0.09} {...dress} /></Pressable> : null}
             {profile ? <Pressable className={s.topIcon} onClick={() => setUp(up === 'profile' ? null : 'profile')} aria-label={profile.title}><NavIcon name="user" size={20} /></Pressable> : null}
-            <Pressable className={s.topIcon} onClick={menu} aria-expanded={at === 'thin'} aria-label={at === 'thin' ? brand.shut : brand.open}><ShellPin open={at === 'thin'} pair={brand.pair} /></Pressable>
+            <Pressable className={s.topIcon} onClick={menu} aria-expanded={at === 'thin'} aria-label={at === 'thin' ? brand.shut : brand.open}><ShellPin open={at === 'thin'} pair={pin} /></Pressable>
           </Stack>
         </Box>) : null}
       <LayerCard fit="room" narrow={!open} shape={(b.shape ?? 'p') as LayerCardShape} layers={Number(many) || undefined} {...dress} className={s.shell} aria-label={b.label} tabs={b.tab} show={at} onShow={setAt} thin={nav} wide={content}

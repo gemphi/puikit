@@ -1,6 +1,6 @@
 """An app's mark, made of a letter of the face its logo is set in.
 
-    python scripts/mark.py <app key> <letter> [turned] [pair|double|stem|square]   # writes the app's `icon` in app/phi-kit/src/registry.json
+    python scripts/mark.py <app key> <letter> [turned] [pair|double|stem|corner|square] [as=<field>]   # writes the app's `icon` in app/phi-kit/src/registry.json
 
 The letter is taken from Phi-Pill Bold (src/tokens/fonts/phi/Phi-Pill), as it is: its body's outline, hole and all.
 `turned` turns it upside down, so a b stands as a p whose tail is as short and as flat as a b's head. Phi-Pill is a
@@ -10,8 +10,10 @@ body's own outline behind itself in steps down to where the face's side ends.
 
 The middle may be other than the letter's own hole. `pair`: the hole as an upright pill at the left and, at its
 right and level with its head, a square half as high; `double`: the same with a square twice as wide as the pill; `stem`: as `double`, the pill
-moved onto the stem's axis and run along the stem to twice its length, or as far as its wall lets it. `square`: a
-square alone. Each is cut through the letter as the hole is.
+moved onto the stem's axis and run along the stem to twice its length, or as far as its wall lets it. `corner`: that square alone, where it
+stands beside the pill. `square`: a square alone, in the middle. Each is cut through the letter as the hole is.
+
+`as=letter` writes the drawing as the app's `letter` in place of its `icon`: the mark as it stands in the app's name.
 
 Nothing is drawn by hand: every measure is read from the font.
 """
@@ -100,7 +102,7 @@ def mark(letter, turned=False, middle='plain'):
             poly = corner(x1 - r, y1 - r, 0) + corner(x0 + r, y1 - r, 90) + corner(x0 + r, y0 + r, 180) + corner(x1 - r, y0 + r, 270)
             return poly if (signed(poly) > 0) == wind else poly[::-1]
 
-        if middle in ('pair', 'double', 'stem'):
+        if middle in ('pair', 'double', 'stem', 'corner'):
             # The hole as an upright pill at the left and, a share of its width to its right and level with its head, a
             # square: half as high as the pill (`pair`), or twice as wide as the pill (`double`). The two stand
             # together where the hole stood alone, so the pill moves left by half of what the square adds.
@@ -119,7 +121,8 @@ def mark(letter, turned=False, middle='plain'):
                 more = min(hy1 - hy0, (hy0 - by0 if below else by1 - hy1) - wall)
                 over = (hx0 + hx1) / 2 - axis; half = (hy0 + hy1) / 2
                 bar = [(x - over, y + (-more if below else more) * ((y < half) == below)) for x, y in body[at]]
-            inside = [bar, square(hx1 - left + gap, hy1, side)]
+            # `corner`: the square alone, where it stands beside the pill.
+            inside = ([] if middle == 'corner' else [bar]) + [square(hx1 - left + gap, hy1, side)]
         else:
             # A square alone, three quarters as high as the bar was.
             side = (hy1 - hy0) * ALONE
@@ -147,9 +150,10 @@ def mark(letter, turned=False, middle='plain'):
 
 if __name__ == '__main__':
     key, letter = sys.argv[1], sys.argv[2]
-    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'stem', 'square') if m in sys.argv[3:]), 'plain'))
+    parts = mark(letter, 'turned' in sys.argv[3:], next((m for m in ('pair', 'double', 'stem', 'corner', 'square') if m in sys.argv[3:]), 'plain'))
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
-    next(a for a in registry if a['key'] == key)['icon'] = parts
+    field = next((a[3:] for a in sys.argv[3:] if a.startswith('as=')), 'icon')
+    next(a for a in registry if a['key'] == key)[field] = parts
     REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print('measures, as shares of the box:', mark.measure)
     print(key, 'mark:', letter, 'turned' if 'turned' in sys.argv[3:] else 'as it stands', '-', sum(len(p['d']) for p in parts), 'characters of path')

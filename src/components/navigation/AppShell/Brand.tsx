@@ -9,16 +9,34 @@ import styles from './styles.module.scss';
  *  house's logic for it. The bar is the stroke's own weight while the panel is folded, and fills the sidebar's
  *  share of the square while it is open.
  *  `pair` gives it a second part: a square at the top right, half the bar's height, the window's content beside
- *  its sidebar. The open bar is then narrower, so the two stand side by side with room between them. */
-const PIN = { from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4 };
-export const ShellPin: React.FC<{ open: boolean; pair?: boolean }> = ({ open, pair }) => {
-  const wide = open ? (pair ? PIN.beside : PIN.wide) : PIN.thin;
-  const side = PIN.high / 2;
+ *  its sidebar. The open bar is then narrower, so the two stand side by side with room between them.
+ *  `pair="sharp"`: that square's top right and bottom left corners are sharp, the other two round, a leaf.
+ *  `pair="cut"`: the frame is cut at its foot, from its right side as far as the square's near side and as high as
+ *  leaves the square its room, so the frame is a p: the bar stands in its stem, the square in its bowl. */
+export type ShellPinPair = boolean | 'sharp' | 'cut';
+const PIN = { box: 24, edge: 3, corner: 5, from: 6.5, high: 11, thin: 1.75, wide: 6, beside: 4, stem: 3, round: 0.3 };
+/** A square from its top left corner, round at the top left and the bottom right, sharp at the other two. */
+const leaf = (x: number, y: number, s: number, r: number) =>
+  `M${x + r} ${y}H${x + s}V${y + s - r}A${r} ${r} 0 0 1 ${x + s - r} ${y + s}H${x}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+/** The frame as a p: whole to `foot` down its right side, then in to `stem` and down to its own foot. No corner is
+ *  sharp: the bowl's and the stem's are a little less round than the frame's, the inner one least. */
+const cutFrame = (stem: number, foot: number) => {
+  const { edge: e, corner: c, box } = PIN; const far = box - e; const bowl = c * 0.8; const turn = c * 0.4; const end = c * 0.6;
+  return `M${e + c} ${e}H${far - c}A${c} ${c} 0 0 1 ${far} ${e + c}V${foot - bowl}A${bowl} ${bowl} 0 0 1 ${far - bowl} ${foot}H${stem + turn}A${turn} ${turn} 0 0 0 ${stem} ${foot + turn}`
+    + `V${far - end}A${end} ${end} 0 0 1 ${stem - end} ${far}H${e + bowl}A${bowl} ${bowl} 0 0 1 ${e} ${far - bowl}V${e + c}A${c} ${c} 0 0 1 ${e + c} ${e}Z`;
+};
+export const ShellPin: React.FC<{ open: boolean; pair?: ShellPinPair }> = ({ open, pair }) => {
+  const cut = pair === 'cut';
+  const wide = open ? (cut ? PIN.stem : pair ? PIN.beside : PIN.wide) : PIN.thin;
+  const side = PIN.high / 2; const at = PIN.box - PIN.from - side; const room = PIN.from - PIN.edge;
+  // In the p the bar stands in the middle of the stem; otherwise it starts where the frame's room ends.
+  const x = cut ? (PIN.edge + at - wide) / 2 : PIN.from;
   return (
-    <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <rect x={PIN.from} y={PIN.from} height={PIN.high} width={wide} rx={wide / 2} fill="currentColor" stroke="none" className={styles.pinPill} />
-      {pair ? <rect x={24 - PIN.from - side} y={PIN.from} height={side} width={side} rx={side * 0.3} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
+    <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-pin={pair === true ? 'pair' : pair || undefined}>
+      {cut ? <path d={cutFrame(at, PIN.from + side + room)} /> : <rect x={PIN.edge} y={PIN.edge} width={PIN.box - 2 * PIN.edge} height={PIN.box - 2 * PIN.edge} rx={PIN.corner} />}
+      <rect x={x} y={PIN.from} height={PIN.high} width={wide} rx={wide / 2} fill="currentColor" stroke="none" className={styles.pinPill} />
+      {pair === 'sharp' ? <path d={leaf(at, PIN.from, side, side * PIN.round)} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
+      {pair && pair !== 'sharp' ? <rect x={at} y={PIN.from} height={side} width={side} rx={side * PIN.round} fill="currentColor" stroke="none" data-pin-pair="" /> : null}
     </svg>
   );
 };

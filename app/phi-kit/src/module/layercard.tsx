@@ -14,7 +14,7 @@ export type Turn = { label?: string; open?: string; option?: Choice[] };
 export const turn = (x: unknown): Turn => (x && typeof x === 'object' ? (x as Turn) : x == null ? {} : { open: String(x) });
 /** The option a choice opens on: the one it names, or its first. */
 export const first = (t: Turn) => t.open ?? t.option?.[0]?.id;
-export type Words = { title?: string; text?: string; /** The name as a logo, in place of a title; `short`: with the app's mark as its first letter. */ logo?: string; short?: boolean };
+export type Words = { title?: string; text?: string; /** The name as a logo, in place of a title; `short`: with the app's mark as its first letter. */ logo?: string; short?: Short };
 
 /** The tab that is no theme: the card as glass. */
 export const GLASS = '_glass';
@@ -29,20 +29,23 @@ export const colourOf = (id: string, dark: boolean): string | undefined => {
 /** A logo: the name in Phi-Pill, the house's letters that are drawn flat to stand in depth, always in small
  *  letters. One drawing for every place a logo stands: a nav's brand, a landing's head, a box's lid. `short`: its
  *  first letter is the app's mark in the letter's place (a p with a short tail for a tall one), in the face's own
- *  colours, so the name sits lower and tighter. */
-export const Logo: React.FC<{ children?: React.ReactNode; short?: boolean; className?: string }> = ({ children, short, className }) => {
+ *  colours, so the name sits lower and tighter. `short="letter"`: the mark as the registry draws it for the word (its
+ *  `letter`: the same p without the upright pill), where the app has one. */
+export type Short = boolean | 'letter';
+export const Logo: React.FC<{ children?: React.ReactNode; short?: Short; className?: string }> = ({ children, short, className }) => {
   const name = typeof children === 'string' ? children : '';
   return (
     <Box as="span" className={className ? s.logo + ' ' + className : s.logo} aria-label={name || undefined}>
-      {short && name ? <><Mark className={s.letter} />{name.slice(1)}</> : children}
+      {short && name ? <><Mark className={s.letter} letter={short === 'letter'} />{name.slice(1)}</> : children}
     </Box>);
 };
 
 /** A mark: the app's own icon (its `icon` in the registry, which scripts/mark.py makes of a letter of the logo's
  *  face), in the ink of what it stands on. It is what stands for the app where there is no room for its name. */
-export const Mark: React.FC<{ size?: number; className?: string }> = ({ size = 34, className }) => {
-  const app = appMeta(currentAppKey());
-  return app?.icon ? <Box as="span" className={className ? s.mark + ' ' + className : s.mark}><AppGlyph paths={app.icon} size={size} /></Box> : null;
+export const Mark: React.FC<{ size?: number; className?: string; letter?: boolean }> = ({ size = 34, className, letter }) => {
+  const app = appMeta(currentAppKey()) as (ReturnType<typeof appMeta> & { letter?: NonNullable<ReturnType<typeof appMeta>>['icon'] }) | undefined;
+  const paths = (letter && app?.letter) || app?.icon;
+  return paths ? <Box as="span" className={className ? s.mark + ' ' + className : s.mark}><AppGlyph paths={paths} size={size} /></Box> : null;
 };
 
 export const Held: React.FC<{ w?: Words }> = ({ w }) => (w?.title || w?.text || w?.logo ? (<>

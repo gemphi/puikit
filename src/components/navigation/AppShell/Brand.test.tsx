@@ -28,4 +28,20 @@ describe('ShellPin', () => {
     const [bar, square] = filled(container);
     expect(num(bar, 'width')).toBeLessThan(num(square, 'width'));
   });
+
+  it('sharp: the square is a leaf, round at two corners only', () => {
+    const { container } = render(<ShellPin open pair="sharp" />);
+    const leaf = container.querySelector('path[data-pin-pair]');
+    expect(leaf).not.toBeNull();
+    expect((leaf!.getAttribute('d') ?? '').match(/A/g)).toHaveLength(2);
+    expect(filled(container)).toHaveLength(1);
+  });
+
+  it('cut: the frame is a p, and the bar stands in its stem, left of the square', () => {
+    const { container } = render(<ShellPin open pair="cut" />);
+    expect(container.querySelector('svg > path:not([data-pin-pair])')).not.toBeNull();
+    expect(container.querySelector('rect:not([fill="currentColor"])')).toBeNull();
+    const [bar, square] = filled(container);
+    expect(num(bar, 'x') + num(bar, 'width')).toBeLessThan(num(square, 'x'));
+  });
 });
