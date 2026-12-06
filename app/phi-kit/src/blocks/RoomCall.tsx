@@ -26,6 +26,12 @@ const Other: React.FC<{ file: People; c: Caller; m?: Member; far?: Far }> = ({ f
   </>
 );
 
+/** Where a call is, in plain words, as WhatsApp's says it: nothing of how it is carried. Its time once somebody is in
+ *  it with the viewer; Calling... while somebody is rung; Waiting for others; Reconnecting... while the room's line is
+ *  down and the browser tries it again; nothing when the call could not be reached (the foot says so, with Try again). */
+const where = (line: boolean, fault: boolean, joined: boolean, with_: number, rung: number, since: number) =>
+  !line ? W.waiting : fault && joined ? W.reconnecting : fault ? '' : with_ ? clock(since) : rung ? W.dialling : W.waiting;
+
 /**
  * A call in a room, over its stream. The viewer's own side is their microphone (with its level shown, and muted and
  * unmuted), their camera (on and off, as a mirror shows it) and a screen they share, all through the browser. With
@@ -79,12 +85,14 @@ export const RoomCall: React.FC<{
   React.useEffect(() => { mic?.getAudioTracks().forEach((t) => { t.enabled = !quiet; }); }, [mic, quiet]);
 
   const me = file.member.find((m) => m.id === file.me);
+  const ringing = rung.filter((m) => !other.some((c) => memberOf(c)?.id === m.id));
+  const unreached = !!line && state.fault && !state.joined;
   return (
-    <Box className="phi-region" role="group" aria-label={say(W.calling, 'room', label)}>
+    <Box className="phi-region" role="group" aria-label={label}>
       <Stack direction="column" gap={3}>
         <Stack direction="row" gap={2} align="center" justify="between" wrap>
-          <Label icon={<Phone size={14} />}>{say(W.calling, 'room', label)}</Label>
-          <Text as="span" size="sm" intent="muted" numeric>{clock(since)}</Text>
+          <Label icon={<Phone size={14} />}>{label}</Label>
+          <Text as="span" size="sm" intent="muted" numeric>{where(!!line, state.fault, state.joined, other.length, ringing.length, since)}</Text>
         </Stack>
         <Stack direction="row" gap={2} wrap align="start">
           <Stack direction="column" gap={1} align="center">
@@ -93,7 +101,7 @@ export const RoomCall: React.FC<{
           </Stack>
           {screen && <Frame ratio="16/9" width="min(24rem, 100%)" rounded="md"><Stream stream={screen} label={W.myscreen} /></Frame>}
           {other.map((c) => <Other key={c.peer} file={file} c={c} m={memberOf(c)} far={far[c.peer]} />)}
-          {rung.filter((m) => !other.some((c) => memberOf(c)?.id === m.id)).map((m) => (
+          {ringing.map((m) => (
             <Stack key={m.id} direction="column" gap={1} align="center">
               <Face file={file} m={m} size="xl" dot />
               <Text as="span" size="xs" weight="semibold">{m.name}</Text>
@@ -107,7 +115,9 @@ export const RoomCall: React.FC<{
           <Button variant="glass" iconLeft={MonitorUp} aria-pressed={!!screen} onClick={share}>{screen ? W.unshare : W.share}</Button>
           <Button variant="glass" iconLeft={PhoneOff} onClick={onEnd}>{W.hangup}</Button>
         </Stack>
-        <Text size="xs" intent="muted">{fault || (!line ? W.oneside : state.fault ? W.noline : W.live)}</Text>
+        {unreached
+          ? <Stack direction="row" gap={2} align="center" wrap role="status"><Text size="sm">{W.unreached}</Text><Button variant="glass" onClick={() => line?.join()}>{W.again}</Button></Stack>
+          : <Text size="xs" intent="muted">{fault || (!line ? W.oneside : W.live)}</Text>}
       </Stack>
     </Box>
   );
