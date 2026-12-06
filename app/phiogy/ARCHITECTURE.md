@@ -163,25 +163,35 @@ erDiagram
 
 ## 5. Writing a message, and every other thing the viewer does
 
+A room is shared by its people through Phiora (since 28 November): what a signed-in viewer writes, likes, pins or
+votes goes to the room on Phiora, and every page with the room open asks for it again every 3 s (`limit.json`
+`room.every`; Phiogy's windows every 4 s). A guest Phiora knows by no name would write into nothing, so the kit's
+room has no composer for them: one line says to sign in, with Sign in beside it, and no message offers a like or a
+pin. Without Phiora at all the kit's stand-in keeps what the page writes on this device, so an app still runs alone.
+
 ```mermaid
 sequenceDiagram
   actor V as Viewer
   participant S as RoomStream.tsx
-  participant P as api.ts - persisted room
-  participant L as localStorage phi.room
-  participant O as Phiora member.mjs
+  participant R as room.ts - useRoom
+  participant O as Phiora room.mjs
   participant D as Postgres
-  V->>S: writes and sends
-  S->>P: set, the room's sent messages
-  P->>L: keep at once
-  P-->>S: drawn again
-  opt Phiora is on
-    P->>O: PUT /state/room
-    O->>D: the viewer's document
+  participant T as Their page
+  alt signed in
+    V->>S: writes and sends
+    S->>R: send - shows at once
+    R->>O: POST /room/app/room
+    O->>D: the message, the room's
+    R->>O: GET /room/app/room - read again
+    loop every 3 s while the room is open
+      T->>O: GET /room/app/room?seen=stamp
+      O-->>T: what changed - the message
+    end
+  else a guest
+    S-->>V: Sign in to write in the room, with Sign in
+    V->>S: Sign in
+    S->>V: the kit's sign-in - signin.tsx
   end
-  Note over V,D: on the next load, GET /state/room is merged over the file
-  Note over S,O: nothing reaches the other person today
-  O--)S: suggested - a room's stream, so the other side receives it
 ```
 
 ## 6. A call

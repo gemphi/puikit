@@ -1,7 +1,8 @@
 // The kit's rooms shared between people (src/room.ts; Phiora's room.mjs, host.mjs), seen in two real browsers, for
 // any app with rooms: a Phiora of its own (in this process, an empty database in a temporary folder, the app files of
 // this checkout), the app on it (Vite, from app/phi), and two headless Chromes, each its own browser with its own
-// account. Ana writes in a room of a host and Ben's page shows it; the two meet in one direct room; Ana's invite lets
+// account. Before either signs in, a guest's page has no box to write in, only the line that says to sign in, with
+// Sign in beside it, and no like. Ana writes in a room of a host and Ben's page shows it; the two meet in one direct room; Ana's invite lets
 // Ben into the host she made; an unsigned /tree read holds no message. The words it looks for are the kit's own
 // (src/words.json, talk.json); the room is the app's first room of a host, unless one is named. Pictures of Ben's page
 // go to the folder given (default: a temporary one). Everything stops at the end.
@@ -28,6 +29,7 @@ const people = json(APPS, APP, 'public', data.people);
 const INVITE = (people.role ? json(APPS, APP, 'public', people.role) : {}).invite ?? 'invite';
 const ROOM = named ?? Object.entries(people.room).find(([, r]) => r.space && !r.with && r.kind !== 'voice')?.[0];
 const BOX = words.room.write.split('{')[0].trim();
+const ASK = talk.room.signIn.split('{')[0].trim();
 const FIND = words.direct.find;
 const JOIN = (host) => talk.invite.join.replace('{host}', host);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,7 +39,8 @@ const steps = []; const step = (name, ok, more = '') => { steps.push([name, ok])
 // Phiora, on a port of its own, with nothing in it but what this check writes.
 process.env.PHI_QUIET = '1';
 const { createPhiora } = await import(pathToFileURL(join(APPS, 'phiora-server', 'src', 'server.mjs')).href);
-const phiora = createPhiora({ env: { PHI_QUIET: '1', PHI_SEED: '0' }, dataDir: mkdtempSync(join(tmpdir(), 'room-check-db-')), appsDir: APPS });
+// The JSON store Phiora keeps for tests: nothing of this machine's Postgres is touched.
+const phiora = createPhiora({ env: { PHI_QUIET: '1', PHI_SEED: '0', PHI_STORE: 'json' }, dataDir: mkdtempSync(join(tmpdir(), 'room-check-db-')), appsDir: APPS });
 await new Promise((ok) => phiora.server.listen(0, ok));
 const API = 'http://localhost:' + phiora.server.address().port;
 
@@ -83,6 +86,20 @@ let ana, ben;
 try {
   [ana, ben] = await Promise.all([browser(9431), browser(9432)]);
   await ana.go(ROOM); await ben.go(ROOM);
+
+  // A guest: what they wrote would reach nobody, so the room has no box for them, says to sign in where it would be,
+  // with Sign in beside that line, and offers no like. A members' app (`members: true`) shows a guest only its door.
+  const ready = data.members ? await ana.sees(words.members.signIn, 15) : await ana.sees(ASK, 15);
+  const box = await ana.run(`[...document.querySelectorAll('input, textarea')].some((x) => (x.getAttribute('aria-label') || x.placeholder || '').startsWith(${JSON.stringify(BOX)}))`);
+  const beside = await ana.run(`[...document.querySelectorAll('[role=status]')].find((x) => x.innerText.startsWith(${JSON.stringify(ASK)}))?.parentElement?.querySelector('button')?.innerText.trim()`);
+  const likes = await ana.run(`document.querySelectorAll('button[aria-label=${JSON.stringify(words.room.like)}]').length`);
+  if (data.members) step("a guest of a members' app meets its door: no box, no like", ready !== null && !box && likes === 0);
+  else {
+    step('a guest has no box, only a line to sign in with Sign in beside it', ready !== null && !box && beside === words.account.signIn, 'beside: ' + beside);
+    step('and no message offers a guest a like', likes === 0, likes + ' likes');
+  }
+  await ana.shot(ROOM + '-guest');
+
   const a = await ana.api('POST', '/auth/register', { handle: 'ana.check', name: 'Ana Check', password: 'correct-horse' });
   const b = await ben.api('POST', '/auth/register', { handle: 'ben.check', name: 'Ben Check', password: 'correct-horse' });
   step('two accounts, one in each browser', a.status === 200 && b.status === 200 && a.body.id !== b.body.id);

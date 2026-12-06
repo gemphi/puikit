@@ -1,12 +1,13 @@
 import React from 'react';
 import { Button, ChatBubble, ChatComposer, Divider, Input, Link, Pressable, Stack, Tag, Text } from '@pui/components';
-import { Heart, Pin, PinOff, Reply, Search } from 'lucide-react';
+import { Heart, LogIn, Pin, PinOff, Reply, Search } from 'lucide-react';
 import type { ChatSuggestion } from '@pui/components';
 import { Said } from '../mention';
 import { PollMaker, PollView, type Poll } from '../poll';
 import { KeepMenu } from '../keep';
 import { useTyping } from '../typing';
 import { iconOf } from '../icons';
+import { openSignIn } from '../signin';
 import { Face, QUIET, isMe, type Member, type People } from '../people';
 import { markedOf, marksOf, messagesOf, type RoomLive } from '../room';
 import { Shot, type Seen } from './RoomShot';
@@ -69,7 +70,8 @@ export const RoomStream: React.FC<{
   link?: string;
   /** The room's id, whether the viewer may write and pin in it (`role.tsx`), and what the composer offers for `@`. */
   room?: string; canWrite?: boolean; canPin?: boolean; suggest?: (word: string) => ChatSuggestion[];
-  /** Nobody is signed in: writing waits for an account. */
+  /** Nobody is signed in and Phiora is there: writing, liking, pinning and voting wait for an account, since what a
+   *  guest did would reach nobody. Where the composer would be, one line says so, with Sign in beside it. */
   signIn?: boolean;
 }> = ({ file, label, topic, message, live, store, mine, onWho, find = null, onFind, lead, link, room = '', canWrite = true, canPin = true, suggest, signIn }) => {
   const { all, pinned, pin } = useMessages(message, live);
@@ -96,21 +98,21 @@ export const RoomStream: React.FC<{
         name={kept ? <>{nameOf(x.by)} <Pin size={11} aria-label={W.pinned} /></> : nameOf(x.by)}
         avatar={<Pressable aria-label={say(W.open, 'name', m?.name ?? '')} tabIndex={follows ? -1 : undefined} onClick={() => onWho(x.by)}><Face file={file} m={m} /></Pressable>}
         quote={q ? <Line file={file} x={q} name={nameOf(q.by)} label={say(W.seek, 'name', nameOf(q.by))} onClick={() => seek(store, q.id)} /> : undefined}
-        actions={<>
+        actions={signIn ? undefined : <>
           <Button variant="icon" aria-label={W.reply} title={W.reply} aria-pressed={answer === x.id} onClick={() => setAnswer(answer === x.id ? null : x.id)}><Reply size={15} /></Button>
           <Button variant="icon" aria-label={W.like} title={W.like} aria-pressed={gave(x.id, 'heart')} onClick={() => give(x.id, 'heart')}><Heart size={15} /></Button>
         </>}
         more={<Stack direction="column" gap={2}>
-          {canPin && <Button variant="glass" iconLeft={kept ? PinOff : Pin} onClick={() => pin(x)}>{kept ? W.unpin : W.pin}</Button>}
+          {canPin && !signIn && <Button variant="glass" iconLeft={kept ? PinOff : Pin} onClick={() => pin(x)}>{kept ? W.unpin : W.pin}</Button>}
           <KeepMenu store={store} room={room} label={label} id={x.id} name={nameOf(x.by)} text={x.text ?? x.poll?.question ?? W.media} />
         </Stack>}>
         <Stack direction="column" gap={2}>
           {x.text && <Said text={x.text} file={file} onWho={onWho} />}
-          {x.poll && <PollView poll={x.poll} vote={markedOf(live.live, x.id).vote} onPick={(pick) => void live.vote(x.id, pick)} />}
+          {x.poll && <PollView poll={x.poll} vote={markedOf(live.live, x.id).vote} onPick={(pick) => (signIn ? openSignIn() : void live.vote(x.id, pick))} />}
           {x.image?.length ? <Shot list={x.image} alt={nameOf(x.by)} all={seen} label={say(words.view.room, 'room', label)} /> : null}
           {marks.length ? (
             <Stack direction="row" gap={1} wrap>
-              {marks.map((k) => <Button key={k.icon} variant="glass" iconLeft={iconOf(k.icon)} aria-pressed={k.on} onClick={() => give(x.id, k.icon)}>{k.n}</Button>)}
+              {marks.map((k) => <Button key={k.icon} variant="glass" iconLeft={iconOf(k.icon)} aria-pressed={k.on} disabled={signIn} onClick={() => give(x.id, k.icon)}>{k.n}</Button>)}
             </Stack>) : null}
         </Stack>
       </ChatBubble>
@@ -138,7 +140,11 @@ export const RoomStream: React.FC<{
         {answered && <Stack direction="row"><Tag icon={<Reply size={12} />} onRemove={() => setAnswer(null)}>{say(W.answer, 'name', nameOf(answered.by))}</Tag></Stack>}
         {typing.said && <Text size="xs" intent="muted" role="status">{typing.said}</Text>}
         {live.refused && <Text size="xs" intent="danger" role="status">{talk.room.refused.replace('{why}', live.refused)}</Text>}
-        {signIn ? <Text size="sm" intent="muted" role="status">{talk.room.signIn.replace('{room}', label)}</Text> : canWrite
+        {signIn ? (
+          <Stack direction="row" gap={2} align="center" wrap>
+            <Text size="sm" intent="muted" role="status">{talk.room.signIn.replace('{room}', label)}</Text>
+            <Button variant="glass" size="sm" iconLeft={LogIn} onClick={openSignIn}>{words.account.signIn}</Button>
+          </Stack>) : canWrite
           ? <ChatComposer onSend={(text) => send(text)} placeholder={say(W.write, 'room', label)} onDraft={typing.poke} suggest={suggest} suggestLabel={talk.mention.list}
               tools={<PollMaker onPost={(poll) => send('', poll)} />} />
           : <Text size="sm" intent="muted" role="status">{talk.role.readOnly.replace('{room}', label)}</Text>}
