@@ -124,6 +124,12 @@ export const goOf = (go: string): Go => {
 /** MARKS: what one person marked while the screens are open (a like, a follow), by record and field. A record is told
  *  by Phiora's id, else by its own words. */
 export type Marks = Record<string, boolean>;
+/** What a mark names: `<field>` of the record the press stands on (no kind), or `<kind>.<field>` of the one the screen
+ *  is about. */
+export const markOf = (value: string) => {
+  const dot = value.indexOf('.');
+  return dot < 0 ? { kind: '', field: value } : { kind: value.slice(0, dot), field: value.slice(dot + 1) };
+};
 export const markKey = (rec: Rec, field: string) => (rec.id || [rec.kind, rec.name, rec.note, rec.text ?? ''].join('|')) + '#' + field;
 /** A record as the person sees it: each field they marked, where it is a number, one more. */
 export const seen = (rec: Rec, marks: Marks): Rec => {

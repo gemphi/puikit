@@ -1,6 +1,6 @@
 import React from 'react';
 import { APPS, assetUrl } from './data';
-import { fill, goOf, isPicture, markKey, partsOf, rowsOf, seen, stepAt, stepsOf, type Marks, type Part, type Rec, type Screens } from './screen';
+import { fill, goOf, isPicture, markKey, markOf, partsOf, rowsOf, seen, stepAt, stepsOf, type Marks, type Part, type Rec, type Screens } from './screen';
 import words from './words.json';
 
 /**
@@ -57,9 +57,9 @@ const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p,
   const g = goOf(go);
   const onPress = g.to !== 'none' ? () => h.press(go, screen, rec) : undefined;
   // A press that marks is on while its record is marked: `mark:<field>` on a list's row, `mark:<kind>.<field>` elsewhere.
-  const [kind, field] = g.to === 'mark' ? (g.value.includes('.') ? g.value.split('.') : ['', g.value]) : ['', ''];
-  const marked = g.to === 'mark' ? (kind ? h.about(kind) : rec) : undefined;
-  const on = !!marked && !!h.marks[markKey(marked, field)];
+  const mark = g.to === 'mark' ? markOf(g.value) : undefined;
+  const marked = mark && (mark.kind ? h.about(mark.kind) : rec);
+  const on = !!mark && !!marked && !!h.marks[markKey(marked, mark.field)];
   if (PRESSED.has(p.part)) return <button type="button" className={p.part + (on ? ' on' : '')} aria-pressed={g.to === 'mark' ? on : undefined} disabled={h.busy && p.part === 'button'} onClick={onPress}>{value}</button>;
   if (p.part.startsWith('nav:')) return (
     // The app's main places, one row; the one you are in is filled.
