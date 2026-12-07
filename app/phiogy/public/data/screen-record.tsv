@@ -56,10 +56,19 @@ nav	Feed	-	feed
 nav	Reels	-	reels
 nav	Hosts	-	hosts
 nav	You	-	profile
-post	Nova Gitt	Spark Show - 2 h	post	initial=N	picture=Picture	text=The stage plan is up in Show and tell.	likes=128	comments=14
-post	Wren Calloway	Lava City - 5 h	post	initial=W	picture=Picture	text=Come for the Spark show, staying for the worlds.	likes=64	comments=9
+post	Nova Gitt	Spark Show - 2 h	post	initial=N	picture=phiegg:home/scene/crew-close-up.webp	text=The stage plan is up in Show and tell.	likes=128	comments=14
+post	Wren Calloway	Lava City - 5 h	post	initial=W	picture=phiegg:world/lava-city/view/close-up-4-1280.webp	text=Come for the Spark show, staying for the worlds.	likes=64	comments=9
+post	Kairo Finch	Loon City - 6 h	post	initial=K	picture=phiegg:world/loon-city/view/close-up-1-1280.webp	text=First lap round the Loon City canals. The water is done, the bridges are next.	likes=912	comments=64
+post	Mina Okoro	Bold Pups - 1 d	post	initial=M	picture=phiegg:world/bozo-city/view/close-up-1-1280.webp	text=Gold on gold. The Bold Pups ball had a dress code and nobody missed it.	likes=3920	comments=241
+post	Lora Vale	Lora Land - 1 d	post	initial=L	picture=phiegg:world/loon-city/view/close-up-3-1280.webp	text=Built these stairs three times. The third set finally goes somewhere.	likes=563	comments=17
+post	Sol Adeyemi	Roid City - 2 d	post	initial=S	picture=phiegg:world/roid-city/view/close-up-4-1280.webp	text=Roid City traffic stares right back at you.	likes=763	comments=20
 comment	Mina Okoro	See you there at five.	-	initial=M
 comment	Lora Vale	Bringing the whole room.	-	initial=L
+reel	Lora Vale	Dancing in Lava City	-	initial=L	picture=phiegg:world/lava-city/view/close-up-4-1280.webp	likes=2.4k	comments=86
+reel	Kairo Finch	A lap round the Loon City canals	-	initial=K	picture=phiegg:world/loon-city/view/close-up-1-1280.webp	likes=912	comments=64
+reel	Mina Okoro	Gold on gold at the Bold Pups ball	-	initial=M	picture=phiegg:world/bozo-city/view/close-up-1-1280.webp	likes=763	comments=20
+reel	Nova Gitt	Opening night at the Spark Show	-	initial=N	picture=phiegg:home/scene/crew-close-up.webp	likes=128	comments=14
+reel	Sol Adeyemi	Roid City traffic stares back	-	initial=S	picture=phiegg:world/roid-city/view/close-up-4-1280.webp	likes=96	comments=7
 host	Spark Show	1.2k members	host	initial=S
 host	Lava City	860 members	host	initial=L
 host	Bold Pups	412 members	host	initial=B

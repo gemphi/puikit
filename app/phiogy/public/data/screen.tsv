@@ -115,7 +115,7 @@ row:post	who	middle	note	{note}	-
 row:post	who	end	quiet	›	post
 row:post	pic	middle	media	{picture}	-
 row:post	say	middle	say	{text}	-
-row:post	acts	start	quiet	Like {likes}	-
+row:post	acts	start	quiet	Like {likes}	mark:likes
 row:post	acts	middle	quiet	Comment {comments}	post
 row:post	acts	end	quiet	Share	-
 post	top	start	back	‹	back
@@ -123,10 +123,10 @@ post	top	middle	title	Post	-
 post	who	start	picture	{post.initial}	-
 post	who	middle	name	{post.name}	-
 post	who	middle	note	{post.note}	-
-post	who	end	small	Follow	-
+post	who	end	small	Follow	mark:post.follow
 post	pic	middle	media	{post.picture}	-
 post	say	middle	say	{post.text}	-
-post	acts	start	quiet	Like {post.likes}	-
+post	acts	start	quiet	Like {post.likes}	mark:post.likes
 post	acts	end	quiet	Share	-
 post	talk	middle	note	Comments	-
 post	talk	middle	list:comment	-	-
@@ -143,15 +143,16 @@ compose	pic	middle	quiet	Add a picture	-
 compose	space	middle	space	-	-
 compose	foot	middle	button	Post	feed
 reels	top	start	title	Reels	-
-reels	reel	middle	reel	A reel plays here	-
-reels	who	start	picture	L	-
-reels	who	middle	name	Lora Vale	-
-reels	who	middle	note	Dancing in Lava City	-
-reels	who	end	small	Follow	-
-reels	acts	start	quiet	Like 2.4k	-
-reels	acts	middle	quiet	Comment 86	-
-reels	acts	end	quiet	Share	-
+reels	reels	middle	list:reel	-	-
 reels	foot	middle	nav:nav	-	-
+row:reel	reel	middle	reel	{picture}	-
+row:reel	who	start	picture	{initial}	-
+row:reel	who	middle	name	{name}	-
+row:reel	who	middle	note	{note}	-
+row:reel	who	end	small	Follow	mark:follow
+row:reel	acts	start	quiet	Like {likes}	mark:likes
+row:reel	acts	middle	quiet	Comment {comments}	-
+row:reel	acts	end	quiet	Share	-
 hosts	top	start	title	Hosts	-
 hosts	top	end	picture	{me.initial}	profile
 hosts	search	middle	field	Search	-

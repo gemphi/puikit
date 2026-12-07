@@ -13,8 +13,10 @@ import { appBase } from './data';
  *                           go, then each field as key=<words with {field} filled from Phiora's record>
  * The rules are the plain-blue board's (its README): a list repeats `row:<kind>` once a record, `{field}` is filled from
  * the record, a `step` part names a flow (a kind whose records are its steps, in order), `<screen>@<mode>` is a screen's
- * version for a layout mode, a go is a screen, `back`, `mode:<mode>` or `surface:<surface>`, and parts that share a row
- * name are one region.
+ * version for a layout mode, a go is a screen, `back`, `mode:<mode>`, `surface:<surface>` or `mark:<field>`, and parts
+ * that share a row name are one region. `mark:<field>` is a press that marks the record it stands on and, pressed
+ * again, unmarks it (a like, a follow): a field that is a number moves by one while it is marked. On a screen about a
+ * record, not a list's row, it names the kind too: `mark:<kind>.<field>`.
  */
 export type Part = { screen: string; row: string; place: string; part: string; value: string; go: string };
 export type Rec = { kind: string; name: string; note: string; go: string } & Record<string, string>;
@@ -108,13 +110,25 @@ export const partsOf = (s: Screens, screen: string) => s.parts.filter((p) => p.s
 /** A screen with the brand on it is a cover: the lunch box shut. */
 export const isCover = (s: Screens, screen: string) => s.parts.some((p) => p.screen === screen && p.part === 'logo');
 
-/** What a go is: nothing, back, a mode or a surface picked, a file to open, or a screen. */
-export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode' | 'surface' | 'link'; value: string } | { to: 'screen'; value: string };
+/** What a go is: nothing, back, a mode or a surface picked, a file to open, a record marked, or a screen. */
+export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode' | 'surface' | 'link' | 'mark'; value: string } | { to: 'screen'; value: string };
 export const goOf = (go: string): Go => {
   if (!go || go === '-') return { to: 'none' };
   if (go === 'back') return { to: 'back' };
   const at = go.indexOf(':');
   const [form, value] = at < 0 ? [go, undefined] : [go.slice(0, at), go.slice(at + 1)];
-  if (value !== undefined && (form === 'mode' || form === 'surface' || form === 'link')) return { to: form, value };
+  if (value !== undefined && (form === 'mode' || form === 'surface' || form === 'link' || form === 'mark')) return { to: form, value };
   return { to: 'screen', value: go };
 };
+
+/** MARKS: what one person marked while the screens are open (a like, a follow), by record and field. A record is told
+ *  by Phiora's id, else by its own words. */
+export type Marks = Record<string, boolean>;
+export const markKey = (rec: Rec, field: string) => (rec.id || [rec.kind, rec.name, rec.note, rec.text ?? ''].join('|')) + '#' + field;
+/** A record as the person sees it: each field they marked, where it is a number, one more. */
+export const seen = (rec: Rec, marks: Marks): Rec => {
+  const mine = Object.keys(rec).filter((k) => marks[markKey(rec, k)] && /^\d+$/.test(rec[k]));
+  return mine.length ? { ...rec, ...Object.fromEntries(mine.map((k) => [k, String(Number(rec[k]) + 1)])) } : rec;
+};
+/** A picture a part's value names (an art reference, by how its name ends), which a media or a reel part shows. */
+export const isPicture = (value: string) => /\.(webp|png|jpe?g|avif|gif|svg)$/i.test(value);
