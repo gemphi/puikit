@@ -2,7 +2,7 @@ import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
 import { hrefOf } from './address';
 import { useMe } from './auth';
-import { flowHead, flowOf, goOf, isCover, markKey, MODES, partsOf, screenNames, SURFACES, version, type Marks, type Rec, type Screens } from './screen';
+import { flowHead, flowOf, goOf, isCover, markKey, markOf, MODES, partsOf, screenNames, SURFACES, version, type Marks, type Rec, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
 import words from './words.json';
@@ -79,7 +79,7 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (g.to === 'surface') return setSurface(g.value);
     // A mark is put on the record the press stands on, or the one the screen is about, and taken off by the next.
     if (g.to === 'mark') {
-      const [kind, field] = g.value.includes('.') ? g.value.split('.') : ['', g.value];
+      const { kind, field } = markOf(g.value);
       const on = kind ? about(kind) : rec;
       if (on) setMarks((m) => ({ ...m, [markKey(on, field)]: !m[markKey(on, field)] }));
       return;
