@@ -1,7 +1,7 @@
 {
- "_": "phiogy.com's docs centre (phi-kit module/help.tsx, the help centre's shape): how Phiogy is set up and run, and the server underneath.",
- "title": "Phiogy docs",
- "lead": "How Phiogy is set up and run: the Windows app, Phiogy in your browser, and the server underneath. Search, or pick an area.",
+ "_": "phiogy.com's docs centre (phi-kit module/help.tsx, the help centre's shape): how phiogy is set up and run, and the server underneath.",
+ "title": "phiogy docs",
+ "lead": "How phiogy is set up and run: the Windows app, phiogy in your browser, and the server underneath. Search, or pick an area.",
  "find": "Search the docs",
  "unfound": "Nothing in the docs holds that. Try fewer words.",
  "articles": "{n} articles",
@@ -24,8 +24,8 @@
   "Fifteen articles",
   "Sixteen articles"
  ],
- "open": "Open it in Phiogy",
- "desk": "In Phiogy for Windows",
+ "open": "Open it in phiogy",
+ "desk": "In phiogy for Windows",
  "back": "Docs",
  "steps": "How",
  "related": "More in {section}",
@@ -40,7 +40,7 @@
  "category": [
   {
    "id": "get",
-   "label": "Get Phiogy",
+   "label": "Get phiogy",
    "lead": "On your desk or in your browser.",
    "section": [
     "desk",
@@ -62,19 +62,19 @@
  "section": [
   {
    "id": "desk",
-   "label": "Phiogy for Windows",
+   "label": "phiogy for Windows",
    "icon": "cdn:phiogy/icon/monitor.svg",
    "lead": "The Windows app: what it needs, how to download and open it, and where it connects.",
    "article": [
     {
      "id": "need",
      "title": "What it needs",
-     "lead": "Phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
+     "lead": "phiogy for Windows runs on Windows 10 or 11 with a graphics card that has DirectX 11. It is one folder: nothing is installed.",
      "step": [
       "Windows 10 or Windows 11.",
-      "A graphics card with DirectX 11: Phiogy draws its window with it.",
-      "An internet connection. The window meets the same server as the web Phiogy, over HTTPS.",
-      "Room for one folder. phiogy-windows.zip unpacks to a Phiogy folder with phiogy.exe, README.txt and an asset folder.",
+      "A graphics card with DirectX 11: phiogy draws its window with it.",
+      "An internet connection. The window meets the same server as the web phiogy, over HTTPS.",
+      "Room for one folder. phiogy-windows.zip unpacks to a phiogy folder with phiogy.exe, README.txt and an asset folder.",
       "No installer. You open phiogy.exe where it is.",
       "A microphone, a camera and speakers, only if you want calls. They are used only while you are in a call."
      ],
@@ -84,21 +84,21 @@
        "list": [
         "phiogy.exe: the program.",
         "README.txt: a short note on how to open it.",
-        "asset: Phiogy's icons, the Once City art and the shapes it draws. Keep this folder beside phiogy.exe."
+        "asset: phiogy's icons, the Once City art and the shapes it draws. Keep this folder beside phiogy.exe."
        ]
       },
       {
        "head": "What it keeps on your PC",
        "text": [
         "Your account, rooms and messages live on the server, not on the PC.",
-        "What you choose in the window, such as the look and the room that was open, is kept in a phiogy folder in %APPDATA%. Pictures fetched from the server are kept in a Phiogy folder in %LOCALAPPDATA%, so each one is downloaded once.",
-        "To remove Phiogy, close it and delete its folder. Delete those two folders as well if you want nothing of it left behind."
+        "What you choose in the window, such as the look and the room that was open, is kept in a phiogy folder in %APPDATA%. Pictures fetched from the server are kept in a phiogy folder in %LOCALAPPDATA%, so each one is downloaded once.",
+        "To remove phiogy, close it and delete its folder. Delete those two folders as well if you want nothing of it left behind."
        ]
       },
       {
        "head": "Not on Windows?",
        "text": [
-        "Windows is the only desktop build so far. On a Mac or any other computer, Phiogy in your browser has the same hosts, rooms and calls."
+        "Windows is the only desktop build so far. On a Mac or any other computer, phiogy in your browser has the same hosts, rooms and calls."
        ]
       }
      ]
@@ -108,13 +108,13 @@
      "title": "Download and open it",
      "lead": "Download one zip, unpack it and open phiogy.exe. Windows warns you the first time, because the program is not signed yet.",
      "step": [
-      "Phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder.",
-      "Right-click the zip, choose Extract All, and pick where the Phiogy folder should live, for example Documents.",
-      "Open the Phiogy folder and double-click phiogy.exe.",
+      "phiogy for Windows is for approved members of Phiegg. Once an administrator has invited or approved you, sign in on phiogy.com/download and press Download for Windows. It saves phiogy-windows.zip to your Downloads folder.",
+      "Right-click the zip, choose Extract All, and pick where the phiogy folder should live, for example Documents.",
+      "Open the phiogy folder and double-click phiogy.exe.",
       "If Windows SmartScreen shows \"Windows protected your PC\", press More info, check that the app is phiogy.exe, then press Run anyway.",
       "After Run anyway, the window opens in front of your other windows within a few seconds, at the sign-in page.",
       "Press the user button at the foot of the bar on the left. Account opens as a drawer at the right: sign in with your Phi handle and password, or make an account. Until then you are a guest.",
-      "To update, download the new zip and put its Phiogy folder in place of the old one. Your choices stay, because they are kept in your own user folders."
+      "To update, download the new zip and put its phiogy folder in place of the old one. Your choices stay, because they are kept in your own user folders."
      ],
      "part": [
       {
@@ -143,19 +143,19 @@
     {
      "id": "where",
      "title": "Where it connects",
-     "lead": "Phiogy for Windows meets the same server as the web Phiogy, at phiegg.com, over HTTPS. Your account, hosts, rooms and calls are the same in the window and in the browser.",
+     "lead": "phiogy for Windows meets the same server as the web phiogy, at phiegg.com, over HTTPS. Your account, hosts, rooms and calls are the same in the window and in the browser.",
      "step": [
       "Accounts and data: phiegg.com/api. This is Phiora, the server under every Phi app.",
       "Calls: phiegg.com/wrt, the call line that introduces the people in a room's call.",
       "Pictures: phiegg.com/cdn, the media store, where each picture has its key.",
-      "Phiogy's hosts and rooms: asked of Phiora first, and read from the web Phiogy's own file under phiegg.com/phiogy/ when Phiora does not answer.",
+      "phiogy's hosts and rooms: asked of Phiora first, and read from the web phiogy's own file under phiegg.com/phiogy/ when Phiora does not answer.",
       "Every connection is HTTPS. The window checks the server's certificate against the certificates Windows trusts."
      ],
      "part": [
       {
        "head": "What the window asks Phiora",
        "list": [
-        "GET /app/phiogy: Phiogy's menus and pages, the same document the web Phiogy loads.",
+        "GET /app/phiogy: phiogy's menus and pages, the same document the web phiogy loads.",
         "GET /me: who you are. You are a guest until you sign in.",
         "GET and PUT /state/<name>: your own documents, such as whom you follow, the hosts you joined and made, your friends and your bag.",
         "GET /tree?kind=message: what was said in the rooms, asked again every few seconds so the window shows what others wrote.",
@@ -172,7 +172,7 @@
        "head": "Your own documents",
        "text": [
         "What you write, the marks you give, what you pin, whom you follow, the hosts you join and make, your friends, the shops you open and your bag are your own documents. They have the names the web pages give them, so a browser signed in as you sees the same.",
-        "Your profile in the window says whether the hosts and rooms came from Phiora or from the web Phiogy's file."
+        "Your profile in the window says whether the hosts and rooms came from Phiora or from the web phiogy's file."
        ]
       }
      ]
@@ -181,17 +181,17 @@
   },
   {
    "id": "web",
-   "label": "Phiogy in your browser",
+   "label": "phiogy in your browser",
    "icon": "cdn:phiogy/icon/flag.svg",
-   "lead": "Phiogy in any browser: rooms, calls, hosts and friends with nothing to install, on one Phi account.",
+   "lead": "phiogy in any browser: rooms, calls, hosts and friends with nothing to install, on one Phi account.",
    "article": [
     {
      "id": "open",
-     "title": "Open Phiogy in your browser",
-     "lead": "Go to phiogy.com and press Open Phiogy. The web Phiogy opens with your rooms, calls, hosts and friends, and there is nothing to download.",
+     "title": "Open phiogy in your browser",
+     "lead": "Go to phiogy.com and press Open phiogy. The web phiogy opens with your rooms, calls, hosts and friends, and there is nothing to download.",
      "step": [
-      "Go to phiogy.com and press Open Phiogy in the top bar, or anywhere else the page offers it.",
-      "The web Phiogy opens at phiogy.com, at the domain's root, as every app opens at its own.",
+      "Go to phiogy.com and press Open phiogy in the top bar, or anywhere else the page offers it.",
+      "The web phiogy opens at phiogy.com, at the domain's root, as every app opens at its own.",
       "You arrive as a guest. You can look around at once, and what you do is kept for this browser.",
       "Press Sign in to use your Phi account, or make one. A guest who makes an account keeps what they did as a guest.",
       "Open a room to write in it, or a voice room to talk.",
@@ -216,7 +216,7 @@
       {
        "head": "The same as the Windows app",
        "text": [
-        "The web Phiogy and Phiogy for Windows share one server. A host, a room or a call is the same in both, and one call can have people in the browser and in the window."
+        "The web phiogy and phiogy for Windows share one server. A host, a room or a call is the same in both, and one call can have people in the browser and in the window."
        ]
       }
      ]
@@ -224,7 +224,7 @@
     {
      "id": "account",
      "title": "Your Phi account",
-     "lead": "One account opens every Phi app and site: Phiogy, Phiegg, Phipad, Phisum, the world sites and the rest. You sign in on phiogy.com, and every other site is handed the sign-in.",
+     "lead": "One account opens every Phi app and site: phiogy, Phiegg, Phipad, Phisum, the world sites and the rest. You sign in on phiogy.com, and every other site is handed the sign-in.",
      "step": [
       "Press Sign in on any Phi site. On phiogy.com the account window opens where you are. On another site you go to phiogy.com, sign in, and come straight back, signed in there too.",
       "To make an account, choose a handle, a name and a password.",
@@ -260,9 +260,9 @@
     {
      "id": "mac",
      "title": "On a Mac",
-     "lead": "There is no Mac app yet. On a Mac, use Phiogy in your browser: the same account, hosts, rooms and calls.",
+     "lead": "There is no Mac app yet. On a Mac, use phiogy in your browser: the same account, hosts, rooms and calls.",
      "step": [
-      "Go to phiogy.com and press Open Phiogy.",
+      "Go to phiogy.com and press Open phiogy.",
       "Sign in with your Phi account, the same one as on Windows and on the web.",
       "Keep phiogy.com as a bookmark to open it in one step.",
       "To call, allow the browser to use the microphone and camera when it asks. If macOS has blocked them, turn them on for your browser in System Settings, under Privacy & Security.",
@@ -272,7 +272,7 @@
       {
        "head": "Why there is no Mac app yet",
        "text": [
-        "Phiogy for Windows is a native program. A Mac build has to be made on a Mac, then signed and notarised with an Apple Developer ID so that other Macs will open it. Neither has been done yet.",
+        "phiogy for Windows is a native program. A Mac build has to be made on a Mac, then signed and notarised with an Apple Developer ID so that other Macs will open it. Neither has been done yet.",
         "Until then nothing is lost by using the browser: your account and everything in it live on the server, not in the app."
        ]
       },
@@ -297,7 +297,7 @@
     {
      "id": "phiora",
      "title": "Phiora",
-     "lead": "Phiora is the one API and database under every Phi app. Phiogy, Phiegg, Phipad and the world sites all read and write through it, so an account, a record or a room is the same everywhere.",
+     "lead": "Phiora is the one API and database under every Phi app. phiogy, Phiegg, Phipad and the world sites all read and write through it, so an account, a record or a room is the same everywhere.",
      "step": [
       "Each site reaches Phiora at its own /api, such as phiogy.com/api or phiegg.com/api, so its requests stay on the same site and carry the session cookie. ora.phiegg.com answers the same API at its root, for tools and scripts.",
       "Phiora is one Node server, app/phiora-server/src/server.mjs, on port 4300 unless PORT says otherwise. It needs Node 22.5 or later.",
@@ -453,7 +453,7 @@
         "views: the pages by id, each { title, sub, blocks }.",
         "bare and width: a site with no app menu, such as phiogy.com, and the width of its column.",
         "top and foot: blocks round every page of a bare site, written once.",
-        "people, host, shop, direct, robot, side and profile: the app parts Phiogy and Phiegg use, each naming a file or a setting."
+        "people, host, shop, direct, robot, side and profile: the app parts phiogy and Phiegg use, each naming a file or a setting."
        ]
       },
       {
@@ -596,7 +596,7 @@
       {
        "head": "The Windows window as a caller",
        "text": [
-        "Phiogy for Windows joins a call over the same line, as a page does, so browsers and the window meet in one call. When both offer at once, the browser gives way to the window."
+        "phiogy for Windows joins a call over the same line, as a page does, so browsers and the window meet in one call. When both offer at once, the browser gives way to the window."
        ]
       }
      ]
@@ -604,7 +604,7 @@
     {
      "id": "line",
      "title": "The call line",
-     "lead": "The call line is two routes for each room. Phiora answers them itself, or passes every request to Phiogy's line in Rust, which speaks the same routes.",
+     "lead": "The call line is two routes for each room. Phiora answers them itself, or passes every request to phiogy's line in Rust, which speaks the same routes.",
      "step": [
       "GET /call/<app>/<room>?peer=<id>: the room's line, a text/event-stream. A peer id is 8 to 64 letters, digits, underscores or dashes.",
       "Its first event is { roster: [{ peer, name, handle }], ice }. Then come a new roster whenever someone joins or leaves, { from, signal } for each signal sent to this peer, and { typing: { peer, name, handle, on } } when another page is writing.",
@@ -616,7 +616,7 @@
      ],
      "part": [
       {
-       "head": "Phiogy's line",
+       "head": "phiogy's line",
        "text": [
         "With PHI_CALL_LINE (the line's address, such as http://localhost:4310) and PHI_CALL_KEY (a word the two share) both set, Phiora keeps no rooms of its own. It passes each /call request on, saying who the page belongs to in the heads x-phi-key, x-phi-user, x-phi-name and x-phi-handle, and passes back only the content-type, cache-control and x-accel-buffering heads. When the line does not answer, the page gets 502 no_line.",
         "With either setting unset, Phiora's own rooms are used."
@@ -640,7 +640,7 @@
      "step": [
       "Set PHI_CALL_ICE to a JSON list of RTCIceServer objects: urls, and a username and credential where the server needs them.",
       "Phiora hands the list to every page in the first event of a room's line, and each page gives it to its RTCPeerConnection.",
-      "With Phiogy's line in front, give the list to the line: it reads PHI_CALL_ICE, else the rows of its data/ice.tsv (urls, username, credential).",
+      "With phiogy's line in front, give the list to the line: it reads PHI_CALL_ICE, else the rows of its data/ice.tsv (urls, username, credential).",
       "With no list, a call reaches the same machine and the same network only.",
       "A STUN server lets callers learn their public address and connect directly where their networks allow it.",
       "A TURN server relays the sound and picture where two callers cannot reach each other, such as behind strict routers or on phone networks."
@@ -671,19 +671,19 @@
   },
   {
    "id": "android",
-   "label": "Phiogy for Android (test build)",
+   "label": "phiogy for Android (test build)",
    "icon": "cdn:phiogy/icon/phone.svg",
-   "lead": "The test build of Phiogy for Android phones: where to get it, how to put it on a phone, and what it can do so far.",
+   "lead": "The test build of phiogy for Android phones: where to get it, how to put it on a phone, and what it can do so far.",
    "article": [
     {
      "id": "install",
      "title": "Install the test build",
-     "lead": "Phiogy for Android is a test build, not in an app store yet. It is one file, phiogy.apk, put on the phone by hand.",
+     "lead": "phiogy for Android is a test build, not in an app store yet. It is one file, phiogy.apk, put on the phone by hand.",
      "step": [
       "On the phone, open the download below in its browser.",
       "Open the downloaded phiogy.apk. Android asks whether the browser may install apps: allow it for this once.",
       "Press Install. If the phone warns about an app from outside the store, choose to install it anyway.",
-      "Open Phiogy. It shows its blue start screen, then Sign in to Phiogy.",
+      "Open phiogy. It shows its blue start screen, then Sign in to phiogy.",
       "Sign in with your handle and password, as on phiogy.com."
      ],
      "part": [
@@ -704,7 +704,7 @@
        "list": [
         "Android 8 or later, with Vulkan graphics (most phones since 2017).",
         "An internet connection: the phone meets the same server as phiogy.com, over HTTPS.",
-        "An account that is let in, as for the web Phiogy."
+        "An account that is let in, as for the web phiogy."
        ]
       }
      ]
@@ -712,7 +712,7 @@
     {
      "id": "state",
      "title": "What works and what does not yet",
-     "lead": "The same Phiogy as on the desk and the web, laid out for a phone. Some things a phone does are still to come.",
+     "lead": "The same phiogy as on the desk and the web, laid out for a phone. Some things a phone does are still to come.",
      "step": [
       "Rooms, messages, hosts, shops, the library, your account and friends.",
       "Typing: the keyboard opens when you press a field, and every letter arrives.",
@@ -726,14 +726,14 @@
        "list": [
         "Copying and pasting text.",
         "Opening a saved file in its own app.",
-        "Phiogy for iPhone.",
+        "phiogy for iPhone.",
         "A build in an app store."
        ]
       },
       {
        "head": "When something goes wrong",
        "text": [
-        "Close Phiogy from the recent apps and open it again. If it still goes wrong, tell the team in the Lobby what you pressed and what you saw."
+        "Close phiogy from the recent apps and open it again. If it still goes wrong, tell the team in the Lobby what you pressed and what you saw."
        ]
       }
      ]

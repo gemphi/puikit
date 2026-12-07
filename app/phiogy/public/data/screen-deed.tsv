@@ -1,0 +1,11 @@
+# What a press does before it moves on (phi-kit screen-deed.ts): screen, the go of the press, the deed. A deed that
+# fails keeps the screen and says why under its field; one that lets the person in leaves for the app's home, or, for
+# one not let in yet, for where they stand.
+#   code.ask   ask Phione for a code to the screen's field (a username, an email, a handle)
+#   code.take  sign in with the code; an account it made goes on to its name, a member is in
+#   profile    the name the account goes by (its handle kept)
+#   settle     in: who and where the person stands, read again
+signin	code	code.ask
+code	name	code.take
+name	preview	profile
+confirm	home	settle

@@ -100,3 +100,26 @@ test('a handle is made from an address', async () => {
   assert.equal(await handleFrom('ab@example.com', taken(new Set())), 'member');
   assert.equal(await handleFrom('_sam@example.com', taken(new Set(['sam', 'sam2']))), 'sam3');
 });
+
+test('joining: the account a code made takes the name and handle the person gives; a taken handle is refused', async () => {
+  const phione = await fakePhione();
+  const { phiora, client } = await start({ PHI_AUTH: phione.at, PHI_MAIL_KEY: 'shared-word' });
+  try {
+    const c = await client();
+    assert.equal((await c('POST', '/auth/profile', { name: 'Ada', handle: 'ada.vale' })).status, 401, 'a guest has no account to name');
+    await c('POST', '/auth/code', { login: 'ada@example.com' });
+    const made = await c('POST', '/auth/code/take', { login: 'ada@example.com', code: phione.code.get('ada@example.com') });
+    assert.deepEqual([made.status, made.body.new, made.body.handle], [200, true, 'ada']);
+    assert.equal((await c('POST', '/auth/profile', { name: 'Ada Vale', handle: 'noor.hale' })).status, 409, 'a seeded member has that handle');
+    assert.equal((await c('POST', '/auth/profile', { name: 'Ada Vale', handle: 'a' })).status, 400);
+    assert.equal((await c('POST', '/auth/profile', { name: '', handle: 'ada.vale' })).status, 400);
+    const named = await c('POST', '/auth/profile', { name: 'Ada Vale', handle: '@Ada.Vale' });
+    assert.deepEqual([named.status, named.body.name, named.body.handle], [200, 'Ada Vale', 'ada.vale']);
+    assert.deepEqual([(await c('GET', '/me')).body.name, (await c('GET', '/me')).body.handle], ['Ada Vale', 'ada.vale']);
+    // Another account cannot take it now.
+    const other = await client();
+    await other('POST', '/auth/code', { login: 'bea@example.com' });
+    await other('POST', '/auth/code/take', { login: 'bea@example.com', code: phione.code.get('bea@example.com') });
+    assert.equal((await other('POST', '/auth/profile', { name: 'Bea', handle: 'ada.vale' })).status, 409);
+  } finally { phiora.server.close(); phione.server.close(); }
+});

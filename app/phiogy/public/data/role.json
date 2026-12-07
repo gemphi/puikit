@@ -1,5 +1,5 @@
 {
-  "_": "How Phiogy's hosts are governed (phi-kit role.tsx): the role everyone holds, the roles a host with none of its own starts with (one the viewer makes), each host's owner, roles, who holds which, and the rooms only some roles see, write, call or pin in. The page an invite link opens is `invite` (invite.tsx). Written by hand; server.py names this file in room.json.",
+  "_": "How phiogy's hosts are governed (phi-kit role.tsx): the role everyone holds, the roles a host with none of its own starts with (one the viewer makes), each host's owner, roles, who holds which, and the rooms only some roles see, write, call or pin in. The page an invite link opens is `invite` (invite.tsx). Written by hand; server.py names this file in room.json.",
   "everyone": "everyone",
   "invite": "invite",
   "default": [

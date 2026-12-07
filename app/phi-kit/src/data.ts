@@ -9,7 +9,15 @@ export type AppMeta = { look?: string; mode?: 'light' | 'dark'; /** The face the
   /** The app's logo face, for its name in the brand alone (a family in world-fonts.css). */
   logo?: string;
   /** The domain whose root is this app (phiogy.com): there the address has no /<key>/ of its own. */
-  domain?: string; key: string; name: string; tagline: string; desc: string; color: string; port: number; built: boolean; config?: boolean; icon: IconPath[] };
+  domain?: string;
+  /** The app wears its one look and nothing else (plain.ts): no theme, mode or surface picked, worn or saved changes it. */
+  lock?: boolean;
+  /** The app draws screens from data (screen.ts): where a visitor starts, where one waiting to be let in stands, and
+   *  where one who is in lands. */
+  screens?: { start: string; kept: string; home: string };
+  /** The app's wordmark, drawn from its face by script (never by hand): the paths of its letters and their depth. */
+  wordmark?: { viewBox: string; path: { fill: string; d: string }[] };
+  key: string; name: string; tagline: string; desc: string; color: string; port: number; built: boolean; config?: boolean; icon: IconPath[] };
 export type NavItem = { id: string; label: string; icon: string; /** A person of the app (an id in its `people` file): the entry shows their picture and presence in place of the icon. */ who?: string;
   /** A heading over its `items` (a space's text and voice rooms): it folds them and is no page. */ head?: boolean;
   /** A room of the `people` file (a voice room): who is in it shows folded under the entry. */ crowd?: string;

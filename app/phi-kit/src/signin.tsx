@@ -10,8 +10,9 @@
 import React from 'react';
 import { AccountDialog } from './AccountDialog';
 import { apiSend, refreshAll } from './api';
-import { accountsEnabled, loadMe, useMe } from './auth';
-import { hostSite } from './address';
+import { accountsEnabled, currentMe, isVisitor, loadMe, useMe } from './auth';
+import { go, hostSite } from './address';
+import { appMeta, currentAppKey } from './data';
 import registry from './registry.json';
 import sign from './sign.json';
 
@@ -31,11 +32,16 @@ const ours = (back: string) => {
   } catch { return false; }
 };
 
+/** Whether this app draws its own screens (registry `screens`), the sign-in among them. */
+const screened = () => !!appMeta(currentAppKey())?.screens;
+
 /** Whether this page signs in by itself: it is the sign-in site, or this machine, or there is no sign-in site. */
 const local = () => !homeUrl() || hostSite() === sign.home || /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(window.location.hostname);
 
 /** Sign in (or see one's account): here where this page signs in by itself, else at the sign-in site and back. */
 export const openSignIn = () => {
+  // An app with screens of its own (screen.ts) signs a visitor in on them: the sign-in is a place, never a window.
+  if (local() && screened() && isVisitor(currentMe())) return go(sign.place);
   if (local()) return set(true);
   window.location.href = homeUrl() + '/' + sign.place + '?' + sign.back + '=' + encodeURIComponent(window.location.href);
 };
@@ -58,7 +64,8 @@ export const SignInHost: React.FC = () => {
     if (pass) void apiSend('POST', '/auth/sign/take', { token: pass }).then(() => Promise.all([loadMe(), refreshAll()]));
     // Sent here to sign in for another site: the window opens, and once signed in the person goes back.
     const from = new URL(window.location.href).searchParams.get(sign.back);
-    if (from && local() && ours(from)) { setBack(from); set(true); }
+    // On an app with screens the address is already the sign-in's place: no window over it.
+    if (from && local() && ours(from)) { setBack(from); if (!screened()) set(true); }
   }, []);
   React.useEffect(() => {
     if (!back || !me || me.guest) return;

@@ -26,6 +26,23 @@ named by step.
 | 15 | set a status | a press on one's own face, Set a status: Here, Away, Do not disturb, Unseen, words, when they clear; saved, the profile shows "Fitting the Saturday set" and the red dot |
 | 16 | save a message, be reminded | a message's menu: Pin, Save, Remind me in 20 minutes, 1 hour, 3 hours, 1 day; Saved messages lists it with "Reminds you at 04:59 AM", Done and Unsave; when the moment comes a toast says "Reminder: You in lobby: Which set for Saturday?" (checked by moving the moment into the past) |
 
+## Screens from data: the way in (6 December 2026)
+
+phiogy wears one look (registry `lock`, `phi-kit/src/plain.ts`) and is drawn from `public/data/screen.tsv`,
+`screen-record.tsv`, `screen-deed.tsv` and `screen-source.tsv` (`phi-kit/src/screen.ts`), by the plain-blue board's
+rules (`_review/plain-blue/README.md`); the look is the board's stylesheet, generated (`phi-kit/src/screen-board.scss`).
+Walked in a headless Edge against a local Phiora with a stand-in Phione that shows its codes:
+
+| Step | What a person does | Seen |
+|---|---|---|
+| 1 | open phiogy, not signed in | `/phiogy/` is the welcome: the box shut, the panel twice the foot, Join phiogy and I have an account in the foot |
+| 2 | Join phiogy | `/phiogy/signin`, Let's go, Step 1 of 5: Username, Email, Handle in the question's own region; the field under it reads Your username, and Your email once Email is picked |
+| 3 | an email, Send me a code | `/phiogy/code`, Access Code, the six digits handed back on this machine |
+| 4 | Continue, a name, Continue | `/phiogy/name` (the name saved), `/phiogy/preview` |
+| 5 | Looks good, Open phiogy | `/phiogy/confirm`, then, not let in yet, You're on the list |
+| 6 | a member: I have an account, the code | in, on Rooms: Phiora's rooms; Hosts lists Phiora's hosts; the middle scrolls, the foot's places stay, the one you are in filled |
+| 7 | Layout: Desktop, then Spatial | a step of the way in is the box on its side with Join phiogy and the steps in the thin third; Spatial stands the screen in a room with the path walked to its left and the steps to its right |
+
 ## Typing, over the line
 
 The room's line carries `typing` (Phiora `call.mjs`): a page that writes
