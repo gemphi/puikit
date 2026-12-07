@@ -33,7 +33,7 @@ export type Person = { id: string; name: string; handle?: string | null; presenc
 export type Said = { id: string; by: string; at: number; text?: string; image?: string[]; reply?: string; poll?: Poll };
 /** What people did to one message: pinned or not, each mark with how many and whether the viewer gave it, the votes. */
 export type Marked = { pin?: boolean; mark: Record<string, { n: number; mine: boolean }>; vote: { count: number[]; mine: number[] } };
-export type Live = { key: string; kind: 'host' | 'direct' | 'own'; can: Verb[]; stamp: string; host?: HostCard; member?: string[]; message: Said[]; mark: Record<string, Marked>; people: Person[] };
+export type Live = { key: string; kind: 'host' | 'direct' | 'group' | 'own'; can: Verb[]; stamp: string; host?: HostCard; member?: string[]; /** A group's name. */ name?: string; message: Said[]; mark: Record<string, Marked>; people: Person[] };
 
 /** The stand-in without Phiora: what this page wrote and did, by room, kept on this device. */
 const STAND = persisted<Record<string, { message: Said[]; mark: Record<string, Marked> }>>('room-stand', {});

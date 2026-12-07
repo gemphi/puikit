@@ -12,7 +12,7 @@ import { loadPeople, type People } from './people';
 import { Hosts, madeRoom, useHosts } from './hosts';
 import { Shops, useShops } from './shops';
 import { Bag } from './bag';
-import { FindPeople, directWith, useDirect } from './direct';
+import { FindPeople, directWith, groupRoom, useDirect } from './direct';
 import { Friends, useFriendEntry } from './friends';
 import { Inbox, inboxOf, unreadOf, useNotice } from './notice';
 import { useNews } from './room';
@@ -126,7 +126,7 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
   // Which page creates a kind (for a record's actions): the view whose form block has that createKind.
   const formFor = (createKind: string) => Object.entries(views).find(([, v]) => v.blocks.some((b) => b.kind === 'form' && b.createKind === createKind))?.[0];
   // A room with no page written for it (a host's, of the catalogue or made here) is drawn as a room all the same.
-  const isRoom = !!data?.people && (!!people?.room?.[cur] || !!madeRoom(appKey, cur) || !!directWith(cur));
+  const isRoom = !!data?.people && (!!people?.room?.[cur] || !!madeRoom(appKey, cur) || !!directWith(cur) || groupRoom(cur));
   const v = site && (views[cur] ?? shops.view(cur, route.seg1) ?? (isRoom ? { title: '', blocks: [{ kind: 'chat', variant: 'room', app: appKey, source: data.people, room: cur }] } : undefined));
 
   // The account (You) is a dashboard: the shell's foot gets its sub-nav, filled with your own records (useMine).

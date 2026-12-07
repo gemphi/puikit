@@ -1,6 +1,6 @@
 // What is new for a person across an app's rooms: in each room they may see, how many messages came after they last
 // read it, and every message that names them (`@handle`, or `@everyone` and `@here` in a host's room) or answers one
-// of theirs. A room is read when its page or window asks for it (room.mjs tells this module); the mark is a private
+// of theirs (`@everyone` in a host's room or a group's). A room is read when its page or window asks for it (room.mjs tells this module); the mark is a private
 // record of kind `seen`, one for each person and app. Only what came in the last days (data/room.json `news`) is
 // looked at. Apps ask now and then, so the menu's counts and the inbox hold what others wrote.
 //
@@ -37,7 +37,7 @@ export function createNews(rooms, store) {
     const shown = all.filter((x) => may.get(x.room));
     const room = {};
     for (const x of shown) if (x.at > (seen[x.room] ?? 0)) { const id = x.room.slice(app.length + 1); room[id] = (room[id] ?? 0) + 1; }
-    const item = shown.filter((x) => x.to?.includes(u.id) || x.re === u.id || (x.all && may.get(x.room).kind === 'host'))
+    const item = shown.filter((x) => x.to?.includes(u.id) || x.re === u.id || (x.all && may.get(x.room).kind !== 'direct'))
       .sort((a, b) => b.at - a.at).slice(0, ROOM_DATA.news.most)
       .map((x) => ({ room: x.room.slice(app.length + 1), id: x.ref, by: x.ownerId, name: x.byName, at: x.at, ...(x.text ? { text: x.text } : {}),
         why: x.to?.includes(u.id) || (x.all && x.re !== u.id) ? 'mention' : 'reply', ...(x.all && !x.to?.includes(u.id) ? { all: true } : {}) }));

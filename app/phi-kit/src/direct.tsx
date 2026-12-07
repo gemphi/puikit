@@ -22,6 +22,12 @@ export const directWith = (room: string): string | undefined => (room.startsWith
 /** The direct rooms the viewer shares with other accounts, newest first (`app/phiora-server/src/room.mjs`). */
 type Shared = { direct: { room: string; with: Person; at: number }[] };
 const shared = (app: string) => served<Shared>('/direct/' + encodeURIComponent(app), { direct: [] });
+/** The group rooms the viewer is in, each a room of its own with its people, latest first (`group.mjs`). A group's
+ *  room begins `gr-` (Phiora names it, or the window that made it did). */
+const GROUP = 'gr-';
+export const groupRoom = (room: string): boolean => room.startsWith(GROUP);
+type Grouped = { group: { room: string; name: string; member: string[]; at: number }[] };
+const grouped = (app: string) => served<Grouped>('/group/' + encodeURIComponent(app), { group: [] });
 
 /** Begin a conversation with a person of the files (once): they stand in the direct list from then on. */
 export const beginDirect = (app: string, person: string) => {
@@ -39,16 +45,17 @@ export const openDirect = async (app: string, m: Member): Promise<string> => {
 
 /**
  * The direct list's own entries: the way to find anyone, then everyone the viewer began a conversation with, each
- * with their picture and presence, and the rooms they share with other accounts. The app's data names the menu
- * group they join (`"direct": "<group id>"`).
+ * with their picture and presence, the rooms they share with other accounts, and under those the groups they are in.
+ * The app's data names the menu group they join (`"direct": "<group id>"`).
  */
 export const useDirect = (app: string, people: People | null, written: NavItem[]): NavItem[] => {
-  const begun = BEGUN.use()[app] ?? []; const rooms = shared(app).use().direct;
-  React.useEffect(() => { const t = setInterval(() => { if (!document.hidden) void shared(app).refresh(); }, limit.room.list * 1000); return () => clearInterval(t); }, [app]);
+  const begun = BEGUN.use()[app] ?? []; const rooms = shared(app).use().direct; const groups = grouped(app).use().group;
+  React.useEffect(() => { const t = setInterval(() => { if (!document.hidden) { void shared(app).refresh(); void grouped(app).refresh(); } }, limit.room.list * 1000); return () => clearInterval(t); }, [app]);
   const has = new Set(written.map((n) => n.who));
   const mine = people ? begun.filter((p) => !has.has(p)).map((p) => people.member.find((m) => m.id === p)).filter(Boolean) as Member[] : [];
   return [{ id: '_people', label: W.find, icon: 'plus' }, ...rooms.map((x) => ({ id: x.room, label: x.with.name, icon: 'user', who: x.with.id })),
-    ...mine.map((m) => ({ id: directRoom(m.id), label: m.name, icon: 'user', who: m.id }))];
+    ...mine.map((m) => ({ id: directRoom(m.id), label: m.name, icon: 'user', who: m.id })),
+    ...groups.map((g) => ({ id: g.room, label: g.name, icon: 'users' }))];
 };
 
 /** The accounts whose handle is what was typed (with or without @): someone not in the app's files is found so. */

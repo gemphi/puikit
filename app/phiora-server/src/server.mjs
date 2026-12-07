@@ -26,6 +26,7 @@ import { signRoute } from './sign.mjs';
 import { memberRoute } from './member.mjs';
 import { callRoute, createCalls } from './call.mjs';
 import { PRIVATE, RoomError, createRooms, roomRoute } from './room.mjs';
+import { createGroups, groupRoute } from './group.mjs';
 import { createHosts, hostRoute } from './host.mjs';
 import { createBonds, bondRoute } from './bond.mjs';
 import { createNews, newsRoute } from './news.mjs';
@@ -158,9 +159,10 @@ export function createPhiora({
   const writeHits = new Map();
   // Calls between the browsers in a room (call.mjs): who is in each, and their signals passed on.
   const calls = createCalls(env);
-  // Rooms, hosts and friends shared by their people (room.mjs, host.mjs, bond.mjs): private records, served only to
+  // Rooms, groups, hosts and friends shared by their people (room.mjs, group.mjs, host.mjs, bond.mjs): private records, served only to
   // the people of each room, never by a /tree read.
   const rooms = createRooms({ store, appsDir, editors });
+  const groups = createGroups(rooms, store);
   const hosts = createHosts(rooms, store);
   const bonds = createBonds(rooms, store);
   const news = createNews(rooms, store);
@@ -244,6 +246,8 @@ export function createPhiora({
       if (res.writableEnded || res.headersSent) return;
       // Rooms, hosts, invites and friends shared by their people; one that answered has ended the response.
       await roomRoute(route, { rooms, pathname, readBody, req, res, searchParams, send, u });
+      if (res.writableEnded) return;
+      await groupRoute(route, { groups, pathname, readBody, req, res, send, u });
       if (res.writableEnded) return;
       await hostRoute(route, { hosts, pathname, readBody, req, res, send, u });
       if (res.writableEnded) return;

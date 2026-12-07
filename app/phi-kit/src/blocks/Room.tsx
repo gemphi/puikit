@@ -8,7 +8,7 @@ import { NavIcon } from '../icons';
 import { Face, PRESENCE, QUIET, READ, isMe, linkedTo, loadPeople, spaceOf, type Member, type People } from '../people';
 import { ProfileView, type ProfileRecord } from '../ProfileView';
 import { madeRoom } from '../hosts';
-import { beginDirect, directWith, openDirect } from '../direct';
+import { beginDirect, directWith, groupRoom, openDirect } from '../direct';
 import { NEXT, bondOf, setBond, useBonds, type Bond } from '../friends';
 import { useRoom, withPeople } from '../room';
 import { RoomCall } from './RoomCall';
@@ -129,12 +129,13 @@ export const Room: React.FC<{ b: Block }> = ({ b }) => {
   // A phone shows one column at a time (the kit's Columns): the stream, and the profile only once a face is picked.
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 720px)').matches);
   React.useEffect(() => { const q = window.matchMedia('(max-width: 720px)'); const f = () => setNarrow(q.matches); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []);
-  if (!file || (hasApi && !live.live && directWith(b.room as string) && !file.room[b.room as string])) return <Loading />;
-  // A room the file does not hold: one of a host somebody made, or a direct conversation: with someone of the files,
-  // named after them, or the room two accounts share, which Phiora says is theirs.
+  if (!file || (hasApi && !live.live && (directWith(b.room as string) || groupRoom(b.room as string)) && !file.room[b.room as string])) return <Loading />;
+  // A room the file does not hold: one of a host somebody made, a direct conversation (with someone of the files,
+  // named after them, or the room two accounts share, which Phiora says is theirs), or a group with its people.
   const pair = live.live?.kind === 'direct' ? live.live.member?.find((id) => !isMe(file, id)) : undefined;
   const other = file.member.find((m) => m.id === (pair ?? directWith(b.room as string)));
-  const spec: RoomSpec | undefined = file.room[b.room as string] ?? madeRoom(b.app ?? 'app', b.room as string) ?? (other ? { label: other.name, with: other.id, message: [] } : undefined);
+  const group = live.live?.kind === 'group' && live.live.name ? { label: live.live.name, member: live.live.member, message: [] } : undefined;
+  const spec: RoomSpec | undefined = file.room[b.room as string] ?? madeRoom(b.app ?? 'app', b.room as string) ?? group ?? (other ? { label: other.name, with: other.id, message: [] } : undefined);
   if (!spec) return <Text intent="secondary">{W.none}</Text>;
   const member = (id: string) => file.member.find((m) => m.id === id);
   const mine = !guest && account ? account.name : member(file.me)?.name ?? W.you;

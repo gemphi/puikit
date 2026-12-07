@@ -1,9 +1,10 @@
 {
-  "_": "Rooms shared by their people (src/room.mjs, host.mjs, bond.mjs): the kinds Phiora keeps for them (named apart from the public kinds the data files seed, such as host and room), which no /tree read ever serves; how a direct room between two accounts is named; how a message names someone (`mention`, the kit's words.mention say the same words); how far back what is new is looked for (`news`); how much a room answers with; the bounds of what is written; and every word said when something is refused. Read once at start.",
+  "_": "Rooms shared by their people (src/room.mjs, host.mjs, bond.mjs): the kinds Phiora keeps for them (named apart from the public kinds the data files seed, such as host and room), which no /tree read ever serves; how a direct room between two accounts is named; how a group room is named and how many it holds (`group`, src/group.mjs); how a message names someone (`mention`, the kit's words.mention say the same words); how far back what is new is looked for (`news`); how much a room answers with; the bounds of what is written; and every word said when something is refused. Read once at start.",
   "private": [
     "message",
     "mark",
     "direct",
+    "group",
     "hostState",
     "invite",
     "bond",
@@ -13,6 +14,12 @@
   "direct": {
     "prefix": "dm-",
     "join": "."
+  },
+  "group": {
+    "prefix": "gr-",
+    "room": "^gr-[\\w.-]{1,60}$",
+    "most": 64,
+    "least": 2
   },
   "verb": [
     "see",
@@ -83,7 +90,14 @@
     "bad_host": "A host needs a name and its rooms.",
     "host_taken": "There is already a host with that id.",
     "bad_bond": "A friend is someone with an account.",
-    "bad_step": "That is not a step from where you stand."
+    "bad_step": "That is not a step from where you stand.",
+    "bad_group": "A group needs a name and its people.",
+    "bad_group_id": "A group id begins gr-: letters, digits, dot and dash.",
+    "bad_member": "Everyone in a group has an account.",
+    "group_full": "A group holds at most {n} people.",
+    "group_taken": "There is already a group with that id.",
+    "no_group": "No such group.",
+    "not_member": "Only the people of this group do that."
   },
   "bytes": 262144,
   "mention": {

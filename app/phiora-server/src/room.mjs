@@ -1,13 +1,14 @@
 // Rooms shared by their people: what is said in a room, the marks, pins and votes on its messages, and who may read
-// and write there. A room is `<app>/<room>`, as the apps' pages and windows name it. It is one of three:
+// and write there. A room is `<app>/<room>`, as the apps' pages and windows name it. It is one of four:
 //  - a room of a host (a host of the app's catalogue, a group of its menu, or one somebody made): its host's people
 //    read it, and the host's rule says who sees, writes, calls and pins (rule.mjs);
 //  - a direct room between two accounts, `dm-<a>.<b>` (the two ids in order, so both name it alike): those two only;
+//  - a group room, `gr-...`, made with its people (group.mjs): its people only, the group named in its read;
 //  - any other room (a conversation with a person of the files, who is nobody's account): only what its writer wrote.
 // Its records (message, mark, direct) are Phiora's like every other, but private: no /tree read serves them, and the
 // generic record routes refuse them (server.mjs). Words and bounds are data/room.json.
 //
-//   GET  /room/<app>/<room>?seen=<stamp>  { key, kind, can, stamp, host?, member?, message, mark, people } — or
+//   GET  /room/<app>/<room>?seen=<stamp>  { key, kind, can, stamp, host?, member?, name?, message, mark, people } — or
 //                                         { same, stamp } when nothing changed since that stamp (pages ask often)
 //   POST /room/<app>/<room>               { ref, text?, image?, reply?, poll? } → 201 { message }   (write)
 //   POST /room/<app>/<room>/mark          { message, icon, on } → { mark }   (see)
@@ -29,7 +30,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const ROOM_DATA = JSON.parse(readFileSync(join(here, '..', 'data', 'room.json'), 'utf8'));
 /** The kinds only these routes serve. */
 export const PRIVATE = new Set(ROOM_DATA.private);
-const W = ROOM_DATA.word; const MOST = ROOM_DATA.most;
+const W = ROOM_DATA.word; const MOST = ROOM_DATA.most; const GROUP = ROOM_DATA.group.prefix;
 
 export class RoomError extends Error { constructor(status, code) { super(W[code] ?? code); this.status = status; this.code = code; } }
 export const no = (status, code) => { throw new RoomError(status, code); };
@@ -111,11 +112,13 @@ export function createRooms({ store, appsDir, editors }) {
   /** What someone may do in a room of a host ('' for the host as a whole). */
   const verbsIn = (u, h, room) => (editor(u) ? ROOM_DATA.verb : inHost(u, h) ? ROOM_DATA.verb.filter((v) => can(ruleFor(h), whoIn(u, h), room, v)) : []);
 
-  /** What a room is (a host's, a direct one, or its writer's alone), by its app and name. */
+  /** What a room is (a host's, a direct one, a group's, or its writer's alone), by its app and name. */
   async function roomOf(app, room) {
     if (!APP.test(app) || !ROOM.test(room) || !places(app)) no(404, 'bad_room');
     const place = places(app); const key = app + '/' + room; const pair = pairOf(room);
     if (pair) return { app, room, key, kind: 'direct', member: pair };
+    const group = room.startsWith(GROUP) ? (await store.getItem('group', idOf('group', key)))?.doc : null;
+    if (group) return { app, room, key, kind: 'group', member: group.member, name: group.name };
     const id = place.fileDirect.has(room) ? null : place.roomHost.get(room) ?? (room.includes('-') ? room.slice(0, room.lastIndexOf('-')) : null);
     const host = id ? await hostOf(app, id) : null;
     if (host && (host.kind !== 'made' || host.rec.room?.[room])) return { app, room, key, kind: 'host', host };
@@ -124,7 +127,7 @@ export function createRooms({ store, appsDir, editors }) {
   /** What someone may do in a room: see, write, call, pin. */
   const verbsOf = (u, r) => {
     if (!u || u.guest) return [];
-    if (r.kind === 'direct') return r.member.includes(u.id) || editor(u) ? ROOM_DATA.roomVerb : [];
+    if (r.member) return r.member.includes(u.id) || editor(u) ? ROOM_DATA.roomVerb : [];
     if (r.kind === 'own') return ROOM_DATA.roomVerb;
     return verbsIn(u, r.host, r.room).filter((v) => ROOM_DATA.roomVerb.includes(v));
   };
@@ -159,11 +162,13 @@ export function createRooms({ store, appsDir, editors }) {
     if (u && !u.guest) seen.set(u.id, Date.now());
     const stamp = stampOf(r.key); if (last && last === stamp) return { same: true, stamp };
     const may = verbsOf(u, r); const shown = may.includes('see'); const alone = r.kind === 'own';
+    // Who a group is and what it is called are its people's to know; a direct room tells its two to anyone, as before.
+    const told = r.kind === 'direct' || shown;
     const message = (shown ? await store.itemsWhere('message', 'room', r.key) : []).filter((x) => !alone || x.ownerId === u.id).sort((a, b) => a.at - b.at).slice(-MOST.message);
     if (shown && message.length) readers.forEach((f) => void f(u, r, message[message.length - 1].at));
     const marks = shown ? await store.itemsWhere('mark', 'room', r.key) : [];
     return { key: r.key, kind: r.kind, can: may, stamp,
-      ...(r.kind === 'host' ? { host: hostCard(u, r.host, r.room) } : {}), ...(r.kind === 'direct' ? { member: r.member } : {}),
+      ...(r.kind === 'host' ? { host: hostCard(u, r.host, r.room) } : {}), ...(r.member && told ? { member: r.member } : {}), ...(r.name && told ? { name: r.name } : {}),
       message: message.map(said), mark: Object.fromEntries(marks.map((m) => [m.message, markOf(u, m, alone)])),
       people: shown ? await peopleOf([...message.map((x) => x.ownerId), ...(r.member ?? [])]) : [] };
   }
@@ -187,7 +192,7 @@ export function createRooms({ store, appsDir, editors }) {
       const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, byName: u.name ?? '', byHandle: u.handle ?? null, at: Date.now(),
         ...(text ? { text } : {}), ...(image.length ? { image } : {}), ...(reply ? { reply } : {}), ...(poll ? { poll } : {}), ...to };
       await save('message', doc, u, 'create', Object.keys(doc));
-      if (r.kind === 'direct') await meet(r, u, doc.at);
+      if (r.member) await meet(r, u, doc.at);
       bump(r.key); return said(doc);
     });
   }
@@ -200,10 +205,11 @@ export function createRooms({ store, appsDir, editors }) {
     const re = reply ? (await store.getItem('message', idOf('message', r.key + ':' + reply)))?.doc?.ownerId : null;
     return { ...(to.length ? { to: [...new Set(to)] } : {}), ...(all ? { all: true } : {}), ...(re && re !== u.id ? { re } : {}) };
   }
-  /** A direct room is kept once something is said in it, so each of the two finds it among their direct rooms. */
-  const meet = (r, u, at) => lock(idOf('direct', r.key), async () => {
-    const had = (await store.getItem('direct', idOf('direct', r.key)))?.doc;
-    await save('direct', { ...(had ?? { id: idOf('direct', r.key), app: r.app, room: r.key, ownerId: u.id, member: r.member }), at }, u, had ? 'update' : 'create', ['at']);
+  /** A direct room is kept once something is said in it, so each of the two finds it among their direct rooms; a group
+   *  is kept from the start (group.mjs). Either is dated by its latest word, so the lists hold the latest first. */
+  const meet = (r, u, at) => lock(idOf(r.kind, r.key), async () => {
+    const had = (await store.getItem(r.kind, idOf(r.kind, r.key)))?.doc;
+    await save(r.kind, { ...(had ?? { id: idOf(r.kind, r.key), app: r.app, room: r.key, ownerId: u.id, member: r.member }), at }, u, had ? 'update' : 'create', ['at']);
   });
 
   /** Give a message a mark or take it back, pin or unpin it, or vote in its poll: one record a message, shared. */
