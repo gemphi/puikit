@@ -1,6 +1,6 @@
 // GENERATED from the plain-blue board's stylesheet (_review/plain-blue/index.html) by board-css.mjs: every rule
 // scoped under .phi-screens, the board's body classes on that root. Change the board, then run it again.
-
+  /* The one theme: a light-blue ground lit from one side, one blue, dark ink. */
   
   .phi-screens {
     --ground: #e4eeff; --light: rgba(255, 255, 255, .92);
@@ -460,4 +460,13 @@
   .phi-screens input:not([type=radio]) { background: linear-gradient(var(--dir), rgba(255,255,255,1) 0%, rgba(255,255,255,.6) 30%, rgba(255,255,255,0) 64%), rgba(47, 107, 255, .08); }
   
   .phi-screens.dark input:not([type=radio]) { background: linear-gradient(var(--dir), rgba(140,175,255,.3) 0%, rgba(140,175,255,.12) 30%, rgba(140,175,255,0) 64%), rgba(140,175,255,.06); }
+  /* On a desk the two columns stand close: the ridge with a hair either side of it, and each
+     column's padding kept small on the side that faces the other (72 across before, 32 now). */
+  .phi-screens .tray.landscape { gap: 4px; }
+  
+  .phi-screens .tray.landscape .compartment.thin { padding-right: 8px; }
+  
+  .phi-screens .tray.landscape .compartment.double { padding-left: 8px; }
+  /* The page's own ground needs a side to be lit from, in dark too. */
+  .phi-screens { --dir: 100deg; }
 
