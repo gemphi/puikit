@@ -38,6 +38,8 @@ const light = (node: Element, side: string) => {
     let mine = side;
     if (child.matches('.panel')) mine = 'u';
     else if (child.matches('.tabs')) mine = 'd';
+    // The open box's foot is lit from the top down, as the lid's is: what is pressed sits low in it, where the light is gone.
+    else if (child.matches('.compartment > .row.foot')) mine = 'd';
     else if (child.matches(GROUND) && !child.matches('.group > .row:not(.item)')) mine = OPPOSITE[side];
     if (mine !== side) (child as HTMLElement).dataset.side = mine; else delete (child as HTMLElement).dataset.side;
     light(child, child.matches('.panel, .tabs') ? side : mine);

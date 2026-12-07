@@ -23,6 +23,19 @@
   .group.record:has(.reel) > .row:has(.reel) { flex: 1; min-height: 0; align-items: stretch; }
   .group.record:has(.reel) > .row:has(.reel) > .middle { justify-self: stretch; min-height: 0; }
   .group.record .reel { height: auto; flex: 1; min-height: 0; }
+  /* HEAD AND FOOT STAND THE SAME ON EVERY SCREEN (a modal aside): the head is one height whatever its row holds, and
+     the foot is one height in one place whatever it holds (the places, a field, a button), so neither moves from one
+     screen to the next. The foot is short, for the phone needs the room: it is lit from the top down (screen-box.tsx),
+     its light gone before its lower half, and what is pressed sits low in it, near the box's own edge. */
+  .tray.open:not(.landscape) > .compartment.thin { height: 76px; max-height: none; justify-content: center; }
+  .tray.open:not(.landscape) > .compartment.thin > .row { min-height: 0; padding-block: 4px; }
+  .tray.open:not(.landscape) > .compartment.double { padding-bottom: 6px; }
+  .tray.open:not(.landscape) > .compartment.double > .row.foot { height: 62px; min-height: 0; padding: 6px 8px 5px; align-items: end; border-radius: 22px 22px 27px 27px; }
+  /* A place of the foot with nothing in it takes no room: it was the gaps round two empty places that stood the
+     buttons high. */
+  .tray.open:not(.landscape) > .compartment.double > .row.foot > :empty { display: none; }
+  .tray.open:not(.landscape) > .compartment.double > .row.foot .button { padding-block: 12px; }
+  .tray.open:not(.landscape) > .compartment.double > .row.foot input { padding-block: 11px; }
   /* What a deed said, under the field it was about. */
   .fault { color: var(--ink); font-size: 14px; text-align: center; padding: 0 12px; }
   /* A shot that names a screen: that screen at a phone's size, drawn small, so no picture file is kept. */
