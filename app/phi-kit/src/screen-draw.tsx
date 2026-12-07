@@ -109,7 +109,8 @@ const Row: React.FC<{ h: Hand; screen: string; name: string; parts: Part[]; rec?
   const wide = (has('start') && has('middle') && !parts.some((p) => p.part === 'step' || p.part === 'title')) || (parts.some((p) => p.part === 'field') && has('end'));
   const full = parts.every((p) => p.place === 'middle');
   const card = name.startsWith('card');
-  const cls = ['row', card ? 'card' : wide ? 'wide' : '', full ? 'full' : '', screen.startsWith('row:') ? 'item' : ''].filter(Boolean).join(' ');
+  // A foot row says so: it is the same on every screen (screen-bridge.scss), whatever it holds.
+  const cls = ['row', card ? 'card' : wide ? 'wide' : '', full ? 'full' : '', screen.startsWith('row:') ? 'item' : '', name.startsWith('foot') ? 'foot' : ''].filter(Boolean).join(' ');
   return (
     <>
       <div className={cls}>
