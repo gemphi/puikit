@@ -2,7 +2,7 @@ import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
 import { hrefOf } from './address';
 import { useMe } from './auth';
-import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Rec, type Screens } from './screen';
+import { flowHead, flowOf, goOf, isCover, markKey, MODES, partsOf, screenNames, SURFACES, version, type Marks, type Rec, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
 import words from './words.json';
@@ -57,6 +57,8 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (kind === 'me' && me && !me.guest) return { kind, name: me.name, note: me.handle ? '@' + me.handle : '', go: '-', initial: me.name.slice(0, 1).toUpperCase() };
     return open[kind] ?? s.records.find((r) => r.kind === kind);
   };
+  // What the person marked (a like, a follow), kept while the screens are open.
+  const [marks, setMarks] = React.useState<Marks>({});
   const [fault, setFault] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const back = React.useMemo(() => walk(at), [at]);
@@ -75,6 +77,13 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (g.to === 'back') { if (walked.length > 1) window.history.back(); else go(start); return; }
     if (g.to === 'mode') return setMode(g.value);
     if (g.to === 'surface') return setSurface(g.value);
+    // A mark is put on the record the press stands on, or the one the screen is about, and taken off by the next.
+    if (g.to === 'mark') {
+      const [kind, field] = g.value.includes('.') ? g.value.split('.') : ['', g.value];
+      const on = kind ? about(kind) : rec;
+      if (on) setMarks((m) => ({ ...m, [markKey(on, field)]: !m[markKey(on, field)] }));
+      return;
+    }
     // A file opens at its path, beside the screens.
     if (g.to === 'link') { window.open(hrefOf(g.value), '_blank', 'noopener'); return; }
     if (g.to !== 'screen') return;
@@ -89,7 +98,7 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
       go(g.value);
     });
   };
-  const hand: Hand = { s, held, keep, press, about, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
+  const hand: Hand = { s, held, keep, press, about, marks, fault, busy, small: (screen) => <div className="mini"><Box h={{ ...hand, fault: '' }} screen={screen} /></div> };
 
   const drawn = version(s, at, mode);
   const flow = flowOf(s, drawn);

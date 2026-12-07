@@ -11,6 +11,18 @@
   #screen.from-next > * { animation: phi-screen-next .26s cubic-bezier(.2, .8, .2, 1); }
   #screen.from-back > * { animation: phi-screen-back .26s cubic-bezier(.2, .8, .2, 1); }
   @media (prefers-reduced-motion: reduce) { #screen.from-next > *, #screen.from-back > * { animation: none; } }
+  /* A picture or a reel that names its art shows it, whole across its ground; one that names none keeps its words. */
+  .media, .reel { overflow: hidden; }
+  .media > img, .reel > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; display: block; }
+  /* A press that marks a record (a like, a follow) is filled while the mark is on, as the place you are in is. */
+  .quiet.on, .small.on { background: var(--blue); color: var(--blue-ink); }
+  /* Reels, one a screen: a record with a reel in it is as tall as what scrolls, the reel taking the room its other
+     rows leave, and the scroll stops on each one. */
+  .scroll:has(.reel) { scroll-snap-type: y mandatory; }
+  .group.record:has(.reel) { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .group.record:has(.reel) > .row:has(.reel) { flex: 1; min-height: 0; align-items: stretch; }
+  .group.record:has(.reel) > .row:has(.reel) > .middle { justify-self: stretch; min-height: 0; }
+  .group.record .reel { height: auto; flex: 1; min-height: 0; }
   /* What a deed said, under the field it was about. */
   .fault { color: var(--ink); font-size: 14px; text-align: center; padding: 0 12px; }
   /* A shot that names a screen: that screen at a phone's size, drawn small, so no picture file is kept. */

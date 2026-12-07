@@ -1,6 +1,6 @@
 import React from 'react';
-import { APPS } from './data';
-import { fill, goOf, partsOf, rowsOf, stepAt, stepsOf, type Part, type Rec, type Screens } from './screen';
+import { APPS, assetUrl } from './data';
+import { fill, goOf, isPicture, markKey, partsOf, rowsOf, seen, stepAt, stepsOf, type Marks, type Part, type Rec, type Screens } from './screen';
 import words from './words.json';
 
 /**
@@ -16,6 +16,8 @@ export type Hand = {
   press: (go: string, from: string, rec?: Rec) => void;
   /** The record a screen is about, by kind: the one open, `me` the person signed in. */
   about: (kind: string) => Rec | undefined;
+  /** What the person marked (a like, a follow): a marked record's numbers are one more, and its press is on. */
+  marks: Marks;
   /** A fault to say under the screen's field, and whether an ask is on its way. */
   fault: string;
   busy: boolean;
@@ -46,12 +48,19 @@ const Logo: React.FC<{ name: string }> = ({ name }) => {
 
 /** One part. */
 const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p, rec, screen }) => {
-  const said = fill(p.value, rec, h.about);
+  // The record as the person sees it: what they marked counts.
+  const about = (kind: string) => { const r = h.about(kind); return r && seen(r, h.marks); };
+  const said = fill(p.value, rec && seen(rec, h.marks), about);
   const value = said === '-' ? '' : said;
   const go = fill(p.go, rec, h.about);
   const own = screen.split('@')[0];
-  const onPress = goOf(go).to !== 'none' ? () => h.press(go, screen, rec) : undefined;
-  if (PRESSED.has(p.part)) return <button type="button" className={p.part} disabled={h.busy && p.part === 'button'} onClick={onPress}>{value}</button>;
+  const g = goOf(go);
+  const onPress = g.to !== 'none' ? () => h.press(go, screen, rec) : undefined;
+  // A press that marks is on while its record is marked: `mark:<field>` on a list's row, `mark:<kind>.<field>` elsewhere.
+  const [kind, field] = g.to === 'mark' ? (g.value.includes('.') ? g.value.split('.') : ['', g.value]) : ['', ''];
+  const marked = g.to === 'mark' ? (kind ? h.about(kind) : rec) : undefined;
+  const on = !!marked && !!h.marks[markKey(marked, field)];
+  if (PRESSED.has(p.part)) return <button type="button" className={p.part + (on ? ' on' : '')} aria-pressed={g.to === 'mark' ? on : undefined} disabled={h.busy && p.part === 'button'} onClick={onPress}>{value}</button>;
   if (p.part.startsWith('nav:')) return (
     // The app's main places, one row; the one you are in is filled.
     <div className="nav">
@@ -79,6 +88,8 @@ const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p,
     }
     case 'logo': return <Logo name={value} />;
     case 'step': return <div className="step">{words.screen.step.replace('{n}', String(stepAt(h.s, value, screen) + 1)).replace('{of}', String(stepsOf(h.s, value).length))}</div>;
+    // A picture or a reel: the art its value names, else its words (a place kept for one).
+    case 'media': case 'reel': return <div className={p.part} onClick={onPress} style={onPress ? { cursor: 'pointer' } : undefined}>{isPicture(value) ? <img alt="" src={assetUrl(value)} loading="lazy" /> : value}</div>;
     case 'shot': return h.s.parts.some((x) => x.screen === value) ? <div className="shot">{h.small(value)}</div> : <img className="shot" alt="" src={value} />;
     default: return <div className={p.part} onClick={onPress} style={onPress ? { cursor: 'pointer' } : undefined}>{value}</div>;
   }
