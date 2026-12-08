@@ -13,7 +13,10 @@
     "login": "Type what you sign in with.",
     "code": "Type the six digits.",
     "name": "Type the name we call you by.",
-    "unanswered": "Phiora, which signs you in, did not answer. Try again."
+    "unanswered": "Phiora, which signs you in, did not answer. Try again.",
+    "hereAll": "All",
+    "hereFind": "Find someone here",
+    "hereAdd": "Add someone"
   },
   "profile": {
     "note": "Note, only you see it",

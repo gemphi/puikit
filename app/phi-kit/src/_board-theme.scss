@@ -1,0 +1,68 @@
+  .phi-screens {
+    --ground: #e4eeff; --light: rgba(255, 255, 255, .92);
+    /* The one ground: light blue, lit from one side, the light gone by 64%. */
+    --ground-light: linear-gradient(100deg, var(--light) 0%, rgba(255, 255, 255, .45) 30%, rgba(255, 255, 255, 0) 64%); --ink: #0f1a2e; --quiet: #5b6b85; --line: #e2e8f2;
+    --blue: #2f6bff; --blue-ink: #ffffff; --blue-soft: #ffffff;
+    --gap: 12px; --pad: 20px; --round: 999px; --field: 14px;
+    /* Corners: one max (the tray), and every part takes its share of it, so one choice rounds them all. The person's
+       choice (You - Corners, kept on the get/set bus as screen-corner) sets --corner; pills stay pills (--round). */
+    --corner: 44px; --corner-box: calc(var(--corner) * 0.73); --corner-row: calc(var(--corner) * 0.5); --corner-media: calc(var(--corner) * 0.41);
+  }
+  .phi-screens.corner-round { --corner: 44px; }
+  .phi-screens.corner-soft { --corner: 28px; }
+  .phi-screens.corner-sharp { --corner: 14px; }
+  /* Dark: the same theme turned down. The ground stays darker than anything on it. */
+  .phi-screens.dark {
+    --ground: #0a1430; --light: rgba(120, 160, 255, .16);
+    --ground-light: linear-gradient(var(--dir), var(--light) 0%, rgba(120, 160, 255, .07) 30%, rgba(120, 160, 255, 0) 64%);
+    --ink: #eef3ff; --quiet: #9fb2d9; --line: rgba(255, 255, 255, .08);
+    --blue: #2f6bff; --blue-ink: #ffffff; --blue-soft: #16244a;
+  }
+  
+  .phi-screens.dark.board { background: #060d22; }
+  
+  .phi-screens.dark .quiet, .phi-screens.dark .small, .phi-screens.dark .back, .phi-screens.dark .logo, .phi-screens.dark .picture, .phi-screens.dark .photo { color: #8fb0ff; }
+  
+  .phi-screens.dark { --label-light: rgba(140, 175, 255, .16); --label-mid: rgba(140, 175, 255, .07); }
+  
+  .phi-screens.dark .frame .screen { border-color: rgba(255, 255, 255, .08); }
+  /* A child's light always runs opposite its parent's: the renderer gives every
+     ground a side (data-side), the screen's own being the left. */
+  .phi-screens [data-side="l"] { --dir: 100deg; }  .phi-screens [data-side="r"] { --dir: 280deg; }
+  
+  .phi-screens [data-side="u"] { --dir: 0deg; }  .phi-screens [data-side="d"] { --dir: 180deg; }
+  
+  .phi-screens * { box-sizing: border-box; }
+  /* Desktop: a screen with a desk version spreads across the window; any
+     other screen keeps the phone's column, in the middle. */
+  .phi-screens.mode-desktop #screen.wide-page { max-width: 1240px; padding: 16px 32px 32px; gap: 20px; }
+  
+  .phi-screens .row.card { grid-template-columns: 1fr 1fr; gap: 48px; padding: 56px 64px; border-radius: var(--corner-box);
+    background: rgba(255, 255, 255, .62); align-items: center; }
+  
+  .phi-screens.dark .row.card { background: rgba(255, 255, 255, .05); }
+  
+  .phi-screens .row.card .start, .phi-screens .row.card .end { flex-direction: column; align-items: flex-start; gap: 18px; justify-self: stretch; }
+  
+  .phi-screens .row.card .shot, .phi-screens .row.card .qr { align-self: center; }
+  
+  .phi-screens .row.card .middle { display: none; }
+  
+  .phi-screens .row.card .heading { font-size: 48px; line-height: 1.1; text-align: left; }
+  
+  .phi-screens .row.card .text { text-align: left; font-size: 18px; max-width: 460px; }
+  
+  .phi-screens .row.card .button { width: auto; padding: 14px 34px; }
+  
+  .phi-screens .row.card .shot { height: 420px; border-radius: 28px; box-shadow: 0 24px 60px rgba(20, 50, 120, .18); }
+  
+  .phi-screens .qr { width: 200px; height: 200px; border-radius: 28px; background: #fff; color: var(--quiet);
+    display: grid; place-items: center; font-size: 15px; border: 2px dashed var(--line); }
+  
+  .phi-screens.dark .qr { background: var(--blue-soft); }
+  
+  .phi-screens .stores { display: flex; gap: 12px; }
+  /* Filled: one soft fill on every section instead of the side light. */
+  .phi-screens.filled .row { background: rgba(255, 255, 255, .6); }
+  
+  .phi-screens.filled.dark .row { background: rgba(140, 175, 255, .08); }

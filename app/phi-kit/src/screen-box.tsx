@@ -2,7 +2,7 @@ import React from 'react';
 import { useLayout, usePuiTheme } from '@pui/providers';
 import { apiUrl } from './api';
 import { useMe } from './auth';
-import { flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Rec, type Screens } from './screen';
+import { CORNERS, flowHead, flowOf, goOf, isCover, MODES, partsOf, screenNames, SURFACES, version, type Rec, type Screens } from './screen';
 import { Rows, StepList, type Hand } from './screen-draw';
 import { runDeed } from './screen-deed';
 import words from './words.json';
@@ -46,6 +46,7 @@ const light = (node: Element, side: string) => {
 export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   const [mode, setMode] = useLayout('screen-mode', MODES[0]);
   const [surface, setSurface] = useLayout('screen-surface', SURFACES[0]);
+  const [corner, setCorner] = useLayout('screen-corner', CORNERS[0]);
   const { isDark } = usePuiTheme();
   const [held, setHeld] = React.useState<Record<string, string>>({});
   // The records the screens are about: each kind's one opened from a list, `me` the person signed in; with none open,
@@ -74,6 +75,7 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
     if (g.to === 'back') { if (walked.length > 1) window.history.back(); else go(start); return; }
     if (g.to === 'mode') return setMode(g.value);
     if (g.to === 'surface') return setSurface(g.value);
+    if (g.to === 'corner') return setCorner(g.value);
     // A file opens beside the app: Phiora's under the person's session, as a page reads it.
     if (g.to === 'link') { window.open(g.value.startsWith('/') ? apiUrl(g.value) : g.value, '_blank', 'noopener'); return; }
     if (g.to !== 'screen') return;
@@ -94,7 +96,7 @@ export const ScreenStage: React.FC<Props> = ({ s, at, go, start, onIn }) => {
   const flow = flowOf(s, drawn);
   const desk = mode === 'desktop' && !!flow;
   const board = at === 'board';
-  const cls = ['phi-screens', isDark ? 'dark' : '', surface === 'filled' ? 'filled' : '', 'mode-' + mode, desk ? 'boxed' : '', board ? 'board' : ''].filter(Boolean).join(' ');
+  const cls = ['phi-screens', isDark ? 'dark' : '', surface === 'filled' ? 'filled' : '', 'mode-' + mode, 'corner-' + corner, desk ? 'boxed' : '', board ? 'board' : ''].filter(Boolean).join(' ');
   return (
     <div ref={root} className={cls}>
       <div id="trail" className="window">{mode === 'spatial' && !board ? <><div className="wintitle">{words.screen.path}</div>{walked.map((n, i) => <div key={i} className={'crumb' + (i === walked.length - 1 ? ' here' : '')}>{n}</div>)}</> : null}</div>

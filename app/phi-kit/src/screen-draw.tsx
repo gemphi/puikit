@@ -44,6 +44,33 @@ const Logo: React.FC<{ name: string }> = ({ name }) => {
     </div>);
 };
 
+/** The people in a room. "{n} people are here" that opens — on hover, or a press — to a sliding strip of who is here:
+ *  All first, then each person as a chip, a find and an add at the end. The people are the records of the part's kind
+ *  (`here:<kind>`), so who is here is data, never drawn in here. The strip slides side to side when it overflows. */
+const PeopleHere: React.FC<{ h: Hand; kind: string; label: string }> = ({ h, kind, label }) => {
+  const people = h.s.records.filter((r) => r.kind === kind);
+  const [open, setOpen] = React.useState(false);
+  const [pick, setPick] = React.useState('');
+  const face = (r: Rec) => (r.initial || r.name || '?').slice(0, 1).toUpperCase();
+  return (
+    <div className={'peoplehere' + (open ? ' open' : '')} onPointerEnter={() => setOpen(true)} onPointerLeave={() => setOpen(false)}>
+      <button type="button" className="herebar" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{label.replace('{n}', String(people.length))}</button>
+      <div className="herestrip" role="tablist">
+        <button type="button" className={'herechip all' + (pick === '' ? ' here' : '')} role="tab" aria-selected={pick === ''} onClick={() => setPick('')}>{words.screen.hereAll}</button>
+        <div className="herepeople">
+          {people.map((r, i) => (
+            <button key={i} type="button" className={'herechip' + (pick === r.name ? ' here' : '')} role="tab" aria-selected={pick === r.name} onClick={() => setPick(r.name)}>
+              <span className="herefaceicon">{face(r)}</span><span className="herename">{r.name}</span>
+            </button>))}
+        </div>
+        <div className="heretools">
+          <button type="button" className="heretool" aria-label={words.screen.hereFind}>⌕</button>
+          <button type="button" className="heretool" aria-label={words.screen.hereAdd}>+</button>
+        </div>
+      </div>
+    </div>);
+};
+
 /** One part. */
 const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p, rec, screen }) => {
   const said = fill(p.value, rec, h.about);
@@ -58,6 +85,8 @@ const Draw: React.FC<{ h: Hand; p: Part; rec?: Rec; screen: string }> = ({ h, p,
       {h.s.records.filter((r) => r.kind === p.part.slice(4)).map((r) => (
         <button key={r.name} type="button" className={'navitem' + (r.go === own ? ' here' : '')} onClick={() => h.press(r.go, screen)}>{r.name}</button>))}
     </div>);
+  // "{n} people are here": a press or a hover opens the strip of who is here (people are records of `here:<kind>`).
+  if (p.part.startsWith('here:')) return <PeopleHere h={h} kind={p.part.slice(5)} label={value} />;
   switch (p.part) {
     case 'field': {
       // A field valued `@<kind>` follows what is picked in that kind's radios: it shows the picked record's note.
