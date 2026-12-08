@@ -17,7 +17,7 @@ import words from './words.json';
  * up at the top of the home page shuts it again. Everything it shows is the app's data; nothing here is per-app.
  */
 type R = { x: number; y: number; w: number; h: number; r: number };
-const LONG = 1.48; const COLS = 10; const ROWS = 4; const THIN = 3;
+const LONG = 1.48; const COLS = 10; const THIN = 3;
 const mix = (a: R, b: R, t: number): R => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t, r: a.r + (b.r - a.r) * t });
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
@@ -34,6 +34,13 @@ const shut = (vw: number, vh: number) => {
   const dbl: R = across ? { x: x + 2 * m + thinLen, y: y + m, w: dblLen, h: h - 2 * m, r: m * 1.1 } : { x: x + m, y: y + 2 * m + thinLen, w: w - 2 * m, h: dblLen, r: m * 1.1 };
   return { across, m, c, box: { x, y, w, h, r: m * 2 } as R, thin, dbl };
 };
+/** The rim's ribs: pills that span the rim's whole thickness, standing at 90 degrees to their edge, each gap as wide
+ *  as a pill, marching from one rounded corner to the next. Offsets along each side of the shut box, centred. */
+const ribsOf = (vw: number, vh: number) => {
+  const g = shut(vw, vh); const w = Math.max(4, g.m / 2); const clear = g.box.r;
+  const line = (len: number) => { const n = Math.max(0, Math.floor((len - 2 * clear + w) / (2 * w))); const from = (len - (2 * n - 1) * w) / 2; return Array.from({ length: n }, (_, i) => from + i * 2 * w); };
+  return { w, m: g.m, along: line(g.box.w), down: line(g.box.h) };
+};
 const rectOf = (el: Element | null | undefined): R | null => {
   if (!el) return null; const b = el.getBoundingClientRect(); if (b.width < 2 || b.height < 2) return null;
   return { x: b.left, y: b.top, w: b.width, h: b.height, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
@@ -47,6 +54,8 @@ export const Lunchbox: React.FC<{ on: boolean | undefined; app: AppMeta; nav: Na
   const under = React.useRef<HTMLDivElement>(null); const box = React.useRef<HTMLDivElement>(null);
   const thinEl = React.useRef<HTMLDivElement>(null); const dblEl = React.useRef<HTMLDivElement>(null); const veil = React.useRef<HTMLDivElement>(null);
   const tween = React.useRef(0);
+  const [ribs, setRibs] = React.useState(() => ribsOf(window.innerWidth, window.innerHeight));
+  React.useEffect(() => { const r = () => setRibs(ribsOf(window.innerWidth, window.innerHeight)); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
 
   // Lay every part out for the progress p: the shut box at 0, the shell's own sidebar (or header) and content at 1.
   const draw = React.useCallback(() => {
@@ -61,7 +70,7 @@ export const Lunchbox: React.FC<{ on: boolean | undefined; app: AppMeta; nav: Na
     // The compartments are layers OF the box (each lit against it), so they stand in its own coordinates.
     const put = (el: HTMLElement | null, r: R, o = { x: 0, y: 0 }) => { if (!el) return; Object.assign(el.style, { left: r.x - o.x + 'px', top: r.y - o.y + 'px', width: r.w + 'px', height: r.h + 'px', borderRadius: r.r + 'px' }); };
     const outer = mix(g.box, all, t); put(box.current, outer); put(thinEl.current, mix(g.thin, toThin, t), outer); put(dblEl.current, mix(g.dbl, toDbl, t), outer);
-    // The box's own words give way to the shell's as it lands; the rim and its flutes go first.
+    // The box's own words give way to the shell's as it lands; the rim and its ribs go first.
     const words = 1 - clamp((p.current - 0.5) / 0.35); const shell = clamp((p.current - 0.72) / 0.28);
     if (box.current) { box.current.style.setProperty('--lunch-rim', String(1 - clamp(p.current / 0.6))); box.current.style.setProperty('--lunch-words', String(words));
       box.current.style.setProperty('--lunch-m', g.m + 'px'); box.current.style.setProperty('--lunch-c', g.c + 'px'); box.current.dataset.across = g.across ? '1' : '0'; }
@@ -115,7 +124,10 @@ export const Lunchbox: React.FC<{ on: boolean | undefined; app: AppMeta; nav: Na
         <>
           <div ref={veil} className={s.veil} />
           <Box ref={box} surface="card" className={s.box} aria-label={name}>
-            <span className={s.flutes} aria-hidden>{Array.from({ length: 2 * (COLS + ROWS) }, (_, i) => <i key={i} data-at={i < COLS ? 'top' : i < 2 * COLS ? 'foot' : i < 2 * COLS + ROWS ? 'start' : 'end'} style={{ '--i': i < 2 * COLS ? i % COLS : (i - 2 * COLS) % ROWS } as React.CSSProperties} />)}</span>
+            <span className={s.flutes} aria-hidden>
+              {ribs.along.flatMap((x, i) => [<i key={'t' + i} className={s.upright} style={{ left: x, top: 0, width: ribs.w, height: ribs.m }} />, <i key={'f' + i} className={s.upright} style={{ left: x, bottom: 0, width: ribs.w, height: ribs.m }} />])}
+              {ribs.down.flatMap((y, i) => [<i key={'s' + i} className={s.level} style={{ top: y, left: 0, width: ribs.m, height: ribs.w }} />, <i key={'e' + i} className={s.level} style={{ top: y, right: 0, width: ribs.m, height: ribs.w }} />])}
+            </span>
           <Box ref={thinEl} surface="card" className={s.thin}>
             <span className={s.brand}><AppGlyph paths={app.icon} size={26} /><span className={s.name}>{name}</span></span>
             <nav className={s.menu}>{menu.map((n) => <button key={n.id} type="button" className={s.row} onClick={() => into(n.id)}><NavIcon name={n.icon} size={18} /><span>{n.label}</span></button>)}</nav>
