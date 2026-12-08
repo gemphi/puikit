@@ -30,6 +30,7 @@ import { ItemSheet } from './blocks/ItemSheet';
 import { SettingsView } from './settings';
 import { Profile, useMine, buildAccountNav } from './Profile';
 import { AppLanding } from './AppLanding';
+import { Lunchbox } from './lunchbox';
 import { RecordSheet } from './RecordSheet';
 import { followLinks, go as goTo, onAddress, readAddress } from './address';
 
@@ -190,7 +191,10 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
       </Box>);
   }
 
+  // Landing on the home page, the app is first a shut lunch box that opens into this same shell (lunchbox.tsx).
+  const landing = site ? !shut && !invite && !record && cur === start : undefined;
   return (
+    <Lunchbox on={landing} app={app} nav={nav} go={go} signIn={visitor && isVisitor(me) ? openSignIn : undefined}>
     <PhiShell app={app} nav={nav} side={data?.side} view={cur} onView={go} onRecord={openItem} account={account} people={shown} right={open ? <><ItemPanel it={open} onClose={() => setOpen(null)} />{(open.blocks ?? []).map((b, i) => <Block key={i} b={b} onOpen={() => undefined} />)}</> : null}>
       <Moving />
       <Gate app={appKey} />
@@ -198,5 +202,6 @@ export const PhiApp: React.FC<{ appKey: string }> = ({ appKey }) => {
       {sheet}
       {record && !held ? <RecordSheet kind={record.kind} id={record.id} onClose={() => go(cur)} go={go} formFor={formFor} /> : null}
     </PhiShell>
+    </Lunchbox>
   );
 };
