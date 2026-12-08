@@ -1,0 +1,104 @@
+  /* A flow's steps, listed: done, here, and the ones to come shaded out. */
+  .phi-screens .steps { display: flex; flex-direction: column; gap: 10px; }
+  
+  .phi-screens .stepitem { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; transition: opacity .3s; }
+  
+  .phi-screens .stepitem .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 15px;
+    background: var(--blue-soft); color: var(--blue); flex: none; }
+  
+  .phi-screens .stepitem.here { background: linear-gradient(var(--dir), var(--label-light), var(--label-mid) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens .stepitem.here .dot { background: var(--blue); color: var(--blue-ink); }
+
+  
+
+  .phi-screens .stepitem.later { opacity: .38; }
+
+  /* Desktop, a step of a flow: the open box (Phiace's lunch box). A lid and a
+     base of the same stacked layers of light, the lid turned flat beside the
+     base on the long hinge: a third and two thirds. */
+  /* The lunch box is the structure of everything. Shut, it is a lid: one
+     raised panel in a rim. Open, it is a base: a rim, then two compartments
+     with a ridge between them, a small one (at most a third) and a large one.
+     Rounded rectangles nested in each other, each step set in from the last,
+     the short walls fluted, the light from above. */
+  .phi-screens .tray { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--corner);
+    --flute: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 9px, rgba(255,255,255,.6) 9px 12px, rgba(255,255,255,0) 12px 16px);
+    background: var(--flute) top / 100% 12px no-repeat, var(--flute) bottom / 100% 12px no-repeat,
+      linear-gradient(var(--dir), rgba(255,255,255,.75) 0%, rgba(255,255,255,.3) 30%, rgba(255,255,255,0) 64%), var(--ground);
+    box-shadow: 0 18px 44px rgba(20, 50, 120, .12), inset 0 0 0 1px rgba(255,255,255,.85), inset 0 0 0 5px rgba(255,255,255,.3); }
+  
+  .phi-screens .tray.landscape { flex-direction: row;
+    --flute: repeating-linear-gradient(0deg, rgba(255,255,255,0) 0 9px, rgba(255,255,255,.6) 9px 12px, rgba(255,255,255,0) 12px 16px);
+    background: var(--flute) left / 12px 100% no-repeat, var(--flute) right / 12px 100% no-repeat,
+      linear-gradient(var(--dir), rgba(255,255,255,.75) 0%, rgba(255,255,255,.3) 30%, rgba(255,255,255,0) 64%), var(--ground); }
+  
+  .phi-screens .compartment { display: flex; flex-direction: column; gap: var(--gap); padding: 12px; border-radius: var(--corner-box); min-height: 0;
+    background: linear-gradient(var(--dir), rgba(255,255,255,.55) 0%, rgba(255,255,255,.2) 30%, rgba(255,255,255,0) 64%), rgba(214, 228, 255, .45);
+    box-shadow: inset 0 10px 16px -10px rgba(20, 50, 120, .16), inset 0 0 0 4px rgba(255,255,255,.35), inset 0 0 0 8px rgba(255,255,255,.14); }
+  
+  .phi-screens .compartment.thin { flex: none; max-height: 33%; }
+  
+  .phi-screens .compartment.double { flex: 1; }
+  
+  .phi-screens .tray.landscape .compartment.thin { max-height: none; flex: 1; }
+  
+  .phi-screens .tray.landscape .compartment.double { flex: 2; }
+  /* The bar between the two compartments: light from the left, gone by 64%. */
+  .phi-screens .ridge { flex: none; height: 8px; margin: 0 22px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens .tray.landscape .ridge { width: 8px; height: auto; margin: 22px 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens .panel { flex: 2 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); padding: 12px; margin: 6px; border-radius: var(--corner-box);
+    /* The lid's two grounds face each other: the panel lit from the bottom
+       up, the foot under it (the tabs) lit from the top down. */
+    /* Light only, no colour of its own: it is gone by 64% and nothing is left
+       at the far end - no fill, no edge. */
+    background: linear-gradient(var(--dir), rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens .tabs { flex: 1 1 0; min-height: 0; justify-content: center; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 6px 6px; border-radius: var(--corner-box);
+    /* The foot is lit from the top down, so it faces the panel above it (bottom-up). */
+    background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens .compartment .grow, .phi-screens .panel .grow { flex: 1; }
+  /* The lid (the box shut, the first screen): the panel is twice the foot,
+     and the foot holds the actions - the same parts on every device. Every
+     screen after it is the box open, the small part on top. */
+  /* Every content block keeps its own soft gradient ground, inside the box too. */
+  .phi-screens.dark .tray { --flute: repeating-linear-gradient(90deg, rgba(140,175,255,0) 0 9px, rgba(140,175,255,.16) 9px 12px, rgba(140,175,255,0) 12px 16px);
+    background: var(--flute) top / 100% 12px no-repeat, var(--flute) bottom / 100% 12px no-repeat,
+      linear-gradient(var(--dir), rgba(140,175,255,.18) 0%, rgba(140,175,255,.07) 30%, rgba(140,175,255,0) 64%), #0d1a3d;
+    box-shadow: 0 18px 44px rgba(0,0,0,.4), inset 0 0 0 1px rgba(140,175,255,.14), inset 0 0 0 5px rgba(140,175,255,.05); }
+  
+  .phi-screens.dark .tray.landscape { --flute: repeating-linear-gradient(0deg, rgba(140,175,255,0) 0 9px, rgba(140,175,255,.16) 9px 12px, rgba(140,175,255,0) 12px 16px);
+    background: var(--flute) left / 12px 100% no-repeat, var(--flute) right / 12px 100% no-repeat,
+      linear-gradient(var(--dir), rgba(140,175,255,.18) 0%, rgba(140,175,255,.07) 30%, rgba(140,175,255,0) 64%), #0d1a3d; }
+  
+  .phi-screens.dark .compartment { background: linear-gradient(var(--dir), rgba(140,175,255,.1) 0%, rgba(140,175,255,.04) 30%, rgba(140,175,255,0) 64%), rgba(4, 10, 28, .45);
+    box-shadow: inset 0 10px 16px -10px rgba(0,0,0,.5), inset 0 0 0 4px rgba(140,175,255,.06), inset 0 0 0 8px rgba(140,175,255,.03); }
+  
+  .phi-screens.dark .ridge { background: linear-gradient(90deg, rgba(140,175,255,.4) 0%, rgba(140,175,255,.15) 30%, rgba(140,175,255,0) 64%); }
+  
+  .phi-screens.dark .tray.landscape .ridge { background: linear-gradient(180deg, rgba(140,175,255,.4) 0%, rgba(140,175,255,.15) 30%, rgba(140,175,255,0) 64%); }
+  
+  .phi-screens.dark .panel { background: linear-gradient(var(--dir), rgba(140,175,255,.2) 0%, rgba(140,175,255,.08) 30%, rgba(140,175,255,0) 64%); }
+  
+  .phi-screens.dark .tabs { background: linear-gradient(180deg, rgba(140,175,255,.2) 0%, rgba(140,175,255,.08) 30%, rgba(140,175,255,0) 64%); }
+  /* Desktop, a step of a flow: the base laid on its side - the steps in the small compartment, this step in the large. */
+  .phi-screens.boxed #screen { max-width: 1120px; min-height: 100vh; justify-content: center; padding: 40px; }
+  
+  .phi-screens.boxed .tray { flex: none; height: min(680px, calc(100vh - 80px)); padding: 16px; }
+  
+  .phi-screens .tray.landscape .compartment { padding: 24px; }
+  
+  .phi-screens .lidhead { font-size: 22px; padding: 0 6px; }  .phi-screens .compartment .logo { font-size: 34px; padding: 0 6px; }
+  
+  .phi-screens .basemid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); max-width: 460px; width: 100%; margin: 0 auto; }
+  
+  .phi-screens .basemid .heading { font-size: 30px; }
+  
+  .phi-screens .basemid, .phi-screens .basefoot { min-height: 0; }
+  
+  .phi-screens .basefoot { max-width: 460px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap); }

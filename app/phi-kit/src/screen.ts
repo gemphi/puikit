@@ -27,6 +27,9 @@ export type Screens = { parts: Part[]; records: Rec[]; deeds: Deed[] };
 /** The layout modes and surfaces a person picks (You, Layout and Surface); the first of each is the default. */
 export const MODES = ['mobile', 'spatial', 'desktop'] as const;
 export const SURFACES = ['gradient', 'filled'] as const;
+/** How round the corners are: one choice sets the max (the tray) and every part takes its share. The first is the
+ *  default. Kept on the one get/set bus (useLayout 'screen-corner'), the app's own like the layout and the surface. */
+export const CORNERS = ['round', 'soft', 'sharp'] as const;
 
 /** A tab-separated file's lines, its # notes and blank lines left out; `-` is the word for nothing. */
 const lines = (text: string) => text.split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
@@ -111,11 +114,11 @@ export const isCover = (s: Screens, screen: string) => s.parts.some((p) => p.scr
 
 /** What a go is: nothing, back, a mode or a surface picked, a file to open (`link:` and where it is: a path of
  *  Phiora's, or an address), or a screen. */
-export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode'; value: string } | { to: 'surface'; value: string } | { to: 'link'; value: string } | { to: 'screen'; value: string };
+export type Go = { to: 'none' } | { to: 'back' } | { to: 'mode'; value: string } | { to: 'surface'; value: string } | { to: 'corner'; value: string } | { to: 'link'; value: string } | { to: 'screen'; value: string };
 export const goOf = (go: string): Go => {
   if (!go || go === '-') return { to: 'none' };
   if (go === 'back') return { to: 'back' };
   const at = go.indexOf(':'); const form = go.slice(0, at); const value = go.slice(at + 1);
-  if (at > 0 && (form === 'mode' || form === 'surface' || form === 'link')) return value ? { to: form, value } : { to: 'none' };
+  if (at > 0 && (form === 'mode' || form === 'surface' || form === 'corner' || form === 'link')) return value ? { to: form, value } : { to: 'none' };
   return { to: 'screen', value: go };
 };

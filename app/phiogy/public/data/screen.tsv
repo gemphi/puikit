@@ -63,7 +63,7 @@ row:room	item	end	small	Join	room
 room	top	start	back	‹	back
 room	top	middle	title	{room.name}	-
 room	top	end	small	Call	call
-room	who	middle	note	3 people are here	-
+room	who	middle	here:here	{n} people are here	-
 room	talk	middle	list:message	-	-
 room	foot	middle	field	Message {room.name}	-
 room	foot	end	small	Send	-
@@ -104,6 +104,13 @@ surface	links	middle	list:surface	-	-
 row:surface	item	start	name	{name}	-
 row:surface	item	middle	note	{note}	-
 row:surface	item	end	small	Use	{go}
+corner	top	start	back	‹	back
+corner	top	middle	title	Corners	-
+corner	ask	middle	text	How round the corners are. One choice rounds every card, row and tile.	-
+corner	links	middle	list:corner	-	-
+row:corner	item	start	name	{name}	-
+row:corner	item	middle	note	{note}	-
+row:corner	item	end	small	Use	{go}
 files	top	start	back	‹	back
 files	top	middle	title	Your files	-
 files	ask	middle	text	Everything you shared in a room, newest first.	-

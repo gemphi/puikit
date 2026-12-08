@@ -1,0 +1,155 @@
+  /* Spatial: windows standing in a room, turned toward you. The screen in
+     front, the path to its left, the flow's steps to its right. Glass is for
+     windows only. */
+  .phi-screens .window { display: none; }
+  
+  .phi-screens.mode-spatial { padding-top: 70px; perspective: 1600px; overflow: hidden;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 64%),
+      linear-gradient(var(--dir), #d6e4ff 0%, #c4d8ff 50%, #b6ccfb 72%, #c6d9fd 100%); }
+  
+  .phi-screens.mode-spatial.dark { background: radial-gradient(120% 90% at 0% 0%, rgba(120,160,255,.22), rgba(120,160,255,0) 64%),
+      linear-gradient(var(--dir), #0a1330 0%, #070e26 50%, #040a1a 72%, #070f28 100%); }
+  
+  .phi-screens.mode-spatial #screen, .phi-screens.mode-spatial .window { background: rgba(246, 249, 255, .55); backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 50px 90px rgba(20, 50, 120, .28), 0 120px 60px -60px rgba(20, 50, 120, .18); }
+  
+  .phi-screens.mode-spatial.dark #screen, .phi-screens.mode-spatial.dark .window { background: rgba(30, 40, 70, .45); border-color: rgba(255, 255, 255, .12);
+    box-shadow: 0 50px 90px rgba(0, 0, 0, .55); }
+  
+  .phi-screens.mode-spatial #screen { height: 740px; min-height: 0; margin: 0 auto; border-radius: 44px; transform: translateZ(40px); }
+  
+  .phi-screens.mode-spatial .window { display: flex; flex-direction: column; gap: 8px; position: fixed; top: 110px; width: 260px; padding: 20px; border-radius: 34px; }
+  
+  .phi-screens.mode-spatial #trail { left: calc(50% - 195px - 310px); transform: rotateY(28deg) translateZ(-60px); transform-origin: right center; }
+  
+  .phi-screens.mode-spatial #flow { left: calc(50% + 195px + 50px); transform: rotateY(-28deg) translateZ(-60px); transform-origin: left center; }
+  
+  .phi-screens.mode-spatial #flow.empty { display: none; }
+  /* Spatial is gradient by nature: the Filled choice does not apply, and
+     every window and section is many layers of side light, each turned
+     against the one under it, stepping in like Phiace's layer cards. */
+  .phi-screens.mode-spatial .row, .phi-screens.mode-spatial.filled .row {
+    background:
+      linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255,255,255,0) 64%),
+      linear-gradient(var(--dir), rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 50%),
+      linear-gradient(var(--dir), rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 40%);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), inset 0 0 0 6px rgba(255,255,255,.12); }
+  
+  .phi-screens.mode-spatial.dark .row {
+    background:
+      linear-gradient(var(--dir), rgba(140,175,255,.16) 0%, rgba(140,175,255,.07) 30%, rgba(140,175,255,0) 64%),
+      linear-gradient(var(--dir), rgba(140,175,255,.08) 0%, rgba(140,175,255,0) 50%);
+    box-shadow: inset 0 0 0 3px rgba(140,175,255,.06), inset 0 0 0 6px rgba(140,175,255,.03); }
+  
+  .phi-screens.mode-spatial #screen, .phi-screens.mode-spatial .window {
+    background:
+      linear-gradient(var(--dir), rgba(255,255,255,.75) 0%, rgba(255,255,255,.3) 30%, rgba(255,255,255,0) 64%),
+      linear-gradient(var(--dir), rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 64%),
+      linear-gradient(var(--dir), rgba(200,220,255,.35) 0%, rgba(200,220,255,0) 64%),
+      rgba(240, 246, 255, .45);
+    box-shadow: 0 50px 90px rgba(20, 50, 120, .28), 0 120px 60px -60px rgba(20, 50, 120, .18),
+      inset 0 0 0 6px rgba(255,255,255,.3), inset 0 0 0 12px rgba(255,255,255,.18), inset 0 0 0 18px rgba(255,255,255,.1),
+      inset 0 0 0 24px rgba(255,255,255,.05); }
+  
+  .phi-screens.mode-spatial.dark #screen, .phi-screens.mode-spatial.dark .window {
+    background:
+      linear-gradient(var(--dir), rgba(140,175,255,.2) 0%, rgba(140,175,255,.08) 30%, rgba(140,175,255,0) 64%),
+      linear-gradient(var(--dir), rgba(140,175,255,.1) 0%, rgba(140,175,255,0) 64%),
+      rgba(20, 30, 60, .5);
+    box-shadow: 0 50px 90px rgba(0,0,0,.55),
+      inset 0 0 0 6px rgba(140,175,255,.08), inset 0 0 0 12px rgba(140,175,255,.05), inset 0 0 0 18px rgba(140,175,255,.03); }
+  
+  .phi-screens .radio { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 16px; }
+  
+  .phi-screens .radio input { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 50%; background: #fff;
+    box-shadow: inset 0 0 0 2px rgba(47, 107, 255, .35); display: grid; place-items: center; cursor: pointer; }
+  
+  .phi-screens .radio input:checked { box-shadow: inset 0 0 0 2px var(--blue), inset 0 0 0 6px #fff, inset 0 0 0 12px var(--blue); }
+  
+  .phi-screens.dark .radio input { background: var(--blue-soft); box-shadow: inset 0 0 0 2px rgba(143, 176, 255, .4); }
+  
+  .phi-screens.dark .radio input:checked { box-shadow: inset 0 0 0 2px var(--blue), inset 0 0 0 6px var(--blue-soft), inset 0 0 0 12px var(--blue); }
+  
+  .phi-screens .row .middle > .logo { align-self: center; }
+  
+  .phi-screens .logo .wordmark { height: 1em; width: auto; display: block; overflow: visible; }
+  /* A question and its options are one region: the heading sits on the region's
+     ground, and each option's ground runs against it (lit from the other side). */
+  .phi-screens .group { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 14px; border-radius: var(--corner-row);
+    background: linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255, 255, 255, 0) 64%); }
+  
+  .phi-screens .group > .row:not(.item) { background: none; padding: 4px 6px; }
+  
+  .phi-screens .group > .row.item { background: linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255, 255, 255, 0) 64%); }
+  /* Icons never sit on a solid fill: each is on its own soft ground, lit from one
+     side and gone by 64%. Only the step you are on is filled. */
+  .phi-screens .back, .phi-screens .picture, .phi-screens .photo, .phi-screens .stepitem .dot {
+    background: linear-gradient(var(--dir), rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 30%, rgba(255,255,255,0) 64%), rgba(47, 107, 255, .08); }
+  
+  .phi-screens.dark .back, .phi-screens.dark .picture, .phi-screens.dark .photo, .phi-screens.dark .stepitem .dot {
+    background: linear-gradient(var(--dir), rgba(140,175,255,.28) 0%, rgba(140,175,255,.1) 30%, rgba(140,175,255,0) 64%), rgba(140,175,255,.06); }
+  
+  .phi-screens .stepitem.here .dot, .phi-screens.dark .stepitem.here .dot { background: var(--blue); color: var(--blue-ink); }
+  
+  .phi-screens .lidrow .lidhead { justify-self: start; text-align: left; }
+  /* Between the header and the foot the screen scrolls; the foot stays where it is. */
+  .phi-screens .scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); overflow: hidden auto; scrollbar-width: none; border-radius: var(--corner-row); }
+  
+  .phi-screens .scroll::-webkit-scrollbar { display: none; }
+  
+  .phi-screens .scroll > * { flex-shrink: 0; }  .phi-screens .scroll > .grow { flex-shrink: 1; }
+  /* The main places, at the foot: each on its own ground, the one you are in filled. */
+  .phi-screens .nav { display: flex; gap: 6px; width: 100%; }
+  
+  .phi-screens .navitem { flex: 1; padding: 11px 0; font-size: 14px; color: var(--blue);
+    background: linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255,255,255,0) 64%); }
+  
+  .phi-screens.dark .navitem { color: #8fb0ff; }
+  
+  .phi-screens .navitem.here, .phi-screens.dark .navitem.here { background: var(--blue); color: var(--blue-ink); }
+
+  /* "{n} people are here": the bar, and the strip it opens of who is here. The strip slides side to side when it
+     overflows; a chip's ground is the same side-to-side light as the rail's, gone by 64%. */
+  .phi-screens .peoplehere { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .phi-screens .herebar { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px;
+    color: var(--quiet); padding: 4px 12px; border-radius: var(--round); transition: color .2s; }
+  .phi-screens .herebar:hover, .phi-screens .peoplehere.open .herebar { color: var(--ink); }
+  .phi-screens .herestrip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px;
+    width: 100%; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .28s ease, opacity .2s ease; }
+  .phi-screens .peoplehere.open .herestrip { max-height: 60px; opacity: 1; }
+  .phi-screens .herepeople { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px;
+    scroll-snap-type: x proximity; }
+  .phi-screens .herepeople::-webkit-scrollbar { display: none; }
+  .phi-screens .herechip { flex: none; display: flex; align-items: center; gap: 8px; cursor: pointer; border: 0; font: inherit;
+    font-size: 13px; color: var(--blue); scroll-snap-align: start; padding: 6px 14px 6px 6px; border-radius: var(--round);
+    background: linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255,255,255,0) 64%), var(--blue-soft); }
+  .phi-screens .herechip.all { padding: 8px 16px; }
+  .phi-screens .herechip.here { background: var(--blue); color: var(--blue-ink); }
+  .phi-screens .herefaceicon { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    font-size: 12px; background: var(--blue); color: var(--blue-ink); }
+  .phi-screens .herechip.here .herefaceicon { background: var(--blue-ink); color: var(--blue); }
+  .phi-screens .heretools { display: flex; gap: 6px; flex: none; }
+  .phi-screens .heretool { width: 34px; height: 34px; flex: none; border: 0; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 19px; line-height: 1; color: var(--blue);
+    background: linear-gradient(var(--dir), var(--label-light) 0%, var(--label-mid) 30%, rgba(255,255,255,0) 64%), var(--blue-soft); }
+  .phi-screens.dark .herechip, .phi-screens.dark .heretool { color: #8fb0ff; }
+  .phi-screens.dark .herechip.here { color: var(--blue-ink); }
+  /* Where a picture or a reel shows: a ground, never a fill. */
+  .phi-screens .media, .phi-screens .reel { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--corner-media); display: grid; place-items: center; color: var(--quiet); font-size: 13px;
+    background: linear-gradient(var(--dir), rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 30%, rgba(255,255,255,0) 64%), rgba(47, 107, 255, .1); }
+  
+  .phi-screens .reel { aspect-ratio: auto; height: 300px; }
+  
+  .phi-screens.dark .media, .phi-screens.dark .reel { background: linear-gradient(var(--dir), rgba(140,175,255,.28) 0%, rgba(140,175,255,.1) 30%, rgba(140,175,255,0) 64%), rgba(140,175,255,.06); }
+  
+  .phi-screens .say { text-align: left; align-self: stretch; }
+  
+  .phi-screens .group.record { gap: 8px; }
+  
+  .phi-screens .wintitle { font-size: 15px; color: var(--quiet); padding: 4px 10px 8px; }
+  
+  .phi-screens .crumb { color: var(--quiet); font-size: 15px; padding: 8px 12px; border-radius: 999px; }
+  
+  .phi-screens .crumb.here { color: var(--blue); background: var(--blue-soft); }
+  
+  .phi-screens.mode-spatial.dark .crumb.here { color: #8fb0ff; }
