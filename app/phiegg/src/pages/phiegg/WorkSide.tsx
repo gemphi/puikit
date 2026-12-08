@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Avatar, Box, Button, Input, Pressable, Stack, Switch, Tag, Text, Title, Tree, type TreeNode } from '@pui/components';
-import { Drawing } from '@phi-kit/drawing';
+import { Drawing } from '@puiapp/drawing';
 import work from '../../data/work.json';
 import { choose, invite, isOnline, say, type Folder, type Machine, type TreeFolder } from '../../lib/work';
 import type { Where } from './WorkPage';

@@ -57,7 +57,7 @@ Every app answers at its own domain's root, the same way (since 2026-11-30, the 
 and not rely on sub paths"): each of its places is a path of the domain, never under a `/<key>/` of its own. Behind,
 nginx still serves each build at `/<key>/`; Caddy's `(site)` snippet hands every place to it there, keeping the app's
 files, `/api/`, `/cdn/`, `/wrt/` and any file by its ending as they are, and the page reads where it is from the
-domain (registry `domain`, phi-kit `address.ts`; Phiegg's `lib/place.ts`). A domain is one line: `import site <key>`.
+domain (registry `domain`, puiapp `address.ts`; Phiegg's `lib/place.ts`). A domain is one line: `import site <key>`.
 
 | Address | Serves | Build at | State |
 |---|---|---|---|
@@ -133,11 +133,11 @@ and answered `Valid configuration`. The live Caddyfile was not changed.
 
 ### The two world sites on the server
 
-Each is a config app of `app/phi`, built and sent as `DEPLOY.md` section 8 says, with its own key:
+Each is a config app of `puiapp`, built and sent as `DEPLOY.md` section 8 says, with its own key:
 
 ```sh
 node scripts/world-site.mjs boldpups epicpods            # from puikit: writes app/<key>/public/data
-cd app/phi
+cd puiapp
 MSYS2_ENV_CONV_EXCL='PHI_BASE;VITE_PHI_API;VITE_PHI_MEDIA' PHI_BASE=/boldpups/ VITE_PHI_API=/api VITE_PHI_MEDIA=/cdn \
   npx vite build --outDir <out>/boldpups --emptyOutDir && cp -r ../boldpups/public/. <out>/boldpups/
 ```

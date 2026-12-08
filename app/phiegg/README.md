@@ -2,7 +2,7 @@
 
 Virtual worlds run by clubs: feed, explore, worlds, SS26 shows, series & films (Watch), hosts and nests, agents, quests/coins/pools,
 the League (standings + knockout rounds), events, Phipad and Lora's Spark shop (look viewer, cart, offers, buy from the wallet).
-Built from the Phiegg prototype port (formerly the `phiegg-v2` draft). The previous social app is `app/phiegg-v1`; both share the `owned` and `cartOffers` state documents.
+Built from the Phiegg prototype port (formerly the `phiegg-v2` draft). The previous social app (Phiegg v1) is retired; its state documents (`owned`, `cartOffers`) are this app's.
 
 ```bash
 cd app/phiegg && npm install && npm run dev   # http://localhost:3101
@@ -13,7 +13,7 @@ cd app/phiegg && npm install && npm run dev   # http://localhost:3101
 - Depth: `npm run data:deepen` fills every level — districts and places per city (`places.json`), a store per club (`stores.json`),
   12 pieces per club, messages in every nest, moments, ≥3 shots per user, comment threads on every post, episode synopses.
   Seeded and idempotent (generated ids start with `g_`); hand-written records are never touched.
-- State: `src/state/phieggStore.ts`. Likes/saves/follows/RSVPs and agent chats persist through `@phi-kit/api`
+- State: `src/state/phieggStore.ts`. Likes/saves/follows/RSVPs and agent chats persist through `@puiapp/api`
   (Phiora `/state/flags`, `/state/chats` when `VITE_PHI_API` is set, localStorage otherwise).
 - Agent chat: `POST {VITE_PHI_API}/chat` (Phiora model proxy); `src/lib/agent.ts` is the offline fallback.
 - Against the real API: `cd app/phiora-server && npm start`, then run with `VITE_PHI_API=http://localhost:4300`. Purchases, offers and the wallet are then settled by the server.
@@ -27,14 +27,14 @@ cd app/phiegg && npm install && npm run dev   # http://localhost:3101
 
 ## Themes, header, rich screens
 
-- **Themes**: Apple (default), SpaceX, Organic — header palette button or You → Appearance. A theme = puijs style + brand (`@phi-kit/looks`);
+- **Themes**: Apple (default), SpaceX, Organic — header palette button or You → Appearance. A theme = puijs style + brand (`@puiapp/looks`);
   Apple is the default for every Phi app (`mountWith`). Mode, accent, radius, gradient, sidebar/content shade, surface opacity and motion persist (`/state/appearance`).
 - **Header** (`components/Shell/Header.tsx`, `HeaderMenus.tsx`): brand, rotating tagline, back + crumbs, search (`/`, Ctrl/⌘K, arrows, Enter, Esc, "see all"),
   wallet, cart, Phipad, mode, theme, account menu (profile, appearance, sign in/out). Below `site.compactBelow` (1100px) it folds and the sidebar panel floats;
   below 720px the rail becomes bottom tabs (`site.mobileTabs`) and search is an icon.
 - **Sign-in** (`components/Shell/SignIn.tsx`): the `site.signin` flow — provider → verify → role → say hi in your host's lobby (`/state/onboarding`).
 - **Rich screens**: Search page (all matches), Recent (visited places), Messages (every thread in `messages.json`, `/state/dms`), voice rooms (join, mute, hand, leave),
-  quests (enter/leave), pools (stake USD, yield at APR, unstake), coins (buy/sell club coins) — money through the phi-kit wallet (`lib/economy.ts`).
+  quests (enter/leave), pools (stake USD, yield at APR, unstake), coins (buy/sell club coins) — money through the puiapp wallet (`lib/economy.ts`).
 
 ## Items: colour, specs, activity
 

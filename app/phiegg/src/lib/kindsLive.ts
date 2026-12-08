@@ -1,5 +1,5 @@
 // Kind declarations (fields, facets, sorts, steps) from Phiora: GET /tree?kind=kindSpec, the rows of app phiegg.
-import { apiSend } from '@phi-kit/api';
+import { apiSend } from '@puiapp/api';
 import { applyKinds } from './fields';
 
 type Tree = { sources: { kind: string; rows: Record<string, unknown>[] }[] };

@@ -1,4 +1,4 @@
-import { persisted } from '@phi-kit/api';
+import { persisted } from '@puiapp/api';
 
 /** Offline sign-in (site.signin flow): provider, role and whether it was finished. Phiora `/state/onboarding` when VITE_PHI_API is set. */
 export type Onboarding = { done: boolean; provider: string; role: string };

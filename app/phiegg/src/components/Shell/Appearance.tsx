@@ -3,10 +3,10 @@ import { GradientLevelPicker, PalettePicker, RadiusPicker, Stack, Text, TabList 
 import type { RadiusPreset } from '@pui/providers';
 import { usePuiTheme } from '@pui/hooks';
 import { useStore } from '@pui/store';
-import { LOOKS, useLook } from '@phi-kit/looks';
-import { SettingsView } from '@phi-kit/settings';
-import { PREFS } from '@phi-kit/prefs';
-import { chosenAppearance } from '@phi-kit/appearance';
+import { LOOKS, useLook } from '@puiapp/looks';
+import { SettingsView } from '@puiapp/settings';
+import { PREFS } from '@puiapp/prefs';
+import { chosenAppearance } from '@puiapp/appearance';
 import { site, t } from '../../lib/data';
 import { phieggStore } from '../../state/phieggStore';
 
@@ -60,7 +60,7 @@ export const Appearance: React.FC = () => {
   const order = (ap as unknown as { order: { rows: string[] } }).order.rows.filter((id) => !shared.has(id));
   return (
     <Stack direction="column" gap={3}>{order.map((id) => rows[id] ? <React.Fragment key={id}>{rows[id]}</React.Fragment> : null)}
-      {/* The layout every Phi app shares (phi-kit prefs.json): the feed and the tabs, chosen by their pictures. */}
+      {/* The layout every Phi app shares (puiapp prefs.json): the feed and the tabs, chosen by their pictures. */}
       <SettingsView shared /></Stack>
   );
 };

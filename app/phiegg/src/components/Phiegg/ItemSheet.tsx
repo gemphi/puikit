@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Button, Card, CardBody, FullScreen, Image, ItemCard, MediaStage, Input, Rows, Stack, TabList, Tag, Text, Title } from '@pui/components';
 import { Bookmark, Heart, Maximize2, Share2, ShoppingBag } from 'lucide-react';
 import { useStore } from '@pui/store';
-import { useWallet } from '@phi-kit/wallet';
+import { useWallet } from '@puiapp/wallet';
 import { D, itemImage, lookStore, lotsOfPool, person, salesOfItem, t, usd, itemOf } from '../../lib/data';
 import { buy, makeOffer, toggleCart, useCart, useOwned, withdrawOffer } from '../../lib/cart';
 import { itemStats, lookLive, quote, useNow } from '../../lib/market';

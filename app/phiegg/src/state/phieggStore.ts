@@ -3,7 +3,7 @@ import { createStore } from '@pui/store';
 import { D, FLAGSHIP_ID, greetingOf, lookStore, person, postById, site, storySets, t, itemOf } from '../lib/data';
 import { poolStory } from '../lib/market';
 import { reply, type AgentResult } from '../lib/agent';
-import { chat as modelChat, hasApi, persisted } from '@phi-kit/api';
+import { chat as modelChat, hasApi, persisted } from '@puiapp/api';
 import { kindOfId, liveCreate, liveRemove } from '../lib/live';
 import { PARAM_OF, PATH_OF } from '../lib/route';
 import type { Shot } from '../types/phiegg';
@@ -11,7 +11,7 @@ import type { AgentChatMessage, Comment, ID, Nest, NestKind, NestMessage, StoryF
 import { record } from '../lib/activity';
 import { ONBOARDING } from '../lib/onboarding';
 import { PLACE } from '../lib/place';
-import { openSignIn as signIn } from '@phi-kit/signin';
+import { openSignIn as signIn } from '@puiapp/signin';
 /** Every page param a history step keeps. */
 const PARAM_KEYS = [...Object.values(PARAM_OF), 'feedKind'] as (keyof Params)[];
 /** The address is a plain path (/club/<id>, /feed), never a hash; an old #/club/<id> link still opens its page. */
@@ -122,7 +122,7 @@ export const phieggStore = createStore<PhieggState>((set, get) => ({
   openStat: (poolId, metricId) => set({ overlay: { kind: 'stat', poolId, metricId } }),
   openList: (list) => set({ overlay: { kind: 'list', list } }),
   openCart: () => set({ overlay: { kind: 'cart' } }),
-  // Every sign-in is the kit's one (phi-kit signin.tsx): here, or at the sign-in site and back.
+  // Every sign-in is the kit's one (puiapp signin.tsx): here, or at the sign-in site and back.
   openSignIn: () => signIn(),
   openEditProfile: () => set({ overlay: { kind: 'editProfile' } }),
   openCreate: (createKind, initial, back) => set({ overlay: { kind: 'create', createKind, initial, back } }),

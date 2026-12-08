@@ -9,8 +9,8 @@ import { useViewport } from '../../lib/viewport';
 import { phieggStore } from '../../state/phieggStore';
 import { PhipadMark } from '../Phiegg/Marks';
 import { SearchBox } from '../Phiegg/Search';
-import { AccountDrawer } from '@phi-kit/AccountDrawer';
-import { appUrl } from '@phi-kit/data';
+import { AccountDrawer } from '@puiapp/AccountDrawer';
+import { appUrl } from '@puiapp/data';
 import { me } from '../../lib/data';
 import styles from './Header.module.scss';
 
@@ -28,7 +28,7 @@ export const HeaderEnd: React.FC = () => {
     // Phipad is its own site (phipad.com), the same app and data as every config app: the pill goes there.
     phipad: () => <Button variant="glass" aria-label={site.brand.sub} href={appUrl('phipad')} icon={<PhipadMark size="1rem" />}>{compact ? undefined : site.brand.sub}</Button>,
     cart: () => <Button variant="glass" aria-label={t('shCart', { n: cart.length })} onClick={s.openCart} icon={<Icon icon={ShoppingBag} size="xs" />}>{compact ? undefined : t('shCart', { n: cart.length })}</Button>,
-    // The account drawer is the shared one (phi-kit), the same in every app; Phiegg only says where its profile is.
+    // The account drawer is the shared one (puiapp), the same in every app; Phiegg only says where its profile is.
     account: () => <AccountDrawer onProfile={() => s.go('profile', { profileId: me().id })} />,
   };
   return (

@@ -10,16 +10,16 @@ There are two shared layers and every site is built from them.
 | Layer | What it holds | Where it is | Imported as |
 |:---|:---|:---|:---|
 | **puikit** | General components that know nothing about any app: drawer, card, tab row, slider, table, shell, picture, form parts. | `src/components` | `@pui/components` |
-| **puiapp** | App-specific components shared by every app: feed, record sheet, profile, account, the config blocks (hero, grid, stats, chat, form, table, terminal, swap, agent, query, runway). Each one is built from puikit components. | `app/phi-kit/src` (shell, `blocks`, `module`) | `@phi-kit` |
+| **puiapp** | App-specific components shared by every app: feed, record sheet, profile, account, the config blocks (hero, grid, stats, chat, form, table, terminal, swap, agent, query, runway). Each one is built from puikit components. | `puiapp/src` (shell, `blocks`, `module`) | `@puiapp` |
 | **a site** | Data, and nothing else where that is possible: its config (`app/<key>/public/data/<key>.json`), its menus, its records. A site turns a puiapp module on by naming it, and picks a variant of it. | `app/<key>` | - |
 
 1. A component that could serve any app is puikit. A drawer is puikit.
-2. A component that knows what an app does is puiapp. A feed is puiapp: `app/phi-kit/src/module/feed.tsx` pulls records and maps them onto puikit's `PostList`.
+2. A component that knows what an app does is puiapp. A feed is puiapp: `puiapp/src/module/feed.tsx` pulls records and maps them onto puikit's `PostList`.
 3. A site pulls from either layer and adds only what is its own by data. The same feed shows on a real site as a config line, with a variant: `{ "kind": "feed", "variant": "card", "pull": { "kind": "shot" } }`. A slider, a card, a list are the same: the component once, a variant per use.
 4. Everything extends. A new need becomes a new variant or a new prop on the component that exists, in the layer it belongs to. It never becomes a second component beside the first, and never a copy inside a site.
 5. A site never writes plain HTML or its own styles where a puikit component exists, never hard-codes a colour, and never keeps its own copy of a puiapp component.
 
-No folder is called `puiapp`. The layer is `app/phi-kit`; `app/phiapp` is the runnable app that shows it (the landing and demo, and the home of its tests), and `app/phi` is the host that serves every config app at `/<key>/`.
+The layer is the folder `puiapp/`, beside the kit's `src/`: its body in `puiapp/src` and the host that serves every config app at `/<key>/` (before the move these were `app/phi-kit` and `app/phi`); `app/phiapp` is its landing and demo, data only like every config app, and its tests are in `puiapp/test`.
 
 ## How the sites run
 
@@ -27,21 +27,20 @@ No folder is called `puiapp`. The layer is `app/phi-kit`; `app/phiapp` is the ru
 |:---|:---|:---|
 | Phiora API | `localhost:4300` | launch entry `phiora` |
 | Host: the thirteen config apps | `localhost:3100/<key>/` | launch entry `phi` |
-| Phiapp alone | `localhost:3114` | launch entry `phiapp` |
 | Phiegg | `localhost:3101` | launch entry `phiegg` |
 | Phipad | `localhost:3102` | launch entry `phipad` |
-| Phidao | `localhost:3112` | launch entry `phidao` |
+| Phidao | `localhost:3100/phidao/` | the host (launch entry `phi`) |
 | Phione | `localhost:3115` | launch entry `phione` |
 | Phiogy | `localhost:3100/phiogy/` | the host (launch entry `phi`), or alone as launch entry `phiogy` on `localhost:3118/phiogy/` |
 
 The launch entries are in `gemphi/.claude/launch.json`; `node app/dev-all.mjs` starts them all from a terminal.
 The host entry `phi` points at the Python API on port 8000. When that is not running, use the entry `phi-phiora` (the same host on `localhost:3120` against Phiora on 4300); the pages below were recorded there, so lists that pull records have their rows.
 
-`uaia`, `chanel`, `phlick` and `phiegg-v1` are older apps that are not in the registry (`app/phi-kit/src/registry.json`) and are not run; they are not in the tables.
+`uaia`, `chanel` and `phlick` are older apps that are not in the registry (`puiapp/src/registry.json`) and are not run; they are not in the tables.
 
 ## How this was measured
 
-Each page was opened in the running site and its React tree was read: every component mounted, and every plain HTML element with the component that wrote it. Each component name was then matched to the file that defines it (`src/` is puikit, `app/phi-kit/` is puiapp, `app/<key>/` is the site's own). 234 pages on 17 sites.
+Each page was opened in the running site and its React tree was read: every component mounted, and every plain HTML element with the component that wrote it. Each component name was then matched to the file that defines it (`src/` is puikit, `puiapp/` is puiapp, `app/<key>/` is the site's own). 234 pages on 17 sites.
 
 In the tables, `*every page*` is what the shell mounts on all of a site's pages; each page's row lists what it adds to that. Icons (lucide) and providers are left out. A name with `*` is also the name of a component in a shared layer (two components, one name; see the list at the end).
 
@@ -65,7 +64,7 @@ In the tables, `*every page*` is what the shell mounts on all of a site's pages;
 | phiogy | 8 | 13 | 3 | 0 |
 | phione | 12 | - | - | 1 |
 | phipad | 10 | - | - | 0 |
-| phidao | 9 | - | - | 1 |
+| phidao | 9 | - | - | 0 |
 | phiegg | 40 | 76 | 8 | 103 |
 
 The config apps have no component of their own: every page is puiapp modules on puikit components, chosen by data. Phiogy, added on 2026-11-20, is the fourteenth. After the second round that day Phipad has no component of its own, Phidao one (`Vote`) and Phione one (`Screen`): their pages are lists of blocks built from their data and drawn by the shared `Block`. Phiegg is still the exception. For the four apps reworked in that round the puikit and puiapp columns were not measured again (`-`), and Phiegg's 103 is the first count less the four components removed, not a new measure.
@@ -76,12 +75,12 @@ The config apps have no component of their own: every page is puiapp modules on 
 
 | What | Where | Fix |
 |:---|:---|:---|
-| Every config app showed "Failed to fetch" when its API was not running; the site did not open. | `app/phi-kit/src/data.ts` (`loadApp`) | An API that cannot be reached falls back to the app's own config file, like an API that does not know the app. |
-| The chat block drew its own bubbles and input from six style classes. | `app/phi-kit/src/blocks/Chat.tsx` | It is puikit's `ChatBubble` and `ChatComposer` on a theme surface. |
-| The terminal block had two hard-coded colours. | `app/phi-kit/src/blocks/Terminal.tsx`, `kit.module.scss` | It sits on the theme's sunken surface; the stylesheet keeps only its shape. |
-| The table block restyled puikit's table head with added letter-spacing. | `app/phi-kit/src/blocks/Table.tsx` | It is puikit's `Table` as it is. |
-| The runway module wrote plain `<button>`s and grids with inline styles. | `app/phi-kit/src/module/runway.tsx` | Its buttons are `Pressable`, its colour dots `Swatch`, its grids `Rows` and `Stack`. |
-| The page head (title and one line) was written four times. | `PhiApp.tsx`, `views.tsx`, `app/phipad/src/pages.tsx`, `app/phidao/src/pages.tsx` | One `Head` in `app/phi-kit/src/views.tsx`; the config apps, Phipad and Phidao use it. |
+| Every config app showed "Failed to fetch" when its API was not running; the site did not open. | `puiapp/src/data.ts` (`loadApp`) | An API that cannot be reached falls back to the app's own config file, like an API that does not know the app. |
+| The chat block drew its own bubbles and input from six style classes. | `puiapp/src/blocks/Chat.tsx` | It is puikit's `ChatBubble` and `ChatComposer` on a theme surface. |
+| The terminal block had two hard-coded colours. | `puiapp/src/blocks/Terminal.tsx`, `kit.module.scss` | It sits on the theme's sunken surface; the stylesheet keeps only its shape. |
+| The table block restyled puikit's table head with added letter-spacing. | `puiapp/src/blocks/Table.tsx` | It is puikit's `Table` as it is. |
+| The runway module wrote plain `<button>`s and grids with inline styles. | `puiapp/src/module/runway.tsx` | Its buttons are `Pressable`, its colour dots `Swatch`, its grids `Rows` and `Stack`. |
+| The page head (title and one line) was written four times. | `PhiApp.tsx`, `views.tsx`, `app/phipad/src/pages.tsx`, `app/phidao/src/pages.tsx` | One `Head` in `puiapp/src/views.tsx`; the config apps, Phipad and Phidao use it. |
 | Unused imports of the shared stylesheet. | `blocks/Stats.tsx`, `blocks/Swap.tsx`, Phipad, Phidao | Removed. |
 | Phione kept its own header, sidebar, agent chat and two stylesheets (with their own colours and tracking) that nothing imported. | `app/phione/src/components/Shell`, `AgentChat`, `AgentCard.module.scss` | Moved to `gemphi/_temp/puikit-phione-old-shell` (listed in `_temp/INVENTORY.md`). |
 
@@ -92,11 +91,11 @@ The config apps have no component of their own: every page is puiapp modules on 
 | Phipad carried eleven page components. | `app/phipad/src/pages.tsx` | The file holds only functions from the data to block lists; the pages are the shared hero, stats, grid, form, news, prose and faq blocks and the shared `ItemPanel`. |
 | Phidao carried nine. | `app/phidao/src/pages.tsx` | The same; one remains, `Vote` (`app/phidao/src/vote.tsx`), added with `registerModule` because it writes Phidao's own votes. |
 | Phione carried ten pages and seven components. | `app/phione/src/view` | Each view is a hook that returns block data; `Screen` in `App.tsx` draws the shared `Head` and `Block`. |
-| The grid, stats, form and table blocks lacked what those pages needed. | `app/phi-kit/src/blocks` | Added as optional data, defaults unchanged: grid cards take a mark, tag, figure, meter, point list, lanes, a facet row and a link to more (`GridExtra.tsx`); stats take a meter; the form takes grouped and locked fields and an inline variant; the table takes typed columns, filter tabs and search; `Head` takes an action. |
-| A grid of cards with no picture stood half empty. | `app/phi-kit/src/blocks/Grid.tsx` | Cards of words alone keep their own height. |
+| The grid, stats, form and table blocks lacked what those pages needed. | `puiapp/src/blocks` | Added as optional data, defaults unchanged: grid cards take a mark, tag, figure, meter, point list, lanes, a facet row and a link to more (`GridExtra.tsx`); stats take a meter; the form takes grouped and locked fields and an inline variant; the table takes typed columns, filter tabs and search; `Head` takes an action. |
+| A grid of cards with no picture stood half empty. | `puiapp/src/blocks/Grid.tsx` | Cards of words alone keep their own height. |
 | The hard-coded ink colour in two tone tables. | `app/phipad/src/data.ts`, `app/phidao/src/data.ts` | Gone; the tones are theme tokens in the grid. |
 | Phiegg's own `Stats`, `ItemCard` and list. | `app/phiegg/src/components/Phiegg` | `StatGrid` in puiapp (`blocks/Stats.tsx`), the kit `ItemCard`, and puiapp's `ListView`, which Phiegg's `ListView` now only binds to its store. |
-| The chat block could only talk to a persona. | `app/phi-kit/src/blocks/Chat.tsx`, `Room.tsx`, `RoomStream.tsx`, `RoomHead.tsx`, `RoomVoice.tsx`, `people.tsx`, `voice.tsx`, `mic.ts` | A `room` variant: a direct message or a channel between people, with a line per day, one person's messages in a row under one picture, replies that quote, pictures, reactions, the composer and the one profile beside it. An app's data names its people file (`people`) and a menu entry a person (`who`), whose picture and presence then stand in the menu. A room's head searches it, lists its pinned messages and shows or hides the people beside it; a room of `kind` voice shows who is in it and lets the viewer in and out, and with Phiora on carries sound over the room's call line, held by the shell (`voice.tsx`) so it goes on from page to page; rooms stand under folding headings in the menu (`head`, `crowd`). Phiogy is built on it. |
+| The chat block could only talk to a persona. | `puiapp/src/blocks/Chat.tsx`, `Room.tsx`, `RoomStream.tsx`, `RoomHead.tsx`, `RoomVoice.tsx`, `people.tsx`, `voice.tsx`, `mic.ts` | A `room` variant: a direct message or a channel between people, with a line per day, one person's messages in a row under one picture, replies that quote, pictures, reactions, the composer and the one profile beside it. An app's data names its people file (`people`) and a menu entry a person (`who`), whose picture and presence then stand in the menu. A room's head searches it, lists its pinned messages and shows or hides the people beside it; a room of `kind` voice shows who is in it and lets the viewer in and out, and with Phiora on carries sound over the room's call line, held by the shell (`voice.tsx`) so it goes on from page to page; rooms stand under folding headings in the menu (`head`, `crowd`). Phiogy is built on it. |
 
 
 ### Added on 2026-11-21: one header for every list
@@ -106,7 +105,7 @@ The config apps have no component of their own: every page is puiapp modules on 
 | Every list has one header in three parts: at the left the total on its own ground, its word and one icon that is the layout shown and drops the layouts (list, deck, grid; tile where the list has a slider); in the centre its tabs and its search; at the right Filter and Sort. | puikit `navigation/ViewToolbar` | `mode`, `modes`, `title`, `count`, `noun`, `center`, `search`; `VIEW_MODES` is the default set. |
 | The parts stand in the header above the list. | puikit `layout/HeadTools.tsx` (`WithHeadTools`, `HeadTools`, `HeadPart`, `useHeadSlot`); used by `Sections` and by puiapp's `Block` title | A header hands out three places (`start`, `center`, `end`); the list fills them. With no header above, the list draws the bar itself from the same three parts. |
 | Deck: a card with two bars above it, each nine tenths as wide as what is under it. | puikit `layout/Deck` | `bars` 1 to 3. |
-| The grid block draws through `ListView`, and its layout, layouts offered, sorts and filters are data: `layout`, `layoutSet`, `sort`, `filter` on the block. | `app/phi-kit/src/blocks/Grid.tsx`, `GridList.ts`, `ListView.tsx` | Defaults and words are the `list` group of `app/phi-kit/src/words.json`. |
+| The grid block draws through `ListView`, and its layout, layouts offered, sorts and filters are data: `layout`, `layoutSet`, `sort`, `filter` on the block. | `puiapp/src/blocks/Grid.tsx`, `GridList.ts`, `ListView.tsx` | Defaults and words are the `list` group of `puiapp/src/words.json`. |
 
 ### Open, with the reason
 
@@ -116,10 +115,10 @@ The config apps have no component of their own: every page is puiapp modules on 
 | Phiegg's feed is its own page, not the puiapp feed module. | `app/phiegg/src/pages/phiegg/FeedPage.tsx` | The puiapp feed has the `card` variant only; Phiegg's needs stories, tabs and a composer as variants first. |
 | Plain HTML in Phiegg pages: 12 `<img>` and 6 `<span>` on the welcome page, 2 `<div>` on the agents hub, 1 `<img>` in the relation tabs. | `WelcomePage.tsx`, `AgentsHubPage.tsx`, `Connected.tsx` | Phiegg is being edited by another session; puikit's `Picture` and `Box` replace them. |
 | App-level features sit in puikit: `social` (feed, home, mail, post, profile, show, comment) and `shop` (cart, order, payment, address, wishlist, product, category, editorial). By the rule the general parts (post card, product card, comment row) stay and the features move to puiapp. | `src/components/social`, `src/components/shop` | The social stylesheet is being split by another session right now (staged, not committed); a move would collide with it. |
-| Lists that lay their cards with `Rows`, `Grid` or `Collection` directly have no layout switch, sort or filter. | About 30 places in `app/phiegg/src` (Explore, Search, Create, Recent, Pool, Show, the record and item sheets), `app/phi-kit/src/RecordSheet.tsx`, `module/runway.tsx`, `module/feed.tsx`, puikit `shop` and `social` lists, `overlays/BrowseSheet` | Each has its own card and some are a sheet's thumbnails; they move onto `ListView` one by one. |
+| Lists that lay their cards with `Rows`, `Grid` or `Collection` directly have no layout switch, sort or filter. | About 30 places in `app/phiegg/src` (Explore, Search, Create, Recent, Pool, Show, the record and item sheets), `puiapp/src/RecordSheet.tsx`, `module/runway.tsx`, `module/feed.tsx`, puikit `shop` and `social` lists, `overlays/BrowseSheet` | Each has its own card and some are a sheet's thumbnails; they move onto `ListView` one by one. |
 | App marks inside puikit. | `src/components/brand/marks.tsx` (phiegg, phipad) | Marks are data; they belong in the registry with the other app glyphs. Small, not done to keep this change to the app layer. |
-| Two components, one name: puiapp's `Table`, `Form` and `Grid` blocks wrap puikit's `Table`, `Form` and `Grid`. | `app/phi-kit/src/blocks` | They follow the rule (a block over the kit component); only the names collide. Renaming touches every config, so it is listed, not done. |
-| The shared stylesheet still carries about thirty classes of the shell from before `AppShell`. | `app/phi-kit/src/kit.module.scss` | Only `app/phiegg-v1` names them. They go when that app does. |
+| Two components, one name: puiapp's `Table`, `Form` and `Grid` blocks wrap puikit's `Table`, `Form` and `Grid`. | `puiapp/src/blocks` | They follow the rule (a block over the kit component); only the names collide. Renaming touches every config, so it is listed, not done. |
+| The shared stylesheet carried about thirty classes of the shell from before `AppShell`. | `puiapp/src/kit.module.scss` | Gone with `app/phiegg-v1`, the only app that named them (retired in phase 4 of the puiapp plan). |
 | Per-user state that was never saved answers 404, which the browser logs as an error on every page. | `GET /state/<name>` in `app/phiora-server` | Not a component matter; noted so the console noise is not mistaken for a fault. |
 
 ## Sites and pages
@@ -128,7 +127,7 @@ The config apps have no component of their own: every page is puiapp modules on 
 
 config app on the host, `localhost:3100/phiapp/` · 9 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Menu, Modal, Rail, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Entry, Frame, PageMenu, Run, Tag, Title | AppLanding, FeatureShowcase, Shot |
@@ -145,7 +144,7 @@ config app on the host, `localhost:3100/phiapp/` · 9 pages
 
 config app on the host, `localhost:3100/phient/` · 13 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell, Terminal |
 | `_welcome` | Card, Frame, Image, PageMenu, Spinner, Tag | AppLanding, FeatureShowcase, Shot |
@@ -166,7 +165,7 @@ config app on the host, `localhost:3100/phient/` · 13 pages
 
 config app on the host, `localhost:3100/phihub/` · 15 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Menu, Modal, Rail, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Entry, Frame, Image, PageMenu, Run, Tag | AppLanding, FeatureShowcase, Shot |
@@ -189,7 +188,7 @@ config app on the host, `localhost:3100/phihub/` · 15 pages
 
 config app on the host, `localhost:3100/phiace/` · 13 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Frame, Image, PageMenu, Tag | AppLanding, FeatureShowcase, Shot |
@@ -210,7 +209,7 @@ config app on the host, `localhost:3100/phiace/` · 13 pages
 
 config app on the host, `localhost:3100/phiora/` · 12 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, PageMenu, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell, Terminal |
 | `_welcome` | Card, Frame | AppLanding, FeatureShowcase, Shot |
@@ -230,7 +229,7 @@ config app on the host, `localhost:3100/phiora/` · 12 pages
 
 config app on the host, `localhost:3100/phiano/` · 19 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, PageMenu, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell, Terminal |
 | `_welcome` | Card, Frame, Title | AppLanding, FeatureShowcase, Shot |
@@ -257,7 +256,7 @@ config app on the host, `localhost:3100/phiano/` · 19 pages
 
 config app on the host, `localhost:3100/phinet/` · 13 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Frame, Image, PageMenu, Tag | AppLanding, FeatureShowcase, Shot |
@@ -278,7 +277,7 @@ config app on the host, `localhost:3100/phinet/` · 13 pages
 
 config app on the host, `localhost:3100/phiber/` · 11 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, PageMenu, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Frame | AppLanding, FeatureShowcase, Shot |
@@ -297,7 +296,7 @@ config app on the host, `localhost:3100/phiber/` · 11 pages
 
 config app on the host, `localhost:3100/phinux/` · 11 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, PageMenu, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell, Terminal |
 | `_welcome` | Card, Frame | AppLanding, FeatureShowcase, Shot |
@@ -316,7 +315,7 @@ config app on the host, `localhost:3100/phinux/` · 11 pages
 
 config app on the host, `localhost:3100/phiret/` · 11 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, PageMenu, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Frame | AppLanding, FeatureShowcase, Shot |
@@ -335,7 +334,7 @@ config app on the host, `localhost:3100/phiret/` · 11 pages
 
 config app on the host, `localhost:3100/phisum/` · 20 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Menu, Modal, Rail, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Entry, Frame, Image, PageMenu, Run, Tag | AppLanding, FeatureShowcase, Shot |
@@ -363,7 +362,7 @@ config app on the host, `localhost:3100/phisum/` · 20 pages
 
 config app on the host, `localhost:3100/phipal/` · 12 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Entry, Menu, Modal, Rail, Run, ServiceProvider, ShellBrand, ShellPin, Span, Stack, TabList, Text, Title | AccountDialog, AccountDrawer, AppGlyph, LookSwitch, NavIcon, PhiApp, PhiShell |
 | `_welcome` | Card, Frame, Image, PageMenu, Tag | AppLanding, FeatureShowcase, Shot |
@@ -383,7 +382,7 @@ config app on the host, `localhost:3100/phipal/` · 12 pages
 
 config app on the host, `localhost:3100/spark/` · 4 pages
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | Box, ServiceProvider, Stack, Text | PhiApp |
 | `show` | Frame, Image, Rows | Block, Runway |
@@ -395,7 +394,7 @@ config app on the host, `localhost:3100/spark/` · 4 pages
 
 config app on the host, `localhost:3100/phiogy/` · 8 pages (three direct messages, five channels in two spaces)
 
-| Page | puikit | puiapp (`phi-kit`) |
+| Page | puikit | puiapp (`puiapp`) |
 |:---|:---|:---|
 | *every page* | Accordion, AppShell, Avatar, Button, ChatBubble, ChatComposer, Columns, Divider, Frame, Input, Label, Picture, Popover, Pressable, Stack, TabList, Tag, Text | Chat (variant `room`), PhiShell, ProfileView |
 
@@ -415,15 +414,15 @@ Every page is a list of blocks from `app/phipad/src/pages.tsx`: home (`hero`, `s
 
 ### phidao
 
-own server, `localhost:3112` · 9 pages
+the host, `localhost:3100/phidao/` · 9 pages
 
-Every page is a list of blocks from `app/phidao/src/pages.tsx`: home (`hero`, `stats`, `grid`), proposals (a `grid` with a facet row and a two-colour meter), treasury (`table`), swap (`swap`), delegates (`grid`), news, about (`prose`, `table`) and docs (`grid`, `faq`). Its one own component is `Vote`, a module it registers.
+A config app since phase 4 of the puiapp plan: every page is a list of blocks in `app/phidao/public/data/phidao.json`: home (`hero`, `stats`, `grid`), proposals (a `grid` with a facet row and a two-colour meter), treasury (`table`), swap (`swap`), delegates (`grid`), news, about (`prose`, `table`) and docs (`grid`, `faq`). An opened proposal or delegate shows its whole text (`detail`) and its own `blocks` in the side panel; the ballot is the shared `choice` module on the state `dao.votes`.
 
 ### phiegg
 
 own server, `localhost:3101` · 40 pages
 
-| Page | puikit | puiapp (`phi-kit`) | Its own (`app/phiegg`) |
+| Page | puikit | puiapp (`puiapp`) | Its own (`app/phiegg`) |
 |:---|:---|:---|:---|
 | *every page* | AppShell, Avatar, Box, Button, Drawer, Image, Input, Menu, Modal, PhoneTabs, Rail, ServiceProvider, ShellBack, ShellBackButton, ShellBrand, ShellPin, Span, Stack, Text, Title | AccountDialog, AccountDrawer | ChatHex, CommerceOverlays, Crumbs, Glyph, GridCut, HeaderEnd, HomeCut, HostPyramid, Icon*, MenuBars, Overlays, PoolOverlays, SearchBox, ShopNest, SignIn, YouPill |
 | `feed` | Card, CardBody, Caret, ChatComposer, Col, DepthMedia, Entry, GroupMenu, Layer, Page, ProgressBar, Run, Section, Sections, SectionTitle, StatusRail, TabList, Tag, WorldScene | Grid | Composer, EggOutline, EntityAvatar, FeedPage, ItemCard*, MarketMoment, PageSections, PersonAvatar, PersonLine, PhipadMark, Pinned, SeeAll, ShotCard, Tile, Wordmark |

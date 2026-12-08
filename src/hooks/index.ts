@@ -6,3 +6,4 @@ export * from './useMutation';
 export * from './useStream';
 export * from './usePage';
 export * from './useTheme';
+export * from './useMic'; // useMic, useLevel

@@ -1,5 +1,5 @@
 {
-  "_": "What anyone sees of phipad.com before they are let in: one page, the accelerator at a glance. Phipad is on invitation (phi-kit gate.json), so a visitor sees this home and every press opens the way in. Launches, tracks and clubs are Phiora's records, pulled; the launches and their reviews come from the old Gempad app.",
+  "_": "What anyone sees of phipad.com before they are let in: one page, the accelerator at a glance. Phipad is on invitation (puiapp gate.json), so a visitor sees this home and every press opens the way in. Launches, tracks and clubs are Phiora's records, pulled; the launches and their reviews come from the old Gempad app.",
   "start": "home",
   "nav": [
     { "id": "home", "label": "Home", "icon": "home" }

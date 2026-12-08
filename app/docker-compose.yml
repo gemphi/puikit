@@ -63,6 +63,8 @@ services:
       PHI_CALL_ICE: ${PHI_CALL_ICE:-}
     volumes:
       - phioradata:/data
+      # The one app's gate (what a visitor may have before signing in) lives in puiapp/, outside this build's context.
+      - ../puiapp/src/gate.json:/srv/puiapp/src/gate.json:ro
     restart: unless-stopped
 
   # Phiogy's call line, in Rust (phikit: crates/appkit/app/phiogy, `phiogy --line`): who is in each room's call, and

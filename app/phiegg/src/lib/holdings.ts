@@ -1,7 +1,7 @@
 // What you hold besides looks: EGG items (gate passes, earnings shares, land), profile PFTs and SUM deposits.
-// One `/state/holdings` document; money moves through the phi-kit wallet in EGG. Every move is recorded (lib/activity).
-import { persisted } from '@phi-kit/api';
-import { balance, spend } from '@phi-kit/wallet';
+// One `/state/holdings` document; money moves through the puiapp wallet in EGG. Every move is recorded (lib/activity).
+import { persisted } from '@puiapp/api';
+import { balance, spend } from '@puiapp/wallet';
 import { record } from './activity';
 import type { ID } from '../types/phiegg';
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Stack, Text } from '@pui/components';
-import { apiGet, apiSend } from '@phi-kit/api';
+import { apiGet, apiSend } from '@puiapp/api';
 import words from './review.json';
 import type { ConsoleView } from './part';
 

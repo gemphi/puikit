@@ -1,6 +1,6 @@
 // Studio flows: a scenario (data/scenarios.json) with your items linked to its steps, your persona (voice, audience),
 // the greeting and the customer agent. One `/state/flows` document; saving is recorded (lib/activity).
-import { persisted } from '@phi-kit/api';
+import { persisted } from '@puiapp/api';
 import scenariosJson from '../data/scenarios.json';
 import { record } from './activity';
 import type { ID } from '../types/phiegg';

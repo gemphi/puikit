@@ -1,5 +1,5 @@
 {
- "_": "Phiogy's help centre (phi-kit module/help.tsx): its sections, each with its icon (the house's icons, kept as media by help.py) and its articles. An article has a lead, its steps, where in the app it is (`where`, a page of the app), and `desk` when only Phiogy for Windows has it. The robot's pictures are robot.py's.",
+ "_": "Phiogy's help centre (puiapp module/help.tsx): its sections, each with its icon (the house's icons, kept as media by help.py) and its articles. An article has a lead, its steps, where in the app it is (`where`, a page of the app), and `desk` when only Phiogy for Windows has it. The robot's pictures are robot.py's.",
  "title": "Phiogy help",
  "lead": "How Phiogy works: rooms, calls, hosts, friends and the rest. Search, or pick an area.",
  "find": "Search the help",

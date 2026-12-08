@@ -1,1 +1,1345 @@
-{"hero":{"title":"Phidao","subtitle":"The members' council for the Phiegg economy.","body":"Phidao is where members propose, debate and vote on the rules of the shared economy — token functions, treasury spend, fees and launch policy. Votes are weighted by Phiput (PFT) holdings. Any member can propose; the treasury executes what passes."},"stats":[{"label":"Treasury","value":"4.82M USD","sub":"across $EGG, $UM, ETH, USDC"},{"label":"Members","value":"18,240","sub":"holding Phiput"},{"label":"Live proposals","value":"3","sub":"open for voting now"},{"label":"Pass rate","value":"61%","sub":"of 128 all-time"}],"params":{"quorum":"1,800 PFT","votingPeriod":"5 days","proposalStake":"100 $UM","passThreshold":"Simple majority of votes cast, quorum met"},"proposals":[{"id":"p16","n":16,"title":"Lower quest listing fees by half","status":"open","closes":"Closes in 9h","stake":100,"summary":"Cut quest listing fees from 40 to 20 $EGG for clubs under a year old.","body":"New clubs carry the heaviest listing costs just as they are finding holders. This halves the quest listing fee for any club less than twelve months old, funded by a 0.1% increase in the Phidao swap fee. Reviewed by the Phisum working group; treasury impact is net neutral by month three.","for":1888,"against":664,"quorum":1800,"category":"Fees","proposer":"Noor Hale"},{"id":"p15","n":15,"title":"Fund a runway week in Runway Hall","status":"open","closes":"Closes in 2d","stake":100,"summary":"Treasury funds one week of shows in Runway Hall, open to all launched clubs.","body":"Allocate 180,000 USDC for a shared runway week: staging, agent choreography and capture, with slots balloted across launched clubs. Expected to lift secondary floor across participating clubs based on the Spring show.","for":1522,"against":933,"quorum":1800,"category":"Treasury","proposer":"Phiret council"},{"id":"p14","n":14,"title":"Add a 'fitting' PFT function","status":"open","closes":"Closes in 4d","stake":100,"summary":"Introduce a standard 'fitting' function so looks can be tried on across worlds.","body":"Define 'fitting' as a first-class PFT function with a shared interface, so a look bought in one world can be previewed in another. Requires a Phisum schema change and a reference implementation from Phinux.","for":1038,"against":1320,"quorum":1800,"category":"Functions","proposer":"Inès Valcourt"},{"id":"p13","n":13,"title":"Cap host creation at 5 per member per month","status":"passed","closes":"Passed 6d ago","stake":100,"summary":"Rate-limit new hosts to curb spam after the summer surge.","body":"Introduces a soft cap of five new hosts per member per month, liftable by holding 50+ Phiput. Passed with 68% in favour.","for":1537,"against":724,"quorum":1800,"category":"Policy","proposer":"Theo Advani"},{"id":"p12","n":12,"title":"Route 0.3% swap fee to the treasury","status":"passed","closes":"Passed 2w ago","stake":100,"summary":"Formalise the Phidao swap fee and its destination.","body":"Codifies the existing 0.3% swap fee and directs it entirely to the Phidao treasury, replacing the previous split with Phisum.","for":1753,"against":411,"quorum":1800,"category":"Fees","proposer":"Mina Okafor"},{"id":"p11","n":11,"title":"Grant Phinux a maintenance budget","status":"passed","closes":"Passed 3w ago","stake":100,"summary":"Standing quarterly budget for the Phinux toolchain.","body":"Allocate 60,000 USDC per quarter to Phinux for engine and SDK maintenance, reviewed each quarter.","for":1220,"against":847,"quorum":1800,"category":"Treasury","proposer":"Kai Mercer"},{"id":"p10","n":10,"title":"Require verified contracts for direct launch","status":"rejected","closes":"Rejected 3w ago","stake":100,"summary":"Mandate contract verification before a club can skip Phipad.","body":"Would have required every directly-launched club to verify its contract on-chain first. Rejected 54% to 46%; seen as too heavy for small clubs.","for":906,"against":1064,"quorum":1800,"category":"Policy","proposer":"Zara Linden"},{"id":"p9","n":9,"title":"Seasonal grants for agentic worlds","status":"passed","closes":"Passed 5w ago","stake":100,"summary":"A seasonal grant pool for agent-populated worlds.","body":"Create a 250,000 USDC seasonal pool for agentic-world experiments, administered with Phipad's agentic track.","for":1330,"against":543,"quorum":1800,"category":"Treasury","proposer":"Noor Hale"}],"treasury":{"total":"4.82M USD","holdings":[{"asset":"USDC","amount":"2,410,000","usd":2410000,"pct":50,"change":"+2.1%"},{"asset":"$EGG","amount":"5,120,000","usd":1280000,"pct":27,"change":"-0.8%"},{"asset":"$UM","amount":"142,000","usd":852000,"pct":18,"change":"+4.6%"},{"asset":"ETH","amount":"86.4","usd":276480,"pct":5,"change":"+1.2%"}],"flows":[{"date":"Oct 2","what":"Swap fees (week)","amount":"+12,400","coin":"USDC","dir":"in"},{"date":"Sep 30","what":"Phinux Q4 maintenance","amount":"-60,000","coin":"USDC","dir":"out"},{"date":"Sep 28","what":"Runway capture grant","amount":"-18,000","coin":"USDC","dir":"out"},{"date":"Sep 24","what":"Primary mint royalties","amount":"+41,900","coin":"$UM","dir":"in"},{"date":"Sep 20","what":"Agentic season pool","amount":"-250,000","coin":"USDC","dir":"out"}]},"delegates":[{"id":"d_noor","name":"Noor Hale","handle":"noor","weight":1420,"votes":96,"proposals":11,"since":"2025","tone":"accent","bio":"Nightfall founder. Votes the small-club corner; wrote the quest-fee and agentic-grant proposals."},{"id":"d_council","name":"Phiret council","handle":"phiret","weight":2100,"votes":124,"proposals":7,"since":"2025","tone":"sage","bio":"A standing council seat representing retail holders. Consistent on treasury discipline."},{"id":"d_ines","name":"Inès Valcourt","handle":"ines","weight":980,"votes":71,"proposals":5,"since":"2025","tone":"ink","bio":"Designer-delegate pushing shared PFT functions like fitting and runway seats."},{"id":"d_theo","name":"Theo Advani","handle":"theo","weight":760,"votes":64,"proposals":4,"since":"2026","tone":"sand","bio":"World-builder; policy and anti-spam proposals."},{"id":"d_mina","name":"Mina Okafor","handle":"mina","weight":640,"votes":58,"proposals":3,"since":"2026","tone":"accent","bio":"Treasury and fee mechanics. Authored the swap-fee codification."},{"id":"d_kai","name":"Kai Mercer","handle":"kai","weight":520,"votes":49,"proposals":3,"since":"2026","tone":"sage","bio":"Phinux maintainer seat; infrastructure budgets."}],"news":[{"id":"n6","date":"Oct 3, 2026","tag":"Governance","title":"Quest-fee proposal opens for voting","title2":"","body":"Proposal 16 would halve quest listing fees for clubs under a year old. Voting closes in nine hours; quorum is 1,800 PFT."},{"id":"n5","date":"Oct 1, 2026","tag":"Treasury","title":"September treasury report","body":"The treasury closed September at 4.82M USD. Swap fees contributed 54,000 USDC; the agentic season pool and Phinux budget were the largest outflows."},{"id":"n4","date":"Sep 26, 2026","tag":"Functions","title":"Draft: a shared 'fitting' function","body":"Inès Valcourt published a draft for a standard fitting function so looks can be tried on across worlds. Discussion is open ahead of proposal 14."},{"id":"n3","date":"Sep 18, 2026","tag":"Governance","title":"Host rate-limit now in effect","body":"Proposal 13 passed with 68% in favour. New hosts are capped at five per member per month, liftable by holding 50+ Phiput."},{"id":"n2","date":"Sep 5, 2026","tag":"Treasury","title":"Agentic season pool funded","body":"A 250,000 USDC pool for agent-populated worlds is live, run jointly with Phipad's agentic track."},{"id":"n1","date":"Aug 28, 2026","tag":"Policy","title":"Swap fee formally routed to treasury","body":"The 0.3% Phidao swap fee is now codified and directed entirely to the treasury."}],"about":{"body":"Phidao governs the rules the rest of Phiace runs on. It does not hold your items or your wallet — it decides the shared parameters: which PFT functions exist, how the treasury spends, what fees apply, and the policy around launching clubs.","sections":[{"title":"How a proposal works","body":"Any member can draft a proposal and stake 100 $UM to open it. It runs for five days. Votes are weighted by your Phiput (PFT) holdings. If turnout meets the 1,800 PFT quorum and a simple majority is in favour, the treasury executes it; otherwise the stake is returned and the proposal closes."},{"title":"Voting weight","body":"One Phiput is one vote. You can vote yourself or delegate your weight to someone who votes the way you would — delegation is revocable at any time and shows on the Delegates page."},{"title":"The treasury","body":"Funded by swap fees, primary-mint royalties and protocol revenue. Every inflow and outflow is on the Treasury page. Spends above 100,000 USDC always require a proposal."},{"title":"Relationship to Phisum","body":"Phidao sets policy; Phisum holds the PFT function registry and executes schema changes a proposal approves. The two are deliberately separate so governance and mechanism can be audited apart."}]},"docs":[{"title":"PFTs 101","sub":"Profile Fungible Tokens","body":"What PFTs are, how functions work, and how they link to Phisum.","action":"Read","href":"#"},{"title":"How to propose","sub":"Step by step","body":"Draft, stake, open, campaign, execute. The full lifecycle with examples.","action":"Read","href":"#"},{"title":"Treasury policy","sub":"Spend rules","body":"Thresholds, reporting cadence and what always needs a vote.","action":"Read","href":"#"}],"faq":[{"q":"Who can vote?","a":"Any member holding Phiput (PFT). Your weight equals your holdings at the time the proposal opened."},{"q":"What does it cost to propose?","a":"A 100 $UM stake, returned when the proposal closes unless it is withdrawn early."},{"q":"What happens if quorum is not met?","a":"The proposal fails regardless of the yes/no split, and the stake is returned."},{"q":"Can I change my vote?","a":"Yes, any time before voting closes. Delegated weight can also be reclaimed at any time."}],"swap":{"coins":["egg","sum","usd","eth"],"from":"egg","to":"sum","fee":0.003}}
+{
+  "app": "phidao",
+  "start": "home",
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "icon": "home"
+    },
+    {
+      "id": "govern",
+      "label": "Govern",
+      "icon": "vote",
+      "items": [
+        {
+          "id": "proposals",
+          "label": "Proposals",
+          "icon": "vote"
+        },
+        {
+          "id": "treasury",
+          "label": "Treasury",
+          "icon": "wallet"
+        },
+        {
+          "id": "swap",
+          "label": "Swap",
+          "icon": "chart"
+        },
+        {
+          "id": "delegates",
+          "label": "Delegates",
+          "icon": "users"
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "icon": "compass",
+      "items": [
+        {
+          "id": "news",
+          "label": "News",
+          "icon": "chat"
+        },
+        {
+          "id": "about",
+          "label": "About",
+          "icon": "compass"
+        },
+        {
+          "id": "docs",
+          "label": "Docs",
+          "icon": "file"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "home": {
+      "title": "",
+      "blocks": [
+        {
+          "kind": "hero",
+          "heading": "Phidao",
+          "subtitle": "The members' council for the Phiegg economy.",
+          "body": "Phidao is where members propose, debate and vote on the rules of the shared economy — token functions, treasury spend, fees and launch policy. Votes are weighted by Phiput (PFT) holdings. Any member can propose; the treasury executes what passes.",
+          "actions": [
+            {
+              "label": "See proposals",
+              "view": "proposals"
+            },
+            {
+              "label": "Swap tokens",
+              "view": "swap"
+            }
+          ]
+        },
+        {
+          "kind": "stats",
+          "items": [
+            {
+              "label": "Treasury",
+              "value": "4.82M USD",
+              "sub": "across $EGG, $UM, ETH, USDC"
+            },
+            {
+              "label": "Members",
+              "value": "18,240",
+              "sub": "holding Phiput"
+            },
+            {
+              "label": "Live proposals",
+              "value": "3",
+              "sub": "open for voting now"
+            },
+            {
+              "label": "Pass rate",
+              "value": "61%",
+              "sub": "of 128 all-time"
+            }
+          ]
+        },
+        {
+          "kind": "grid",
+          "title": "Open for voting",
+          "layout": "list",
+          "toolbar": false,
+          "cardFields": 0,
+          "more": {
+            "label": "All proposals",
+            "view": "proposals"
+          },
+          "items": [
+            {
+              "id": "p16",
+              "kind": "proposal",
+              "title": "16 · Lower quest listing fees by half",
+              "body": "Cut quest listing fees from 40 to 20 $EGG for clubs under a year old.",
+              "progress": 0.74,
+              "split": true,
+              "note": "74% for · 1,888 vs 664 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "New clubs carry the heaviest listing costs just as they are finding holders. This halves the quest listing fee for any club less than twelve months old, funded by a 0.1% increase in the Phidao swap fee. Reviewed by the Phisum working group; treasury impact is net neutral by month three."
+              },
+              "tag": "Closes in 9h",
+              "tagIntent": "warning",
+              "fields": [
+                [
+                  "Category",
+                  "Fees"
+                ],
+                [
+                  "Proposer",
+                  "Noor Hale"
+                ],
+                [
+                  "Closes",
+                  "Closes in 9h"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "74%",
+                      "progress": 0.74,
+                      "split": true,
+                      "sub": "1,888 vs 664 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p16",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            },
+            {
+              "id": "p15",
+              "kind": "proposal",
+              "title": "15 · Fund a runway week in Runway Hall",
+              "body": "Treasury funds one week of shows in Runway Hall, open to all launched clubs.",
+              "progress": 0.62,
+              "split": true,
+              "note": "62% for · 1,522 vs 933 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "Allocate 180,000 USDC for a shared runway week: staging, agent choreography and capture, with slots balloted across launched clubs. Expected to lift secondary floor across participating clubs based on the Spring show."
+              },
+              "tag": "Closes in 2d",
+              "tagIntent": "warning",
+              "fields": [
+                [
+                  "Category",
+                  "Treasury"
+                ],
+                [
+                  "Proposer",
+                  "Phiret council"
+                ],
+                [
+                  "Closes",
+                  "Closes in 2d"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "62%",
+                      "progress": 0.62,
+                      "split": true,
+                      "sub": "1,522 vs 933 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p15",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            },
+            {
+              "id": "p14",
+              "kind": "proposal",
+              "title": "14 · Add a 'fitting' PFT function",
+              "body": "Introduce a standard 'fitting' function so looks can be tried on across worlds.",
+              "progress": 0.44,
+              "split": true,
+              "note": "44% for · 1,038 vs 1,320 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "Define 'fitting' as a first-class PFT function with a shared interface, so a look bought in one world can be previewed in another. Requires a Phisum schema change and a reference implementation from Phinux."
+              },
+              "tag": "Closes in 4d",
+              "tagIntent": "warning",
+              "fields": [
+                [
+                  "Category",
+                  "Functions"
+                ],
+                [
+                  "Proposer",
+                  "Inès Valcourt"
+                ],
+                [
+                  "Closes",
+                  "Closes in 4d"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "44%",
+                      "progress": 0.44,
+                      "split": true,
+                      "sub": "1,038 vs 1,320 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p14",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "proposals": {
+      "title": "Proposals",
+      "sub": "Vote with your Phiput weight. Any member can propose.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "layout": "list",
+          "cardFields": 0,
+          "facet": [
+            "All",
+            "Open",
+            "Passed",
+            "Rejected"
+          ],
+          "items": [
+            {
+              "id": "p16",
+              "kind": "proposal",
+              "title": "16 · Lower quest listing fees by half",
+              "body": "Cut quest listing fees from 40 to 20 $EGG for clubs under a year old.",
+              "progress": 0.74,
+              "split": true,
+              "note": "74% for · 1,888 vs 664 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "New clubs carry the heaviest listing costs just as they are finding holders. This halves the quest listing fee for any club less than twelve months old, funded by a 0.1% increase in the Phidao swap fee. Reviewed by the Phisum working group; treasury impact is net neutral by month three."
+              },
+              "tag": "Open",
+              "tagIntent": "warning",
+              "sub": "Fees · Closes in 9h",
+              "fields": [
+                [
+                  "Category",
+                  "Fees"
+                ],
+                [
+                  "Proposer",
+                  "Noor Hale"
+                ],
+                [
+                  "Closes",
+                  "Closes in 9h"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "74%",
+                      "progress": 0.74,
+                      "split": true,
+                      "sub": "1,888 vs 664 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p16",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            },
+            {
+              "id": "p15",
+              "kind": "proposal",
+              "title": "15 · Fund a runway week in Runway Hall",
+              "body": "Treasury funds one week of shows in Runway Hall, open to all launched clubs.",
+              "progress": 0.62,
+              "split": true,
+              "note": "62% for · 1,522 vs 933 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "Allocate 180,000 USDC for a shared runway week: staging, agent choreography and capture, with slots balloted across launched clubs. Expected to lift secondary floor across participating clubs based on the Spring show."
+              },
+              "tag": "Open",
+              "tagIntent": "warning",
+              "sub": "Treasury · Closes in 2d",
+              "fields": [
+                [
+                  "Category",
+                  "Treasury"
+                ],
+                [
+                  "Proposer",
+                  "Phiret council"
+                ],
+                [
+                  "Closes",
+                  "Closes in 2d"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "62%",
+                      "progress": 0.62,
+                      "split": true,
+                      "sub": "1,522 vs 933 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p15",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            },
+            {
+              "id": "p14",
+              "kind": "proposal",
+              "title": "14 · Add a 'fitting' PFT function",
+              "body": "Introduce a standard 'fitting' function so looks can be tried on across worlds.",
+              "progress": 0.44,
+              "split": true,
+              "note": "44% for · 1,038 vs 1,320 · quorum met",
+              "facet": "open",
+              "detail": {
+                "sub": "Open",
+                "body": "Define 'fitting' as a first-class PFT function with a shared interface, so a look bought in one world can be previewed in another. Requires a Phisum schema change and a reference implementation from Phinux."
+              },
+              "tag": "Open",
+              "tagIntent": "warning",
+              "sub": "Functions · Closes in 4d",
+              "fields": [
+                [
+                  "Category",
+                  "Functions"
+                ],
+                [
+                  "Proposer",
+                  "Inès Valcourt"
+                ],
+                [
+                  "Closes",
+                  "Closes in 4d"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "44%",
+                      "progress": 0.44,
+                      "split": true,
+                      "sub": "1,038 vs 1,320 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "choice",
+                  "state": "dao.votes",
+                  "id": "p14",
+                  "lead": "Your weight: 1,420 PFT",
+                  "chosen": "you voted {value}",
+                  "options": [
+                    {
+                      "value": "for",
+                      "label": "Vote for"
+                    },
+                    {
+                      "value": "against",
+                      "label": "Vote against"
+                    }
+                  ],
+                  "note": "Stake to propose: 100 $UM · period 5 days"
+                }
+              ]
+            },
+            {
+              "id": "p13",
+              "kind": "proposal",
+              "title": "13 · Cap host creation at 5 per member per month",
+              "body": "Rate-limit new hosts to curb spam after the summer surge.",
+              "progress": 0.68,
+              "split": true,
+              "note": "68% for · 1,537 vs 724 · quorum met",
+              "facet": "passed",
+              "detail": {
+                "sub": "Passed",
+                "body": "Introduces a soft cap of five new hosts per member per month, liftable by holding 50+ Phiput. Passed with 68% in favour."
+              },
+              "tag": "Passed",
+              "tagIntent": "success",
+              "sub": "Policy · by Theo Advani",
+              "fields": [
+                [
+                  "Category",
+                  "Policy"
+                ],
+                [
+                  "Proposer",
+                  "Theo Advani"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "68%",
+                      "progress": 0.68,
+                      "split": true,
+                      "sub": "1,537 vs 724 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "prose",
+                  "lead": "Voting has closed."
+                }
+              ]
+            },
+            {
+              "id": "p12",
+              "kind": "proposal",
+              "title": "12 · Route 0.3% swap fee to the treasury",
+              "body": "Formalise the Phidao swap fee and its destination.",
+              "progress": 0.81,
+              "split": true,
+              "note": "81% for · 1,753 vs 411 · quorum met",
+              "facet": "passed",
+              "detail": {
+                "sub": "Passed",
+                "body": "Codifies the existing 0.3% swap fee and directs it entirely to the Phidao treasury, replacing the previous split with Phisum."
+              },
+              "tag": "Passed",
+              "tagIntent": "success",
+              "sub": "Fees · by Mina Okafor",
+              "fields": [
+                [
+                  "Category",
+                  "Fees"
+                ],
+                [
+                  "Proposer",
+                  "Mina Okafor"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "81%",
+                      "progress": 0.81,
+                      "split": true,
+                      "sub": "1,753 vs 411 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "prose",
+                  "lead": "Voting has closed."
+                }
+              ]
+            },
+            {
+              "id": "p11",
+              "kind": "proposal",
+              "title": "11 · Grant Phinux a maintenance budget",
+              "body": "Standing quarterly budget for the Phinux toolchain.",
+              "progress": 0.59,
+              "split": true,
+              "note": "59% for · 1,220 vs 847 · quorum met",
+              "facet": "passed",
+              "detail": {
+                "sub": "Passed",
+                "body": "Allocate 60,000 USDC per quarter to Phinux for engine and SDK maintenance, reviewed each quarter."
+              },
+              "tag": "Passed",
+              "tagIntent": "success",
+              "sub": "Treasury · by Kai Mercer",
+              "fields": [
+                [
+                  "Category",
+                  "Treasury"
+                ],
+                [
+                  "Proposer",
+                  "Kai Mercer"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "59%",
+                      "progress": 0.59,
+                      "split": true,
+                      "sub": "1,220 vs 847 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "prose",
+                  "lead": "Voting has closed."
+                }
+              ]
+            },
+            {
+              "id": "p10",
+              "kind": "proposal",
+              "title": "10 · Require verified contracts for direct launch",
+              "body": "Mandate contract verification before a club can skip Phipad.",
+              "progress": 0.46,
+              "split": true,
+              "note": "46% for · 906 vs 1,064 · quorum met",
+              "facet": "rejected",
+              "detail": {
+                "sub": "Rejected",
+                "body": "Would have required every directly-launched club to verify its contract on-chain first. Rejected 54% to 46%; seen as too heavy for small clubs."
+              },
+              "tag": "Rejected",
+              "tagIntent": "error",
+              "sub": "Policy · by Zara Linden",
+              "fields": [
+                [
+                  "Category",
+                  "Policy"
+                ],
+                [
+                  "Proposer",
+                  "Zara Linden"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "46%",
+                      "progress": 0.46,
+                      "split": true,
+                      "sub": "906 vs 1,064 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "prose",
+                  "lead": "Voting has closed."
+                }
+              ]
+            },
+            {
+              "id": "p9",
+              "kind": "proposal",
+              "title": "9 · Seasonal grants for agentic worlds",
+              "body": "A seasonal grant pool for agent-populated worlds.",
+              "progress": 0.71,
+              "split": true,
+              "note": "71% for · 1,330 vs 543 · quorum met",
+              "facet": "passed",
+              "detail": {
+                "sub": "Passed",
+                "body": "Create a 250,000 USDC seasonal pool for agentic-world experiments, administered with Phipad's agentic track."
+              },
+              "tag": "Passed",
+              "tagIntent": "success",
+              "sub": "Treasury · by Noor Hale",
+              "fields": [
+                [
+                  "Category",
+                  "Treasury"
+                ],
+                [
+                  "Proposer",
+                  "Noor Hale"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "For",
+                      "value": "71%",
+                      "progress": 0.71,
+                      "split": true,
+                      "sub": "1,330 vs 543 · quorum met"
+                    }
+                  ]
+                },
+                {
+                  "kind": "prose",
+                  "lead": "Voting has closed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "treasury": {
+      "title": "Treasury",
+      "sub": "Held in the open. 4.82M USD across four assets.",
+      "blocks": [
+        {
+          "kind": "table",
+          "cols": [
+            "Asset",
+            "Amount",
+            "Value (USD)",
+            "Share",
+            "7d"
+          ],
+          "rows": [
+            [
+              "USDC",
+              "2,410,000",
+              "2,410,000",
+              "50%",
+              "+2.1%"
+            ],
+            [
+              "$EGG",
+              "5,120,000",
+              "1,280,000",
+              "27%",
+              "-0.8%"
+            ],
+            [
+              "$UM",
+              "142,000",
+              "852,000",
+              "18%",
+              "+4.6%"
+            ],
+            [
+              "ETH",
+              "86.4",
+              "276,480",
+              "5%",
+              "+1.2%"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "title": "Recent flows",
+          "cols": [
+            "Date",
+            "Movement",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Oct 2",
+              "Swap fees (week)",
+              "+12,400 USDC"
+            ],
+            [
+              "Sep 30",
+              "Phinux Q4 maintenance",
+              "-60,000 USDC"
+            ],
+            [
+              "Sep 28",
+              "Runway capture grant",
+              "-18,000 USDC"
+            ],
+            [
+              "Sep 24",
+              "Primary mint royalties",
+              "+41,900 $UM"
+            ],
+            [
+              "Sep 20",
+              "Agentic season pool",
+              "-250,000 USDC"
+            ]
+          ]
+        }
+      ]
+    },
+    "swap": {
+      "title": "Swap",
+      "sub": "$EGG and $UM interchange here, priced from the token table. 0.3% goes to the treasury.",
+      "blocks": [
+        {
+          "kind": "swap",
+          "coins": [
+            "egg",
+            "sum",
+            "usd",
+            "eth"
+          ],
+          "from": "egg",
+          "to": "sum",
+          "fee": 0.003
+        }
+      ]
+    },
+    "delegates": {
+      "title": "Delegates",
+      "sub": "Members who vote on behalf of others. Delegation is revocable any time.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "cardFields": 0,
+          "items": [
+            {
+              "id": "d_noor",
+              "kind": "delegate",
+              "title": "Noor Hale",
+              "mark": "NH",
+              "tone": "accent",
+              "sub": "1,420 PFT · 96 votes",
+              "body": "Nightfall founder. Votes the small-club corner; wrote the quest-fee and agentic-grant proposals.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@noor"
+                ],
+                [
+                  "Since",
+                  "2025"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "1,420 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 96
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 11
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Noor",
+                      "sub": "@noor",
+                      "mark": "NH",
+                      "tone": "accent",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d_council",
+              "kind": "delegate",
+              "title": "Phiret council",
+              "mark": "PC",
+              "tone": "sage",
+              "sub": "2,100 PFT · 124 votes",
+              "body": "A standing council seat representing retail holders. Consistent on treasury discipline.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@phiret"
+                ],
+                [
+                  "Since",
+                  "2025"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "2,100 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 124
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Phiret",
+                      "sub": "@phiret",
+                      "mark": "PC",
+                      "tone": "sage",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d_ines",
+              "kind": "delegate",
+              "title": "Inès Valcourt",
+              "mark": "IV",
+              "tone": "ink",
+              "sub": "980 PFT · 71 votes",
+              "body": "Designer-delegate pushing shared PFT functions like fitting and runway seats.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@ines"
+                ],
+                [
+                  "Since",
+                  "2025"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "980 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 71
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 5
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Inès",
+                      "sub": "@ines",
+                      "mark": "IV",
+                      "tone": "ink",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d_theo",
+              "kind": "delegate",
+              "title": "Theo Advani",
+              "mark": "TA",
+              "tone": "sand",
+              "sub": "760 PFT · 64 votes",
+              "body": "World-builder; policy and anti-spam proposals.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@theo"
+                ],
+                [
+                  "Since",
+                  "2026"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "760 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 64
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 4
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Theo",
+                      "sub": "@theo",
+                      "mark": "TA",
+                      "tone": "sand",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d_mina",
+              "kind": "delegate",
+              "title": "Mina Okafor",
+              "mark": "MO",
+              "tone": "accent",
+              "sub": "640 PFT · 58 votes",
+              "body": "Treasury and fee mechanics. Authored the swap-fee codification.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@mina"
+                ],
+                [
+                  "Since",
+                  "2026"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "640 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 58
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Mina",
+                      "sub": "@mina",
+                      "mark": "MO",
+                      "tone": "accent",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d_kai",
+              "kind": "delegate",
+              "title": "Kai Mercer",
+              "mark": "KM",
+              "tone": "sage",
+              "sub": "520 PFT · 49 votes",
+              "body": "Phinux maintainer seat; infrastructure budgets.",
+              "detail": {
+                "sub": "Delegate"
+              },
+              "fields": [
+                [
+                  "Handle",
+                  "@kai"
+                ],
+                [
+                  "Since",
+                  "2026"
+                ]
+              ],
+              "blocks": [
+                {
+                  "kind": "stats",
+                  "items": [
+                    {
+                      "label": "Weight",
+                      "value": "520 PFT"
+                    },
+                    {
+                      "label": "Votes cast",
+                      "value": 49
+                    },
+                    {
+                      "label": "Proposals",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "kind": "grid",
+                  "layout": "list",
+                  "toolbar": false,
+                  "items": [
+                    {
+                      "title": "Delegate to Kai",
+                      "sub": "@kai",
+                      "mark": "KM",
+                      "tone": "sage",
+                      "action": "Delegate",
+                      "done": "Delegated"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "news": {
+      "title": "News",
+      "sub": "Decisions, treasury reports and drafts from the council.",
+      "blocks": [
+        {
+          "kind": "news",
+          "items": [
+            {
+              "id": "n6",
+              "date": "Oct 3, 2026",
+              "tag": "Governance",
+              "title": "Quest-fee proposal opens for voting",
+              "title2": "",
+              "body": "Proposal 16 would halve quest listing fees for clubs under a year old. Voting closes in nine hours; quorum is 1,800 PFT."
+            },
+            {
+              "id": "n5",
+              "date": "Oct 1, 2026",
+              "tag": "Treasury",
+              "title": "September treasury report",
+              "body": "The treasury closed September at 4.82M USD. Swap fees contributed 54,000 USDC; the agentic season pool and Phinux budget were the largest outflows."
+            },
+            {
+              "id": "n4",
+              "date": "Sep 26, 2026",
+              "tag": "Functions",
+              "title": "Draft: a shared 'fitting' function",
+              "body": "Inès Valcourt published a draft for a standard fitting function so looks can be tried on across worlds. Discussion is open ahead of proposal 14."
+            },
+            {
+              "id": "n3",
+              "date": "Sep 18, 2026",
+              "tag": "Governance",
+              "title": "Host rate-limit now in effect",
+              "body": "Proposal 13 passed with 68% in favour. New hosts are capped at five per member per month, liftable by holding 50+ Phiput."
+            },
+            {
+              "id": "n2",
+              "date": "Sep 5, 2026",
+              "tag": "Treasury",
+              "title": "Agentic season pool funded",
+              "body": "A 250,000 USDC pool for agent-populated worlds is live, run jointly with Phipad's agentic track."
+            },
+            {
+              "id": "n1",
+              "date": "Aug 28, 2026",
+              "tag": "Policy",
+              "title": "Swap fee formally routed to treasury",
+              "body": "The 0.3% Phidao swap fee is now codified and directed entirely to the treasury."
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "title": "About Phidao",
+      "blocks": [
+        {
+          "kind": "prose",
+          "lead": "Phidao governs the rules the rest of Phiace runs on. It does not hold your items or your wallet — it decides the shared parameters: which PFT functions exist, how the treasury spends, what fees apply, and the policy around launching clubs.",
+          "sections": [
+            {
+              "title": "How a proposal works",
+              "body": "Any member can draft a proposal and stake 100 $UM to open it. It runs for five days. Votes are weighted by your Phiput (PFT) holdings. If turnout meets the 1,800 PFT quorum and a simple majority is in favour, the treasury executes it; otherwise the stake is returned and the proposal closes."
+            },
+            {
+              "title": "Voting weight",
+              "body": "One Phiput is one vote. You can vote yourself or delegate your weight to someone who votes the way you would — delegation is revocable at any time and shows on the Delegates page."
+            },
+            {
+              "title": "The treasury",
+              "body": "Funded by swap fees, primary-mint royalties and protocol revenue. Every inflow and outflow is on the Treasury page. Spends above 100,000 USDC always require a proposal."
+            },
+            {
+              "title": "Relationship to Phisum",
+              "body": "Phidao sets policy; Phisum holds the PFT function registry and executes schema changes a proposal approves. The two are deliberately separate so governance and mechanism can be audited apart."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "title": "Parameters",
+          "rows": [
+            [
+              "Quorum",
+              "1,800 PFT"
+            ],
+            [
+              "Voting period",
+              "5 days"
+            ],
+            [
+              "Proposal stake",
+              "100 $UM"
+            ],
+            [
+              "Pass threshold",
+              "Simple majority of votes cast, quorum met"
+            ]
+          ]
+        }
+      ]
+    },
+    "docs": {
+      "title": "Docs",
+      "sub": "How governance works, in detail.",
+      "blocks": [
+        {
+          "kind": "grid",
+          "items": [
+            {
+              "title": "PFTs 101",
+              "sub": "Profile Fungible Tokens",
+              "body": "What PFTs are, how functions work, and how they link to Phisum.",
+              "action": "Read",
+              "href": "#"
+            },
+            {
+              "title": "How to propose",
+              "sub": "Step by step",
+              "body": "Draft, stake, open, campaign, execute. The full lifecycle with examples.",
+              "action": "Read",
+              "href": "#"
+            },
+            {
+              "title": "Treasury policy",
+              "sub": "Spend rules",
+              "body": "Thresholds, reporting cadence and what always needs a vote.",
+              "action": "Read",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "kind": "faq",
+          "title": "FAQ",
+          "items": [
+            {
+              "q": "Who can vote?",
+              "a": "Any member holding Phiput (PFT). Your weight equals your holdings at the time the proposal opened."
+            },
+            {
+              "q": "What does it cost to propose?",
+              "a": "A 100 $UM stake, returned when the proposal closes unless it is withdrawn early."
+            },
+            {
+              "q": "What happens if quorum is not met?",
+              "a": "The proposal fails regardless of the yes/no split, and the stake is returned."
+            },
+            {
+              "q": "Can I change my vote?",
+              "a": "Yes, any time before voting closes. Delegated weight can also be reclaimed at any time."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

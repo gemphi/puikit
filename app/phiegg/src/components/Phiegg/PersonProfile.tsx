@@ -3,7 +3,7 @@ import { Button, Icon, Image, RelationList, Stack, Tag, Text, WorldScene } from 
 import { useStore } from '@pui/store';
 import * as L from 'lucide-react';
 import { BadgeCheck, ExternalLink, Layers, Pencil, Receipt, Share2, Sparkles, UserCheck, UserPlus, Wand2 } from 'lucide-react';
-import { ProfileView, type ProfilePane, type ProfileRecord } from '@phi-kit/ProfileView';
+import { ProfileView, type ProfilePane, type ProfileRecord } from '@puiapp/ProfileView';
 import { D, commentCount, firstName, fmt, itemImage, itemOf, person, postsBy, salesOfPerson, site, statsOfPerson, storySets, t, usd } from '../../lib/data';
 import { phieggStore } from '../../state/phieggStore';
 import type { Post } from '../../types/phiegg';

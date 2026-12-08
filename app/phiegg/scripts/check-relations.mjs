@@ -21,7 +21,7 @@ const PROD = join(DATA, 'productions'); const prods = existsSync(PROD) ? Object.
 const prodRoles = Object.entries(prods).flatMap(([sid, p]) => p.roles.map((r, i) => ({ id: `${sid}:r${i}`, seriesId: sid, personId: r.personId, hostId: r.hostId ?? undefined, lookIds: r.lookIds, roleTypeId: r.roleTypeId ?? undefined })));
 const prodEps = Object.entries(prods).flatMap(([sid, p]) => p.seasons.flatMap((se) => se.episodes.map((e) => ({ id: `${sid}:${se.n}:${e.n}`, seriesId: sid, directorId: e.directorId, writerIds: e.writerIds, guestIds: e.guestIds, lookId: e.shop.lookId, poolId: e.shop.poolId ?? undefined }))));
 
-// The kinds: every id-bearing collection, as in the phi-kit items+kinds model.
+// The kinds: every id-bearing collection, as in the puiapp items+kinds model.
 const kinds = {
   person: [...core.users, ...agents.agents], club: core.clubs, world: core.worlds, city: core.worlds.flatMap((w) => w.cities),
   host: hosts.hosts, nest: [...hosts.nests, ...read('collections.json').collections], show: shows.shows, pose: shows.poses, series: series.series, story: stories.stories,

@@ -16,7 +16,7 @@ import { AssetSheet } from './components/Phiegg/AssetSheet';
 import { WatchSheet } from './components/Phiegg/WatchSheet';
 import { PlacePage } from './components/Phiegg/Commerce';
 import { useListedLook } from './components/Shell/Appearance';
-import { chosenAppearance } from '@phi-kit/appearance';
+import { chosenAppearance } from '@puiapp/appearance';
 import {
   AgentsHubPage, ClubPage, CollectionPage, ListPage, CreatePage, ExplorePage, FeedPage, HostPage, JoinPage,
   MessagesPage, PhipadPage, ProfilePage, ShowPage, WorldPage, ShopPage, PoolPage, SeriesPage, LeaguePage, CityPage, SearchPage, RecentPage, StudioPage, RidesPage, WelcomePage, PostPage, AboutPage, WorkPage,
@@ -26,9 +26,9 @@ import { MENUS } from './lib/menus';
 import { routeOf } from './lib/route';
 import { RecordView } from './components/Phiegg/RecordSheet';
 import { useIdentity } from './lib/identity';
-import { useKeptOut } from '@phi-kit/standing';
-import { Gate } from '@phi-kit/gate';
-import gate from '@phi-kit/gate.json';
+import { useKeptOut } from '@puiapp/standing';
+import { Gate } from '@puiapp/gate';
+import gate from '@puiapp/gate.json';
 
 
 type S = ReturnType<typeof phieggStore.getState>;
@@ -78,9 +78,9 @@ const page = (tab: string, s: S): React.ReactNode => {
 /** Phiegg on the shared shell: it hands the shell its menus, its brand and its pages, and the shell decides the rest. */
 export const App: React.FC = () => {
   const s = useStore(phieggStore); useIdentity(); useListedLook(); const { compact } = useViewport();
-  // Phiegg is on invitation (phi-kit gate.json `app`): a visitor sees the welcome and the pages such an app shows anyone;
+  // Phiegg is on invitation (puiapp gate.json `app`): a visitor sees the welcome and the pages such an app shows anyone;
   // any other place (a person, a club, a feed, a record) shows the welcome until they sign in, the address kept.
-  // Kept out: not signed in, or signed in and not let in (phi-kit standing.ts); every press opens the gate (gate.tsx).
+  // Kept out: not signed in, or signed in and not let in (puiapp standing.ts); every press opens the gate (gate.tsx).
   const kept = useKeptOut('phiegg');
   const shut = kept && !gate.page.includes(s.tab);
   // Mirror the appearance onto <html> so portalled overlays (drawers, chat, dialogs) share the same gradients and radius.

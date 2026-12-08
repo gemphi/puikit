@@ -79,7 +79,7 @@ test('GET /tree serves every kind from the one database, md5 ids and slugs, filt
 });
 
 test('a visitor who has not signed in gets every kind but those about people (the kit\'s gate.json `kind`), whatever app asks', async () => {
-  const gate = createGate(join(import.meta.dirname, '..', '..', 'phi-kit', 'src', 'gate.json'));
+  const gate = createGate(join(import.meta.dirname, '..', '..', '..', 'puiapp', 'src', 'gate.json'));
   const NOOR = md5('person:u_noor');
   for (const cookie of ['', (await call('GET', '/me')).cookie]) {   // nobody, and a guest account: both visitors
     const all = (await call('GET', '/tree', undefined, cookie)).body.sources.map((s) => s.kind);

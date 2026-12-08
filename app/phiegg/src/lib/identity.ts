@@ -1,7 +1,7 @@
 // With Phiora, "me" is whoever the session cookie belongs to: a seeded member after demo sign-in,
 // a registered account, or a guest. Without it, the prototype's seeded currentUserId stays.
 import { useEffect } from 'react';
-import { useMe, type Me } from '@phi-kit/auth';
+import { useMe, type Me } from '@puiapp/auth';
 import { D } from './data';
 import { phieggStore } from '../state/phieggStore';
 import type { User } from '../types/phiegg';

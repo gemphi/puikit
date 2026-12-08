@@ -3,7 +3,7 @@
 // scripts/heavy-ids.mjs), so ID_MAP already knows every row here; this module remaps the documents with that same
 // map and lands the rows in D, then rebuilds the indexes. main.tsx runs loadHeavy() before bootLive(), so Phiora's
 // overlay always finds its rows.
-import { remapDeep } from '@phi-kit/normalize';
+import { remapDeep } from '@puiapp/normalize';
 import { MAP } from './ids';
 import { D, refreshIndexes, STORES } from './data';
 import type { SalesData, ShowsData, StoresData, TrailData } from '../types/phiegg';

@@ -1,5 +1,5 @@
 // The door the apps share: what a visitor who has not signed in may have from Phiora. The rule is data, the kit's
-// gate.json (app/phi-kit/src/gate.json), the same file the kit draws by and nginx serves by (build-all.mjs). An app on
+// gate.json (puiapp/src/gate.json), the same file the kit draws by and nginx serves by (build-all.mjs). An app on
 // invitation (`app`) gives a visitor nothing of its own, not even its document; any other app is anyone's. The
 // records about people, members, profiles and rooms (`kind`) leave Phiora only to people who have signed in, whatever
 // app asks, as every app shares them. A guest account is a visitor too, and so is a person signed in but not let in

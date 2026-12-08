@@ -1,6 +1,6 @@
 import React from 'react';
 import { Deck, Rows, StageSlider } from '@pui/components';
-import { ListView as SharedListView, type ListViewProps } from '@phi-kit/ListView';
+import { ListView as SharedListView, type ListViewProps } from '@pui/components';
 import { useStore } from '@pui/store';
 import { garmentOf, site, t } from '../../lib/data';
 import { phieggStore } from '../../state/phieggStore';
@@ -34,10 +34,10 @@ export const ViewGrid: React.FC<{ children: React.ReactNode; cols?: number; minI
   return <Rows cols={cols} colsSm={Math.min(cols, 2)} minItemWidth={view.mode === 'list' ? undefined : minItemWidth}>{children}</Rows>;
 };
 
-export type { ListFacet, ListSort } from '@phi-kit/ListView';
+export type { ListFacet, ListSort } from '@pui/components';
 type Own = 'view' | 'onView' | 'labels' | 'count' | 'tile' | 'openCard' | 'cardClassName' | 'tableOptions' | 'mode' | 'pageSize' | 'noun';
 /**
- * Every list in the app is the shared ListView (app/phi-kit). This only hands it what is Phiegg's own: the one view
+ * Every list in the app is the shared ListView (app/puiapp). This only hands it what is Phiegg's own: the one view
  * the store keeps for all lists, the words, the stage slider for tile mode, cards that open their record, and the
  * table that stays in view. In list mode `groupBy` sections the table into groups that expand and collapse.
  */

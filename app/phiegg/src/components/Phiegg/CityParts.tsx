@@ -11,7 +11,7 @@ import { Tile } from './Tile';
 import { postTile } from './ShotCard';
 import { Connected } from './Connected';
 import { EntityAvatar } from './EntityAvatar';
-import { StatGrid } from '@phi-kit/blocks/Stats';
+import { StatGrid } from '@puiapp/blocks/Stats';
 import { ListView } from './Views';
 import type { City, Club, World } from '../../types/phiegg';
 import { OpensPost } from './OpensPost';

@@ -2,7 +2,7 @@
 // Scans app/<app>/src/**/*.tsx for lowercase JSX tags and exits 1 on any hit. SVG drawing tags are allowed.
 //
 //   node scripts/check-app-markup.mjs                 # every app under apps/
-//   node scripts/check-app-markup.mjs phiegg phi-kit  # just these
+//   node scripts/check-app-markup.mjs phiegg puiapp  # just these
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 

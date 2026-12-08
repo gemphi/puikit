@@ -1,5 +1,5 @@
 {
-  "_": "What anyone sees of phisum.com before they are let in: one page, the fund at a glance. Phisum is on invitation (phi-kit gate.json), so a visitor sees this home and every press opens the way in. Projects, launches, tracks and clubs are Phiora's records, pulled; the steps and stages come from the old Gemsum app (Envision to Scale; Idea to Scale).",
+  "_": "What anyone sees of phisum.com before they are let in: one page, the fund at a glance. Phisum is on invitation (puiapp gate.json), so a visitor sees this home and every press opens the way in. Projects, launches, tracks and clubs are Phiora's records, pulled; the steps and stages come from the old Gemsum app (Envision to Scale; Idea to Scale).",
   "start": "home",
   "nav": [
     { "id": "home", "label": "Home", "icon": "home" }

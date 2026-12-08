@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phipal, your personal agent on the Phiegg marketplace. puikit + phi-kit.",
+  "description": "Phipal, your personal agent on the Phiegg marketplace. puikit + puiapp.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Button, Card, CardBody, Drawer, Figure, FigureRow, Grid, Input, ProgressBar, Stack, TabList, Tag, Text, Title } from '@pui/components';
 import { useStore } from '@pui/store';
-import { useWallet } from '@phi-kit/wallet';
+import { useWallet } from '@puiapp/wallet';
 import { ArrowRightLeft } from 'lucide-react';
 import { D, fmt, lotsOfPool, t, unitName, usd, itemOf } from '../../lib/data';
 import { doSwap, poolStats, quoteSwapOf, statQuest, swapRules, useNow, useSwaps, valueOf, fmtStat, type StatRow } from '../../lib/market';

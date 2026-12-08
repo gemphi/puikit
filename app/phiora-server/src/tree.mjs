@@ -1,6 +1,6 @@
 // The items tree: every record of every kind, once, in Phiora's one database, seeded from the data files by their
 // manifest (tree.json in the data folder), plus Phiora's own live records (designer themes). Clients build the
-// items+kinds model and the relations index from it with phi-kit (kinds.ts, relations.ts) — Phiora is the source,
+// items+kinds model and the relations index from it with puiapp (kinds.ts, relations.ts) — Phiora is the source,
 // every product system reads it from here.
 //   GET /tree           → { at, loadedAt, live, sources: [{ kind, rows, live? }] }
 //   GET /tree?kind=a,b  → only those kinds
