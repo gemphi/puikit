@@ -160,7 +160,7 @@ function sqliteStore(dir, { DatabaseSync }) {
     where: db.prepare("SELECT doc FROM items WHERE kind = ? AND deleted = 0 AND CAST(json_extract(doc, '$.' || ?) AS TEXT) = ? ORDER BY ord"),
     counts: db.prepare('SELECT kind, COUNT(*) AS n FROM items WHERE deleted = 0 GROUP BY kind'),
     one: db.prepare('SELECT doc, origin, edited, owner, updated_at AS updatedAt, updated_by AS updatedBy FROM items WHERE kind = ? AND id = ? AND deleted = 0'),
-    any: db.prepare('SELECT origin FROM items WHERE kind = ? AND id = ?'),
+    any: db.prepare('SELECT origin, deleted FROM items WHERE kind = ? AND id = ?'),
     maxOrd: db.prepare('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items'),
     insert: db.prepare('INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)'),
     update: db.prepare('UPDATE items SET doc = ?, slug = ?, edited = 1, deleted = 0, updated_at = ?, updated_by = ? WHERE kind = ? AND id = ?'),
@@ -183,6 +183,18 @@ function sqliteStore(dir, { DatabaseSync }) {
     return { kinds, items: total };
   };
   const orderNow = () => (metaOf(iq.getMeta.get())?.kinds ?? []).map((k) => k.kind);
+  /** Add `delta` to one kind's count in the meta row, in place (O(1), no table scan): the cost that a full recount on
+   *  every single write used to pay. Only the bulk seed (putItems) still recounts. A never-seeded store (no meta row
+   *  yet) falls back to one recount, over its first record. */
+  const bumpMeta = (kind, delta) => {
+    const cur = metaOf(iq.getMeta.get());
+    if (!cur) return void saveMeta([kind]);
+    const kinds = cur.kinds.slice(); const i = kinds.findIndex((k) => k.kind === kind);
+    if (i < 0) kinds.push({ kind, count: Math.max(0, delta) });
+    else if (delta) kinds[i] = { kind, count: Math.max(0, kinds[i].count + delta) };
+    else return;
+    iq.putMeta.run(JSON.stringify(kinds), Math.max(0, cur.items + delta), cur.stamp ?? null, cur.loadedAt ?? Date.now());
+  };
   let itemCache = null;
   const logChange = (kind, id, c) => iq.log.run(kind, id, c.action, c.fields ? JSON.stringify(c.fields) : null, c.byId ?? null, c.byHandle ?? null, Date.now());
   const items = {
@@ -209,18 +221,19 @@ function sqliteStore(dir, { DatabaseSync }) {
     getItem: (kind, id) => { const r = iq.one.get(kind, id); return r ? { doc: JSON.parse(r.doc), origin: r.origin, edited: !!r.edited, owner: r.owner ?? null, updatedAt: r.updatedAt ?? null, updatedBy: r.updatedBy ?? null } : null; },
     saveItem: (kind, id, doc, m, change) => tx(() => {
       const now = Date.now();
-      if (iq.any.get(kind, id)) iq.update.run(JSON.stringify(doc), doc.slug ?? null, now, m.by ?? null, kind, id);
+      const prev = iq.any.get(kind, id);
+      if (prev) iq.update.run(JSON.stringify(doc), doc.slug ?? null, now, m.by ?? null, kind, id);
       else iq.insert.run(kind, id, doc.slug ?? null, iq.maxOrd.get().n, JSON.stringify(doc), m.origin ?? 'api', m.owner ?? null, now, m.by ?? null);
       logChange(kind, id, change);
-      const order = orderNow(); if (!order.includes(kind)) order.push(kind);
-      saveMeta(order);
+      // A new row, or one brought back from a tombstone, is one more of its kind; an edit in place is not.
+      bumpMeta(kind, !prev ? 1 : (prev.deleted ? 1 : 0));
       itemCache = null;
     }),
     removeItem: (kind, id, m, change) => tx(() => {
-      const r = iq.any.get(kind, id); if (!r) return;
-      if (r.origin === 'file') iq.tomb.run(Date.now(), m.by ?? null, kind, id); else iq.drop.run(kind, id);
+      const prev = iq.any.get(kind, id); if (!prev) return;
+      if (prev.origin === 'file') iq.tomb.run(Date.now(), m.by ?? null, kind, id); else iq.drop.run(kind, id);
       logChange(kind, id, change);
-      saveMeta(orderNow());
+      bumpMeta(kind, prev.deleted ? 0 : -1);
       itemCache = null;
     }),
     itemChanges: ({ kind, id, n = 50 } = {}) => iq.changes.all(kind ?? null, id ?? null, n).map((c) => ({ ...c, fields: c.fields ? JSON.parse(c.fields) : null })),

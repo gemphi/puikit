@@ -54,8 +54,12 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
   };
   const keyOf = (r, id) => MEDIA.folder + '/' + rooms.idOf('room', r.key) + '/' + id;
 
+  // A share's timing, phase by phase, when PHI_TIME is set: route entry, bytes on disk, each record written. Off by
+  // default; it is what tells where a slow share spends its time (the store's writes, the intake, or the S3 put).
+  const clock = () => { const t0 = Date.now(); return (phase) => console.log(`[media.take] ${phase} +${Date.now() - t0}ms`); };
   /** Take a file someone sends to a room they may write in. */
   async function take(u, r, req, q) {
+    const tick = env.PHI_TIME ? clock() : null;
     rooms.guard(u); rooms.rate(u);
     if (!rooms.verbsOf(u, r).includes('write')) no(403, 'read_only');
     const name = nameOf(q.get('name')); const ending = endingOf(name); const claim = claimed(ending);
@@ -66,7 +70,9 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
     const at = join(kept.scratch, randomBytes(12).toString('hex'));
     const drop = () => { try { unlinkSync(at); } catch { /* already gone */ } };
     let got;
+    tick?.('entry');
     try { got = await intake(req, at, claim.most); } catch (e) { drop(); if (e.over) no(413, 'too_big'); throw e; }
+    tick?.('intake');
     const head = headOf(at);
     if (!truthful(ending, head)) { drop(); no(415, 'not_what_it_says'); }
     const ref = got.hash.slice(0, 32) + '.' + ending; const id = recordId(r, ref);
@@ -77,8 +83,12 @@ export function createMedia({ rooms, store, env = process.env, dataDir }) {
       const poster = claim.kind === 'picture' && q.has('poster') ? { poster: true } : {};
       const doc = { id, ref, app: r.app, room: r.key, ownerId: u.id, at: Date.now(), kind: claim.kind, type: claim.type, name, size: got.size, key: keyOf(r, ref), ...measure, ...poster };
       try { await kept.put(doc.key, at, { type: claim.type, hash: got.hash }); } catch (e) { drop(); console.error('media store', e.message); no(502, 'no_store'); }
+      tick?.('stored');
       await rooms.save('media', doc, u, 'create', Object.keys(doc));
-      return carried(await shared(u, r, doc, name, q));
+      tick?.('media record');
+      const out = carried(await shared(u, r, doc, name, q));
+      tick?.('share record');
+      return out;
     });
   }
 

@@ -66,6 +66,18 @@ export function postgresStore(url) {
       [JSON.stringify(c.kinds), c.items, stamp ?? cur?.stamp ?? null, loadedAt ?? num(cur?.loaded_at) ?? Date.now()]);
     return c;
   };
+  /** Add `delta` to one kind's count in the meta row, in place (one small read/write, no table scan): the cost a full
+   *  recount on every single write used to pay. Only the bulk seed (putItems) still recounts. A never-seeded database
+   *  (no meta row) falls back to one recount, over its first record. */
+  const bumpMeta = async (run, kind, delta) => {
+    const cur = (await run('SELECT kinds, items, stamp, loaded_at FROM item_meta')).rows[0];
+    if (!cur) return void (await saveMeta(run, [kind]));
+    const kinds = JSON.parse(cur.kinds); const i = kinds.findIndex((k) => k.kind === kind);
+    if (i < 0) kinds.push({ kind, count: Math.max(0, delta) });
+    else if (delta) kinds[i] = { kind, count: Math.max(0, kinds[i].count + delta) };
+    else return;
+    await run('UPDATE item_meta SET kinds=$1, items=$2', [JSON.stringify(kinds), Math.max(0, Number(cur.items) + delta)]);
+  };
 
   const api = {
     kind: 'postgres',
@@ -126,20 +138,20 @@ export function postgresStore(url) {
     getItem: async (kind, id) => { await ready; const r = await one('SELECT doc, origin, edited, owner, updated_at, updated_by FROM items WHERE kind=$1 AND id=$2 AND NOT deleted', [kind, id]); return r ? { doc: doc(r.doc), origin: r.origin, edited: r.edited, owner: r.owner ?? null, updatedAt: num(r.updated_at), updatedBy: r.updated_by ?? null } : null; },
     saveItem: async (kind, id, doc, m, change) => { await ready; await tx(async (run) => {
       const now = Date.now();
-      const had = (await run('SELECT 1 FROM items WHERE kind=$1 AND id=$2', [kind, id])).rows[0];
+      const had = (await run('SELECT deleted FROM items WHERE kind=$1 AND id=$2', [kind, id])).rows[0];
       if (had) await run('UPDATE items SET doc=$1, slug=$2, edited=TRUE, deleted=FALSE, updated_at=$3, updated_by=$4 WHERE kind=$5 AND id=$6', [JSON.stringify(doc), doc.slug ?? null, now, m.by ?? null, kind, id]);
       else { const ord = Number((await run('SELECT COALESCE(MAX(ord), -1) + 1 AS n FROM items')).rows[0].n);
         await run('INSERT INTO items (kind, id, slug, ord, doc, origin, edited, owner, updated_at, updated_by) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8,$9)', [kind, id, doc.slug ?? null, ord, JSON.stringify(doc), m.origin ?? 'api', m.owner ?? null, now, m.by ?? null]); }
       await logChange(run, kind, id, change);
-      const order = await orderOf(run); if (!order.includes(kind)) order.push(kind);
-      await saveMeta(run, order);
+      // A new row, or one brought back from a tombstone, is one more of its kind; an edit in place is not.
+      await bumpMeta(run, kind, !had ? 1 : (had.deleted ? 1 : 0));
     }); },
     removeItem: async (kind, id, m, change) => { await ready; await tx(async (run) => {
-      const r = (await run('SELECT origin FROM items WHERE kind=$1 AND id=$2', [kind, id])).rows[0]; if (!r) return;
+      const r = (await run('SELECT origin, deleted FROM items WHERE kind=$1 AND id=$2', [kind, id])).rows[0]; if (!r) return;
       if (r.origin === 'file') await run('UPDATE items SET deleted=TRUE, edited=TRUE, updated_at=$1, updated_by=$2 WHERE kind=$3 AND id=$4', [Date.now(), m.by ?? null, kind, id]);
       else await run('DELETE FROM items WHERE kind=$1 AND id=$2', [kind, id]);
       await logChange(run, kind, id, change);
-      await saveMeta(run, await orderOf(run));
+      await bumpMeta(run, kind, r.deleted ? 0 : -1);
     }); },
     itemChanges: async ({ kind, id, n = 50 } = {}) => { await ready;
       const r = await q(`SELECT seq, kind, id, action, fields, by_id, by_handle, at FROM item_changes
